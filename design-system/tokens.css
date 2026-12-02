@@ -1,0 +1,92 @@
+/* Dar Banat: design tokens for the Next.js site (Tailwind CSS 4).
+   Generated from design-system/project/tokens.json. Daylight is the default; put data-theme="dark" on any section for Courtyard. */
+:root{
+  --green-950: #011C0E;
+  --green-900: #05281A;
+  --green-800: #0B3726;
+  --green-700: #144A35;
+  --green-600: #22614A;
+  --gold-300: #F6D48A;
+  --gold-400: #EBBB5C;
+  --gold-500: #D9A03A;
+  --gold-600: #B57A1E;
+  --gold-700: #7E5210;
+  --plaster: #F3F1EA;
+  --plaster-deep: #E4E1D5;
+  --rose: #A8475A;
+  --gold-foil: linear-gradient(118deg,#F9DB8F 0%,#E9B24E 28%,#C8892B 52%,#E5AA45 70%,#F3C871 100%);
+  --shadow-lift: 0 12px 32px -12px rgba(1,28,14,.28);
+  --ease-door: cubic-bezier(.22,.8,.24,1);
+  --dur-quick: 180ms; --dur-calm: 600ms; --dur-door: 1100ms;
+}
+:root,[data-theme=light]{
+  --ground: #F3F1EA;
+  --ground-raised: #FFFFFF;
+  --ink: #05281A;
+  --ink-muted: #466052;
+  --accent-text: #7E5210;
+  --action: #05281A;
+  --action-hover: #144A35;
+  --on-action: #F3F1EA;
+  --line: #D5D2C5;
+  --line-strong: #74867B;
+  --focus: #7E5210;
+  --success: #1F6B45;
+  --error: #A3211B;
+  color-scheme: light;
+  background: var(--ground); color: var(--ink);
+}
+[data-theme=dark]{
+  --ground: #011C0E;
+  --ground-raised: #0B3726;
+  --ink: #F3F1EA;
+  --ink-muted: #B4C2B9;
+  --accent-text: #EBBB5C;
+  --action: #EBBB5C;
+  --action-hover: #F6D48A;
+  --on-action: #011C0E;
+  --line: #1D4A38;
+  --line-strong: #6E8C7D;
+  --focus: #EBBB5C;
+  --success: #7FD1A2;
+  --error: #FF9A8F;
+  color-scheme: dark;
+  background: var(--ground); color: var(--ink);
+}
+@theme inline{
+  --color-ground: var(--ground);
+  --color-ground-raised: var(--ground-raised);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-accent-text: var(--accent-text);
+  --color-action: var(--action);
+  --color-action-hover: var(--action-hover);
+  --color-on-action: var(--on-action);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-focus: var(--focus);
+  --color-success: var(--success);
+  --color-error: var(--error);
+  --color-green-950: var(--green-950);
+  --color-green-900: var(--green-900);
+  --color-green-800: var(--green-800);
+  --color-green-700: var(--green-700);
+  --color-green-600: var(--green-600);
+  --color-gold-300: var(--gold-300);
+  --color-gold-400: var(--gold-400);
+  --color-gold-500: var(--gold-500);
+  --color-gold-600: var(--gold-600);
+  --color-gold-700: var(--gold-700);
+  --color-plaster: var(--plaster);
+  --color-plaster-deep: var(--plaster-deep);
+  --color-rose: var(--rose);
+  --font-display: var(--font-marcellus), Georgia, serif;
+  --font-body: var(--font-hanken), system-ui, sans-serif;
+  --text-display-xl: clamp(3rem,9vw,6rem); --text-display-xl--line-height: .98;
+  --text-display-l: clamp(2.5rem,6vw,4rem); --text-display-l--line-height: 1.02;
+  --text-display-m: clamp(2rem,4vw,2.75rem); --text-display-m--line-height: 1.08;
+  --text-display-s: 1.75rem; --text-lead: 1.3125rem; --text-body: 1.0625rem; --text-small: .9375rem;
+  --radius-sm: 2px;
+}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.arch-clip{ clip-path: polygon(50.00% 0.00%,50.90% 1.52%,51.88% 2.94%,52.95% 4.28%,54.12% 5.56%,55.40% 6.80%,56.81% 8.00%,58.35% 9.19%,60.02% 10.40%,61.85% 11.62%,63.84% 12.90%,66.01% 14.23%,68.35% 15.64%,70.49% 16.96%,72.53% 18.32%,74.47% 19.74%,76.28% 21.23%,77.96% 22.81%,79.47% 24.48%,80.82% 26.27%,81.97% 28.18%,82.93% 30.23%,83.66% 32.43%,84.16% 34.79%,84.40% 37.33%,86.45% 37.72%,88.43% 38.34%,90.32% 39.20%,92.12% 40.30%,93.78% 41.65%,95.30% 43.26%,96.64% 45.12%,97.79% 47.25%,98.72% 49.66%,99.42% 52.34%,99.85% 55.30%,100.00% 58.55%,100% 100%,0% 100%,0.00% 58.55%,0.15% 55.30%,0.58% 52.34%,1.28% 49.66%,2.21% 47.25%,3.36% 45.12%,4.70% 43.26%,6.22% 41.65%,7.88% 40.30%,9.68% 39.20%,11.57% 38.34%,13.55% 37.72%,15.60% 37.33%,15.84% 34.79%,16.34% 32.43%,17.07% 30.23%,18.03% 28.18%,19.18% 26.27%,20.53% 24.48%,22.04% 22.81%,23.72% 21.23%,25.53% 19.74%,27.47% 18.32%,29.51% 16.96%,31.65% 15.64%,33.99% 14.23%,36.16% 12.90%,38.15% 11.62%,39.98% 10.40%,41.65% 9.19%,43.19% 8.00%,44.60% 6.80%,45.88% 5.56%,47.05% 4.28%,48.12% 2.94%,49.10% 1.52%,50.00% 0.00%); }

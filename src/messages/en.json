@@ -1,0 +1,9 @@
+{
+  "nav": { "home": "Home", "rooms": "Rooms", "riad": "The riad", "contact": "Contact", "book": "Book your stay", "language": "Français" },
+  "home": { "title": "Behind the door", "lead": "A gold door, and a green courtyard behind it." },
+  "rooms": { "title": "Rooms", "empty": "The rooms are coming soon." },
+  "riad": { "title": "The riad" },
+  "contact": { "title": "Contact" },
+  "book": { "title": "Book your stay" },
+  "notFound": { "title": "Page not found", "back": "Back to home" }
+}

@@ -1,0 +1,31 @@
+@import "tailwindcss";
+@import "../../design-system/tokens.css";
+@import "../../design-system/project/components/bundle.css" layer(components);
+
+/* Values live in design-system/tokens.css. Do not hard-code colours here. */
+:root {
+  --font-display: var(--font-marcellus), Georgia, serif;
+  --font-body: var(--font-hanken), system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+  font: 400 1.0625rem/1.65 var(--font-body);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  text-wrap: balance;
+}
+
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 1240px;
+    margin-inline: auto;
+    padding-inline: clamp(16px, 4vw, 32px);
+  }
+}

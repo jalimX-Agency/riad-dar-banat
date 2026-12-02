@@ -1,0 +1,99 @@
+{
+ "v": 3,
+ "layout": "files",
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-02T21:15:00Z"
+ },
+ "title": "Dar Banat Design System",
+ "namespace": "DarBanat",
+ "libraries": [],
+ "sections": {},
+ "groups": [
+  "Logos"
+ ],
+ "assetGroups": {
+  "Logos": {
+   "name": "Logos",
+   "tile": "l",
+   "order": [
+    "primary-gold.svg",
+    "primary-green.svg",
+    "horizontal-gold.svg",
+    "horizontal-green.svg",
+    "emblem-gold.svg",
+    "icon-gold.svg",
+    "monogram-green.svg",
+    "wordmark-green.svg",
+    "rosette-gold.svg"
+   ],
+   "files": {
+    "primary-gold.svg": {
+     "name": "primary-gold.svg",
+     "blob": "253fcfdf8aeeacfa0be66381e100e098",
+     "size": 26683,
+     "type": "image/svg+xml"
+    },
+    "primary-green.svg": {
+     "name": "primary-green.svg",
+     "blob": "2af303baf63ced247cb5fad168695709",
+     "size": 26334,
+     "type": "image/svg+xml"
+    },
+    "horizontal-gold.svg": {
+     "name": "horizontal-gold.svg",
+     "blob": "7cb0b4cf9efb974b6d7b7d3e5349c1a7",
+     "size": 24806,
+     "type": "image/svg+xml"
+    },
+    "horizontal-green.svg": {
+     "name": "horizontal-green.svg",
+     "blob": "71693187177f855ad211dd5f0e959f95",
+     "size": 24456,
+     "type": "image/svg+xml"
+    },
+    "emblem-gold.svg": {
+     "name": "emblem-gold.svg",
+     "blob": "0671ca84c96f4d5a19a5ed845197adcf",
+     "size": 21295,
+     "type": "image/svg+xml"
+    },
+    "icon-gold.svg": {
+     "name": "icon-gold.svg",
+     "blob": "41c1839422dff527e12b1f391a2c9ed2",
+     "size": 3300,
+     "type": "image/svg+xml"
+    },
+    "monogram-green.svg": {
+     "name": "monogram-green.svg",
+     "blob": "44d43a4b0c298d64d4566f1380f01572",
+     "size": 1163,
+     "type": "image/svg+xml"
+    },
+    "wordmark-green.svg": {
+     "name": "wordmark-green.svg",
+     "blob": "132028f7121d5b5a915ff290e52c0957",
+     "size": 4572,
+     "type": "image/svg+xml"
+    },
+    "rosette-gold.svg": {
+     "name": "rosette-gold.svg",
+     "blob": "232cc028d61fa48269bcc027e7c57525",
+     "size": 1212,
+     "type": "image/svg+xml"
+    }
+   }
+  }
+ },
+ "blobs": {},
+ "docs": {
+  "readme": "project/README.md",
+  "sections": []
+ },
+ "lastChange": {
+  "by": "Claude",
+  "at": "2026-12-02T21:15:00Z",
+  "via": "Claude Code",
+  "note": "First version, built from the logo."
+ }
+}

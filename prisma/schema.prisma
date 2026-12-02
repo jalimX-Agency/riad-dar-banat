@@ -1,0 +1,52 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+// Bookings and messages are not modelled yet: the booking flow is still to be decided (see README).
+
+enum Locale {
+  fr
+  en
+}
+
+model Room {
+  id           String            @id @default(cuid())
+  slug         String            @unique
+  order        Int               @default(0)
+  active       Boolean           @default(true)
+  basePrice    Decimal           @db.Decimal(10, 2)
+  currency     String
+  maxAdults    Int
+  amenities    String[]
+  coverImage   String? // R2 key, for example rooms/<slug>/01.webp
+  images       String[] // R2 keys
+  createdAt    DateTime          @default(now())
+  updatedAt    DateTime          @updatedAt
+  translations RoomTranslation[]
+}
+
+model RoomTranslation {
+  id          String @id @default(cuid())
+  roomId      String
+  locale      Locale
+  name        String
+  tagline     String @default("")
+  description String @default("")
+  room        Room   @relation(fields: [roomId], references: [id], onDelete: Cascade)
+
+  @@unique([roomId, locale])
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String // bcrypt hash
+  name      String   @default("")
+  createdAt DateTime @default(now())
+}

@@ -1,0 +1,18 @@
+import type { MetadataRoute } from "next";
+import { routing } from "@/i18n/routing";
+import { getRooms } from "@/lib/rooms";
+
+export const revalidate = 86400;
+
+const base = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const rooms = await getRooms(routing.defaultLocale);
+  const paths = ["", "/rooms", "/riad", "/contact", "/book", ...rooms.map((r) => `/rooms/${r.slug}`)];
+  return paths.flatMap((p) =>
+    routing.locales.map((locale) => ({
+      url: `${base}/${locale}${p}`,
+      alternates: { languages: Object.fromEntries(routing.locales.map((l) => [l, `${base}/${l}${p}`])) },
+    })),
+  );
+}

@@ -1,0 +1,9 @@
+{
+  "nav": { "home": "Accueil", "rooms": "Chambres", "riad": "Le riad", "contact": "Contact", "book": "Réserver", "language": "English" },
+  "home": { "title": "Derrière la porte", "lead": "Une porte dorée, et une cour verte derrière elle." },
+  "rooms": { "title": "Chambres", "empty": "Les chambres arrivent bientôt." },
+  "riad": { "title": "Le riad" },
+  "contact": { "title": "Contact" },
+  "book": { "title": "Réserver" },
+  "notFound": { "title": "Page introuvable", "back": "Retour à l'accueil" }
+}
