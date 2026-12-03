@@ -51,3 +51,30 @@
 ## Production (plus tard)
 
 Le README du projet décrit les règles de déploiement (Vercel + Neon + R2). Le résumé `resume-jalimx.md` liste les décisions restantes : paiement de l'acompte (CMI), comptes Neon/R2/Vercel, contenu réel, domaine.
+
+## Dépannage : la connexion admin ne marche pas
+
+La page de connexion distingue maintenant deux cas : « Connexion refusée »
+(email/mot de passe incorrects) et « Erreur serveur » (base inaccessible,
+configuration). Dans les deux cas, le terminal du serveur (`npm run dev`)
+affiche une ligne `[auth] ...` qui dit la cause exacte.
+
+Causes fréquentes, dans l'ordre :
+
+1. **NEXTAUTH_URL ne correspond pas à l'adresse réelle** — c'est la cause
+   n°1. Si votre serveur tourne sur un autre port que celui écrit dans
+   `.env` (par exemple Next.js choisit 3001 quand 3000 est occupé), la
+   connexion échoue sans message clair. Solution : supprimez la ligne
+   `NEXTAUTH_URL` de `.env` (NextAuth utilisera l'adresse réelle), puis
+   redémarrez le serveur.
+2. **Le serveur n'a pas été redémarré après un changement de `.env`** —
+   Next.js lit `.env` au démarrage. Ctrl+C, puis `npm run dev`.
+3. **Mot de passe changé dans `.env` mais pas dans la base** — le mot de
+   passe est enregistré par `npm run admin:create`. Après tout changement
+   de `ADMIN_PASSWORD`, relancez `npm run admin:create`.
+4. **PostgreSQL arrêté** — avec Docker : `docker start darbanat-db`, puis
+   vérifiez avec `docker ps`. La page affichera « Erreur serveur » et le
+   terminal indiquera que la base est inaccessible.
+5. **Vérifier que l'admin existe** — `npx prisma studio`, table `User` :
+   votre email doit y figurer. Sinon, relancez `npm run admin:create`
+   (il affiche l'email enregistré).

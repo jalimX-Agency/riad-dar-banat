@@ -81,6 +81,8 @@
   "home": {
     "title": "Derrière la porte",
     "lead": "Une porte dorée, et une cour verte derrière elle.",
+    "kicker": "Riad · Médina de Marrakech",
+    "scrollCue": "Faites défiler",
     "heroAlt": "La cour de Dar Banat",
     "roomsTitle": "Les chambres",
     "roomsLead": "Six chambres autour de la cour. Le petit-déjeuner est sur la terrasse, chaque matin.",
@@ -156,5 +158,57 @@
     "size": "{size} m²",
     "title": "Chambres",
     "description": "Six chambres et suites autour de la cour, de 750 à 1 600 MAD la nuit, petit-déjeuner inclus. Réservez en direct."
+  },
+  "footer": {
+    "tagline": "Une porte dorée, une cour verte, six chambres dans la médina.",
+    "exploreTitle": "Explorer",
+    "contactTitle": "Contact",
+    "legalTitle": "Légal",
+    "privacy": "Politique de confidentialité",
+    "rights": "Tous droits réservés."
+  },
+  "privacy": {
+    "title": "Politique de confidentialité",
+    "description": "Comment Dar Banat collecte et utilise vos données : réservations, messages, cookies et vos droits.",
+    "updated": "Dernière mise à jour : décembre 2026",
+    "intro": "Cette page explique, simplement, quelles données nous collectons sur ce site, pourquoi, et ce que vous pouvez nous demander. Nous ne vendons aucune donnée et nous n'affichons aucune publicité.",
+    "sections": [
+      {
+        "h": "Qui nous sommes",
+        "p": "Dar Banat est une maison d'hôtes située dans la médina de Marrakech, au Maroc. Pour toute question sur vos données, écrivez-nous à bonjour@darbanat.ma."
+      },
+      {
+        "h": "Les données que nous collectons",
+        "p": "Lorsque vous demandez une réservation : votre nom, votre e-mail, votre téléphone, vos dates de séjour, le nombre de voyageurs et vos notes éventuelles. Lorsque vous nous écrivez : votre nom, votre e-mail, votre téléphone (facultatif) et votre message. Aucune donnée de paiement n'est collectée sur ce site : les modalités de l'acompte vous sont confirmées par e-mail."
+      },
+      {
+        "h": "Pourquoi nous les utilisons",
+        "p": "Uniquement pour traiter votre demande de réservation, vous la confirmer par e-mail, répondre à vos messages et organiser votre séjour. Nous ne les utilisons ni pour de la publicité, ni pour du profilage, et nous ne les revendons jamais."
+      },
+      {
+        "h": "Qui y a accès",
+        "p": "Seule l'équipe de la maison consulte vos demandes. Nos prestataires techniques — hébergement du site, base de données, stockage des photos et envoi des e-mails — traitent ces données uniquement pour faire fonctionner le site, sans les utiliser pour leur propre compte."
+      },
+      {
+        "h": "Combien de temps nous les gardons",
+        "p": "Les réservations sont conservées le temps du séjour, puis archivées de façon limitée pour nos obligations comptables. Les messages sont gardés le temps de leur traitement. Vous pouvez demander la suppression de vos données à tout moment."
+      },
+      {
+        "h": "Cookies",
+        "p": "Ce site n'utilise aucun cookie publicitaire ni de mesure d'audience. Un seul cookie technique existe : il protège l'espace d'administration de la maison et ne concerne pas les visiteurs."
+      },
+      {
+        "h": "Vos droits",
+        "p": "Vous pouvez demander l'accès à vos données, leur rectification ou leur suppression, conformément à la loi marocaine 09-08 et, pour les visiteurs de l'Union européenne, au RGPD. Écrivez-nous à bonjour@darbanat.ma : nous répondons sous quelques jours."
+      },
+      {
+        "h": "Sécurité",
+        "p": "L'accès à l'administration est protégé par un mot de passe haché et les connexions au site sont chiffrées (HTTPS). Vos données de réservation ne sont jamais affichées publiquement."
+      },
+      {
+        "h": "Modifications de cette page",
+        "p": "Cette politique peut évoluer avec le site. La date indiquée en haut de page correspond à la dernière version."
+      }
+    ]
   }
 }

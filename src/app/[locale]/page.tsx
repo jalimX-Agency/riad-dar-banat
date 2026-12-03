@@ -49,7 +49,14 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   return (
     <>
       <JsonLd data={lodging} />
-      <HomeHero src={mediaUrl("gallery/house-01.webp")} alt={t("heroAlt")} title={t("title")} lead={t("lead")} />
+      <HomeHero
+        src={mediaUrl("gallery/courtyard-01.webp")}
+        alt={t("heroAlt")}
+        title={t("title")}
+        lead={t("lead")}
+        kicker={t("kicker")}
+        scrollCue={t("scrollCue")}
+      />
 
       <div className="wrap relative z-10 -mt-10">
         <BookingBar />

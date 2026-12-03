@@ -81,6 +81,8 @@
   "home": {
     "title": "Behind the door",
     "lead": "A gold door, and a green courtyard behind it.",
+    "kicker": "Riad · Marrakech medina",
+    "scrollCue": "Scroll",
     "heroAlt": "The Dar Banat courtyard",
     "roomsTitle": "The rooms",
     "roomsLead": "Six rooms around the courtyard. Breakfast is on the terrace, every morning.",
@@ -156,5 +158,57 @@
     "size": "{size} m²",
     "title": "Rooms",
     "description": "Six rooms and suites around the courtyard, 750 to 1,600 MAD a night, breakfast included. Book direct."
+  },
+  "footer": {
+    "tagline": "A gold door, a green courtyard, six rooms in the medina.",
+    "exploreTitle": "Explore",
+    "contactTitle": "Contact",
+    "legalTitle": "Legal",
+    "privacy": "Privacy policy",
+    "rights": "All rights reserved."
+  },
+  "privacy": {
+    "title": "Privacy policy",
+    "description": "How Dar Banat collects and uses your data: bookings, messages, cookies and your rights.",
+    "updated": "Last updated: December 2026",
+    "intro": "This page explains, in plain words, what data we collect on this site, why, and what you can ask us. We sell no data and show no advertising.",
+    "sections": [
+      {
+        "h": "Who we are",
+        "p": "Dar Banat is a guesthouse in the medina of Marrakech, Morocco. For any question about your data, write to bonjour@darbanat.ma."
+      },
+      {
+        "h": "The data we collect",
+        "p": "When you request a booking: your name, email, phone number, stay dates, number of guests and any notes. When you write to us: your name, email, phone (optional) and your message. No payment data is collected on this site: deposit terms are confirmed by email."
+      },
+      {
+        "h": "Why we use it",
+        "p": "Only to handle your booking request, confirm it by email, answer your messages and organise your stay. We never use it for advertising or profiling, and we never sell it."
+      },
+      {
+        "h": "Who can access it",
+        "p": "Only the house team reads your requests. Our technical providers — website hosting, database, photo storage and email delivery — process this data solely to run the site, never for their own purposes."
+      },
+      {
+        "h": "How long we keep it",
+        "p": "Bookings are kept for the stay, then archived in a limited way for accounting obligations. Messages are kept while they are handled. You may ask us to delete your data at any time."
+      },
+      {
+        "h": "Cookies",
+        "p": "This site uses no advertising or analytics cookies. A single technical cookie exists: it protects the house administration area and does not concern visitors."
+      },
+      {
+        "h": "Your rights",
+        "p": "You may request access to your data, its correction or its deletion, under Moroccan law 09-08 and, for visitors from the European Union, the GDPR. Write to bonjour@darbanat.ma and we will reply within a few days."
+      },
+      {
+        "h": "Security",
+        "p": "Administration access is protected by a hashed password and connections to the site are encrypted (HTTPS). Your booking details are never shown publicly."
+      },
+      {
+        "h": "Changes to this page",
+        "p": "This policy may evolve with the site. The date at the top of the page marks the latest version."
+      }
+    ]
   }
 }
