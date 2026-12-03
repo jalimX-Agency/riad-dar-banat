@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
 
@@ -15,7 +15,12 @@ export function BookingBar({ roomSlug }: { roomSlug?: string }) {
   const [checkIn, setCheckIn] = useState("");
   const [checkOut, setCheckOut] = useState("");
   const [guests, setGuests] = useState(2);
-  const today = new Date().toLocaleDateString("en-CA", { timeZone: "Africa/Casablanca" });
+  // Client-only: computing "today" during render differs between server and
+  // browser and breaks hydration on the date inputs' min attribute.
+  const [today, setToday] = useState("");
+  useEffect(() => {
+    setToday(new Date().toLocaleDateString("en-CA", { timeZone: "Africa/Casablanca" }));
+  }, []);
 
   return (
     <form

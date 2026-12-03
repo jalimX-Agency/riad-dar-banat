@@ -14,7 +14,12 @@ export function BookingFlow() {
   const t = useTranslations("book");
   const locale = useLocale();
   const params = useSearchParams();
-  const today = new Date().toLocaleDateString("en-CA", { timeZone: "Africa/Casablanca" });
+  // Client-only: computing "today" during render differs between server and
+  // browser and breaks hydration on the date inputs' min attribute.
+  const [today, setToday] = useState("");
+  useEffect(() => {
+    setToday(new Date().toLocaleDateString("en-CA", { timeZone: "Africa/Casablanca" }));
+  }, []);
 
   const [step, setStep] = useState<Step>("dates");
   const [checkIn, setCheckIn] = useState(params.get("checkIn") ?? "");
