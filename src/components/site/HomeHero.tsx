@@ -3,20 +3,33 @@
 import { useEffect, useRef } from "react";
 import Image from "next/image";
 
-type Props = {
-  src: string;
-  alt: string;
-  title: string;
-  lead: string;
-  kicker: string;
-  scrollCue: string;
-};
+/**
+ * Hero 2030 — "Le Seuil" as a door of light: a gold seam draws itself down
+ * the arch, the arch opens to full bleed, the headline rises word by word.
+ * Layers: photo (slow zoom + scroll/mouse parallax), giant outlined
+ * DAR BANAT, gold dust, cursor light. Reduced motion: still, opened.
+ */
 
-function RosetteMark() {
+const DUST = [
+  { left: "12%", top: "22%", size: 3, delay: "0s", dur: "9s" },
+  { left: "22%", top: "64%", size: 2, delay: "1.4s", dur: "11s" },
+  { left: "31%", top: "38%", size: 4, delay: "2.2s", dur: "10s" },
+  { left: "44%", top: "16%", size: 2, delay: "0.8s", dur: "8s" },
+  { left: "52%", top: "72%", size: 3, delay: "3s", dur: "12s" },
+  { left: "61%", top: "28%", size: 2, delay: "1.9s", dur: "9s" },
+  { left: "70%", top: "55%", size: 4, delay: "0.4s", dur: "10s" },
+  { left: "78%", top: "18%", size: 2, delay: "2.6s", dur: "8s" },
+  { left: "86%", top: "66%", size: 3, delay: "1.1s", dur: "11s" },
+  { left: "17%", top: "82%", size: 2, delay: "3.4s", dur: "9s" },
+  { left: "66%", top: "84%", size: 2, delay: "0.6s", dur: "10s" },
+  { left: "38%", top: "58%", size: 2, delay: "2.9s", dur: "12s" },
+];
+
+function Rosette() {
   const petals = Array.from({ length: 8 }, (_, i) => i * 45);
   return (
-    <svg viewBox="0 0 40 40" aria-hidden="true">
-      <g fill="none" stroke="currentColor" strokeWidth="1.4">
+    <svg viewBox="0 0 40 40" className="db-hero-rosette" aria-hidden="true">
+      <g fill="none" stroke="currentColor" strokeWidth="1.2">
         {petals.map((deg) => (
           <ellipse key={deg} cx="20" cy="11" rx="4.4" ry="8" transform={`rotate(${deg} 20 20)`} />
         ))}
@@ -26,67 +39,114 @@ function RosetteMark() {
   );
 }
 
-/**
- * Motion signature 1 — the door. The hero photo starts inside the arch and
- * opens to full bleed as you scroll (pinned, under 150vh). On phones and
- * under reduced motion it becomes a plain section. The heading is never
- * hidden behind a reveal.
- */
-export function HomeHero({ src, alt, title, lead, kicker, scrollCue }: Props) {
+export function HomeHero({
+  src,
+  alt,
+  title,
+  lead,
+  kicker,
+  scrollCue,
+}: {
+  src: string;
+  alt: string;
+  title: string;
+  lead: string;
+  kicker: string;
+  scrollCue: string;
+}) {
   const ref = useRef<HTMLElement>(null);
+  const words = title.split(" ");
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let raf = 0;
-    const update = () => {
-      const rect = el.getBoundingClientRect();
-      const total = el.offsetHeight - window.innerHeight;
-      const p = total > 0 ? Math.min(1, Math.max(0, -rect.top / total)) : 0;
-      el.style.setProperty("--p", p.toFixed(4));
-    };
     const onScroll = () => {
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(update);
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        el.style.setProperty("--sy", String(window.scrollY));
+      });
     };
-    update();
+    const onPointer = (e: PointerEvent) => {
+      const rect = el.getBoundingClientRect();
+      el.style.setProperty("--mx", `${((e.clientX - rect.left) / rect.width) * 100}%`);
+      el.style.setProperty("--my", `${((e.clientY - rect.top) / rect.height) * 100}%`);
+      el.style.setProperty("--px", String((e.clientX - rect.left) / rect.width - 0.5));
+      el.style.setProperty("--py", String((e.clientY - rect.top) / rect.height - 0.5));
+    };
+    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
+    el.addEventListener("pointermove", onPointer);
     return () => {
-      cancelAnimationFrame(raf);
       window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
+      el.removeEventListener("pointermove", onPointer);
+      if (raf) cancelAnimationFrame(raf);
     };
   }, []);
 
-  const words = title.split(" ");
-  const last = words.pop();
-
   return (
-    <section ref={ref} className="db-door" data-theme="dark">
-      <div className="db-door-sticky">
-        <div className="db-door-photo">
-          <Image src={src} alt={alt} fill priority sizes="100vw" />
-        </div>
-        <div className="db-door-shade" aria-hidden="true" />
-        <div className="db-door-outline" aria-hidden="true" />
-        <div className="db-door-text">
-          <div className="wrap">
-            <p className="db-door-kicker">
-              <RosetteMark />
-              <span>{kicker}</span>
-            </p>
-            <h1 className="db-door-title">
-              {words.join(" ")} <span className="gold">{last}</span>
-            </h1>
-            <p className="db-door-lead">{lead}</p>
-          </div>
-        </div>
-        <p className="db-door-cue" aria-hidden="true">
-          <span>{scrollCue}</span>
-          <span className="db-door-cue-line" />
+    <section ref={ref} className="db-hero" data-theme="dark">
+      <div className="db-hero-photo" aria-hidden="true">
+        <Image src={src} alt="" fill priority sizes="100vw" className="db-hero-photo-img" />
+      </div>
+      <div className="db-hero-shade" aria-hidden="true" />
+
+      <p className="db-hero-outline" aria-hidden="true">
+        DAR&nbsp;BANAT
+      </p>
+
+      <div className="db-hero-arch" aria-hidden="true">
+        <Image src={src} alt={alt} fill priority sizes="100vw" className="db-hero-arch-img" />
+        <span className="db-hero-seam" />
+      </div>
+
+      <div className="db-hero-dust" aria-hidden="true">
+        {DUST.map((d, i) => (
+          <span
+            key={i}
+            style={{
+              left: d.left,
+              top: d.top,
+              width: d.size,
+              height: d.size,
+              animationDelay: d.delay,
+              animationDuration: d.dur,
+            }}
+          />
+        ))}
+      </div>
+
+      <div className="db-hero-glow" aria-hidden="true" />
+
+      <div className="db-hero-text wrap">
+        <p className="db-hero-kicker">
+          <Rosette />
+          <span>{kicker}</span>
         </p>
+        <h1 className="db-hero-title">
+          {words.map((word, i) => (
+            <span key={i} className="db-hero-word">
+              <span
+                className={i === words.length - 1 ? "db-hero-word-inner db-hero-word-gold" : "db-hero-word-inner"}
+                style={{ animationDelay: `${1.7 + i * 0.16}s` }}
+              >
+                {word}
+              </span>
+            </span>
+          ))}
+        </h1>
+        <p className="db-hero-lead">{lead}</p>
+      </div>
+
+      <div className="db-hero-meta wrap" aria-hidden="true">
+        <span>31.6295° N — 7.9811° W</span>
+        <span className="db-hero-scroll">
+          {scrollCue}
+          <span className="db-hero-scroll-line" />
+        </span>
+        <span>Médina · Marrakech</span>
       </div>
     </section>
   );
