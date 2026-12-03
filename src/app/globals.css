@@ -28,4 +28,138 @@ h3 {
     margin-inline: auto;
     padding-inline: clamp(16px, 4vw, 32px);
   }
+
+  /* Home hero: the photo starts inside the arch and opens to full bleed (motion signature 1). */
+  .db-hero {
+    --open: 0;
+    background: var(--ground);
+    color: var(--ink);
+  }
+  .db-hero-sticky {
+    position: relative;
+    overflow: hidden;
+  }
+  .db-hero-frame {
+    position: relative;
+    height: 62vh;
+    margin: 24px clamp(16px, 4vw, 32px) 0;
+    border-radius: 999px 999px 0 0;
+    overflow: hidden;
+  }
+  .db-hero-img {
+    object-fit: cover;
+  }
+  .db-hero-shade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgb(1 28 14 / 0.45), transparent 55%);
+  }
+  .db-hero-text {
+    padding-block: 40px 56px;
+  }
+  @media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+    .db-hero {
+      height: 150vh;
+    }
+    .db-hero-sticky {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+    }
+    .db-hero-frame {
+      position: absolute;
+      inset: 0;
+      height: auto;
+      margin: 0;
+      border-radius: 0;
+      clip-path: inset(
+        calc((1 - var(--open)) * 10vh) calc((1 - var(--open)) * 27vw) calc((1 - var(--open)) * 10vh)
+          calc((1 - var(--open)) * 27vw) round calc((1 - var(--open)) * 999px) calc((1 - var(--open)) * 999px) 0 0
+      );
+    }
+    .db-hero-img {
+      transform: scale(calc(1.18 - var(--open) * 0.18));
+    }
+    .db-hero-text {
+      position: absolute;
+      inset-inline: 0;
+      bottom: 0;
+      padding-block: 0 64px;
+      color: var(--ink);
+      opacity: calc(0.6 + var(--open) * 0.4);
+      transform: translateY(calc((1 - var(--open)) * 12px));
+    }
+  }
+}
+
+@layer components {
+  .db-booking {
+    background: var(--surface, #fff);
+    border: 1px solid var(--line);
+    box-shadow: 0 24px 48px -24px rgb(1 28 14 / 0.35);
+    padding: 1.25rem;
+  }
+  .db-booking label { display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 0.35rem; }
+  .db-input {
+    width: 100%;
+    border: 1px solid var(--line);
+    background: #fff;
+    padding: 0.6rem 0.75rem;
+    font: inherit;
+    color: inherit;
+  }
+
+  /* Motion 2 — the descent (riad page). Mobile first: plain stacked stages. */
+  .db-descent-panel { margin: 0 0 3rem; }
+  .db-descent-photo { position: relative; aspect-ratio: 4 / 3; overflow: hidden; }
+  .db-descent-caption {
+    background: var(--ground);
+    border: 1px solid var(--line);
+    padding: 1.25rem;
+    margin: -2.5rem 1rem 0;
+    position: relative;
+    z-index: 2;
+  }
+  .db-descent-dots { display: none; }
+  @media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+    .db-descent { height: 320vh; --p: 0; }
+    .db-descent-sticky { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+    .db-descent-panel { position: absolute; inset: 0; margin: 0; }
+    .db-descent-photo { position: absolute; inset: 0; aspect-ratio: auto; }
+    .db-descent-panel[data-stage="1"] { transform: translateY(calc((1 - clamp(0, calc(var(--p) * 2), 1)) * 100%)); }
+    .db-descent-panel[data-stage="2"] { transform: translateY(calc((1 - clamp(0, calc(var(--p) * 2 - 1), 1)) * 100%)); }
+    .db-descent-caption {
+      position: absolute;
+      left: clamp(1.5rem, 6vw, 5rem);
+      bottom: clamp(1.5rem, 8vh, 4rem);
+      margin: 0;
+      max-width: 26rem;
+      padding: 1.5rem;
+      box-shadow: 0 24px 48px -24px rgb(1 28 14 / 0.45);
+    }
+    .db-descent-panel[data-stage="0"] .db-descent-caption { opacity: calc(1 - clamp(0, calc(var(--p) * 2), 1)); }
+    .db-descent-panel[data-stage="1"] .db-descent-caption { opacity: calc(clamp(0, calc(var(--p) * 2), 1) * (1 - clamp(0, calc(var(--p) * 2 - 1), 1))); }
+    .db-descent-panel[data-stage="2"] .db-descent-caption { opacity: clamp(0, calc(var(--p) * 2 - 1), 1); }
+    .db-descent-dots {
+      display: flex; gap: 0.5rem;
+      position: absolute; right: clamp(1.5rem, 6vw, 5rem); bottom: clamp(1.5rem, 8vh, 4rem); z-index: 5;
+    }
+    .db-descent-dots span {
+      width: 0.55rem; height: 0.55rem; border-radius: 999px;
+      background: var(--ink); opacity: 0.35;
+    }
+    .db-descent-dots span[data-dot="0"] { opacity: calc(0.35 + (1 - clamp(0, calc(var(--p) * 2), 1)) * 0.65); }
+    .db-descent-dots span[data-dot="1"] { opacity: calc(0.35 + clamp(0, calc(var(--p) * 2), 1) * (1 - clamp(0, calc(var(--p) * 2 - 1), 1)) * 0.65); }
+    .db-descent-dots span[data-dot="2"] { opacity: calc(0.35 + clamp(0, calc(var(--p) * 2 - 1), 1) * 0.65); }
+  }
+}
+
+@layer components {
+  .db-card {
+    background: var(--ground-raised, #fff);
+    border: 1px solid var(--line);
+    box-shadow: 0 24px 48px -24px rgb(1 28 14 / 0.25);
+    padding: 1.5rem;
+  }
+  .db-card label { display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 0.35rem; }
 }

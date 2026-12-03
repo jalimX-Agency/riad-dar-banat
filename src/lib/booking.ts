@@ -1,0 +1,175 @@
+import { db } from "@/lib/db";
+import { mediaUrl } from "@/lib/media";
+import type { BookingEmailData } from "@/lib/mail";
+
+/**
+ * Booking logic, modelled on riadberbertowers.com/rooms:
+ * the guest picks dates, sees the stay price and which rooms are free,
+ * then books. A 20% deposit confirms; the balance is paid on arrival.
+ * Availability is only ever queried after dates are submitted (README rule).
+ */
+
+export const DEPOSIT_RATE = 0.2;
+export const MAX_NIGHTS = 60;
+
+export type StayInput = { checkIn: string; checkOut: string; guests: number };
+
+export type StayError = "dates" | "past" | "tooLong" | "guests";
+
+export type RoomAvailability = {
+  roomId: string;
+  slug: string;
+  name: string;
+  cover: string | null;
+  maxAdults: number;
+  basePrice: number;
+  currency: string;
+  nights: number;
+  totalPrice: number;
+  depositDue: number;
+  available: boolean;
+};
+
+const DAY = 86_400_000;
+
+function parseDate(value: string): Date | null {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return null;
+  const d = new Date(`${value}T00:00:00.000Z`);
+  return Number.isNaN(d.getTime()) ? null : d;
+}
+
+/** Today in Africa/Casablanca, as a UTC date at midnight. */
+function todayCasa(): Date {
+  const now = new Date();
+  const casa = new Date(now.toLocaleString("en-US", { timeZone: "Africa/Casablanca" }));
+  return new Date(Date.UTC(casa.getFullYear(), casa.getMonth(), casa.getDate()));
+}
+
+export function validateStay(input: StayInput): { ok: true; checkIn: Date; checkOut: Date; nights: number } | { ok: false; error: StayError } {
+  const checkIn = parseDate(input.checkIn);
+  const checkOut = parseDate(input.checkOut);
+  if (!checkIn || !checkOut || checkOut <= checkIn) return { ok: false, error: "dates" };
+  if (checkIn < todayCasa()) return { ok: false, error: "past" };
+  const nights = Math.round((checkOut.getTime() - checkIn.getTime()) / DAY);
+  if (nights > MAX_NIGHTS) return { ok: false, error: "tooLong" };
+  if (!Number.isInteger(input.guests) || input.guests < 1 || input.guests > 12) return { ok: false, error: "guests" };
+  return { ok: true, checkIn, checkOut, nights };
+}
+
+/** Overlap on [checkIn, checkOut): the departure day is free for the next guest. */
+const overlaps = (checkIn: Date, checkOut: Date) => ({ checkIn: { lt: checkOut }, checkOut: { gt: checkIn } });
+
+type DbLike = Pick<typeof db, "booking" | "blockedDate">;
+
+async function roomIsFree(roomId: string, checkIn: Date, checkOut: Date, tx: DbLike = db): Promise<boolean> {
+  const [booked, blocked] = await Promise.all([
+    tx.booking.count({ where: { roomId, status: "CONFIRMED", ...overlaps(checkIn, checkOut) } }),
+    tx.blockedDate.count({
+      where: {
+        AND: [{ OR: [{ roomId }, { roomId: null }] }, { startDate: { lt: checkOut } }, { endDate: { gt: checkIn } }],
+      },
+    }),
+  ]);
+  return booked === 0 && blocked === 0;
+}
+
+export async function getAvailability(locale: string, input: StayInput): Promise<{ ok: true; nights: number; rooms: RoomAvailability[] } | { ok: false; error: StayError }> {
+  const stay = validateStay(input);
+  if (!stay.ok) return stay;
+  const rooms = await db.room.findMany({
+    where: { active: true, maxAdults: { gte: input.guests } },
+    orderBy: { order: "asc" },
+    select: {
+      id: true, slug: true, basePrice: true, currency: true, maxAdults: true, coverImage: true, images: true,
+      translations: { select: { locale: true, name: true } },
+    },
+  });
+  const results: RoomAvailability[] = [];
+  for (const room of rooms) {
+    const basePrice = Number(room.basePrice);
+    const totalPrice = Math.round(basePrice * stay.nights * 100) / 100;
+    results.push({
+      roomId: room.id,
+      slug: room.slug,
+      name: room.translations.find((t) => t.locale === locale)?.name ?? room.translations[0]?.name ?? room.slug,
+      cover: mediaUrl(room.coverImage ?? room.images[0]),
+      maxAdults: room.maxAdults,
+      basePrice,
+      currency: room.currency,
+      nights: stay.nights,
+      totalPrice,
+      depositDue: Math.round(totalPrice * DEPOSIT_RATE * 100) / 100,
+      available: await roomIsFree(room.id, stay.checkIn, stay.checkOut),
+    });
+  }
+  return { ok: true, nights: stay.nights, rooms: results };
+}
+
+export type BookingInput = StayInput & {
+  roomId: string;
+  guestName: string;
+  guestEmail: string;
+  guestPhone: string;
+  notes: string;
+  locale: "fr" | "en";
+};
+
+export type BookingError = StayError | "name" | "email" | "taken" | "generic";
+
+export async function createBooking(input: BookingInput): Promise<{ ok: true; reference: string; email: BookingEmailData } | { ok: false; error: BookingError }> {
+  const stay = validateStay(input);
+  if (!stay.ok) return stay;
+  const guestName = input.guestName.trim();
+  const guestEmail = input.guestEmail.trim();
+  if (guestName.length < 2) return { ok: false, error: "name" };
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(guestEmail)) return { ok: false, error: "email" };
+
+  try {
+    const booking = await db.$transaction(async (tx) => {
+      const room = await tx.room.findFirst({ where: { id: input.roomId, active: true } });
+      if (!room || room.maxAdults < input.guests) return null;
+      // Re-check inside the transaction: two guests must never book the same nights.
+      if (!(await roomIsFree(room.id, stay.checkIn, stay.checkOut, tx))) return null;
+      const totalPrice = Math.round(Number(room.basePrice) * stay.nights * 100) / 100;
+      return tx.booking.create({
+        data: {
+          roomId: room.id,
+          guestName,
+          guestEmail,
+          guestPhone: input.guestPhone.trim(),
+          checkIn: stay.checkIn,
+          checkOut: stay.checkOut,
+          guests: input.guests,
+          totalPrice,
+          depositDue: Math.round(totalPrice * DEPOSIT_RATE * 100) / 100,
+          currency: room.currency,
+          status: "REQUESTED",
+          locale: input.locale,
+          notes: input.notes.trim(),
+        },
+      });
+    });
+    if (!booking) return { ok: false, error: "taken" };
+    const reference = booking.id.slice(-8).toUpperCase();
+    const translation = await db.roomTranslation.findFirst({ where: { roomId: booking.roomId, locale: input.locale } });
+    const email: BookingEmailData = {
+      reference,
+      roomName: translation?.name ?? "Dar Banat",
+      guestName,
+      guestEmail,
+      guestPhone: input.guestPhone.trim(),
+      checkIn: input.checkIn,
+      checkOut: input.checkOut,
+      nights: stay.nights,
+      guests: input.guests,
+      totalPrice: Number(booking.totalPrice),
+      depositDue: Number(booking.depositDue),
+      currency: booking.currency,
+      locale: input.locale,
+      notes: input.notes.trim(),
+    };
+    return { ok: true, reference, email };
+  } catch {
+    return { ok: false, error: "generic" };
+  }
+}

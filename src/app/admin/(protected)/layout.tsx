@@ -1,3 +1,4 @@
+import { AdminNav } from "@/components/admin/AdminNav";
 import { KeepSession } from "@/components/admin/KeepSession";
 import { requireUser } from "@/lib/admin/guard";
 
@@ -6,7 +7,10 @@ export default async function ProtectedLayout({ children }: { children: React.Re
   return (
     <>
       <KeepSession />
-      <main className="wrap py-12">{children}</main>
+      <main className="wrap py-12">
+        <AdminNav />
+        <div className="pt-10">{children}</div>
+      </main>
     </>
   );
 }

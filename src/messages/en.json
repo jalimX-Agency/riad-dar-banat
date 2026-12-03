@@ -1,9 +1,160 @@
 {
-  "nav": { "home": "Home", "rooms": "Rooms", "riad": "The riad", "contact": "Contact", "book": "Book your stay", "language": "Français" },
-  "home": { "title": "Behind the door", "lead": "A gold door, and a green courtyard behind it." },
-  "rooms": { "title": "Rooms", "empty": "The rooms are coming soon." },
-  "riad": { "title": "The riad" },
-  "contact": { "title": "Contact" },
-  "book": { "title": "Book your stay" },
-  "notFound": { "title": "Page not found", "back": "Back to home" }
+  "amenities": {
+    "airConditioning": "Air conditioning",
+    "balcony": "Private balcony",
+    "coffee": "Coffee maker and kettle",
+    "courtyard": "Direct courtyard access",
+    "hairdryer": "Hairdryer",
+    "heatedFloors": "Heated floors",
+    "privateBathroom": "Private bathroom, hot shower",
+    "safe": "Safe",
+    "tadelakt": "Tadelakt walls",
+    "terrace": "Private terrace",
+    "wifi": "Wi-Fi",
+    "zellijShower": "Zellij shower"
+  },
+  "book": {
+    "title": "Book your stay",
+    "lead": "Choose your dates: we show you the free rooms and the price of your stay.",
+    "arrival": "Arrival",
+    "departure": "Departure",
+    "guests": "Guests",
+    "adults": "{count, plural, one {# adult} other {# adults}}",
+    "check": "Check dates",
+    "nights": "{count, plural, one {# night} other {# nights}}",
+    "stayPrice": "Stay price",
+    "deposit": "20% deposit",
+    "perNight": "per night",
+    "available": "Available",
+    "unavailable": "Not available for these dates",
+    "choose": "Choose this room",
+    "changeDates": "Change dates",
+    "yourDetails": "Your details",
+    "name": "Full name",
+    "email": "Email",
+    "phone": "Phone (WhatsApp)",
+    "notes": "Special requests",
+    "optional": "optional",
+    "confirm": "Send the request",
+    "summary": "Your stay",
+    "total": "Total",
+    "balance": "Balance due on arrival",
+    "doneTitle": "Thank you, your request is sent.",
+    "doneLead": "We confirm your booking within 24 hours and email you the 20% deposit details. The balance is paid on arrival.",
+    "reference": "Reference",
+    "errors": {
+      "dates": "Choose a valid arrival and departure (departure after arrival).",
+      "past": "Arrival cannot be in the past.",
+      "tooLong": "For a stay longer than 60 nights, write to us directly.",
+      "guests": "Choose the number of guests.",
+      "name": "Please give your name.",
+      "email": "Please give a valid email.",
+      "taken": "This room was just booked for these dates. Choose other dates or another room.",
+      "generic": "Something did not work. Try again, or write to us."
+    },
+    "description": "Choose your dates: the free rooms and the price of the stay. A 20% deposit confirms, the rest on arrival."
+  },
+  "contact": {
+    "title": "Contact",
+    "description": "Write to us: a question about a room, a late arrival, a longer stay.",
+    "lead": "A question about a room, a late arrival, a longer stay: write to us.",
+    "addressLabel": "Address",
+    "address": "Medina, Marrakech, Morocco",
+    "mapLink": "See on the map",
+    "emailLabel": "Email",
+    "email": "bonjour@darbanat.ma",
+    "formTitle": "Write to us",
+    "name": "Your name",
+    "emailField": "Email",
+    "phone": "Phone (optional)",
+    "message": "Your message",
+    "send": "Send",
+    "sentTitle": "Message sent.",
+    "sentLead": "Thank you. We answer within the day, most often in the morning.",
+    "errors": {
+      "name": "Tell us your name.",
+      "email": "That email looks incomplete.",
+      "message": "Write a few words.",
+      "generic": "Sending failed. Please try again."
+    }
+  },
+  "home": {
+    "title": "Behind the door",
+    "lead": "A gold door, and a green courtyard behind it.",
+    "heroAlt": "The Dar Banat courtyard",
+    "roomsTitle": "The rooms",
+    "roomsLead": "Six rooms around the courtyard. Breakfast is on the terrace, every morning.",
+    "seeAllRooms": "All rooms",
+    "riadTitle": "The house",
+    "riadLead": "Dar Banat means the house of the daughters. You enter through a gold door, and stay for the quiet of the courtyard.",
+    "riadLink": "Discover the riad",
+    "galleryTitle": "In pictures",
+    "description": "Dar Banat, a guesthouse in the Marrakech medina. Six rooms around a courtyard, breakfast on the terrace, direct booking.",
+    "seoTitle": "Guesthouse in the Marrakech medina"
+  },
+  "nav": {
+    "book": "Book your stay",
+    "contact": "Contact",
+    "home": "Home",
+    "language": "Français",
+    "riad": "The riad",
+    "rooms": "Rooms"
+  },
+  "notFound": {
+    "back": "Back to home",
+    "title": "Page not found"
+  },
+  "riad": {
+    "title": "The riad",
+    "description": "The terrace, the rooms, the courtyard: come down through the house, floor by floor.",
+    "lead": "The house goes down: the terrace first, then the rooms, then the courtyard.",
+    "stages": [
+      {
+        "label": "The terrace",
+        "title": "Breakfast is on the terrace.",
+        "text": "In the morning the light comes early. Warm bread, olive oil, orange jam — and tea, always."
+      },
+      {
+        "label": "The rooms",
+        "title": "Six rooms around the courtyard.",
+        "text": "Every room opens onto the courtyard or the terrace. Tadelakt, zellij, and windows that close properly."
+      },
+      {
+        "label": "The courtyard",
+        "title": "The courtyard, at the centre.",
+        "text": "Fountain water, shade at noon. This is where the house breathes."
+      }
+    ],
+    "closingTitle": "Come and see.",
+    "closingLead": "Choose your dates: we will show you the free rooms and the price of the stay.",
+    "closingCta": "Book",
+    "closingRooms": "See the rooms"
+  },
+  "room": {
+    "amenities": "Amenities",
+    "back": "All rooms",
+    "book": "Book this room"
+  },
+  "rooms": {
+    "breakfast": "Breakfast included",
+    "empty": "The rooms are coming soon.",
+    "floor": {
+      "0": "Ground floor",
+      "1": "First floor",
+      "2": "Second floor"
+    },
+    "guests": "{count, plural, one {# guest} other {# guests}}",
+    "lead": "Rooms around the courtyard, each with its own light. Breakfast is served on the terrace.",
+    "perNight": "per night",
+    "rules": [
+      "Check-in from 14:00, check-out until 12:00.",
+      "A 20% deposit confirms your booking; the balance is paid on arrival.",
+      "Breakfast is included in every night."
+    ],
+    "rulesTitle": "Good to know",
+    "seeRoom": "See the room",
+    "size": "{size} m²",
+    "title": "Rooms",
+    "description": "Six rooms and suites around the courtyard, 750 to 1,600 MAD a night, breakfast included. Book direct."
+  }
 }

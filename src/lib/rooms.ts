@@ -13,7 +13,20 @@ const loadRooms = unstable_cache(
       await db.room.findMany({
         where: { active: true },
         orderBy: { order: "asc" },
-        select: { id: true, slug: true, basePrice: true, currency: true, maxAdults: true, amenities: true, coverImage: true, images: true, translations: { select: { locale: true, name: true, tagline: true, description: true } } },
+        select: {
+          id: true,
+          slug: true,
+          basePrice: true,
+          currency: true,
+          maxAdults: true,
+          floor: true,
+          sizeM2: true,
+          breakfastIncluded: true,
+          amenities: true,
+          coverImage: true,
+          images: true,
+          translations: { select: { locale: true, name: true, tagline: true, description: true, view: true, beds: true } },
+        },
       })
     ).map((r) => ({ ...r, basePrice: Number(r.basePrice) })),
   ["site-rooms"],
@@ -25,13 +38,19 @@ export const getRooms = cache(async (locale: string) => {
   if (!process.env.DATABASE_URL) return [];
   return (await loadRooms()).map(({ translations, coverImage, images, ...room }) => {
     const t = translations.find((x) => x.locale === locale) ?? translations[0];
-    return { ...room, name: t?.name ?? room.slug, tagline: t?.tagline ?? "", description: t?.description ?? "", cover: mediaUrl(coverImage ?? images[0]), images: images.map(mediaUrl) };
+    return {
+      ...room,
+      name: t?.name ?? room.slug,
+      tagline: t?.tagline ?? "",
+      description: t?.description ?? "",
+      view: t?.view ?? "",
+      beds: t?.beds ?? "",
+      cover: mediaUrl(coverImage ?? images[0]),
+      images: images.map(mediaUrl),
+    };
   });
 });
 
 export type RoomView = Awaited<ReturnType<typeof getRooms>>[number];
 
 export const getRoom = cache(async (locale: string, slug: string) => (await getRooms(locale)).find((r) => r.slug === slug) ?? null);
-
-export const formatPrice = (amount: number, currency: string, locale: string) =>
-  new Intl.NumberFormat(locale, { style: "currency", currency, maximumFractionDigits: 0 }).format(amount);

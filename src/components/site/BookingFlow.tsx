@@ -1,0 +1,230 @@
+"use client";
+
+import { useCallback, useEffect, useState } from "react";
+import Image from "next/image";
+import { useSearchParams } from "next/navigation";
+import { useLocale, useTranslations } from "next-intl";
+import { checkAvailability, submitBooking } from "@/app/[locale]/book/actions";
+import type { RoomAvailability } from "@/lib/booking";
+import { formatPrice } from "@/lib/format";
+
+type Step = "dates" | "results" | "details" | "done";
+
+export function BookingFlow() {
+  const t = useTranslations("book");
+  const locale = useLocale();
+  const params = useSearchParams();
+  const today = new Date().toLocaleDateString("en-CA", { timeZone: "Africa/Casablanca" });
+
+  const [step, setStep] = useState<Step>("dates");
+  const [checkIn, setCheckIn] = useState(params.get("checkIn") ?? "");
+  const [checkOut, setCheckOut] = useState(params.get("checkOut") ?? "");
+  const [guests, setGuests] = useState(Number(params.get("guests") ?? 2) || 2);
+  const [nights, setNights] = useState(0);
+  const [rooms, setRooms] = useState<RoomAvailability[]>([]);
+  const [chosen, setChosen] = useState<RoomAvailability | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [reference, setReference] = useState("");
+
+  const search = useCallback(async () => {
+    setBusy(true);
+    setError(null);
+    const res = await checkAvailability(locale, { checkIn, checkOut, guests });
+    setBusy(false);
+    if (!res.ok) {
+      setError(t(`errors.${res.error}`));
+      setStep("dates");
+      return;
+    }
+    setNights(res.nights);
+    setRooms(res.rooms);
+    const wanted = params.get("room");
+    const preselected = wanted ? res.rooms.find((r) => r.slug === wanted && r.available) : undefined;
+    if (preselected) {
+      setChosen(preselected);
+      setStep("details");
+    } else {
+      setStep("results");
+    }
+  }, [checkIn, checkOut, guests, locale, params, t]);
+
+  // Arriving from the booking bar or a room page: search straight away.
+  useEffect(() => {
+    if (params.get("checkIn") && params.get("checkOut")) void search();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  async function onSubmitBooking(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    if (!chosen) return;
+    const form = new FormData(e.currentTarget);
+    setBusy(true);
+    setError(null);
+    const res = await submitBooking({
+      roomId: chosen.roomId,
+      checkIn,
+      checkOut,
+      guests,
+      guestName: String(form.get("guestName") ?? ""),
+      guestEmail: String(form.get("guestEmail") ?? ""),
+      guestPhone: String(form.get("guestPhone") ?? ""),
+      notes: String(form.get("notes") ?? ""),
+      locale: locale === "en" ? "en" : "fr",
+    });
+    setBusy(false);
+    if (!res.ok) {
+      setError(t(`errors.${res.error}`));
+      if (res.error === "taken") setStep("results");
+      return;
+    }
+    setReference(res.reference);
+    setStep("done");
+  }
+
+  if (step === "done" && chosen) {
+    return (
+      <div className="max-w-[68ch]">
+        <h2 className="text-display-m">{t("doneTitle")}</h2>
+        <p className="mt-6 text-lead">{t("doneLead")}</p>
+        <div className="mt-10 grid gap-2 border-t border-line pt-6">
+          <p>
+            <strong>{chosen.name}</strong> · {t("nights", { count: nights })} · {t("adults", { count: guests })}
+          </p>
+          <p>
+            {t("arrival")} : {checkIn} · {t("departure")} : {checkOut}
+          </p>
+          <p>
+            {t("total")} : <strong>{formatPrice(chosen.totalPrice, chosen.currency, locale)}</strong> · {t("deposit")} :{" "}
+            {formatPrice(chosen.depositDue, chosen.currency, locale)} · {t("balance")} :{" "}
+            {formatPrice(chosen.totalPrice - chosen.depositDue, chosen.currency, locale)}
+          </p>
+          <p>
+            {t("reference")} : <strong>{reference}</strong>
+          </p>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div>
+      <form
+        className="db-booking"
+        onSubmit={(e) => {
+          e.preventDefault();
+          void search();
+        }}
+      >
+        <label className="db-field">
+          {t("arrival")}
+          <input type="date" required min={today} value={checkIn} onChange={(e) => setCheckIn(e.target.value)} />
+        </label>
+        <label className="db-field">
+          {t("departure")}
+          <input type="date" required min={checkIn || today} value={checkOut} onChange={(e) => setCheckOut(e.target.value)} />
+        </label>
+        <label className="db-field">
+          {t("guests")}
+          <select value={guests} onChange={(e) => setGuests(Number(e.target.value))}>
+            {[1, 2, 3].map((n) => (
+              <option key={n} value={n}>
+                {t("adults", { count: n })}
+              </option>
+            ))}
+          </select>
+        </label>
+        <button type="submit" className="db-btn db-btn--main" disabled={busy}>
+          {t("check")}
+        </button>
+      </form>
+
+      {error && (
+        <p role="alert" className="mt-6 font-semibold text-error">
+          {error}
+        </p>
+      )}
+
+      {step === "results" && (
+        <div className="mt-12 grid gap-8">
+          {rooms.map((room) => (
+            <article key={room.roomId} className="grid gap-6 border-t border-line pt-8 md:grid-cols-[280px_1fr_auto]">
+              {room.cover && <Image src={room.cover} alt={room.name} width={560} height={520} sizes="280px" className="db-arch" />}
+              <div>
+                <h3 className="text-display-m">{room.name}</h3>
+                <p className="mt-2 text-ink-muted">
+                  {t("adults", { count: room.maxAdults })} · {formatPrice(room.basePrice, room.currency, locale)} {t("perNight")}
+                </p>
+                <p className="mt-4">
+                  {t("stayPrice")} ({t("nights", { count: nights })}) :{" "}
+                  <strong className="text-accent-text tabular-nums">{formatPrice(room.totalPrice, room.currency, locale)}</strong>
+                </p>
+                <p className="text-ink-muted">
+                  {t("deposit")} : {formatPrice(room.depositDue, room.currency, locale)}
+                </p>
+              </div>
+              <div className="flex flex-col items-start gap-3">
+                {room.available ? (
+                  <>
+                    <span className="font-semibold text-accent-text">{t("available")}</span>
+                    <button
+                      type="button"
+                      className="db-btn db-btn--main"
+                      onClick={() => {
+                        setChosen(room);
+                        setStep("details");
+                      }}
+                    >
+                      {t("choose")}
+                    </button>
+                  </>
+                ) : (
+                  <span className="font-semibold text-ink-muted">{t("unavailable")}</span>
+                )}
+              </div>
+            </article>
+          ))}
+        </div>
+      )}
+
+      {step === "details" && chosen && (
+        <form onSubmit={onSubmitBooking} className="mt-12 grid max-w-[68ch] gap-6">
+          <div className="border-t border-line pt-8">
+            <h3 className="text-display-m">{t("summary")}</h3>
+            <p className="mt-3">
+              <strong>{chosen.name}</strong> · {t("nights", { count: nights })} · {t("adults", { count: guests })}
+            </p>
+            <p>
+              {t("total")} : <strong className="text-accent-text tabular-nums">{formatPrice(chosen.totalPrice, chosen.currency, locale)}</strong> ·{" "}
+              {t("deposit")} : {formatPrice(chosen.depositDue, chosen.currency, locale)} · {t("balance")} :{" "}
+              {formatPrice(chosen.totalPrice - chosen.depositDue, chosen.currency, locale)}
+            </p>
+            <button type="button" className="db-btn db-btn--text mt-3" onClick={() => setStep("results")}>
+              {t("changeDates")}
+            </button>
+          </div>
+          <h3 className="text-display-m">{t("yourDetails")}</h3>
+          <label className="db-field">
+            {t("name")}
+            <input name="guestName" required autoComplete="name" />
+          </label>
+          <label className="db-field">
+            {t("email")}
+            <input name="guestEmail" type="email" required autoComplete="email" />
+          </label>
+          <label className="db-field">
+            {t("phone")} <small>({t("optional")})</small>
+            <input name="guestPhone" type="tel" autoComplete="tel" />
+          </label>
+          <label className="db-field">
+            {t("notes")} <small>({t("optional")})</small>
+            <input name="notes" />
+          </label>
+          <button type="submit" className="db-btn db-btn--main" disabled={busy}>
+            {t("confirm")}
+          </button>
+        </form>
+      )}
+    </div>
+  );
+}

@@ -8,27 +8,40 @@ datasource db {
   directUrl = env("DIRECT_URL")
 }
 
-// Bookings and messages are not modelled yet: the booking flow is still to be decided (see README).
+// Booking flow (decided 2026-12-02, modelled on riadberbertowers.com/rooms):
+// the guest picks dates, sees the stay price and free rooms, then books.
+// A 20% deposit confirms; the balance is paid on arrival (payment provider still open).
 
 enum Locale {
   fr
   en
 }
 
+enum BookingStatus {
+  REQUESTED
+  CONFIRMED
+  CANCELLED
+}
+
 model Room {
-  id           String            @id @default(cuid())
-  slug         String            @unique
-  order        Int               @default(0)
-  active       Boolean           @default(true)
-  basePrice    Decimal           @db.Decimal(10, 2)
-  currency     String
-  maxAdults    Int
-  amenities    String[]
-  coverImage   String? // R2 key, for example rooms/<slug>/01.webp
-  images       String[] // R2 keys
-  createdAt    DateTime          @default(now())
-  updatedAt    DateTime          @updatedAt
-  translations RoomTranslation[]
+  id                String            @id @default(cuid())
+  slug              String            @unique
+  order             Int               @default(0)
+  active            Boolean           @default(true)
+  basePrice         Decimal           @db.Decimal(10, 2)
+  currency          String
+  maxAdults         Int
+  floor             Int               @default(0) // 0 ground, 1 first, 2 second
+  sizeM2            Int?
+  breakfastIncluded Boolean           @default(true)
+  amenities         String[] // keys, labels live in src/messages ("amenities")
+  coverImage        String? // R2 key, for example rooms/<slug>/01.webp
+  images            String[] // R2 keys
+  createdAt         DateTime          @default(now())
+  updatedAt         DateTime          @updatedAt
+  translations      RoomTranslation[]
+  bookings          Booking[]
+  blockedDates      BlockedDate[]
 }
 
 model RoomTranslation {
@@ -38,9 +51,66 @@ model RoomTranslation {
   name        String
   tagline     String @default("")
   description String @default("")
+  view        String @default("") // for example "Courtyard view"
+  beds        String @default("") // for example "One king-size bed or two separate beds"
   room        Room   @relation(fields: [roomId], references: [id], onDelete: Cascade)
 
   @@unique([roomId, locale])
+}
+
+model Booking {
+  id         String        @id @default(cuid())
+  roomId     String
+  room       Room          @relation(fields: [roomId], references: [id])
+  guestName  String
+  guestEmail String
+  guestPhone String        @default("")
+  checkIn    DateTime      @db.Date
+  checkOut   DateTime      @db.Date
+  guests     Int
+  totalPrice Decimal       @db.Decimal(10, 2)
+  depositDue Decimal       @db.Decimal(10, 2) // 20% of totalPrice, confirms the booking
+  currency   String
+  status     BookingStatus @default(REQUESTED)
+  locale     Locale
+  notes      String        @default("")
+  createdAt  DateTime      @default(now())
+  updatedAt  DateTime      @updatedAt
+
+  @@index([roomId, checkIn, checkOut])
+}
+
+model BlockedDate {
+  id        String   @id @default(cuid())
+  roomId    String? // null blocks the whole house
+  room      Room?    @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  startDate DateTime @db.Date
+  endDate   DateTime @db.Date
+  reason    String   @default("")
+  createdAt DateTime @default(now())
+
+  @@index([roomId, startDate, endDate])
+}
+
+model GalleryImage {
+  id        String   @id @default(cuid())
+  key       String // R2 key, for example gallery/courtyard-01.webp
+  order     Int      @default(0)
+  category  String   @default("house") // house, rooms, terrace, details
+  altFr     String   @default("")
+  altEn     String   @default("")
+  createdAt DateTime @default(now())
+}
+
+model Message {
+  id        String    @id @default(cuid())
+  name      String
+  email     String
+  phone     String?
+  body      String
+  locale    String    @default("fr")
+  readAt    DateTime?
+  createdAt DateTime  @default(now())
 }
 
 model User {

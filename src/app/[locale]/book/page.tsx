@@ -1,22 +1,30 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { BookingFlow } from "@/components/site/BookingFlow";
+import { pageMetadata } from "@/lib/seo";
 
 type Props = { params: Promise<{ locale: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
-  return { title: (await getTranslations({ locale, namespace: "book" }))("title") };
+  const t = await getTranslations({ locale, namespace: "book" });
+  return pageMetadata({ locale, path: "/book", title: t("title"), description: t("description") });
 }
 
-// TODO: booking flow, not decided yet (README, Open decisions). Query the database only once dates are submitted.
+// The page stays a static shell; availability is queried only once dates are submitted.
 export default async function BookPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("book");
   return (
-    <section data-theme="dark" className="py-24">
-      <div className="wrap">
-        <h1 className="text-display-l">{t("title")}</h1>
+    <section className="wrap py-24">
+      <h1 className="text-display-l">{t("title")}</h1>
+      <p className="mt-6 max-w-[60ch] text-lead text-ink-muted">{t("lead")}</p>
+      <div className="mt-10">
+        <Suspense>
+          <BookingFlow />
+        </Suspense>
       </div>
     </section>
   );

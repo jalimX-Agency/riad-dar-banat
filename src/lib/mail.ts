@@ -1,0 +1,149 @@
+/**
+ * Transactional email via Resend's REST API.
+ * Without RESEND_API_KEY + MAIL_FROM the site still works: sends are skipped
+ * and logged, so bookings and messages are never lost to a mail outage.
+ * All calls happen in after() (README rule: third-party calls after the response).
+ */
+
+const siteUrl = () => process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+
+export function mailConfigured() {
+  return Boolean(process.env.RESEND_API_KEY && process.env.MAIL_FROM);
+}
+
+export function houseEmail() {
+  return process.env.HOUSE_EMAIL || process.env.ADMIN_EMAIL || "";
+}
+
+export async function sendMail(to: string, subject: string, text: string): Promise<boolean> {
+  if (!to) return false;
+  if (!mailConfigured()) {
+    console.info(`[mail:skipped] to=${to} subject="${subject}" (RESEND_API_KEY/MAIL_FROM not set)`);
+    return false;
+  }
+  try {
+    const res = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ from: process.env.MAIL_FROM, to: [to], subject, text }),
+    });
+    if (!res.ok) console.error(`[mail:failed] to=${to} status=${res.status}`);
+    return res.ok;
+  } catch (err) {
+    console.error(`[mail:failed] to=${to}`, err);
+    return false;
+  }
+}
+
+export type BookingEmailData = {
+  reference: string;
+  roomName: string;
+  guestName: string;
+  guestEmail: string;
+  guestPhone: string;
+  checkIn: string;
+  checkOut: string;
+  nights: number;
+  guests: number;
+  totalPrice: number;
+  depositDue: number;
+  currency: string;
+  locale: string;
+  notes: string;
+};
+
+const fmtDate = (iso: string, locale: string) =>
+  new Intl.DateTimeFormat(locale === "fr" ? "fr-FR" : "en-GB", { dateStyle: "full", timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`));
+
+const money = (n: number, currency: string) => `${n.toLocaleString("fr-FR")} ${currency}`;
+
+export function bookingGuestEmail(d: BookingEmailData) {
+  const balance = d.totalPrice - d.depositDue;
+  if (d.locale === "fr") {
+    return {
+      subject: `Votre demande de réservation — Dar Banat (réf. ${d.reference})`,
+      text: [
+        `Bonjour ${d.guestName},`,
+        ``,
+        `Merci pour votre demande. Voici le récapitulatif :`,
+        ``,
+        `Chambre : ${d.roomName}`,
+        `Arrivée : ${fmtDate(d.checkIn, "fr")}`,
+        `Départ : ${fmtDate(d.checkOut, "fr")} (${d.nights} nuit${d.nights > 1 ? "s" : ""})`,
+        `Voyageurs : ${d.guests}`,
+        `Prix du séjour : ${money(d.totalPrice, d.currency)}`,
+        `Acompte de 20 % pour confirmer : ${money(d.depositDue, d.currency)}`,
+        `Reste à régler à l'arrivée : ${money(balance, d.currency)}`,
+        ``,
+        `Nous vous écrivons très vite avec les instructions pour l'acompte. Votre réservation est confirmée dès réception de celui-ci.`,
+        ``,
+        `Référence : ${d.reference}`,
+        `Dar Banat — ${siteUrl()}`,
+      ].join("\n"),
+    };
+  }
+  return {
+    subject: `Your booking request — Dar Banat (ref. ${d.reference})`,
+    text: [
+      `Hello ${d.guestName},`,
+      ``,
+      `Thank you for your request. Here is the summary:`,
+      ``,
+      `Room: ${d.roomName}`,
+      `Arrival: ${fmtDate(d.checkIn, "en")}`,
+      `Departure: ${fmtDate(d.checkOut, "en")} (${d.nights} night${d.nights > 1 ? "s" : ""})`,
+      `Guests: ${d.guests}`,
+      `Stay price: ${money(d.totalPrice, d.currency)}`,
+      `20% deposit to confirm: ${money(d.depositDue, d.currency)}`,
+      `Balance on arrival: ${money(balance, d.currency)}`,
+      ``,
+      `We will write back very soon with the deposit instructions. Your booking is confirmed once the deposit arrives.`,
+      ``,
+      `Reference: ${d.reference}`,
+      `Dar Banat — ${siteUrl()}`,
+    ].join("\n"),
+  };
+}
+
+export function bookingHouseEmail(d: BookingEmailData) {
+  return {
+    subject: `Nouvelle demande de réservation — ${d.roomName} — réf. ${d.reference}`,
+    text: [
+      `Nouvelle demande de réservation sur le site.`,
+      ``,
+      `Chambre : ${d.roomName}`,
+      `Arrivée : ${fmtDate(d.checkIn, "fr")} · Départ : ${fmtDate(d.checkOut, "fr")} (${d.nights} nuits)`,
+      `Voyageurs : ${d.guests}`,
+      `Total : ${money(d.totalPrice, d.currency)} · Acompte 20 % : ${money(d.depositDue, d.currency)}`,
+      ``,
+      `Client : ${d.guestName} <${d.guestEmail}>${d.guestPhone ? ` · ${d.guestPhone}` : ""}`,
+      d.notes ? `Demandes : ${d.notes}` : ``,
+      ``,
+      `Confirmer ou annuler : ${siteUrl()}/admin/bookings`,
+    ]
+      .filter((l) => l !== undefined)
+      .join("\n"),
+  };
+}
+
+export async function sendBookingEmails(d: BookingEmailData) {
+  const guest = bookingGuestEmail(d);
+  const house = bookingHouseEmail(d);
+  await sendMail(d.guestEmail, guest.subject, guest.text);
+  await sendMail(houseEmail(), house.subject, house.text);
+}
+
+export async function sendContactNotification(m: { name: string; email: string; phone?: string | null; body: string; locale: string }) {
+  const subject = `Nouveau message — ${m.name}`;
+  const text = [
+    `Nouveau message depuis le formulaire de contact (${m.locale.toUpperCase()}).`,
+    ``,
+    `Nom : ${m.name}`,
+    `E-mail : ${m.email}${m.phone ? ` · Téléphone : ${m.phone}` : ""}`,
+    ``,
+    m.body,
+    ``,
+    `Lire et répondre : ${siteUrl()}/admin/messages`,
+  ].join("\n");
+  await sendMail(houseEmail(), subject, text);
+}

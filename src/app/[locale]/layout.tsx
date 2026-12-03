@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
-import { setRequestLocale } from "next-intl/server";
+import { setRequestLocale, getMessages } from "next-intl/server";
 import { Footer } from "@/components/site/Footer";
 import { Header } from "@/components/site/Header";
 import { routing } from "@/i18n/routing";
@@ -23,11 +23,13 @@ export default async function SiteLayout({ children, params }: { children: React
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
+  // Client components (booking bar and flow) need these namespaces; the rest stays on the server.
+  const all = await getMessages();
+  const messages = { book: all.book, rooms: all.rooms, amenities: all.amenities, contact: all.contact };
   return (
     <html lang={locale} className={fontClasses}>
       <body className="flex min-h-svh flex-col">
-        {/* texts stay on the server; pass messages here only if a client component needs them */}
-        <NextIntlClientProvider messages={null}>
+        <NextIntlClientProvider messages={messages}>
           <Header />
           <main className="flex-1">{children}</main>
           <Footer />

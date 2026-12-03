@@ -1,9 +1,160 @@
 {
-  "nav": { "home": "Accueil", "rooms": "Chambres", "riad": "Le riad", "contact": "Contact", "book": "Réserver", "language": "English" },
-  "home": { "title": "Derrière la porte", "lead": "Une porte dorée, et une cour verte derrière elle." },
-  "rooms": { "title": "Chambres", "empty": "Les chambres arrivent bientôt." },
-  "riad": { "title": "Le riad" },
-  "contact": { "title": "Contact" },
-  "book": { "title": "Réserver" },
-  "notFound": { "title": "Page introuvable", "back": "Retour à l'accueil" }
+  "amenities": {
+    "airConditioning": "Climatisation",
+    "balcony": "Balcon privé",
+    "coffee": "Machine à café et bouilloire",
+    "courtyard": "Accès direct à la cour",
+    "hairdryer": "Sèche-cheveux",
+    "heatedFloors": "Sol chauffant",
+    "privateBathroom": "Salle de bain privée, douche chaude",
+    "safe": "Coffre-fort",
+    "tadelakt": "Murs en tadelakt",
+    "terrace": "Terrasse privée",
+    "wifi": "Wi-Fi",
+    "zellijShower": "Douche en zellige"
+  },
+  "book": {
+    "title": "Réserver",
+    "lead": "Choisissez vos dates : nous vous montrons les chambres libres et le prix du séjour.",
+    "arrival": "Arrivée",
+    "departure": "Départ",
+    "guests": "Voyageurs",
+    "adults": "{count, plural, one {# adulte} other {# adultes}}",
+    "check": "Voir les disponibilités",
+    "nights": "{count, plural, one {# nuit} other {# nuits}}",
+    "stayPrice": "Prix du séjour",
+    "deposit": "Acompte de 20 %",
+    "perNight": "par nuit",
+    "available": "Disponible",
+    "unavailable": "Indisponible pour ces dates",
+    "choose": "Choisir cette chambre",
+    "changeDates": "Changer les dates",
+    "yourDetails": "Vos coordonnées",
+    "name": "Nom complet",
+    "email": "E-mail",
+    "phone": "Téléphone (WhatsApp)",
+    "notes": "Demandes particulières",
+    "optional": "facultatif",
+    "confirm": "Envoyer la demande",
+    "summary": "Votre séjour",
+    "total": "Total",
+    "balance": "Reste à payer à l'arrivée",
+    "doneTitle": "Merci, votre demande est envoyée.",
+    "doneLead": "Nous confirmons votre réservation sous 24 heures et vous envoyons les détails de l'acompte de 20 % par e-mail. Le reste se paie à l'arrivée.",
+    "reference": "Référence",
+    "errors": {
+      "dates": "Choisissez une arrivée et un départ valides (départ après l'arrivée).",
+      "past": "L'arrivée ne peut pas être dans le passé.",
+      "tooLong": "Pour un séjour de plus de 60 nuits, écrivez-nous directement.",
+      "guests": "Choisissez le nombre de voyageurs.",
+      "name": "Indiquez votre nom.",
+      "email": "Indiquez un e-mail valide.",
+      "taken": "Cette chambre vient d'être réservée pour ces dates. Choisissez d'autres dates ou une autre chambre.",
+      "generic": "Quelque chose n'a pas fonctionné. Réessayez, ou écrivez-nous."
+    },
+    "description": "Choisissez vos dates : les chambres libres et le prix du séjour. Acompte de 20 % pour confirmer, le reste à l'arrivée."
+  },
+  "contact": {
+    "title": "Contact",
+    "description": "Écrivez-nous : une question sur une chambre, une arrivée tardive, un séjour plus long.",
+    "lead": "Une question sur une chambre, une arrivée tardive, un séjour plus long : écrivez-nous.",
+    "addressLabel": "Adresse",
+    "address": "Médina, Marrakech, Maroc",
+    "mapLink": "Voir sur la carte",
+    "emailLabel": "E-mail",
+    "email": "bonjour@darbanat.ma",
+    "formTitle": "Écrivez-nous",
+    "name": "Votre nom",
+    "emailField": "E-mail",
+    "phone": "Téléphone (facultatif)",
+    "message": "Votre message",
+    "send": "Envoyer",
+    "sentTitle": "Message envoyé.",
+    "sentLead": "Merci. Nous répondons dans la journée, le plus souvent le matin.",
+    "errors": {
+      "name": "Dites-nous votre nom.",
+      "email": "Cet e-mail semble incomplet.",
+      "message": "Écrivez quelques mots.",
+      "generic": "L'envoi n'a pas marché. Réessayez."
+    }
+  },
+  "home": {
+    "title": "Derrière la porte",
+    "lead": "Une porte dorée, et une cour verte derrière elle.",
+    "heroAlt": "La cour de Dar Banat",
+    "roomsTitle": "Les chambres",
+    "roomsLead": "Six chambres autour de la cour. Le petit-déjeuner est sur la terrasse, chaque matin.",
+    "seeAllRooms": "Toutes les chambres",
+    "riadTitle": "La maison",
+    "riadLead": "Dar Banat veut dire la maison des filles. On y entre par une porte dorée, on y reste pour le silence de la cour.",
+    "riadLink": "Découvrir le riad",
+    "galleryTitle": "En images",
+    "description": "Dar Banat, maison d'hôtes dans la médina de Marrakech. Six chambres autour d'une cour, petit-déjeuner sur la terrasse, réservation directe.",
+    "seoTitle": "Maison d'hôtes dans la médina de Marrakech"
+  },
+  "nav": {
+    "book": "Réserver",
+    "contact": "Contact",
+    "home": "Accueil",
+    "language": "English",
+    "riad": "Le riad",
+    "rooms": "Chambres"
+  },
+  "notFound": {
+    "back": "Retour à l'accueil",
+    "title": "Page introuvable"
+  },
+  "riad": {
+    "title": "Le riad",
+    "description": "La terrasse, les chambres, la cour : descendez dans la maison, étage par étage.",
+    "lead": "La maison se descend : la terrasse d'abord, puis les chambres, puis la cour.",
+    "stages": [
+      {
+        "label": "La terrasse",
+        "title": "Le petit-déjeuner est sur la terrasse.",
+        "text": "Le matin, la lumière arrive tôt. Pain chaud, huile d'olive, confiture d'oranges — et le thé, toujours."
+      },
+      {
+        "label": "Les chambres",
+        "title": "Six chambres autour de la cour.",
+        "text": "Chaque chambre donne sur la cour ou la terrasse. Tadelakt, zellige, et des fenêtres qui ferment bien."
+      },
+      {
+        "label": "La cour",
+        "title": "La cour, au centre.",
+        "text": "L'eau de la fontaine, l'ombre à midi. C'est ici que la maison respire."
+      }
+    ],
+    "closingTitle": "Venez voir.",
+    "closingLead": "Choisissez vos dates : nous vous montrons les chambres libres et le prix du séjour.",
+    "closingCta": "Réserver",
+    "closingRooms": "Voir les chambres"
+  },
+  "room": {
+    "amenities": "Équipements",
+    "back": "Toutes les chambres",
+    "book": "Réserver cette chambre"
+  },
+  "rooms": {
+    "breakfast": "Petit-déjeuner inclus",
+    "empty": "Les chambres arrivent bientôt.",
+    "floor": {
+      "0": "Rez-de-chaussée",
+      "1": "Premier étage",
+      "2": "Deuxième étage"
+    },
+    "guests": "{count, plural, one {# voyageur} other {# voyageurs}}",
+    "lead": "Des chambres autour de la cour, chacune avec sa lumière. Le petit-déjeuner est servi sur la terrasse.",
+    "perNight": "par nuit",
+    "rules": [
+      "Arrivée à partir de 14h00, départ jusqu'à 12h00.",
+      "Un acompte de 20 % confirme la réservation ; le reste se paie à l'arrivée.",
+      "Le petit-déjeuner est inclus dans chaque nuit."
+    ],
+    "rulesTitle": "Bon à savoir",
+    "seeRoom": "Voir la chambre",
+    "size": "{size} m²",
+    "title": "Chambres",
+    "description": "Six chambres et suites autour de la cour, de 750 à 1 600 MAD la nuit, petit-déjeuner inclus. Réservez en direct."
+  }
 }
