@@ -124,7 +124,32 @@
     ],
     "roomsKicker": "Stay",
     "riadKicker": "The house",
-    "galleryKicker": "In pictures"
+    "galleryKicker": "In pictures",
+    "momentsKicker": "The house through the day",
+    "momentsTitle": "Moments, not services",
+    "moments": [
+      {
+        "title": "Breakfast on the terrace",
+        "text": "Warm bread, honey, mint tea. The medina wakes below; the terrace is yours."
+      },
+      {
+        "title": "The courtyard at dusk",
+        "text": "Lanterns come on, the zellige keeps the day's cool. Tea, a book, silence."
+      },
+      {
+        "title": "The medina at the door",
+        "text": "The souks start a few steps away. We will show you the way there, and the way back."
+      }
+    ],
+    "statement": "Six rooms. One green courtyard. And calm, behind the door.",
+    "directKicker": "Book direct",
+    "directTitle": "Book direct, no middleman",
+    "directBenefits": [
+      "20% deposit, balance in cash on arrival",
+      "Breakfast on the terrace included",
+      "The house answers you directly"
+    ],
+    "directCta": "Check availability"
   },
   "nav": {
     "book": "Book your stay",

@@ -124,7 +124,32 @@
     ],
     "roomsKicker": "Séjourner",
     "riadKicker": "La maison",
-    "galleryKicker": "En images"
+    "galleryKicker": "En images",
+    "momentsKicker": "La maison au fil du jour",
+    "momentsTitle": "Des moments, pas des services",
+    "moments": [
+      {
+        "title": "Le petit-déjeuner sur la terrasse",
+        "text": "Pain chaud, miel, thé à la menthe. La médina s'éveille en contrebas, la terrasse est à vous."
+      },
+      {
+        "title": "La cour, le soir",
+        "text": "Les lanternes s'allument, le zellige garde la fraîcheur du jour. Un thé, un livre, le silence."
+      },
+      {
+        "title": "La médina à la porte",
+        "text": "Les souks commencent à quelques pas. On vous montre le chemin, et le chemin du retour."
+      }
+    ],
+    "statement": "Six chambres. Une cour verte. Et le calme, derrière la porte.",
+    "directKicker": "Réservation directe",
+    "directTitle": "Réservez en direct, sans intermédiaire",
+    "directBenefits": [
+      "20 % d'acompte, le reste en espèces à l'arrivée",
+      "Petit-déjeuner sur la terrasse inclus",
+      "La maison vous répond en direct"
+    ],
+    "directCta": "Vérifier les disponibilités"
   },
   "nav": {
     "book": "Réserver",

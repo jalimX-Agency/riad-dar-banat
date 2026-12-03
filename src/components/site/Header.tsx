@@ -48,11 +48,14 @@ export function Header() {
   ] as const;
 
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
+  const isHome = pathname === "/";
+  // Over the hero the bar is bare text; the green glass arrives with the scroll.
+  const glassy = scrolled || !isHome;
 
   return (
-    <header className="db-navbar" data-theme="dark">
+    <header className="db-navbar">
       <div className="wrap">
-        <div className={`db-nav-pill ${scrolled ? "is-scrolled" : ""}`}>
+        <div className={`db-nav-pill ${glassy ? "is-scrolled" : "is-top"}`}>
           <Link href="/" aria-label={t("home")} className="db-nav-logo">
             <Image
               src={mediaUrl("brand/logo/svg/horizontal-gold.svg")}
