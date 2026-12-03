@@ -23,7 +23,7 @@ export default async function RiadPage({ params }: Props) {
   const stages: DescentStage[] = stagesRaw.map((s, i) => ({ ...s, src: mediaUrl(STAGE_PHOTOS[i]), alt: s.title }));
   return (
     <>
-      <section className="wrap pt-16 pb-10">
+      <section className="wrap pb-10 pt-36">
         <h1 className="text-display-l">{t("title")}</h1>
         <p className="mt-4 max-w-2xl text-lg text-ink/75">{t("lead")}</p>
       </section>

@@ -16,7 +16,7 @@ export default async function ContactPage({ params }: Props) {
   setRequestLocale(locale);
   const t = await getTranslations("contact");
   return (
-    <section className="wrap py-16">
+    <section className="wrap pb-16 pt-36">
       <h1 className="text-display-l">{t("title")}</h1>
       <p className="mt-4 max-w-2xl text-lg text-ink/75">{t("lead")}</p>
       <div className="mt-10 grid gap-10 lg:grid-cols-[1fr_1.4fr]">

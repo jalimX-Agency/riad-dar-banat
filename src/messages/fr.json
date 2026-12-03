@@ -92,7 +92,39 @@
     "riadLink": "Découvrir le riad",
     "galleryTitle": "En images",
     "description": "Dar Banat, maison d'hôtes dans la médina de Marrakech. Six chambres autour d'une cour, petit-déjeuner sur la terrasse, réservation directe.",
-    "seoTitle": "Maison d'hôtes dans la médina de Marrakech"
+    "seoTitle": "Maison d'hôtes dans la médina de Marrakech",
+    "marquee": [
+      "Riad Dar Banat",
+      "Médina de Marrakech",
+      "Petit-déjeuner sur la terrasse",
+      "Réservation directe",
+      "20 % d'acompte, le reste à l'arrivée"
+    ],
+    "stats": [
+      {
+        "value": 6,
+        "suffix": "",
+        "label": "chambres autour de la cour"
+      },
+      {
+        "value": 20,
+        "suffix": " %",
+        "label": "d'acompte, le reste à l'arrivée"
+      },
+      {
+        "value": 14,
+        "suffix": "h",
+        "label": "heure d'arrivée, départ à 12h"
+      },
+      {
+        "value": 2,
+        "suffix": "",
+        "label": "langues, français et anglais"
+      }
+    ],
+    "roomsKicker": "Séjourner",
+    "riadKicker": "La maison",
+    "galleryKicker": "En images"
   },
   "nav": {
     "book": "Réserver",
@@ -100,7 +132,9 @@
     "home": "Accueil",
     "language": "English",
     "riad": "Le riad",
-    "rooms": "Chambres"
+    "rooms": "Chambres",
+    "menu": "Menu",
+    "close": "Fermer"
   },
   "notFound": {
     "back": "Retour à l'accueil",

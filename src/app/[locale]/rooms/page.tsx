@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { BookingBar } from "@/components/site/BookingBar";
+import { Reveal } from "@/components/site/Reveal";
 import { RoomCard } from "@/components/site/RoomCard";
 import { getRooms } from "@/lib/rooms";
 import { pageMetadata } from "@/lib/seo";
@@ -20,16 +21,22 @@ export default async function RoomsPage({ params }: Props) {
   const [t, rooms] = await Promise.all([getTranslations("rooms"), getRooms(locale)]);
   const rules = t.raw("rules") as string[];
   return (
-    <section className="wrap py-24">
-      <h1 className="text-display-l">{t("title")}</h1>
-      <p className="mt-6 max-w-[60ch] text-lead text-ink-muted">{t("lead")}</p>
-      <div className="mt-10">
-        <BookingBar />
-      </div>
+    <section className="wrap pb-24 pt-36">
+      <Reveal>
+        <h1 className="text-display-l">{t("title")}</h1>
+        <p className="mt-6 max-w-[60ch] text-lead text-ink-muted">{t("lead")}</p>
+      </Reveal>
+      <Reveal delay={120}>
+        <div className="mt-10">
+          <BookingBar />
+        </div>
+      </Reveal>
       {rooms.length === 0 && <p className="mt-6 text-ink-muted">{t("empty")}</p>}
       <div className="mt-12 grid gap-8 md:grid-cols-3">
-        {rooms.map((room) => (
-          <RoomCard key={room.id} room={room} locale={locale} />
+        {rooms.map((room, i) => (
+          <Reveal key={room.id} delay={(i % 3) * 120}>
+            <RoomCard room={room} locale={locale} />
+          </Reveal>
         ))}
       </div>
       {rooms.length > 0 && (

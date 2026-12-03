@@ -65,7 +65,7 @@ export default async function RoomPage({ params }: Props) {
     },
   };
   return (
-    <article className="wrap py-24">
+    <article className="wrap pb-24 pt-32">
       <JsonLd data={hotelRoom} />
       <Link href="/rooms" className="db-btn db-btn--text">
         {tRoom("back")}

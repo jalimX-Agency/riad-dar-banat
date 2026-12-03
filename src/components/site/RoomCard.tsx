@@ -9,7 +9,11 @@ export function RoomCard({ room, locale }: { room: RoomView; locale: string }) {
   const meta = [room.view, t("guests", { count: room.maxAdults }), room.breakfastIncluded ? t("breakfast") : ""].filter(Boolean).join(" · ");
   return (
     <Link href={`/rooms/${room.slug}`} className="db-room">
-      {room.cover && <Image src={room.cover} alt={room.name} width={828} height={787} sizes="(min-width: 768px) 33vw, 100vw" className="db-arch" />}
+      {room.cover && (
+        <span className="db-room-media block">
+          <Image src={room.cover} alt={room.name} width={828} height={787} sizes="(min-width: 768px) 33vw, 100vw" className="db-arch" />
+        </span>
+      )}
       <p className="text-sm font-semibold tracking-wide text-accent-text uppercase">{t(`floor.${room.floor}`)}</p>
       <h3>{room.name}</h3>
       <p>{meta}</p>
@@ -18,7 +22,7 @@ export function RoomCard({ room, locale }: { room: RoomView; locale: string }) {
         <strong>{formatPrice(room.basePrice, room.currency, locale)}</strong> {t("perNight")}
         {room.breakfastIncluded && <> · {t("breakfast")}</>}
       </p>
-      <span className="db-btn db-btn--text">{t("seeRoom")}</span>
+      <span className="db-btn db-btn--text db-room-cta">{t("seeRoom")}</span>
     </Link>
   );
 }

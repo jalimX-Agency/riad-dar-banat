@@ -92,7 +92,39 @@
     "riadLink": "Discover the riad",
     "galleryTitle": "In pictures",
     "description": "Dar Banat, a guesthouse in the Marrakech medina. Six rooms around a courtyard, breakfast on the terrace, direct booking.",
-    "seoTitle": "Guesthouse in the Marrakech medina"
+    "seoTitle": "Guesthouse in the Marrakech medina",
+    "marquee": [
+      "Riad Dar Banat",
+      "Marrakech medina",
+      "Breakfast on the terrace",
+      "Book direct",
+      "20% deposit, balance on arrival"
+    ],
+    "stats": [
+      {
+        "value": 6,
+        "suffix": "",
+        "label": "rooms around the courtyard"
+      },
+      {
+        "value": 20,
+        "suffix": "%",
+        "label": "deposit, balance on arrival"
+      },
+      {
+        "value": 14,
+        "suffix": ":00",
+        "label": "check-in, check-out at 12:00"
+      },
+      {
+        "value": 2,
+        "suffix": "",
+        "label": "languages, French and English"
+      }
+    ],
+    "roomsKicker": "Stay",
+    "riadKicker": "The house",
+    "galleryKicker": "In pictures"
   },
   "nav": {
     "book": "Book your stay",
@@ -100,7 +132,9 @@
     "home": "Home",
     "language": "Français",
     "riad": "The riad",
-    "rooms": "Rooms"
+    "rooms": "Rooms",
+    "menu": "Menu",
+    "close": "Close"
   },
   "notFound": {
     "back": "Back to home",

@@ -25,7 +25,7 @@ export default async function SiteLayout({ children, params }: { children: React
   setRequestLocale(locale);
   // Client components (booking bar and flow) need these namespaces; the rest stays on the server.
   const all = await getMessages();
-  const messages = { book: all.book, rooms: all.rooms, amenities: all.amenities, contact: all.contact };
+  const messages = { nav: all.nav, book: all.book, rooms: all.rooms, amenities: all.amenities, contact: all.contact };
   return (
     <html lang={locale} className={fontClasses}>
       <body className="flex min-h-svh flex-col">

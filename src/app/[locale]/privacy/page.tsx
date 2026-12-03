@@ -17,7 +17,7 @@ export default async function PrivacyPage({ params }: Props) {
   const sections = t.raw("sections") as { h: string; p: string }[];
 
   return (
-    <main className="wrap max-w-3xl py-16">
+    <main className="wrap max-w-3xl pb-16 pt-36">
       <h1 className="text-display-l">{t("title")}</h1>
       <p className="mt-3 text-small uppercase tracking-[0.18em] opacity-70">{t("updated")}</p>
       <p className="mt-8 text-lead">{t("intro")}</p>
