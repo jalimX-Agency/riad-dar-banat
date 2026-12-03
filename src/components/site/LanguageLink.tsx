@@ -6,7 +6,7 @@ import { Link, usePathname } from "@/i18n/navigation";
 export function LanguageLink({ label }: { label: string }) {
   const other = useLocale() === "fr" ? "en" : "fr";
   return (
-    <Link href={usePathname()} locale={other} lang={other} className="db-lang-pill">
+    <Link href={usePathname()} locale={other} lang={other} className="db-lang-link">
       {label}
     </Link>
   );

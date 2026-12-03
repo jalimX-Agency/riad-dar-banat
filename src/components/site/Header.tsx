@@ -7,10 +7,26 @@ import { Link, usePathname } from "@/i18n/navigation";
 import { mediaUrl } from "@/lib/media";
 import { LanguageLink } from "./LanguageLink";
 
+function RosetteDivider() {
+  const petals = Array.from({ length: 8 }, (_, i) => i * 45);
+  return (
+    <div className="db-divider" aria-hidden="true">
+      <svg viewBox="0 0 40 40">
+        <g fill="none" stroke="currentColor" strokeWidth="1.4">
+          {petals.map((deg) => (
+            <ellipse key={deg} cx="20" cy="11" rx="4.4" ry="8" transform={`rotate(${deg} 20 20)`} />
+          ))}
+          <circle cx="20" cy="20" r="3" />
+        </g>
+      </svg>
+    </div>
+  );
+}
+
 /**
- * Navbar 2030: a floating glass pill that condenses on scroll, gold
- * underline choreography, a shine-swept Réserver button, and a full-screen
- * arch menu on phones.
+ * Full-width navbar on the design system: bare over the hero (plaster text,
+ * gold logo), then a solid plaster bar with ink text and the green logo
+ * once the page scrolls. Other pages start solid.
  */
 export function Header() {
   const t = useTranslations("nav");
@@ -48,14 +64,12 @@ export function Header() {
   ] as const;
 
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
-  const isHome = pathname === "/";
-  // Over the hero the bar is bare text; the green glass arrives with the scroll.
-  const glassy = scrolled || !isHome;
+  const solid = scrolled || pathname !== "/";
 
   return (
     <header className="db-navbar">
-      <div className="wrap">
-        <div className={`db-nav-pill ${glassy ? "is-scrolled" : "is-top"}`}>
+      <div className={`db-nav-bar ${solid ? "is-solid" : "is-top"}`}>
+        <div className="wrap db-nav-inner">
           <Link href="/" aria-label={t("home")} className="db-nav-logo">
             <Image
               src={mediaUrl("brand/logo/svg/horizontal-gold.svg")}
@@ -64,13 +78,27 @@ export function Header() {
               height={56}
               unoptimized
               priority
-              className="h-9 w-auto md:h-10"
+              className="logo-gold h-10 w-auto"
+            />
+            <Image
+              src={mediaUrl("brand/logo/svg/horizontal-green.svg")}
+              alt=""
+              aria-hidden="true"
+              width={149}
+              height={56}
+              unoptimized
+              className="logo-green h-10 w-auto"
             />
           </Link>
 
           <nav className="db-nav-links" aria-label="Principal">
             {links.map((link) => (
-              <Link key={link.href} href={link.href} className={`db-nav-link ${isActive(link.href) ? "is-active" : ""}`}>
+              <Link
+                key={link.href}
+                href={link.href}
+                className="db-nav-link"
+                aria-current={isActive(link.href) ? "page" : undefined}
+              >
                 {link.label}
               </Link>
             ))}
@@ -78,11 +106,8 @@ export function Header() {
 
           <div className="db-nav-actions">
             <LanguageLink label={t("language")} />
-            <Link href="/book" className="db-nav-cta">
-              <span>{t("book")}</span>
-              <span className="db-nav-cta-arrow" aria-hidden="true">
-                →
-              </span>
+            <Link href="/book" className="db-btn db-btn--main">
+              {t("book")}
             </Link>
             <button
               type="button"
@@ -98,14 +123,14 @@ export function Header() {
         </div>
       </div>
 
-      <div className={`db-nav-menu ${open ? "is-open" : ""}`} aria-hidden={!open}>
+      <div className={`db-nav-menu ${open ? "is-open" : ""}`} data-theme="dark" aria-hidden={!open}>
         <nav className="db-nav-menu-links" aria-label="Menu">
           {[{ href: "/", label: t("home") }, ...links].map((link, i) => (
             <Link
               key={link.href}
               href={link.href}
               className="db-nav-menu-link"
-              style={{ transitionDelay: open ? `${120 + i * 70}ms` : "0ms" }}
+              style={{ transitionDelay: open ? `${80 + i * 60}ms` : "0ms" }}
               tabIndex={open ? 0 : -1}
             >
               {link.label}
@@ -113,13 +138,13 @@ export function Header() {
           ))}
         </nav>
         <div className="db-nav-menu-foot">
-          <LanguageLink label={t("language")} />
-          <Link href="/book" className="db-nav-cta" tabIndex={open ? 0 : -1}>
-            <span>{t("book")}</span>
-            <span className="db-nav-cta-arrow" aria-hidden="true">
-              →
-            </span>
-          </Link>
+          <RosetteDivider />
+          <div className="db-nav-menu-actions">
+            <LanguageLink label={t("language")} />
+            <Link href="/book" className="db-btn db-btn--main" tabIndex={open ? 0 : -1}>
+              {t("book")}
+            </Link>
+          </div>
         </div>
       </div>
     </header>
