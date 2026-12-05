@@ -594,7 +594,7 @@ h1, h2, h3 {
   .db-photo-track {
     display: flex;
     width: max-content;
-    animation: db-photo-move 60s linear infinite;
+    animation: db-photo-move 150s linear infinite;
   }
   .db-photo-marquee:hover .db-photo-track { animation-play-state: paused; }
   .db-photo-half { display: flex; gap: 18px; padding-right: 18px; }
