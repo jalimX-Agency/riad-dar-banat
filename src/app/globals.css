@@ -57,8 +57,7 @@ h1, h2, h3 {
   .db-nav-logo { margin-right: auto; display: inline-flex; position: relative; }
   .db-nav-logo img { transition: opacity 300ms ease; }
   .db-nav-logo .logo-green { position: absolute; inset: 0; opacity: 0; }
-  .db-nav-bar.is-solid .db-nav-logo .logo-gold { opacity: 0; }
-  .db-nav-bar.is-solid .db-nav-logo .logo-green { opacity: 1; }
+  /* Gold logo in both states (owner request): no swap on scroll */
   .db-nav-links { display: none; align-items: center; gap: 30px; }
   @media (min-width: 860px) { .db-nav-links { display: flex; } }
   .db-nav-link {
