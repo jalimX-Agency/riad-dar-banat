@@ -6,7 +6,7 @@
     "predev": "node scripts/local-media.mjs",
     "dev": "next dev",
     "prebuild": "node scripts/local-media.mjs",
-    "build": "prisma generate && prisma db push && next build",
+    "build": "prisma generate && DIRECT_URL=${DIRECT_URL:-$DATABASE_URL} prisma db push && next build",
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
