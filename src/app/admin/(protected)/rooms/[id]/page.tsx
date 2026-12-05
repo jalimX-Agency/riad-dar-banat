@@ -18,6 +18,7 @@ export default async function AdminRoomEdit({ params }: { params: Promise<{ id: 
     slug: room.slug,
     order: room.order,
     basePrice: Number(room.basePrice),
+    extraGuestPrice: room.extraGuestPrice === null ? null : Number(room.extraGuestPrice),
     currency: room.currency,
     maxAdults: room.maxAdults,
     floor: room.floor,

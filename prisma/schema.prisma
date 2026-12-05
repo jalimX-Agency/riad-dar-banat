@@ -28,7 +28,8 @@ model Room {
   slug              String            @unique
   order             Int               @default(0)
   active            Boolean           @default(true)
-  basePrice         Decimal           @db.Decimal(10, 2)
+  basePrice         Decimal           @db.Decimal(10, 2) // per night, covers up to 2 guests
+  extraGuestPrice   Decimal?          @db.Decimal(10, 2) // per night per guest beyond 2 (null = included)
   currency          String
   maxAdults         Int
   floor             Int               @default(0) // 0 ground, 1 first, 2 second
@@ -111,6 +112,28 @@ model Message {
   locale    String    @default("fr")
   readAt    DateTime?
   createdAt DateTime  @default(now())
+}
+
+// Site-wide content managed from the admin dashboard (no business data in code).
+// Single row, id = 1. services: [{ icon: "pool", fr: "...", en: "..." }, ...]
+model SiteSettings {
+  id            Int      @id @default(1)
+  depositRate   Float    @default(0.2) // share of the stay total that confirms a booking
+  checkInTime   String   @default("13:00")
+  checkOutTime  String   @default("12:00")
+  phone         String   @default("")
+  whatsapp      String   @default("")
+  email         String   @default("info@darbanat.com")
+  addressFr     String   @default("Médina, Marrakech")
+  addressEn     String   @default("Medina, Marrakech")
+  heroVideoKey  String? // R2 key, for example hero/hero.mp4
+  heroPosterKey String? // R2 key, for example hero/poster.webp
+  locationFr    String   @default("") // one nearby place per line, for example "Palais Bahia — 700 m"
+  locationEn    String   @default("")
+  houseRulesFr  String   @default("") // one rule per line
+  houseRulesEn  String   @default("")
+  services      Json     @default("[]")
+  updatedAt     DateTime @updatedAt
 }
 
 model User {

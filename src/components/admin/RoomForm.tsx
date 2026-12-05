@@ -13,6 +13,7 @@ export type RoomFormData = {
   slug: string;
   order: number;
   basePrice: number;
+  extraGuestPrice: number | null;
   currency: string;
   maxAdults: number;
   floor: number;
@@ -100,12 +101,16 @@ export function RoomForm({ room }: { room: RoomFormData }) {
           <input name="order" type="number" defaultValue={room.order} />
         </label>
         <label className="db-field">
-          Étage (0, 1, 2)
-          <input name="floor" type="number" min={0} max={5} defaultValue={room.floor} />
+          Étage (-1 = non précisé, 0, 1, 2)
+          <input name="floor" type="number" min={-1} max={5} defaultValue={room.floor} />
         </label>
         <label className="db-field">
-          Prix par nuit
+          Prix par nuit (jusqu’à 2 personnes)
           <input name="basePrice" type="number" min={0} step="1" defaultValue={room.basePrice} required />
+        </label>
+        <label className="db-field">
+          Supplément par nuit et par personne au-delà de 2 (vide = inclus)
+          <input name="extraGuestPrice" type="number" min={0} step="1" defaultValue={room.extraGuestPrice ?? ""} />
         </label>
         <label className="db-field">
           Devise

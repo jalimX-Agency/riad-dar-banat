@@ -41,6 +41,7 @@ function Rosette() {
 
 export function HomeHero({
   src,
+  videoSrc,
   alt,
   title,
   lead,
@@ -48,6 +49,7 @@ export function HomeHero({
   scrollCue,
 }: {
   src: string;
+  videoSrc?: string | null;
   alt: string;
   title: string;
   lead: string;
@@ -90,6 +92,18 @@ export function HomeHero({
     <section ref={ref} className="db-hero" data-theme="dark">
       <div className="db-hero-photo" aria-hidden="true">
         <Image src={src} alt="" fill priority sizes="100vw" className="db-hero-photo-img" />
+        {videoSrc && (
+          <video
+            className="db-hero-video"
+            src={videoSrc}
+            poster={src}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+          />
+        )}
       </div>
       <div className="db-hero-shade" aria-hidden="true" />
 

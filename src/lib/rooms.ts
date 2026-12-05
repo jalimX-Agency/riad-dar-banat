@@ -17,6 +17,7 @@ const loadRooms = unstable_cache(
           id: true,
           slug: true,
           basePrice: true,
+          extraGuestPrice: true,
           currency: true,
           maxAdults: true,
           floor: true,
@@ -28,7 +29,11 @@ const loadRooms = unstable_cache(
           translations: { select: { locale: true, name: true, tagline: true, description: true, view: true, beds: true } },
         },
       })
-    ).map((r) => ({ ...r, basePrice: Number(r.basePrice) })),
+    ).map((r) => ({
+      ...r,
+      basePrice: Number(r.basePrice),
+      extraGuestPrice: r.extraGuestPrice === null ? null : Number(r.extraGuestPrice),
+    })),
   ["site-rooms"],
   { tags: [ROOMS_TAG], revalidate: 86_400 },
 );

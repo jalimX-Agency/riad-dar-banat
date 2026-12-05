@@ -11,7 +11,8 @@
     "tadelakt": "Murs en tadelakt",
     "terrace": "Terrasse privée",
     "wifi": "Wi-Fi",
-    "zellijShower": "Douche en zellige"
+    "zellijShower": "Douche en zellige",
+    "heating": "Chauffage"
   },
   "book": {
     "title": "Réserver",
@@ -62,7 +63,7 @@
     "address": "Médina, Marrakech, Maroc",
     "mapLink": "Voir sur la carte",
     "emailLabel": "E-mail",
-    "email": "bonjour@darbanat.ma",
+    "email": "info@darbanat.com",
     "formTitle": "Écrivez-nous",
     "name": "Votre nom",
     "emailField": "E-mail",
@@ -76,7 +77,9 @@
       "email": "Cet e-mail semble incomplet.",
       "message": "Écrivez quelques mots.",
       "generic": "L'envoi n'a pas marché. Réessayez."
-    }
+    },
+    "phoneLabel": "Téléphone",
+    "nearbyLabel": "À proximité"
   },
   "home": {
     "title": "Derrière la porte",
@@ -99,28 +102,6 @@
       "Petit-déjeuner sur la terrasse",
       "Réservation directe",
       "20 % d'acompte, le reste à l'arrivée"
-    ],
-    "stats": [
-      {
-        "value": 6,
-        "suffix": "",
-        "label": "chambres autour de la cour"
-      },
-      {
-        "value": 20,
-        "suffix": " %",
-        "label": "d'acompte, le reste à l'arrivée"
-      },
-      {
-        "value": 14,
-        "suffix": "h",
-        "label": "heure d'arrivée, départ à 12h"
-      },
-      {
-        "value": 2,
-        "suffix": "",
-        "label": "langues, français et anglais"
-      }
     ],
     "roomsKicker": "Séjourner",
     "riadKicker": "La maison",
@@ -149,7 +130,14 @@
       "Petit-déjeuner sur la terrasse inclus",
       "La maison vous répond en direct"
     ],
-    "directCta": "Vérifier les disponibilités"
+    "directCta": "Vérifier les disponibilités",
+    "statRooms": "chambres, chacune avec salle de bain privée",
+    "statDeposit": "d'acompte, le reste à l'arrivée",
+    "statCheckin": "heure d'arrivée, départ à {out}",
+    "statLanguages": "langues, français et anglais",
+    "servicesKicker": "Services",
+    "servicesTitle": "Tout est là, sans sortir",
+    "directBenefitDeposit": "{pct} % d'acompte, le reste en espèces à l'arrivée"
   },
   "nav": {
     "book": "Réserver",
@@ -194,7 +182,9 @@
   "room": {
     "amenities": "Équipements",
     "back": "Toutes les chambres",
-    "book": "Réserver cette chambre"
+    "book": "Réserver cette chambre",
+    "houseRules": "Règles de la maison",
+    "checkInOut": "Arrivée à partir de {in} · départ avant {out}"
   },
   "rooms": {
     "breakfast": "Petit-déjeuner inclus",
@@ -216,7 +206,8 @@
     "seeRoom": "Voir la chambre",
     "size": "{size} m²",
     "title": "Chambres",
-    "description": "Six chambres et suites autour de la cour, de 750 à 1 600 MAD la nuit, petit-déjeuner inclus. Réservez en direct."
+    "description": "Six chambres et suites autour de la cour, de 750 à 1 600 MAD la nuit, petit-déjeuner inclus. Réservez en direct.",
+    "priceForGuests": "{price} pour {count} personnes"
   },
   "footer": {
     "tagline": "Une porte dorée, une cour verte, six chambres dans la médina.",

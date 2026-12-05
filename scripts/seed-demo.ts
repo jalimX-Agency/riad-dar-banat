@@ -1,7 +1,7 @@
 /**
- * Demo seed for local development: six rooms + gallery, FR and EN.
- * Photos are development placeholders (Wikimedia Commons riads) served from
- * public/media; in production the same keys live in R2 with the house's real photos.
+ * DEPRECATED demo seed (placeholder rooms/photos). Real content is loaded
+ * from the admin "Import données réelles" page (src/lib/real-data.ts) with
+ * photos in R2. Kept only for throwaway local experiments.
  * Run: npm run db:seed
  */
 import { PrismaClient } from "@prisma/client";

@@ -8,5 +8,5 @@ next-env.d.ts
 !.env.example
 .vercel
 .claude/settings.local.json
-# local copy of the logo files, served by R2 in production
+# every media file (photos, video, brand logos) lives in R2, never in the repo
 public/media/

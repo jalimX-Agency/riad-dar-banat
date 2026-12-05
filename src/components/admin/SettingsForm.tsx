@@ -1,0 +1,222 @@
+"use client";
+
+import { useState } from "react";
+import { saveSettings } from "@/app/admin/(protected)/settings/actions";
+import type { ServiceItem, SiteSettingsData } from "@/lib/settings";
+
+const ICONS = [
+  "pool", "jacuzzi", "breakfast", "restaurant", "reception", "room-service",
+  "housekeeping", "massage", "hammam", "shuttle", "excursions", "parking",
+  "wifi", "luggage", "terrace", "climate", "sparkles",
+];
+
+function MediaField({
+  label,
+  name,
+  initial,
+  accept,
+  folder,
+  hint,
+}: {
+  label: string;
+  name: string;
+  initial: string | null;
+  accept: string;
+  folder: string;
+  hint: string;
+}) {
+  const [key, setKey] = useState(initial ?? "");
+  const [uploading, setUploading] = useState(false);
+  const [error, setError] = useState("");
+
+  async function onUpload(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setUploading(true);
+    setError("");
+    const body = new FormData();
+    body.set("file", file);
+    body.set("folder", folder);
+    const res = await fetch("/api/admin/upload", { method: "POST", body });
+    setUploading(false);
+    if (!res.ok) {
+      setError("Échec de l’envoi. Vérifiez le format et la taille.");
+      return;
+    }
+    const data = (await res.json()) as { key: string };
+    setKey(data.key);
+  }
+
+  return (
+    <div className="grid gap-2">
+      <label className="db-field">
+        {label}
+        <input type="file" accept={accept} onChange={onUpload} disabled={uploading} />
+      </label>
+      <input type="hidden" name={name} value={key} />
+      <p className="text-sm opacity-70">
+        {hint} {key ? <>Actuel : <code>{key}</code></> : "Aucun fichier."}
+      </p>
+      {uploading && <p>Envoi en cours…</p>}
+      {error && (
+        <p role="alert" className="font-semibold text-error">
+          {error}
+        </p>
+      )}
+    </div>
+  );
+}
+
+export function SettingsForm({ settings }: { settings: SiteSettingsData }) {
+  const [services, setServices] = useState<ServiceItem[]>(
+    settings.services.length ? settings.services : [{ icon: "pool", fr: "", en: "" }],
+  );
+
+  return (
+    <form action={saveSettings} className="grid max-w-[860px] gap-8">
+      <section className="grid gap-4">
+        <h2 className="text-display-m">Hero (page d’accueil)</h2>
+        <MediaField
+          label="Vidéo hero (MP4, 60 Mo max)"
+          name="heroVideoKey"
+          initial={settings.heroVideoKey}
+          accept="video/mp4"
+          folder="hero"
+          hint="La vidéo se joue derrière l'arche dorée."
+        />
+        <MediaField
+          label="Image hero / poster (JPEG/PNG/WebP)"
+          name="heroPosterKey"
+          initial={settings.heroPosterKey}
+          accept="image/jpeg,image/png,image/webp"
+          folder="hero"
+          hint="Affichée avant la vidéo et dans l'arche."
+        />
+      </section>
+
+      <section className="grid gap-4">
+        <h2 className="text-display-m">Réservation</h2>
+        <div className="grid gap-4 sm:grid-cols-3">
+          <label className="db-field">
+            Acompte (% du total)
+            <input name="depositPct" type="number" min={0} max={100} step="1" defaultValue={Math.round(settings.depositRate * 100)} />
+          </label>
+          <label className="db-field">
+            Arrivée à partir de
+            <input name="checkInTime" defaultValue={settings.checkInTime} />
+          </label>
+          <label className="db-field">
+            Départ avant
+            <input name="checkOutTime" defaultValue={settings.checkOutTime} />
+          </label>
+        </div>
+      </section>
+
+      <section className="grid gap-4">
+        <h2 className="text-display-m">Contact</h2>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <label className="db-field">
+            E-mail
+            <input name="email" type="email" defaultValue={settings.email} />
+          </label>
+          <label className="db-field">
+            Téléphone
+            <input name="phone" defaultValue={settings.phone} />
+          </label>
+          <label className="db-field">
+            WhatsApp
+            <input name="whatsapp" defaultValue={settings.whatsapp} />
+          </label>
+        </div>
+        <label className="db-field">
+          Adresse (FR)
+          <input name="addressFr" defaultValue={settings.addressFr} />
+        </label>
+        <label className="db-field">
+          Address (EN)
+          <input name="addressEn" defaultValue={settings.addressEn} />
+        </label>
+      </section>
+
+      <section className="grid gap-4">
+        <h2 className="text-display-m">Services (page d’accueil)</h2>
+        {services.map((s, i) => (
+          <div key={i} className="grid gap-3 border border-line p-4 sm:grid-cols-[160px_1fr_1fr_auto]">
+            <label className="db-field">
+              Icône
+              <select
+                name="service-icon"
+                value={s.icon}
+                onChange={(e) => setServices(services.map((x, j) => (j === i ? { ...x, icon: e.target.value } : x)))}
+              >
+                {ICONS.map((icon) => (
+                  <option key={icon} value={icon}>
+                    {icon}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className="db-field">
+              Texte FR
+              <input
+                name="service-fr"
+                value={s.fr}
+                onChange={(e) => setServices(services.map((x, j) => (j === i ? { ...x, fr: e.target.value } : x)))}
+              />
+            </label>
+            <label className="db-field">
+              Text EN
+              <input
+                name="service-en"
+                value={s.en}
+                onChange={(e) => setServices(services.map((x, j) => (j === i ? { ...x, en: e.target.value } : x)))}
+              />
+            </label>
+            <button
+              type="button"
+              className="db-btn db-btn--text self-end"
+              onClick={() => setServices(services.filter((_, j) => j !== i))}
+            >
+              Retirer
+            </button>
+          </div>
+        ))}
+        <button
+          type="button"
+          className="db-btn db-btn--line justify-self-start"
+          onClick={() => setServices([...services, { icon: "sparkles", fr: "", en: "" }])}
+        >
+          Ajouter un service
+        </button>
+      </section>
+
+      <section className="grid gap-4">
+        <h2 className="text-display-m">Emplacement (page contact)</h2>
+        <label className="db-field">
+          Lieux à proximité FR (un par ligne)
+          <textarea name="locationFr" rows={4} defaultValue={settings.locationFr} />
+        </label>
+        <label className="db-field">
+          Nearby places EN (one per line)
+          <textarea name="locationEn" rows={4} defaultValue={settings.locationEn} />
+        </label>
+      </section>
+
+      <section className="grid gap-4">
+        <h2 className="text-display-m">Règles de la maison</h2>
+        <label className="db-field">
+          Règles FR (une par ligne)
+          <textarea name="houseRulesFr" rows={6} defaultValue={settings.houseRulesFr} />
+        </label>
+        <label className="db-field">
+          House rules EN (one per line)
+          <textarea name="houseRulesEn" rows={6} defaultValue={settings.houseRulesEn} />
+        </label>
+      </section>
+
+      <button type="submit" className="db-btn db-btn--main justify-self-start">
+        Enregistrer les réglages
+      </button>
+    </form>
+  );
+}

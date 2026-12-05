@@ -39,6 +39,7 @@ export async function saveRoom(form: FormData) {
   const cover = str(form, "cover") || images[0] || null;
   const amenities = AMENITIES.map((a) => a.key).filter((key) => form.get(`amenity-${key}`) === "on");
   const sizeRaw = str(form, "sizeM2");
+  const extraRaw = str(form, "extraGuestPrice");
 
   await db.room.update({
     where: { id },
@@ -46,7 +47,8 @@ export async function saveRoom(form: FormData) {
       slug,
       order: num(form, "order"),
       basePrice: num(form, "basePrice"),
-      currency: str(form, "currency") || "MAD",
+      extraGuestPrice: extraRaw ? num(form, "extraGuestPrice") : null,
+      currency: str(form, "currency") || "EUR",
       maxAdults: Math.max(1, num(form, "maxAdults", 2)),
       floor: num(form, "floor"),
       sizeM2: sizeRaw ? num(form, "sizeM2") : null,

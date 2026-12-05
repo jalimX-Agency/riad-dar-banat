@@ -13,6 +13,8 @@ import { getGallery } from "@/lib/gallery";
 import { mediaUrl } from "@/lib/media";
 import { getRooms } from "@/lib/rooms";
 import { pageMetadata } from "@/lib/seo";
+import { getSettings } from "@/lib/settings";
+import { ServiceIcon } from "@/components/site/ServiceIcon";
 
 const base = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 
@@ -25,11 +27,30 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const [t, rooms, gallery] = await Promise.all([getTranslations("home"), getRooms(locale), getGallery(locale)]);
+  const [t, rooms, gallery, settings] = await Promise.all([
+    getTranslations("home"),
+    getRooms(locale),
+    getGallery(locale),
+    getSettings(),
+  ]);
   const preview = rooms.slice(0, 3);
-  const riadPhoto = gallery.find((g) => g.category === "house") ?? gallery[0];
+  const byCategory = (cats: string[]) => gallery.find((g) => cats.includes(g.category) && g.src);
+  const riadPhoto = byCategory(["patio", "house"]) ?? gallery[0];
   const photoItems = gallery.filter((g) => g.src).map((g) => ({ src: g.src as string, alt: g.alt }));
-  const momentPhotos = ["gallery/terrace-01.webp", "gallery/courtyard-01.webp", "gallery/house-01.webp"].map((key) => mediaUrl(key));
+  const momentPhotos = [
+    byCategory(["petit-dejeuner", "terrasse"])?.src,
+    byCategory(["terrasse", "patio"])?.src,
+    byCategory(["entree", "patio"])?.src,
+  ].map((src, i) => src ?? photoItems[i]?.src ?? null);
+  const heroPoster = mediaUrl(settings.heroPosterKey) || byCategory(["terrasse", "patio"])?.src || photoItems[0]?.src || null;
+  const heroVideo = mediaUrl(settings.heroVideoKey) || null;
+  const depositPct = Math.round(settings.depositRate * 100);
+  const stats = [
+    { value: String(rooms.length), label: t("statRooms") },
+    { value: `${depositPct} %`, label: t("statDeposit") },
+    { value: settings.checkInTime, label: t("statCheckin", { out: settings.checkOutTime }) },
+    { value: "2", label: t("statLanguages") },
+  ];
   const prices = rooms.map((r) => r.basePrice);
   const lodging = {
     "@context": "https://schema.org",
@@ -37,8 +58,10 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     name: "Dar Banat",
     description: t("description"),
     url: `${base}/${locale}`,
-    image: `${base}${mediaUrl("gallery/house-01.webp")}`,
-    address: { "@type": "PostalAddress", addressLocality: "Marrakech", addressCountry: "MA" },
+    ...(heroPoster ? { image: heroPoster.startsWith("http") ? heroPoster : `${base}${heroPoster}` } : {}),
+    email: settings.email,
+    ...(settings.phone ? { telephone: settings.phone } : {}),
+    address: { "@type": "PostalAddress", streetAddress: locale === "en" ? settings.addressEn : settings.addressFr, addressLocality: "Marrakech", addressCountry: "MA" },
     numberOfRooms: rooms.length,
     ...(prices.length ? { priceRange: `${Math.min(...prices)}–${Math.max(...prices)} ${rooms[0].currency}` } : {}),
     makesOffer: rooms.map((r) => ({
@@ -55,7 +78,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     <>
       <JsonLd data={lodging} />
       <HomeHero
-        src={mediaUrl("gallery/courtyard-01.webp")}
+        src={heroPoster ?? ""}
+        videoSrc={heroVideo}
         alt={t("heroAlt")}
         title={t("title")}
         lead={t("lead")}
@@ -85,13 +109,10 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         </Reveal>
 
         <div className="db-stats mt-24">
-          {(t.raw("stats") as { value: number; suffix: string; label: string }[]).map((stat, i) => (
+          {stats.map((stat, i) => (
             <Reveal key={stat.label} delay={i * 80}>
               <div className="db-stat">
-                <p className="db-stat-value">
-                  {stat.value}
-                  {stat.suffix}
-                </p>
+                <p className="db-stat-value">{stat.value}</p>
                 <p className="db-stat-label">{stat.label}</p>
               </div>
             </Reveal>
@@ -107,7 +128,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           {(t.raw("moments") as { title: string; text: string }[]).map((moment, i) => (
             <div key={moment.title} className={`db-moment ${i % 2 === 1 ? "db-moment--flip" : ""}`}>
               <Reveal className="db-moment-media">
-                <Image src={momentPhotos[i]} alt={moment.title} width={828} height={787} sizes="(min-width: 860px) 50vw, 100vw" className="db-arch" />
+                {momentPhotos[i] && (
+                  <Image src={momentPhotos[i]} alt={moment.title} width={828} height={787} sizes="(min-width: 860px) 50vw, 100vw" className="db-arch" />
+                )}
               </Reveal>
               <Reveal delay={140}>
                 <p className="db-moment-num">{String(i + 1).padStart(2, "0")}</p>
@@ -118,6 +141,22 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           ))}
         </div>
       </section>
+
+      {settings.services.length > 0 && (
+        <section className="wrap py-24">
+          <SectionHead kicker={t("servicesKicker")} title={t("servicesTitle")} />
+          <div className="mt-12 grid grid-cols-2 gap-4 md:grid-cols-4">
+            {settings.services.map((service, i) => (
+              <Reveal key={`${service.icon}-${i}`} delay={(i % 4) * 80}>
+                <div className="db-service">
+                  <ServiceIcon name={service.icon} />
+                  <p>{locale === "en" ? service.en || service.fr : service.fr || service.en}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </section>
+      )}
 
       <section data-theme="dark" className="py-24">
         <div className="wrap grid items-center gap-12 md:grid-cols-2">
@@ -155,7 +194,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           </Reveal>
           <Reveal delay={120}>
             <ul className="db-direct-benefits">
-              {(t.raw("directBenefits") as string[]).map((benefit) => (
+              {[t("directBenefitDeposit", { pct: depositPct }), ...(t.raw("directBenefits") as string[]).slice(1)].map((benefit) => (
                 <li key={benefit}>
                   <svg viewBox="0 0 40 40" aria-hidden="true">
                     <g fill="none" stroke="currentColor" strokeWidth="1.6">

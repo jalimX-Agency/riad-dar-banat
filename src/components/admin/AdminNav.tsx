@@ -10,6 +10,8 @@ const links = [
   { href: "/admin/gallery", label: "Galerie" },
   { href: "/admin/bookings", label: "Réservations" },
   { href: "/admin/messages", label: "Messages" },
+  { href: "/admin/settings", label: "Réglages du site" },
+  { href: "/admin/import", label: "Import données réelles" },
 ];
 
 export function AdminNav() {

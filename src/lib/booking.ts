@@ -1,16 +1,26 @@
 import { db } from "@/lib/db";
 import { mediaUrl } from "@/lib/media";
+import { getSettings } from "@/lib/settings";
 import type { BookingEmailData } from "@/lib/mail";
 
 /**
  * Booking logic, modelled on riadberbertowers.com/rooms:
  * the guest picks dates, sees the stay price and which rooms are free,
- * then books. A 20% deposit confirms; the balance is paid on arrival.
+ * then books. A deposit (rate from site settings, 20% by default) confirms;
+ * the balance is paid on arrival. Room prices are per night and cover up to
+ * 2 guests; each guest beyond 2 adds the room's extraGuestPrice per night.
  * Availability is only ever queried after dates are submitted (README rule).
  */
 
-export const DEPOSIT_RATE = 0.2;
 export const MAX_NIGHTS = 60;
+
+const round2 = (n: number) => Math.round(n * 100) / 100;
+
+/** Nightly price for a party: base covers 2 guests, extra guests add their share. */
+export function nightlyPrice(basePrice: number, extraGuestPrice: number | null, guests: number): number {
+  const extra = Math.max(0, guests - 2) * (extraGuestPrice ?? 0);
+  return round2(basePrice + extra);
+}
 
 export type StayInput = { checkIn: string; checkOut: string; guests: number };
 
@@ -23,6 +33,8 @@ export type RoomAvailability = {
   cover: string | null;
   maxAdults: number;
   basePrice: number;
+  extraGuestPrice: number | null;
+  nightlyPrice: number;
   currency: string;
   nights: number;
   totalPrice: number;
@@ -76,18 +88,21 @@ async function roomIsFree(roomId: string, checkIn: Date, checkOut: Date, tx: DbL
 export async function getAvailability(locale: string, input: StayInput): Promise<{ ok: true; nights: number; rooms: RoomAvailability[] } | { ok: false; error: StayError }> {
   const stay = validateStay(input);
   if (!stay.ok) return stay;
+  const settings = await getSettings();
   const rooms = await db.room.findMany({
     where: { active: true, maxAdults: { gte: input.guests } },
     orderBy: { order: "asc" },
     select: {
-      id: true, slug: true, basePrice: true, currency: true, maxAdults: true, coverImage: true, images: true,
+      id: true, slug: true, basePrice: true, extraGuestPrice: true, currency: true, maxAdults: true, coverImage: true, images: true,
       translations: { select: { locale: true, name: true } },
     },
   });
   const results: RoomAvailability[] = [];
   for (const room of rooms) {
     const basePrice = Number(room.basePrice);
-    const totalPrice = Math.round(basePrice * stay.nights * 100) / 100;
+    const extraGuestPrice = room.extraGuestPrice === null ? null : Number(room.extraGuestPrice);
+    const nightly = nightlyPrice(basePrice, extraGuestPrice, input.guests);
+    const totalPrice = round2(nightly * stay.nights);
     results.push({
       roomId: room.id,
       slug: room.slug,
@@ -95,10 +110,12 @@ export async function getAvailability(locale: string, input: StayInput): Promise
       cover: mediaUrl(room.coverImage ?? room.images[0]),
       maxAdults: room.maxAdults,
       basePrice,
+      extraGuestPrice,
+      nightlyPrice: nightly,
       currency: room.currency,
       nights: stay.nights,
       totalPrice,
-      depositDue: Math.round(totalPrice * DEPOSIT_RATE * 100) / 100,
+      depositDue: round2(totalPrice * settings.depositRate),
       available: await roomIsFree(room.id, stay.checkIn, stay.checkOut),
     });
   }
@@ -125,12 +142,14 @@ export async function createBooking(input: BookingInput): Promise<{ ok: true; re
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(guestEmail)) return { ok: false, error: "email" };
 
   try {
+    const settings = await getSettings();
     const booking = await db.$transaction(async (tx) => {
       const room = await tx.room.findFirst({ where: { id: input.roomId, active: true } });
       if (!room || room.maxAdults < input.guests) return null;
       // Re-check inside the transaction: two guests must never book the same nights.
       if (!(await roomIsFree(room.id, stay.checkIn, stay.checkOut, tx))) return null;
-      const totalPrice = Math.round(Number(room.basePrice) * stay.nights * 100) / 100;
+      const nightly = nightlyPrice(Number(room.basePrice), room.extraGuestPrice === null ? null : Number(room.extraGuestPrice), input.guests);
+      const totalPrice = round2(nightly * stay.nights);
       return tx.booking.create({
         data: {
           roomId: room.id,
@@ -141,7 +160,7 @@ export async function createBooking(input: BookingInput): Promise<{ ok: true; re
           checkOut: stay.checkOut,
           guests: input.guests,
           totalPrice,
-          depositDue: Math.round(totalPrice * DEPOSIT_RATE * 100) / 100,
+          depositDue: round2(totalPrice * settings.depositRate),
           currency: room.currency,
           status: "REQUESTED",
           locale: input.locale,

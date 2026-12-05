@@ -1,0 +1,94 @@
+import { unstable_cache } from "next/cache";
+import { db } from "@/lib/db";
+
+/**
+ * Site-wide content lives in the database (SiteSettings, single row) and is
+ * edited from the admin dashboard — no business data in code. These defaults
+ * only apply until the row exists (fresh database before the first import).
+ */
+
+export type ServiceItem = { icon: string; fr: string; en: string };
+
+export type SiteSettingsData = {
+  depositRate: number;
+  checkInTime: string;
+  checkOutTime: string;
+  phone: string;
+  whatsapp: string;
+  email: string;
+  addressFr: string;
+  addressEn: string;
+  heroVideoKey: string | null;
+  heroPosterKey: string | null;
+  locationFr: string;
+  locationEn: string;
+  houseRulesFr: string;
+  houseRulesEn: string;
+  services: ServiceItem[];
+};
+
+export const SETTINGS_TAG = "site-settings";
+
+export const DEFAULT_SETTINGS: SiteSettingsData = {
+  depositRate: 0.2,
+  checkInTime: "13:00",
+  checkOutTime: "12:00",
+  phone: "",
+  whatsapp: "",
+  email: "info@darbanat.com",
+  addressFr: "Médina, Marrakech",
+  addressEn: "Medina, Marrakech",
+  heroVideoKey: null,
+  heroPosterKey: null,
+  locationFr: "",
+  locationEn: "",
+  houseRulesFr: "",
+  houseRulesEn: "",
+  services: [],
+};
+
+function parseServices(value: unknown): ServiceItem[] {
+  if (!Array.isArray(value)) return [];
+  return value
+    .filter((v): v is Record<string, unknown> => typeof v === "object" && v !== null)
+    .map((v) => ({
+      icon: typeof v.icon === "string" ? v.icon : "sparkles",
+      fr: typeof v.fr === "string" ? v.fr : "",
+      en: typeof v.en === "string" ? v.en : "",
+    }))
+    .filter((s) => s.fr || s.en);
+}
+
+async function loadSettings(): Promise<SiteSettingsData> {
+  try {
+    const row = await db.siteSettings.findUnique({ where: { id: 1 } });
+    if (!row) return DEFAULT_SETTINGS;
+    return {
+      depositRate: row.depositRate,
+      checkInTime: row.checkInTime,
+      checkOutTime: row.checkOutTime,
+      phone: row.phone,
+      whatsapp: row.whatsapp,
+      email: row.email,
+      addressFr: row.addressFr,
+      addressEn: row.addressEn,
+      heroVideoKey: row.heroVideoKey,
+      heroPosterKey: row.heroPosterKey,
+      locationFr: row.locationFr,
+      locationEn: row.locationEn,
+      houseRulesFr: row.houseRulesFr,
+      houseRulesEn: row.houseRulesEn,
+      services: parseServices(row.services),
+    };
+  } catch {
+    // Table may not exist yet on a brand-new database; defaults keep pages up.
+    return DEFAULT_SETTINGS;
+  }
+}
+
+export const getSettings = unstable_cache(loadSettings, ["site-settings"], { tags: [SETTINGS_TAG] });
+
+export function houseRules(settings: SiteSettingsData, locale: string): string[] {
+  const raw = locale === "en" ? settings.houseRulesEn : settings.houseRulesFr;
+  return raw.split("\n").map((s) => s.trim()).filter(Boolean);
+}

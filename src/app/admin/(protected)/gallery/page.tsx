@@ -30,10 +30,16 @@ export default async function AdminGallery() {
                   <label className="db-field">
                     Catégorie
                     <select name="category" defaultValue={g.category}>
+                      <option value="patio">Patio</option>
+                      <option value="terrasse">Terrasse</option>
+                      <option value="hammam">Hammam</option>
+                      <option value="salons">Salons</option>
+                      <option value="cuisine">Cuisine</option>
+                      <option value="petit-dejeuner">Petit-déjeuner</option>
+                      <option value="entree">Entrée / escaliers</option>
+                      <option value="details">Détails</option>
                       <option value="house">Maison</option>
                       <option value="rooms">Chambres</option>
-                      <option value="terrace">Terrasse</option>
-                      <option value="details">Détails</option>
                     </select>
                   </label>
                 </div>

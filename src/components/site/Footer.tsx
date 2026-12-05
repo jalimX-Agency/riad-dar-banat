@@ -1,12 +1,18 @@
 import Image from "next/image";
-import { useTranslations } from "next-intl";
+import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { mediaUrl } from "@/lib/media";
+import { getSettings } from "@/lib/settings";
 
-export function Footer() {
-  const t = useTranslations("footer");
-  const nav = useTranslations("nav");
-  const contact = useTranslations("contact");
+export async function Footer() {
+  const [t, nav, contact, settings, locale] = await Promise.all([
+    getTranslations("footer"),
+    getTranslations("nav"),
+    getTranslations("contact"),
+    getSettings(),
+    getLocale(),
+  ]);
+  const address = locale === "en" ? settings.addressEn : settings.addressFr;
   const year = new Date().getFullYear();
 
   const explore = [
@@ -42,15 +48,16 @@ export function Footer() {
           <div>
             <h2 className="text-small font-semibold uppercase tracking-[0.2em] text-accent-text">{t("contactTitle")}</h2>
             <ul className="mt-5 grid gap-3">
-              <li>{contact("address")}</li>
+              <li>{address}</li>
               <li>
-                <a href={`mailto:${contact("email")}`} className="hover:text-accent-text">
-                  {contact("email")}
+                <a href={`mailto:${settings.email}`} className="hover:text-accent-text">
+                  {settings.email}
                 </a>
               </li>
+              {(settings.phone || settings.whatsapp) && <li>{settings.phone || settings.whatsapp}</li>}
               <li>
                 <a
-                  href="https://www.google.com/maps/search/?api=1&query=M%C3%A9dina+Marrakech"
+                  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`}
                   target="_blank"
                   rel="noreferrer"
                   className="hover:text-accent-text"

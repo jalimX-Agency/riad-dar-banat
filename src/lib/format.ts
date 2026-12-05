@@ -4,5 +4,6 @@ export function formatPrice(amount: number, currency: string, locale: string) {
   const grouped = Math.round(amount)
     .toString()
     .replace(/\B(?=(\d{3})+(?!\d))/g, locale === "fr" ? " " : ",");
-  return locale === "fr" ? `${grouped} ${currency}` : `${currency} ${grouped}`;
+  const label = currency === "EUR" ? "€" : currency;
+  return locale === "fr" ? `${grouped} ${label}` : `${label}${grouped}`;
 }

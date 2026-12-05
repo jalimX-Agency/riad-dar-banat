@@ -8,6 +8,7 @@ import { formatPrice } from "@/lib/format";
 import { mediaUrl } from "@/lib/media";
 import { getRoom, getRooms } from "@/lib/rooms";
 import { pageMetadata } from "@/lib/seo";
+import { getSettings, houseRules } from "@/lib/settings";
 
 const base = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 
@@ -31,13 +32,15 @@ export default async function RoomPage({ params }: Props) {
   setRequestLocale(locale);
   const room = await getRoom(locale, slug);
   if (!room) notFound();
-  const [t, tRoom, tAmenities] = await Promise.all([
+  const [t, tRoom, tAmenities, settings] = await Promise.all([
     getTranslations("rooms"),
     getTranslations("room"),
     getTranslations("amenities"),
+    getSettings(),
   ]);
+  const rules = houseRules(settings, locale);
   const meta = [
-    t(`floor.${room.floor}`),
+    room.floor >= 0 ? t(`floor.${room.floor}`) : "",
     room.view,
     t("guests", { count: room.maxAdults }),
     room.sizeM2 ? t("size", { size: room.sizeM2 }) : "",
@@ -107,11 +110,29 @@ export default async function RoomPage({ params }: Props) {
       <div className="mt-12 flex flex-wrap items-center gap-6">
         <p className="text-xl">
           <strong className="font-semibold text-accent-text tabular-nums">{formatPrice(room.basePrice, room.currency, locale)}</strong> {t("perNight")}
+          {room.extraGuestPrice ? (
+            <> · {t("priceForGuests", { price: formatPrice(room.basePrice + room.extraGuestPrice, room.currency, locale), count: room.maxAdults })}</>
+          ) : null}
           {room.breakfastIncluded && <> · {t("breakfast")}</>}
         </p>
         <Link href={`/book?room=${room.slug}`} className="db-btn db-btn--main">
           {tRoom("book")}
         </Link>
+      </div>
+      <div className="mt-12 max-w-[68ch]">
+        <h2 className="text-display-m">{tRoom("houseRules")}</h2>
+        <ul className="mt-6 grid gap-3">
+          <li className="flex gap-3">
+            <span aria-hidden className="mt-2 h-1.5 w-1.5 shrink-0 bg-gold-500" />
+            <span>{tRoom("checkInOut", { in: settings.checkInTime, out: settings.checkOutTime })}</span>
+          </li>
+          {rules.map((rule) => (
+            <li key={rule} className="flex gap-3">
+              <span aria-hidden className="mt-2 h-1.5 w-1.5 shrink-0 bg-gold-500" />
+              <span>{rule}</span>
+            </li>
+          ))}
+        </ul>
       </div>
     </article>
   );

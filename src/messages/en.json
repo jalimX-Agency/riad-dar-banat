@@ -11,7 +11,8 @@
     "tadelakt": "Tadelakt walls",
     "terrace": "Private terrace",
     "wifi": "Wi-Fi",
-    "zellijShower": "Zellij shower"
+    "zellijShower": "Zellij shower",
+    "heating": "Heating"
   },
   "book": {
     "title": "Book your stay",
@@ -62,7 +63,7 @@
     "address": "Medina, Marrakech, Morocco",
     "mapLink": "See on the map",
     "emailLabel": "Email",
-    "email": "bonjour@darbanat.ma",
+    "email": "info@darbanat.com",
     "formTitle": "Write to us",
     "name": "Your name",
     "emailField": "Email",
@@ -76,7 +77,9 @@
       "email": "That email looks incomplete.",
       "message": "Write a few words.",
       "generic": "Sending failed. Please try again."
-    }
+    },
+    "phoneLabel": "Phone",
+    "nearbyLabel": "Nearby"
   },
   "home": {
     "title": "Behind the door",
@@ -99,28 +102,6 @@
       "Breakfast on the terrace",
       "Book direct",
       "20% deposit, balance on arrival"
-    ],
-    "stats": [
-      {
-        "value": 6,
-        "suffix": "",
-        "label": "rooms around the courtyard"
-      },
-      {
-        "value": 20,
-        "suffix": "%",
-        "label": "deposit, balance on arrival"
-      },
-      {
-        "value": 14,
-        "suffix": ":00",
-        "label": "check-in, check-out at 12:00"
-      },
-      {
-        "value": 2,
-        "suffix": "",
-        "label": "languages, French and English"
-      }
     ],
     "roomsKicker": "Stay",
     "riadKicker": "The house",
@@ -149,7 +130,14 @@
       "Breakfast on the terrace included",
       "The house answers you directly"
     ],
-    "directCta": "Check availability"
+    "directCta": "Check availability",
+    "statRooms": "rooms, each with a private bathroom",
+    "statDeposit": "deposit, balance on arrival",
+    "statCheckin": "check-in, check-out at {out}",
+    "statLanguages": "languages, French and English",
+    "servicesKicker": "Services",
+    "servicesTitle": "Everything here, without going out",
+    "directBenefitDeposit": "{pct}% deposit, balance in cash on arrival"
   },
   "nav": {
     "book": "Book your stay",
@@ -194,7 +182,9 @@
   "room": {
     "amenities": "Amenities",
     "back": "All rooms",
-    "book": "Book this room"
+    "book": "Book this room",
+    "houseRules": "House rules",
+    "checkInOut": "Check-in from {in} · check-out by {out}"
   },
   "rooms": {
     "breakfast": "Breakfast included",
@@ -216,7 +206,8 @@
     "seeRoom": "See the room",
     "size": "{size} m²",
     "title": "Rooms",
-    "description": "Six rooms and suites around the courtyard, 750 to 1,600 MAD a night, breakfast included. Book direct."
+    "description": "Six rooms and suites around the courtyard, 750 to 1,600 MAD a night, breakfast included. Book direct.",
+    "priceForGuests": "{price} for {count} guests"
   },
   "footer": {
     "tagline": "A gold door, a green courtyard, six rooms in the medina.",

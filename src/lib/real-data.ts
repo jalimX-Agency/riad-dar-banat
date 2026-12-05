@@ -1,0 +1,143 @@
+import type { ServiceItem } from "@/lib/settings";
+
+/**
+ * Real Riad Dar Banat content, from the owner's report (December 2026) and
+ * the sorted photo set. Loaded once from the admin "Import données réelles"
+ * page into the database + R2; afterwards everything is edited in the
+ * dashboard. Prices are per night and include breakfast.
+ */
+
+export type RealRoom = {
+  slug: string;
+  order: number;
+  basePrice: number; // per night, up to 2 guests
+  extraGuestPrice: number | null; // per night per guest beyond 2
+  maxAdults: number;
+  sizeM2: number;
+  amenities: string[];
+  photoKeys: string[]; // R2 keys, first = cover
+  fr: { name: string; tagline: string; description: string; beds: string };
+  en: { name: string; tagline: string; description: string; beds: string };
+};
+
+const roomPhotos = (slug: string, count: number) =>
+  Array.from({ length: count }, (_, i) => `rooms/${slug}/${String(i + 1).padStart(2, "0")}.webp`);
+
+const AMENITIES = ["privateBathroom", "airConditioning", "heating", "wifi"];
+
+const smallFr = (name: string) => ({
+  name,
+  tagline: "20 m² pour deux, salle de bain privée",
+  description:
+    "Chambre de 20 m² pensée pour un couple, avec un lit king-size et sa propre salle de bain (WC et douche). Climatisation, chauffage et Wi-Fi. Le petit-déjeuner est inclus dans le tarif.",
+  beds: "1 lit king-size",
+});
+const smallEn = (name: string) => ({
+  name,
+  tagline: "20 m² for two, private bathroom",
+  description:
+    "A 20 m² room made for a couple, with a king-size bed and its own bathroom (toilet and shower). Air conditioning, heating and Wi-Fi. Breakfast is included in the rate.",
+  beds: "1 king-size bed",
+});
+const largeFr = (name: string) => ({
+  name,
+  tagline: "30 m² pour deux ou trois, bébé bienvenu",
+  description:
+    "Grande chambre de 30 m² avec un lit king-size et un lit simple : deux ou trois voyageurs, et un bébé peut se joindre gratuitement. Salle de bain privée (WC et douche), climatisation, chauffage et Wi-Fi. Le petit-déjeuner est inclus dans le tarif.",
+  beds: "1 lit king-size + 1 lit simple",
+});
+const largeEn = (name: string) => ({
+  name,
+  tagline: "30 m² for two or three, baby welcome",
+  description:
+    "A large 30 m² room with a king-size bed and a single bed: two or three guests, and a baby can join free of charge. Private bathroom (toilet and shower), air conditioning, heating and Wi-Fi. Breakfast is included in the rate.",
+  beds: "1 king-size bed + 1 single bed",
+});
+
+export const REAL_ROOMS: RealRoom[] = [
+  { slug: "razane", order: 1, basePrice: 85, extraGuestPrice: null, maxAdults: 2, sizeM2: 20, amenities: AMENITIES, photoKeys: roomPhotos("razane", 9), fr: smallFr("Razane"), en: smallEn("Razane") },
+  { slug: "sara", order: 2, basePrice: 110, extraGuestPrice: 20, maxAdults: 3, sizeM2: 30, amenities: AMENITIES, photoKeys: roomPhotos("sara", 7), fr: largeFr("Sara"), en: largeEn("Sara") },
+  { slug: "kenza", order: 3, basePrice: 110, extraGuestPrice: 20, maxAdults: 3, sizeM2: 30, amenities: AMENITIES, photoKeys: roomPhotos("kenza", 6), fr: largeFr("Kenza"), en: largeEn("Kenza") },
+  { slug: "ghita", order: 4, basePrice: 110, extraGuestPrice: 20, maxAdults: 3, sizeM2: 30, amenities: AMENITIES, photoKeys: roomPhotos("ghita", 6), fr: largeFr("Ghita"), en: largeEn("Ghita") },
+  { slug: "chahrazad", order: 5, basePrice: 85, extraGuestPrice: null, maxAdults: 2, sizeM2: 20, amenities: AMENITIES, photoKeys: roomPhotos("chahrazad", 9), fr: smallFr("Chahrazad"), en: smallEn("Chahrazad") },
+  { slug: "amira", order: 6, basePrice: 110, extraGuestPrice: 20, maxAdults: 3, sizeM2: 30, amenities: AMENITIES, photoKeys: roomPhotos("amira", 9), fr: largeFr("Amira"), en: largeEn("Amira") },
+];
+
+export const REAL_SERVICES: ServiceItem[] = [
+  { icon: "pool", fr: "Piscine au rez-de-chaussée, chaude ou froide", en: "Ground-floor pool, hot or cold" },
+  { icon: "jacuzzi", fr: "Jacuzzi sur la terrasse, chaud ou froid", en: "Terrace jacuzzi, hot or cold" },
+  { icon: "terrace", fr: "Coin salon marocain sur la terrasse", en: "Moroccan sitting area on the terrace" },
+  { icon: "breakfast", fr: "Petit-déjeuner inclus", en: "Breakfast included" },
+  { icon: "restaurant", fr: "Restaurant", en: "Restaurant" },
+  { icon: "reception", fr: "Réception 24 h/24", en: "24/7 reception" },
+  { icon: "room-service", fr: "Service en chambre", en: "Room service" },
+  { icon: "housekeeping", fr: "Ménage", en: "Housekeeping" },
+  { icon: "massage", fr: "Massage, spa et hammam", en: "Massage, spa and hammam" },
+  { icon: "shuttle", fr: "Navette aéroport", en: "Airport shuttle" },
+  { icon: "excursions", fr: "Excursions", en: "Excursions" },
+  { icon: "luggage", fr: "Consigne à bagages", en: "Luggage storage" },
+  { icon: "parking", fr: "Parking payant à proximité, ouvert 24 h/24", en: "Paid parking nearby, open 24 hours" },
+  { icon: "wifi", fr: "Wi-Fi", en: "Wi-Fi" },
+  { icon: "climate", fr: "Climatisation et chauffage", en: "Air conditioning and heating" },
+];
+
+export const REAL_SETTINGS = {
+  depositRate: 0.2,
+  checkInTime: "13:00",
+  checkOutTime: "12:00",
+  phone: "",
+  whatsapp: "",
+  email: "info@darbanat.com",
+  addressFr: "Médina, Marrakech — à 10 minutes à pied de Jemaa el-Fnaa",
+  addressEn: "Medina, Marrakech — a 10-minute walk from Jemaa el-Fnaa",
+  heroVideoKey: "hero/hero.mp4",
+  heroPosterKey: "hero/poster.webp",
+  locationFr: [
+    "Jemaa el-Fnaa — 10 minutes à pied",
+    "Palais Bahia — 700 m",
+    "Musée Boucharouite — 800 m",
+    "Aéroport Marrakech Menara — 6 km",
+  ].join("\n"),
+  locationEn: [
+    "Jemaa el-Fnaa — 10-minute walk",
+    "Bahia Palace — 700 m",
+    "Boucharouite Museum — 800 m",
+    "Marrakech Menara Airport — 6 km",
+  ].join("\n"),
+  houseRulesFr: [
+    "Petit-déjeuner inclus dans tous les tarifs",
+    "Bébés accueillis gratuitement dans les grandes chambres",
+    "Fumer est interdit à l'intérieur du riad ; la terrasse est prévue pour cela",
+    "Parking séparé, à proximité du riad, ouvert 24 h/24 (payant)",
+    "Le reste du séjour se règle en espèces à l'arrivée",
+  ].join("\n"),
+  houseRulesEn: [
+    "Breakfast is included in every rate",
+    "Babies stay free of charge in the large rooms",
+    "Smoking is forbidden inside the riad; the terrace is the place for it",
+    "Separate parking near the riad, open 24 hours (paid)",
+    "The balance of the stay is paid in cash on arrival",
+  ].join("\n"),
+  services: REAL_SERVICES,
+};
+
+export type RealGalleryItem = { key: string; category: string; altFr: string; altEn: string };
+
+const gallerySet = (category: string, count: number, altFr: string, altEn: string): RealGalleryItem[] =>
+  Array.from({ length: count }, (_, i) => ({
+    key: `gallery/${category}-${String(i + 1).padStart(2, "0")}.webp`,
+    category,
+    altFr,
+    altEn,
+  }));
+
+export const REAL_GALLERY: RealGalleryItem[] = [
+  ...gallerySet("terrasse", 12, "La terrasse du riad Dar Banat", "The terrace at Riad Dar Banat"),
+  ...gallerySet("patio", 5, "Le patio du riad Dar Banat", "The patio at Riad Dar Banat"),
+  ...gallerySet("hammam", 7, "Le hammam du riad Dar Banat", "The hammam at Riad Dar Banat"),
+  ...gallerySet("salons", 5, "Les salons du riad Dar Banat", "The lounges at Riad Dar Banat"),
+  ...gallerySet("petit-dejeuner", 3, "Petit-déjeuner marocain au riad Dar Banat", "Moroccan breakfast at Riad Dar Banat"),
+  ...gallerySet("cuisine", 2, "La cuisine du riad Dar Banat", "The kitchen at Riad Dar Banat"),
+  ...gallerySet("entree", 3, "L'entrée du riad Dar Banat", "The entrance of Riad Dar Banat"),
+  ...gallerySet("details", 2, "Détails du riad Dar Banat", "Details at Riad Dar Banat"),
+];

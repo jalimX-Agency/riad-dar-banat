@@ -10,6 +10,7 @@ export const AMENITIES: { key: string; fr: string }[] = [
   { key: "coffee", fr: "Machine à café et bouilloire" },
   { key: "courtyard", fr: "Accès direct à la cour" },
   { key: "airConditioning", fr: "Climatisation" },
+  { key: "heating", fr: "Chauffage" },
   { key: "safe", fr: "Coffre-fort" },
   { key: "hairdryer", fr: "Sèche-cheveux" },
 ];

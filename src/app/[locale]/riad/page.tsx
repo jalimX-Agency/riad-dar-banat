@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { RiadDescent, type DescentStage } from "@/components/site/RiadDescent";
-import { mediaUrl } from "@/lib/media";
+import { getGallery } from "@/lib/gallery";
 import { pageMetadata } from "@/lib/seo";
 
 type Props = { params: Promise<{ locale: string }> };
@@ -10,17 +10,22 @@ type Props = { params: Promise<{ locale: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "riad" });
-  return pageMetadata({ locale, path: "/riad", title: t("title"), description: t("description"), imageKey: "gallery/terrace-01.webp" });
+  return pageMetadata({ locale, path: "/riad", title: t("title"), description: t("description") });
 }
 
-const STAGE_PHOTOS = ["gallery/terrace-01.webp", "rooms/rosette/01.webp", "gallery/courtyard-02.webp"];
+// The descent goes terrace → rooms level → courtyard; photos come from the
+// gallery (admin-managed), one category per stage.
+const STAGE_CATEGORIES = [["terrasse"], ["salons", "patio"], ["patio", "hammam"]];
 
 export default async function RiadPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const t = await getTranslations("riad");
+  const [t, gallery] = await Promise.all([getTranslations("riad"), getGallery(locale)]);
   const stagesRaw = t.raw("stages") as { label: string; title: string; text: string }[];
-  const stages: DescentStage[] = stagesRaw.map((s, i) => ({ ...s, src: mediaUrl(STAGE_PHOTOS[i]), alt: s.title }));
+  const stages: DescentStage[] = stagesRaw.map((s, i) => {
+    const photo = gallery.find((g) => STAGE_CATEGORIES[i]?.includes(g.category) && g.src) ?? gallery[i];
+    return { ...s, src: photo?.src ?? "", alt: photo?.alt || s.title };
+  });
   return (
     <>
       <section className="wrap pb-10 pt-36">
