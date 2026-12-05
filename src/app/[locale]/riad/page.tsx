@@ -22,8 +22,14 @@ export default async function RiadPage({ params }: Props) {
   setRequestLocale(locale);
   const [t, gallery] = await Promise.all([getTranslations("riad"), getGallery(locale)]);
   const stagesRaw = t.raw("stages") as { label: string; title: string; text: string }[];
+  const used = new Set<string>();
   const stages: DescentStage[] = stagesRaw.map((s, i) => {
-    const photo = gallery.find((g) => STAGE_CATEGORIES[i]?.includes(g.category) && g.src) ?? gallery[i];
+    const cats = STAGE_CATEGORIES[i] ?? [];
+    const photo =
+      cats.map((c) => gallery.find((g) => g.category === c && g.src && !used.has(g.src))).find(Boolean) ??
+      gallery.find((g) => g.src && !used.has(g.src)) ??
+      gallery[i];
+    if (photo) used.add(photo.src);
     return { ...s, src: photo?.src ?? "", alt: photo?.alt || s.title };
   });
   return (

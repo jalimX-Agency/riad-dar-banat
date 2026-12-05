@@ -35,14 +35,19 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     getSettings(),
   ]);
   const preview = rooms.slice(0, 3);
-  const byCategory = (cats: string[]) => gallery.find((g) => cats.includes(g.category) && g.src);
+  const usedPhotos = new Set<string>();
+  const byCategory = (cats: string[]) => {
+    const found = cats.map((c) => gallery.find((g) => g.category === c && g.src && !usedPhotos.has(g.src))).find(Boolean);
+    if (found) usedPhotos.add(found.src);
+    return found;
+  };
   const riadPhoto = byCategory(["patio", "house"]) ?? gallery[0];
   const photoItems = gallery.filter((g) => g.src).map((g) => ({ src: g.src as string, alt: g.alt }));
   const momentPhotos = [
     byCategory(["petit-dejeuner", "terrasse"])?.src,
     byCategory(["terrasse", "patio"])?.src,
     byCategory(["entree", "patio"])?.src,
-  ].map((src, i) => src ?? photoItems[i]?.src ?? null);
+  ].map((src, i) => src ?? photoItems.find((p) => !usedPhotos.has(p.src))?.src ?? photoItems[i]?.src ?? null);
   const heroPoster = mediaUrl(settings.heroPosterKey) || byCategory(["terrasse", "patio"])?.src || photoItems[0]?.src || null;
   const heroVideo = mediaUrl(settings.heroVideoKey) || null;
   const depositPct = Math.round(settings.depositRate * 100);
