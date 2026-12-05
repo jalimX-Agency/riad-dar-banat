@@ -11,6 +11,7 @@ import { SectionHead } from "@/components/site/SectionHead";
 import { Link } from "@/i18n/navigation";
 import { getGallery } from "@/lib/gallery";
 import { mediaUrl } from "@/lib/media";
+import { localePath } from "@/i18n/routing";
 import { getRooms } from "@/lib/rooms";
 import { pageMetadata } from "@/lib/seo";
 import { getSettings } from "@/lib/settings";
@@ -57,7 +58,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     "@type": "LodgingBusiness",
     name: "Dar Banat",
     description: t("description"),
-    url: `${base}/${locale}`,
+    url: `${base}${localePath(locale, "")}`,
     ...(heroPoster ? { image: heroPoster.startsWith("http") ? heroPoster : `${base}${heroPoster}` } : {}),
     email: settings.email,
     ...(settings.phone ? { telephone: settings.phone } : {}),
@@ -67,7 +68,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     makesOffer: rooms.map((r) => ({
       "@type": "Offer",
       name: r.name,
-      url: `${base}/${locale}/rooms/${r.slug}`,
+      url: `${base}${localePath(locale, `/rooms/${r.slug}`)}`,
       price: r.basePrice,
       priceCurrency: r.currency,
       availability: "https://schema.org/InStock",

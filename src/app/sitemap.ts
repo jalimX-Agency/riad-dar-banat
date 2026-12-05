@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { routing } from "@/i18n/routing";
+import { localePath, routing } from "@/i18n/routing";
 import { getRooms } from "@/lib/rooms";
 
 export const revalidate = 86400;
@@ -11,8 +11,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const paths = ["", "/rooms", "/riad", "/contact", "/book", "/privacy", ...rooms.map((r) => `/rooms/${r.slug}`)];
   return paths.flatMap((p) =>
     routing.locales.map((locale) => ({
-      url: `${base}/${locale}${p}`,
-      alternates: { languages: Object.fromEntries(routing.locales.map((l) => [l, `${base}/${l}${p}`])) },
+      url: `${base}${localePath(locale, p)}`,
+      alternates: { languages: Object.fromEntries(routing.locales.map((l) => [l, `${base}${localePath(l, p)}`])) },
     })),
   );
 }

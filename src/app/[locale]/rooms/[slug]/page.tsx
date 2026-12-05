@@ -6,6 +6,7 @@ import { Link } from "@/i18n/navigation";
 import { JsonLd } from "@/components/site/JsonLd";
 import { formatPrice } from "@/lib/format";
 import { mediaUrl } from "@/lib/media";
+import { localePath } from "@/i18n/routing";
 import { getRoom, getRooms } from "@/lib/rooms";
 import { pageMetadata } from "@/lib/seo";
 import { getSettings, houseRules } from "@/lib/settings";
@@ -54,7 +55,7 @@ export default async function RoomPage({ params }: Props) {
     "@type": "HotelRoom",
     name: room.name,
     description: room.description || room.tagline,
-    url: `${base}/${locale}/rooms/${room.slug}`,
+    url: `${base}${localePath(locale, `/rooms/${room.slug}`)}`,
     image: gallery.map((k) => `${base}${mediaUrl(k)}`),
     occupancy: { "@type": "QuantitativeValue", maxValue: room.maxAdults, unitText: "guests" },
     ...(room.sizeM2 ? { floorSize: { "@type": "QuantitativeValue", value: room.sizeM2, unitCode: "MTK" } } : {}),
@@ -64,7 +65,7 @@ export default async function RoomPage({ params }: Props) {
       price: room.basePrice,
       priceCurrency: room.currency,
       availability: "https://schema.org/InStock",
-      url: `${base}/${locale}/book?room=${room.slug}`,
+      url: `${base}${localePath(locale, "/book")}?room=${room.slug}`,
     },
   };
   return (

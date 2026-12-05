@@ -589,12 +589,16 @@ h1, h2, h3 {
   .db-kicker-rosette { width: 22px; height: 22px; }
   .db-kicker-line { height: 1px; width: 56px; background: currentColor; opacity: 0.55; }
 
+  /* Booking button: gold in both themes (owner request) */
+  .db-btn--main { background: var(--gold-500); color: var(--green-950); }
+  .db-btn--main:hover { background: var(--gold-400); }
+
   /* Photo strip: arch tiles drifting left, slow; pauses on hover */
   .db-photo-marquee { overflow: hidden; }
   .db-photo-track {
     display: flex;
     width: max-content;
-    animation: db-photo-move 150s linear infinite;
+    animation: db-photo-move 220s linear infinite;
   }
   .db-photo-marquee:hover .db-photo-track { animation-play-state: paused; }
   .db-photo-half { display: flex; gap: 18px; padding-right: 18px; }

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { routing } from "@/i18n/routing";
+import { localePath, routing } from "@/i18n/routing";
 import { mediaUrl } from "./media";
 
 const base = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
@@ -15,14 +15,14 @@ type Args = {
 };
 
 export function pageMetadata({ locale, path, title, description, imageKey = "hero/poster.webp" }: Args): Metadata {
-  const languages = Object.fromEntries(routing.locales.map((l) => [l, `${base}/${l}${path}`]));
+  const languages = Object.fromEntries(routing.locales.map((l) => [l, `${base}${localePath(l, path)}`]));
   const image = `${base}${mediaUrl(imageKey)}`;
   return {
     title,
     description,
     alternates: {
-      canonical: `${base}/${locale}${path}`,
-      languages: { ...languages, "x-default": `${base}/${routing.defaultLocale}${path}` },
+      canonical: `${base}${localePath(locale, path)}`,
+      languages: { ...languages, "x-default": `${base}${localePath(routing.defaultLocale, path)}` },
     },
     openGraph: {
       type: "website",
@@ -30,7 +30,7 @@ export function pageMetadata({ locale, path, title, description, imageKey = "her
       locale: locale === "fr" ? "fr_FR" : "en_GB",
       title,
       description,
-      url: `${base}/${locale}${path}`,
+      url: `${base}${localePath(locale, path)}`,
       images: [{ url: image }],
     },
     twitter: { card: "summary_large_image", title, description, images: [image] },
