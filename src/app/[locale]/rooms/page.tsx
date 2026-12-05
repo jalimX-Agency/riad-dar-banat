@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
           max: formatPrice(Math.max(...prices), rooms[0].currency, locale),
         })
       : t("description");
-  return pageMetadata({ locale, path: "/rooms", title: t("title"), description, imageKey: rooms[0]?.coverImage ?? undefined });
+  return pageMetadata({ locale, path: "/rooms", title: t("title"), description, imageKey: rooms[0]?.images[0] ?? undefined });
 }
 
 // TODO: one large card and two small, never equal cards; booking bar with dates on top
