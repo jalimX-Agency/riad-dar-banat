@@ -206,8 +206,9 @@
     "seeRoom": "See the room",
     "size": "{size} m²",
     "title": "Rooms",
-    "description": "Six rooms and suites around the courtyard, 750 to 1,600 MAD a night, breakfast included. Book direct.",
-    "priceForGuests": "{price} for {count} guests"
+    "description": "Rooms and suites around the courtyard, breakfast included. Book direct.",
+    "priceForGuests": "{price} for {count} guests",
+    "descriptionRange": "{count} rooms and suites around the courtyard, {min} to {max} a night, breakfast included. Book direct."
   },
   "footer": {
     "tagline": "A gold door, a green courtyard, six rooms in the medina.",
@@ -225,7 +226,7 @@
     "sections": [
       {
         "h": "Who we are",
-        "p": "Dar Banat is a guesthouse in the medina of Marrakech, Morocco. For any question about your data, write to bonjour@darbanat.ma."
+        "p": "Dar Banat is a guesthouse in the medina of Marrakech, Morocco. For any question about your data, write to info@darbanat.com."
       },
       {
         "h": "The data we collect",
@@ -249,7 +250,7 @@
       },
       {
         "h": "Your rights",
-        "p": "You may request access to your data, its correction or its deletion, under Moroccan law 09-08 and, for visitors from the European Union, the GDPR. Write to bonjour@darbanat.ma and we will reply within a few days."
+        "p": "You may request access to your data, its correction or its deletion, under Moroccan law 09-08 and, for visitors from the European Union, the GDPR. Write to info@darbanat.com and we will reply within a few days."
       },
       {
         "h": "Security",

@@ -3,6 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { BookingBar } from "@/components/site/BookingBar";
 import { Reveal } from "@/components/site/Reveal";
 import { RoomCard } from "@/components/site/RoomCard";
+import { formatPrice } from "@/lib/format";
 import { getRooms } from "@/lib/rooms";
 import { pageMetadata } from "@/lib/seo";
 
@@ -10,8 +11,17 @@ type Props = { params: Promise<{ locale: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "rooms" });
-  return pageMetadata({ locale, path: "/rooms", title: t("title"), description: t("description"), imageKey: "rooms/banat/01.webp" });
+  const [t, rooms] = await Promise.all([getTranslations({ locale, namespace: "rooms" }), getRooms(locale)]);
+  const prices = rooms.map((r) => r.basePrice);
+  const description =
+    prices.length > 0
+      ? t("descriptionRange", {
+          count: rooms.length,
+          min: formatPrice(Math.min(...prices), rooms[0].currency, locale),
+          max: formatPrice(Math.max(...prices), rooms[0].currency, locale),
+        })
+      : t("description");
+  return pageMetadata({ locale, path: "/rooms", title: t("title"), description, imageKey: rooms[0]?.coverImage ?? undefined });
 }
 
 // TODO: one large card and two small, never equal cards; booking bar with dates on top

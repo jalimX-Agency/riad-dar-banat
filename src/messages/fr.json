@@ -206,8 +206,9 @@
     "seeRoom": "Voir la chambre",
     "size": "{size} m²",
     "title": "Chambres",
-    "description": "Six chambres et suites autour de la cour, de 750 à 1 600 MAD la nuit, petit-déjeuner inclus. Réservez en direct.",
-    "priceForGuests": "{price} pour {count} personnes"
+    "description": "Chambres et suites autour de la cour, petit-déjeuner inclus. Réservez en direct.",
+    "priceForGuests": "{price} pour {count} personnes",
+    "descriptionRange": "{count} chambres et suites autour de la cour, de {min} à {max} la nuit, petit-déjeuner inclus. Réservez en direct."
   },
   "footer": {
     "tagline": "Une porte dorée, une cour verte, six chambres dans la médina.",
@@ -225,7 +226,7 @@
     "sections": [
       {
         "h": "Qui nous sommes",
-        "p": "Dar Banat est une maison d'hôtes située dans la médina de Marrakech, au Maroc. Pour toute question sur vos données, écrivez-nous à bonjour@darbanat.ma."
+        "p": "Dar Banat est une maison d'hôtes située dans la médina de Marrakech, au Maroc. Pour toute question sur vos données, écrivez-nous à info@darbanat.com."
       },
       {
         "h": "Les données que nous collectons",
@@ -249,7 +250,7 @@
       },
       {
         "h": "Vos droits",
-        "p": "Vous pouvez demander l'accès à vos données, leur rectification ou leur suppression, conformément à la loi marocaine 09-08 et, pour les visiteurs de l'Union européenne, au RGPD. Écrivez-nous à bonjour@darbanat.ma : nous répondons sous quelques jours."
+        "p": "Vous pouvez demander l'accès à vos données, leur rectification ou leur suppression, conformément à la loi marocaine 09-08 et, pour les visiteurs de l'Union européenne, au RGPD. Écrivez-nous à info@darbanat.com : nous répondons sous quelques jours."
       },
       {
         "h": "Sécurité",
