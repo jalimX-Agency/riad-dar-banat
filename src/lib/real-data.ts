@@ -133,10 +133,10 @@ const gallerySet = (category: string, count: number, altFr: string, altEn: strin
 
 export const REAL_GALLERY: RealGalleryItem[] = [
   ...gallerySet("terrasse", 12, "La terrasse du riad Dar Banat", "The terrace at Riad Dar Banat"),
-  ...gallerySet("patio", 5, "Le patio du riad Dar Banat", "The patio at Riad Dar Banat"),
+  ...gallerySet("patio", 4, "Le patio du riad Dar Banat", "The patio at Riad Dar Banat"),
   ...gallerySet("hammam", 7, "Le hammam du riad Dar Banat", "The hammam at Riad Dar Banat"),
   ...gallerySet("salons", 5, "Les salons du riad Dar Banat", "The lounges at Riad Dar Banat"),
-  ...gallerySet("petit-dejeuner", 3, "Petit-déjeuner marocain au riad Dar Banat", "Moroccan breakfast at Riad Dar Banat"),
+  ...gallerySet("petit-dejeuner", 2, "Petit-déjeuner marocain au riad Dar Banat", "Moroccan breakfast at Riad Dar Banat"),
   ...gallerySet("cuisine", 2, "La cuisine du riad Dar Banat", "The kitchen at Riad Dar Banat"),
   ...gallerySet("entree", 3, "L'entrée du riad Dar Banat", "The entrance of Riad Dar Banat"),
   ...gallerySet("details", 2, "Détails du riad Dar Banat", "Details at Riad Dar Banat"),
