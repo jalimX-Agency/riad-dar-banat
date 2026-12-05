@@ -43,9 +43,14 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   };
   const riadPhoto = byCategory(["patio", "house"]) ?? gallery[0];
   const photoItems = gallery.filter((g) => g.src).map((g) => ({ src: g.src as string, alt: g.alt }));
+  const byKey = (suffix: string) => {
+    const found = gallery.find((g) => g.src.endsWith(suffix) && !usedPhotos.has(g.src));
+    if (found) usedPhotos.add(found.src);
+    return found;
+  };
   const momentPhotos = [
-    byCategory(["petit-dejeuner", "terrasse"])?.src,
-    byCategory(["terrasse", "patio"])?.src,
+    byKey("gallery/petit-dejeuner-03.webp")?.src ?? byCategory(["petit-dejeuner", "terrasse"])?.src,
+    byKey("gallery/patio-05.webp")?.src ?? byCategory(["terrasse", "patio"])?.src,
     byCategory(["entree", "patio"])?.src,
   ].map((src, i) => src ?? photoItems.find((p) => !usedPhotos.has(p.src))?.src ?? photoItems[i]?.src ?? null);
   const heroPoster = mediaUrl(settings.heroPosterKey) || byCategory(["terrasse", "patio"])?.src || photoItems[0]?.src || null;

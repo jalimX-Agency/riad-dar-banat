@@ -140,4 +140,10 @@ export const REAL_GALLERY: RealGalleryItem[] = [
   ...gallerySet("cuisine", 2, "La cuisine du riad Dar Banat", "The kitchen at Riad Dar Banat"),
   ...gallerySet("entree", 3, "L'entrée du riad Dar Banat", "The entrance of Riad Dar Banat"),
   ...gallerySet("details", 2, "Détails du riad Dar Banat", "Details at Riad Dar Banat"),
+  // Life at the riad: people photos, shown with the house's agreement (owner request, 5 Dec 2026)
+  { key: "gallery/vie-du-riad-01.webp", category: "vie-du-riad", altFr: "Des voyageurs célèbrent un anniversaire au riad, drapeau marocain et gâteaux sur la table", altEn: "Guests celebrating a birthday at the riad, Moroccan flag and cakes on the table" },
+  { key: "gallery/vie-du-riad-02.webp", category: "vie-du-riad", altFr: "Un couple de voyageurs pose devant le drapeau marocain, table de fête dressée", altEn: "A couple of guests posing in front of the Moroccan flag, celebration table set" },
+  { key: "gallery/vie-du-riad-03.webp", category: "vie-du-riad", altFr: "Trois voyageurs en chapeaux de paille Dar Banat près de la piscine, bendir à la main", altEn: "Three guests in Dar Banat straw hats by the pool, bendir in hand" },
+  { key: "gallery/patio-05.webp", category: "patio", altFr: "Le thé à la menthe versé de haut, djellaba et tarbouche, pâtisseries sur la table", altEn: "Mint tea poured from high, djellaba and fez, pastries on the table" },
+  { key: "gallery/petit-dejeuner-03.webp", category: "petit-dejeuner", altFr: "Le petit-déjeuner servi à table : msemen, jus d'orange et thé, sous les arches sculptées", altEn: "Breakfast served at the table: msemen, orange juice and tea, under the carved arches" },
 ];
