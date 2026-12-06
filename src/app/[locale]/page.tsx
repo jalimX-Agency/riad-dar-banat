@@ -55,9 +55,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     return found;
   };
   const momentPhotos = [
-    byKey("gallery/petit-dejeuner-03.webp")?.src ?? byCategory(["petit-dejeuner", "terrasse"])?.src,
-    byKey("gallery/patio-05.webp")?.src ?? byCategory(["terrasse", "patio"])?.src,
-    byCategory(["entree", "patio"])?.src,
+    byKey("gallery/petit-dejeuner-02.webp")?.src ?? byCategory(["petit-dejeuner", "terrasse"])?.src,
+    byKey("gallery/patio-04.webp")?.src ?? byCategory(["terrasse", "patio"])?.src,
+    byKey("gallery/terrasse-07.webp")?.src ?? byCategory(["entree", "patio"])?.src,
   ].map((src, i) => src ?? photoItems.find((p) => !usedPhotos.has(p.src))?.src ?? photoItems[i]?.src ?? null);
   const heroPoster = mediaUrl(settings.heroPosterKey) || byCategory(["terrasse", "patio"])?.src || photoItems[0]?.src || null;
   const heroVideo = mediaUrl(settings.heroVideoKey) || null;
