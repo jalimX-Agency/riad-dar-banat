@@ -89,6 +89,15 @@ export function Header() {
               unoptimized
               className="logo-green h-10 w-auto"
             />
+            <Image
+              src={mediaUrl("brand/logo/svg/emblem-gold.svg")}
+              alt=""
+              aria-hidden="true"
+              width={56}
+              height={56}
+              unoptimized
+              className="logo-emblem"
+            />
           </Link>
 
           <nav className="db-nav-links" aria-label="Principal">

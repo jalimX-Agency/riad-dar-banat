@@ -59,6 +59,7 @@ h1, h2, h3 {
   .db-nav-logo { margin-right: auto; display: inline-flex; position: relative; }
   .db-nav-logo img { transition: opacity 300ms ease; }
   .db-nav-logo .logo-green { position: absolute; inset: 0; opacity: 0; }
+  .db-nav-logo .logo-emblem { display: none; }
   /* Gold logo in both states (owner request): no swap on scroll */
   .db-nav-links { display: none; align-items: center; gap: 30px; }
   @media (min-width: 860px) { .db-nav-links { display: flex; } }
@@ -126,8 +127,9 @@ h1, h2, h3 {
   /* Phone header: logo, FR / EN, gold book button, MENU word */
   @media (max-width: 859px) {
     .db-nav-inner { gap: 10px; }
-    .db-nav-logo { min-width: 96px; }
-    .db-nav-logo img { height: 36px; width: auto; aspect-ratio: 149 / 56; object-fit: contain; }
+    .db-nav-logo { min-width: 44px; }
+    .db-nav-logo .logo-gold, .db-nav-logo .logo-green { display: none; }
+    .db-nav-logo .logo-emblem { display: block; height: 40px; width: auto; aspect-ratio: 1; object-fit: contain; }
     .db-nav-actions { gap: 12px; }
     .db-lang-full { display: none; }
     .db-lang-compact {
