@@ -35,7 +35,7 @@ export const DEFAULT_SETTINGS: SiteSettingsData = {
   checkOutTime: "12:00",
   phone: "",
   whatsapp: "",
-  email: "info@darbanat.com",
+  email: "info@riaddarbanat.com",
   addressFr: "Médina, Marrakech",
   addressEn: "Medina, Marrakech",
   heroVideoKey: null,

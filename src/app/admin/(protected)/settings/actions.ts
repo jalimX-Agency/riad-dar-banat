@@ -31,7 +31,7 @@ export async function saveSettings(form: FormData) {
     checkOutTime: str(form, "checkOutTime") || "12:00",
     phone: str(form, "phone"),
     whatsapp: str(form, "whatsapp"),
-    email: str(form, "email") || "info@darbanat.com",
+    email: str(form, "email") || "info@riaddarbanat.com",
     addressFr: str(form, "addressFr"),
     addressEn: str(form, "addressEn"),
     heroVideoKey: str(form, "heroVideoKey") || null,

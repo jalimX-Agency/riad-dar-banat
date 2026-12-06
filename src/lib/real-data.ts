@@ -87,7 +87,7 @@ export const REAL_SETTINGS = {
   checkOutTime: "12:00",
   phone: "",
   whatsapp: "",
-  email: "info@darbanat.com",
+  email: "info@riaddarbanat.com",
   addressFr: "24 Derb Chorafa, Arset Loughzail, Médina, Marrakech",
   addressEn: "24 Derb Chorafa, Arset Loughzail, Medina, Marrakech",
   heroVideoKey: "hero/hero-v3.mp4",
