@@ -118,6 +118,7 @@ export function Header() {
             >
               <span />
               <span />
+              <span className="db-nav-burger-label">{t("menu")}</span>
             </button>
           </div>
         </div>
