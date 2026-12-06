@@ -57,7 +57,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const momentPhotos = [
     byKey("gallery/petit-dejeuner-02.webp")?.src ?? byCategory(["petit-dejeuner", "terrasse"])?.src,
     byKey("gallery/patio-04.webp")?.src ?? byCategory(["terrasse", "patio"])?.src,
-    byKey("gallery/terrasse-07.webp")?.src ?? byCategory(["entree", "patio"])?.src,
+    byKey("gallery/medina-jemaa.webp")?.src ?? byCategory(["entree", "patio"])?.src,
   ].map((src, i) => src ?? photoItems.find((p) => !usedPhotos.has(p.src))?.src ?? photoItems[i]?.src ?? null);
   const heroPoster = mediaUrl(settings.heroPosterKey) || byCategory(["terrasse", "patio"])?.src || photoItems[0]?.src || null;
   const heroVideo = mediaUrl(settings.heroVideoKey) || null;
@@ -233,7 +233,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         <section className="wrap py-24">
           <SectionHead kicker={t("galleryKicker")} title={t("galleryTitle")} />
           <div className="mt-12 grid grid-cols-2 gap-4 md:grid-cols-4">
-            {gallery.slice(0, 4).map((g, i) =>
+            {gallery.filter((g) => g.category === "pictures").map((g, i) =>
               g.src ? (
                 <Reveal key={g.id} delay={i * 100} className="db-gallery-item">
                   <Image src={g.src} alt={g.alt} width={620} height={620} sizes="(min-width: 768px) 25vw, 50vw" className="db-gallery-img aspect-square w-full object-cover" />

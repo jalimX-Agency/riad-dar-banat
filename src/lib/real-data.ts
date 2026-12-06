@@ -158,6 +158,16 @@ export const REAL_GALLERY: RealGalleryItem[] = [
   { key: "gallery/strip-07.webp", category: "strip", altFr: "La cour|La piscine au cœur de la maison.", altEn: "The courtyard|The pool at the heart of the house." },
   { key: "gallery/strip-08.webp", category: "strip", altFr: "La porte|Derrière la porte dorée, la cour verte.", altEn: "The door|Behind the golden door, the green courtyard." },
   { key: "gallery/strip-09.webp", category: "strip", altFr: "Le bain|Pétales de rose et bougies, le rituel du hammam.", altEn: "The bath|Rose petals and candles, the hammam ritual." },
+  // "In pictures" home grid: one photo per space, completed with AI to square frames
+  { key: "gallery/pic-01.webp", category: "pictures", altFr: "Chambre Sara du riad Dar Banat", altEn: "Sara room at Riad Dar Banat" },
+  { key: "gallery/pic-02.webp", category: "pictures", altFr: "Terrasse et jacuzzi du riad", altEn: "Terrace and jacuzzi at the riad" },
+  { key: "gallery/pic-03.webp", category: "pictures", altFr: "Salon marocain du riad", altEn: "Moroccan salon at the riad" },
+  { key: "gallery/pic-04.webp", category: "pictures", altFr: "Hammam du riad", altEn: "Hammam at the riad" },
+  { key: "gallery/pic-05.webp", category: "pictures", altFr: "Patio et bassin du riad", altEn: "Patio and pool at the riad" },
+  { key: "gallery/pic-06.webp", category: "pictures", altFr: "Petit-déjeuner marocain au riad", altEn: "Moroccan breakfast at the riad" },
+  { key: "gallery/pic-07.webp", category: "pictures", altFr: "Jacuzzi de nuit sur la terrasse", altEn: "Night jacuzzi on the terrace" },
+  { key: "gallery/pic-08.webp", category: "pictures", altFr: "Entrée et escalier aux lanternes", altEn: "Entrance and lantern staircase" },
+  { key: "gallery/medina-jemaa.webp", category: "medina", altFr: "La médina et Jemaa el-Fnaa à quelques pas du riad", altEn: "The medina and Jemaa el-Fnaa a few steps from the riad" },
   { key: "gallery/patio-05.webp", category: "patio", altFr: "Le thé à la menthe versé de haut, djellaba et tarbouche, pâtisseries sur la table", altEn: "Mint tea poured from high, djellaba and fez, pastries on the table" },
   { key: "gallery/petit-dejeuner-03.webp", category: "petit-dejeuner", altFr: "Le petit-déjeuner servi à table : msemen, jus d'orange et thé, sous les arches sculptées", altEn: "Breakfast served at the table: msemen, orange juice and tea, under the carved arches" },
 ];
