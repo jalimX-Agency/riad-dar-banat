@@ -148,6 +148,16 @@ export const REAL_GALLERY: RealGalleryItem[] = [
   { key: "gallery/vie-du-riad-01.webp", category: "vie-du-riad", altFr: "Des voyageurs célèbrent un anniversaire au riad, drapeau marocain et gâteaux sur la table", altEn: "Guests celebrating a birthday at the riad, Moroccan flag and cakes on the table" },
   { key: "gallery/vie-du-riad-02.webp", category: "vie-du-riad", altFr: "Un couple de voyageurs pose devant le drapeau marocain, table de fête dressée", altEn: "A couple of guests posing in front of the Moroccan flag, celebration table set" },
   { key: "gallery/vie-du-riad-03.webp", category: "vie-du-riad", altFr: "Trois voyageurs en chapeaux de paille Dar Banat près de la piscine, bendir à la main", altEn: "Three guests in Dar Banat straw hats by the pool, bendir in hand" },
+  // Home photo journey (sticky horizontal cards): alt carries "Title|Description"
+  { key: "gallery/strip-01.webp", category: "strip", altFr: "La terrasse|Le jacuzzi face au coucher de soleil sur la médina.", altEn: "The terrace|The jacuzzi facing the sunset over the medina." },
+  { key: "gallery/strip-02.webp", category: "strip", altFr: "Le thé|Versé de haut, comme il se doit, dans la cour.", altEn: "The tea|Poured from high, as it should be, in the courtyard." },
+  { key: "gallery/strip-03.webp", category: "strip", altFr: "Le petit-déjeuner|Servi chaque matin, inclus dans chaque nuit.", altEn: "Breakfast|Served every morning, included in every night." },
+  { key: "gallery/strip-04.webp", category: "strip", altFr: "Le hammam|Tadelakt chaud et lumière des bougies.", altEn: "The hammam|Warm tadelakt and candlelight." },
+  { key: "gallery/strip-05.webp", category: "strip", altFr: "Le salon|Banquettes basses et coussins brodés.", altEn: "The salon|Low benches and embroidered cushions." },
+  { key: "gallery/strip-06.webp", category: "strip", altFr: "La nuit|Le jacuzzi sous les étoiles, la médina en contrebas.", altEn: "The night|The jacuzzi under the stars, the medina below." },
+  { key: "gallery/strip-07.webp", category: "strip", altFr: "La cour|La piscine au cœur de la maison.", altEn: "The courtyard|The pool at the heart of the house." },
+  { key: "gallery/strip-08.webp", category: "strip", altFr: "La porte|Derrière la porte dorée, la cour verte.", altEn: "The door|Behind the golden door, the green courtyard." },
+  { key: "gallery/strip-09.webp", category: "strip", altFr: "Le bain|Pétales de rose et bougies, le rituel du hammam.", altEn: "The bath|Rose petals and candles, the hammam ritual." },
   { key: "gallery/patio-05.webp", category: "patio", altFr: "Le thé à la menthe versé de haut, djellaba et tarbouche, pâtisseries sur la table", altEn: "Mint tea poured from high, djellaba and fez, pastries on the table" },
   { key: "gallery/petit-dejeuner-03.webp", category: "petit-dejeuner", altFr: "Le petit-déjeuner servi à table : msemen, jus d'orange et thé, sous les arches sculptées", altEn: "Breakfast served at the table: msemen, orange juice and tea, under the carved arches" },
 ];

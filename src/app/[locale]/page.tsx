@@ -4,7 +4,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { BookingBar } from "@/components/site/BookingBar";
 import { HomeHero } from "@/components/site/HomeHero";
 import { JsonLd } from "@/components/site/JsonLd";
-import { PhotoMarquee } from "@/components/site/PhotoMarquee";
+import { PhotoJourney } from "@/components/site/PhotoJourney";
 import { Reveal } from "@/components/site/Reveal";
 import { RoomCard } from "@/components/site/RoomCard";
 import { SectionHead } from "@/components/site/SectionHead";
@@ -42,7 +42,12 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     return found;
   };
   const riadPhoto = byCategory(["patio", "house"]) ?? gallery[0];
-  const photoItems = gallery.filter((g) => g.src).map((g) => ({ src: g.src as string, alt: g.alt }));
+  const journeyItems = gallery
+    .filter((g) => g.category === "strip" && g.src)
+    .map((g) => {
+      const [title, ...rest] = g.alt.split("|");
+      return { src: g.src as string, title: title.trim(), desc: rest.join("|").trim() };
+    });
   const byKey = (suffix: string) => {
     const found = gallery.find((g) => g.src.endsWith(suffix) && !usedPhotos.has(g.src));
     if (found) usedPhotos.add(found.src);
@@ -131,7 +136,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         </div>
       </section>
 
-      <PhotoMarquee items={photoItems} />
+      <PhotoJourney items={journeyItems} label={t("galleryTitle")} />
 
       <section className="wrap py-24">
         <SectionHead kicker={t("momentsKicker")} title={t("momentsTitle")} />
