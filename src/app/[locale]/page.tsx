@@ -42,6 +42,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     return found;
   };
   const riadPhoto = byCategory(["patio", "house"]) ?? gallery[0];
+  const photoItems = gallery.filter((g) => g.src).map((g) => ({ src: g.src as string, alt: g.alt }));
   const journeyItems = gallery
     .filter((g) => g.category === "strip" && g.src)
     .map((g) => {
