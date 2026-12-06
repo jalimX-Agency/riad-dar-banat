@@ -322,7 +322,7 @@ h1, h2, h3 {
       z-index: 4;
       margin: 0;
       font-family: var(--font-display);
-      font-size: clamp(4.5rem, 16.5vw, 17rem);
+      font-size: clamp(2.6rem, 13.5vw, 17rem);
       line-height: 1;
       letter-spacing: 0.04em;
       white-space: nowrap;
