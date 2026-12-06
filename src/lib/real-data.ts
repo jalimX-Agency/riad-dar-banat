@@ -88,8 +88,8 @@ export const REAL_SETTINGS = {
   phone: "",
   whatsapp: "",
   email: "info@darbanat.com",
-  addressFr: "24 Derb Chorafa, Arset Loughzail, Médina, Marrakech — à 5 minutes à pied de Jemaa el-Fnaa",
-  addressEn: "24 Derb Chorafa, Arset Loughzail, Medina, Marrakech — a 5-minute walk from Jemaa el-Fnaa",
+  addressFr: "24 Derb Chorafa, Arset Loughzail, Médina, Marrakech",
+  addressEn: "24 Derb Chorafa, Arset Loughzail, Medina, Marrakech",
   heroVideoKey: "hero/hero.mp4",
   heroPosterKey: "hero/poster.webp",
   locationFr: [
