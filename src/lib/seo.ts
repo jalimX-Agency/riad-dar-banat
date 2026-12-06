@@ -16,7 +16,8 @@ type Args = {
 
 export function pageMetadata({ locale, path, title, description, imageKey = "hero/poster.webp" }: Args): Metadata {
   const languages = Object.fromEntries(routing.locales.map((l) => [l, `${base}${localePath(l, path)}`]));
-  const image = `${base}${mediaUrl(imageKey)}`;
+  const media = mediaUrl(imageKey);
+  const image = media.startsWith("http") ? media : `${base}${media}`;
   return {
     title,
     description,
