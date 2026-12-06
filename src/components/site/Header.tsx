@@ -116,9 +116,7 @@ export function Header() {
               aria-label={open ? t("close") : t("menu")}
               onClick={() => setOpen((v) => !v)}
             >
-              <span />
-              <span />
-              <span className="db-nav-burger-label">{t("menu")}</span>
+              <span className="db-nav-burger-label">{open ? t("close") : t("menu")}</span>
             </button>
           </div>
         </div>
