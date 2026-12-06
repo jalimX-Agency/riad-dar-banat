@@ -322,7 +322,7 @@ h1, h2, h3 {
       z-index: 4;
       margin: 0;
       font-family: var(--font-display);
-      font-size: clamp(2.6rem, 13.5vw, 17rem);
+      font-size: clamp(2.2rem, 10.5vw, 17rem);
       line-height: 1;
       letter-spacing: 0.04em;
       white-space: nowrap;
@@ -332,6 +332,9 @@ h1, h2, h3 {
       transform: translateX(calc(-50% + var(--sy) * -0.35px + var(--px) * 18px));
       pointer-events: none;
       user-select: none;
+    }
+    @media (max-width: 640px) {
+      .db-hero-outline { transform: translateX(-50%); }
     }
     .db-hero-arch {
       position: absolute;
