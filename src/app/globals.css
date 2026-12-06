@@ -152,7 +152,7 @@ h1, h2, h3 {
       touch-action: manipulation;
       -webkit-tap-highlight-color: transparent;
     }
-    .db-nav-burger-label {
+    .db-nav-burger .db-nav-burger-label {
       display: block;
       height: auto;
       background: none;
