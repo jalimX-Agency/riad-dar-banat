@@ -886,7 +886,7 @@ h1, h2, h3 {
     outline-offset: 5px;
   }
   .db-room-gallery-main img { transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1); }
-  .db-room-gallery-main:hover img { transform: scale(1.04); }
+  .db-room-gallery-main:hover img:not(.db-room-gallery-bg) { transform: scale(1.04); }
   .db-room-gallery-badge {
     position: absolute;
     right: 16px;
@@ -902,7 +902,7 @@ h1, h2, h3 {
     backdrop-filter: blur(4px);
   }
   .db-room-gallery-side { display: grid; grid-template-rows: repeat(3, 1fr); gap: 10px; min-height: 0; }
-  /* Main photo: full photo visible (contain) over a blurred fill of itself, so portrait shots are never cut */
+  /* Tall main photos: full photo visible (contain) over a blurred fill of itself, so portrait shots are never cut; wide photos keep object-cover */
   .db-room-gallery-bg { object-fit: cover; filter: blur(18px) brightness(0.92); transform: scale(1.15); }
   .db-room-gallery-fg { object-fit: contain; }
   /* Main photo carousel: gold arrows to switch photos without opening the viewer */

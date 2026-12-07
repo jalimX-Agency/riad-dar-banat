@@ -15,12 +15,19 @@ type Props = {
  * Room gallery: asymmetric mosaic (large arched photo + stacked column),
  * gold arrows and swipe on the main photo, "1 / N photos" badge, "+N" veil
  * on the last thumbnail opening the viewer at the first hidden photo, and a
- * fullscreen viewer with counter and prev/next.
+ * fullscreen viewer with counter and prev/next. Tall photos show whole over
+ * a blurred fill of themselves so the wide frame never cuts them.
  */
 export function RoomGallery({ images, name, photosLabel, closeLabel }: Props) {
   const [viewer, setViewer] = useState<number | null>(null);
   const [current, setCurrent] = useState(0);
   const [touchX, setTouchX] = useState<number | null>(null);
+  // Natural width/height per photo, learned on load: tall photos (portrait,
+  // square, near-square) render whole over a blurred fill of themselves so
+  // they are never cut by the wide arch frame; wide photos keep filling it.
+  const [ratios, setRatios] = useState<Record<string, number>>({});
+  const ratio = ratios[images[current]];
+  const isTall = ratio !== undefined && ratio < 1.35;
   const slide = useCallback(
     (d: number) => setCurrent((c) => (c + d + images.length) % images.length),
     [images.length],
@@ -70,8 +77,25 @@ export function RoomGallery({ images, name, photosLabel, closeLabel }: Props) {
           }}
         >
           <button type="button" className="db-room-gallery-main" onClick={() => setViewer(current)} aria-label={`${name} — ${current + 1}`}>
-            <Image key={`bg-${images[current]}`} src={images[current]} alt="" aria-hidden="true" fill sizes="(min-width: 900px) 62vw, 100vw" className="db-room-gallery-bg" />
-            <Image key={images[current]} src={images[current]} alt={`${name} — ${current + 1}`} fill sizes="(min-width: 900px) 62vw, 100vw" className="db-room-gallery-fg" priority />
+            {isTall && (
+              <Image key={`bg-${images[current]}`} src={images[current]} alt="" aria-hidden="true" fill sizes="(min-width: 900px) 62vw, 100vw" className="db-room-gallery-bg" />
+            )}
+            <Image
+              key={images[current]}
+              src={images[current]}
+              alt={`${name} — ${current + 1}`}
+              fill
+              sizes="(min-width: 900px) 62vw, 100vw"
+              className={isTall ? "db-room-gallery-fg" : "object-cover"}
+              priority
+              onLoad={(e) => {
+                const { naturalWidth, naturalHeight } = e.currentTarget;
+                if (naturalHeight > 0) {
+                  const r = naturalWidth / naturalHeight;
+                  setRatios((prev) => (prev[images[current]] === r ? prev : { ...prev, [images[current]]: r }));
+                }
+              }}
+            />
             <span className="db-room-gallery-badge">
               {current + 1} / {images.length} {photosLabel}
             </span>
