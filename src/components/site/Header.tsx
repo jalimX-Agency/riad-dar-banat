@@ -135,7 +135,7 @@ export function Header() {
       </div>
 
       <div className={`db-nav-menu ${open ? "is-open" : ""}`} data-theme="dark" aria-hidden={!open}>
-        <nav className="db-nav-menu-links" aria-label="Menu">
+        <nav className="db-nav-menu-links" aria-label={t("menu")}>
           {[{ href: "/", label: t("home") }, ...links].map((link, i) => (
             <Link
               key={link.href}

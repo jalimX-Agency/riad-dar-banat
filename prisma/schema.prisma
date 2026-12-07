@@ -101,6 +101,7 @@ model GalleryImage {
   category  String   @default("house") // house, rooms, terrace, details
   altFr     String   @default("")
   altEn     String   @default("")
+  altEs     String   @default("")
   createdAt DateTime @default(now())
 }
 

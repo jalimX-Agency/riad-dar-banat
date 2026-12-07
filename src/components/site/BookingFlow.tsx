@@ -69,7 +69,7 @@ export function BookingFlow() {
       guestEmail: String(form.get("guestEmail") ?? ""),
       guestPhone: String(form.get("guestPhone") ?? ""),
       notes: String(form.get("notes") ?? ""),
-      locale: locale === "en" ? "en" : "fr",
+      locale: locale === "en" || locale === "es" ? locale : "fr",
     });
     setBusy(false);
     if (!res.ok) {

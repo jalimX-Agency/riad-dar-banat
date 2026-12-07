@@ -51,6 +51,10 @@ export default async function AdminGallery() {
                   Alt EN
                   <input name="altEn" defaultValue={g.altEn} />
                 </label>
+                <label className="db-field">
+                  Alt ES
+                  <input name="altEs" defaultValue={g.altEs} />
+                </label>
                 <span className="flex gap-3">
                   <button type="submit" className="db-btn db-btn--line">
                     Enregistrer

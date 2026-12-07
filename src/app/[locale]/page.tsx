@@ -12,7 +12,7 @@ import { SectionHead } from "@/components/site/SectionHead";
 import { Link } from "@/i18n/navigation";
 import { getGallery } from "@/lib/gallery";
 import { mediaUrl } from "@/lib/media";
-import { localePath } from "@/i18n/routing";
+import { localePath, routing } from "@/i18n/routing";
 import { getRooms } from "@/lib/rooms";
 import { pageMetadata } from "@/lib/seo";
 import { getSettings } from "@/lib/settings";
@@ -90,7 +90,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     { value: String(rooms.length), label: t("statRooms") },
     { value: `${depositPct} %`, label: t("statDeposit") },
     { value: settings.checkInTime, label: t("statCheckin", { out: settings.checkOutTime }) },
-    { value: "2", label: t("statLanguages") },
+    { value: String(routing.locales.length), label: t("statLanguages") },
   ];
   const prices = rooms.map((r) => r.basePrice);
   const lodging = {

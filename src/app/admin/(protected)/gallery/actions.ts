@@ -20,6 +20,7 @@ export async function addGalleryImage(form: FormData) {
       category: str(form, "category") || "house",
       altFr: str(form, "altFr"),
       altEn: str(form, "altEn"),
+      altEs: str(form, "altEs"),
     },
   });
   revalidateTag(GALLERY_TAG);
@@ -35,6 +36,7 @@ export async function saveGalleryImage(form: FormData) {
       category: str(form, "category") || "house",
       altFr: str(form, "altFr"),
       altEn: str(form, "altEn"),
+      altEs: str(form, "altEs"),
     },
   });
   revalidateTag(GALLERY_TAG);

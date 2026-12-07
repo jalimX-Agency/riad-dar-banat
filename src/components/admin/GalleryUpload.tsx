@@ -59,6 +59,10 @@ export function GalleryUpload() {
           Alt text EN
           <input name="altEn" />
         </label>
+        <label className="db-field">
+          Texto alternativo ES
+          <input name="altEs" />
+        </label>
       </div>
       <button type="submit" className="db-btn db-btn--main justify-self-start" disabled={!key}>
         Enregistrer la photo

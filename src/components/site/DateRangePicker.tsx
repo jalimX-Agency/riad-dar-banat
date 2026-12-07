@@ -77,9 +77,10 @@ export function DateRangePicker({ checkIn, checkOut, onChange, labels, locale }:
     };
   }, [open]);
 
-  const fmt = useMemo(() => new Intl.DateTimeFormat(locale === "en" ? "en-GB" : "fr-FR", { day: "numeric", month: "short", year: "numeric" }), [locale]);
-  const monthFmt = useMemo(() => new Intl.DateTimeFormat(locale === "en" ? "en-GB" : "fr-FR", { month: "long", year: "numeric" }), [locale]);
-  const weekdayFmt = useMemo(() => new Intl.DateTimeFormat(locale === "en" ? "en-GB" : "fr-FR", { weekday: "narrow" }), [locale]);
+  const intlLocale = locale === "en" ? "en-GB" : locale === "es" ? "es-ES" : "fr-FR";
+  const fmt = useMemo(() => new Intl.DateTimeFormat(intlLocale, { day: "numeric", month: "short", year: "numeric" }), [intlLocale]);
+  const monthFmt = useMemo(() => new Intl.DateTimeFormat(intlLocale, { month: "long", year: "numeric" }), [intlLocale]);
+  const weekdayFmt = useMemo(() => new Intl.DateTimeFormat(intlLocale, { weekday: "narrow" }), [intlLocale]);
   const weekdays = useMemo(() => {
     const monday = new Date(2024, 0, 1); // a Monday
     return Array.from({ length: 7 }, (_, i) => weekdayFmt.format(addDays(monday, i)));

@@ -56,7 +56,7 @@ export async function importRealData(): Promise<{ rooms: number; gallery: number
 
   await db.galleryImage.deleteMany({});
   await db.galleryImage.createMany({
-    data: REAL_GALLERY.map((g, i) => ({ key: g.key, category: g.category, altFr: g.altFr, altEn: g.altEn, order: i + 1 })),
+    data: REAL_GALLERY.map((g, i) => ({ key: g.key, category: g.category, altFr: g.altFr, altEn: g.altEn, altEs: g.altEs, order: i + 1 })),
   });
 
   revalidateTag(ROOMS_TAG);

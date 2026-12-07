@@ -128,7 +128,7 @@ export type BookingInput = StayInput & {
   guestEmail: string;
   guestPhone: string;
   notes: string;
-  locale: "fr" | "en";
+  locale: "fr" | "en" | "es";
 };
 
 export type BookingError = StayError | "name" | "email" | "taken" | "generic";

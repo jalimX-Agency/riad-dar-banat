@@ -55,7 +55,8 @@ export type BookingEmailData = {
 const fmtDate = (iso: string, locale: string) =>
   new Intl.DateTimeFormat(locale === "fr" ? "fr-FR" : locale === "es" ? "es-ES" : "en-GB", { dateStyle: "full", timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`));
 
-const money = (n: number, currency: string) => `${n.toLocaleString("fr-FR")} ${currency}`;
+const money = (n: number, currency: string, locale = "fr") =>
+  `${n.toLocaleString(locale === "es" ? "es-ES" : "fr-FR")} ${currency}`;
 
 export function bookingGuestEmail(d: BookingEmailData) {
   const balance = d.totalPrice - d.depositDue;
@@ -78,6 +79,29 @@ export function bookingGuestEmail(d: BookingEmailData) {
         `Nous vous écrivons très vite avec les instructions pour l'acompte. Votre réservation est confirmée dès réception de celui-ci.`,
         ``,
         `Référence : ${d.reference}`,
+        `Dar Banat — ${siteUrl()}`,
+      ].join("\n"),
+    };
+  }
+  if (d.locale === "es") {
+    return {
+      subject: `Tu solicitud de reserva — Dar Banat (ref. ${d.reference})`,
+      text: [
+        `Hola ${d.guestName},`,
+        ``,
+        `Gracias por tu solicitud. Aquí tienes el resumen:`,
+        ``,
+        `Habitación: ${d.roomName}`,
+        `Llegada: ${fmtDate(d.checkIn, "es")}`,
+        `Salida: ${fmtDate(d.checkOut, "es")} (${d.nights} noche${d.nights > 1 ? "s" : ""})`,
+        `Huéspedes: ${d.guests}`,
+        `Precio de la estancia: ${money(d.totalPrice, d.currency, "es")}`,
+        `Anticipo del 20 % para confirmar: ${money(d.depositDue, d.currency, "es")}`,
+        `Resto a pagar a la llegada: ${money(balance, d.currency, "es")}`,
+        ``,
+        `Te escribiremos muy pronto con las instrucciones para el anticipo. Tu reserva quedará confirmada en cuanto lo recibamos.`,
+        ``,
+        `Referencia: ${d.reference}`,
         `Dar Banat — ${siteUrl()}`,
       ].join("\n"),
     };

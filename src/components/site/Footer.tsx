@@ -12,7 +12,7 @@ export async function Footer() {
     getSettings(),
     getLocale(),
   ]);
-  const address = locale === "en" ? settings.addressEn : settings.addressFr;
+  const address = locale === "en" ? settings.addressEn : locale === "es" ? settings.addressEs || settings.addressFr : settings.addressFr;
   const year = new Date().getFullYear();
 
   const explore = [

@@ -10,7 +10,7 @@ const loadGallery = unstable_cache(
   async () =>
     db.galleryImage.findMany({
       orderBy: { order: "asc" },
-      select: { id: true, key: true, category: true, altFr: true, altEn: true },
+      select: { id: true, key: true, category: true, altFr: true, altEn: true, altEs: true },
     }),
   ["site-gallery"],
   { tags: [GALLERY_TAG], revalidate: 86_400 },
@@ -22,6 +22,6 @@ export const getGallery = cache(async (locale: string) => {
     id: g.id,
     category: g.category,
     src: mediaUrl(g.key),
-    alt: locale === "en" ? g.altEn || g.altFr : g.altFr || g.altEn,
+    alt: locale === "en" ? g.altEn || g.altFr : locale === "es" ? g.altEs || g.altEn || g.altFr : g.altFr || g.altEn,
   }));
 });

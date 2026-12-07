@@ -156,49 +156,50 @@ export const REAL_SETTINGS = {
   services: REAL_SERVICES,
 };
 
-export type RealGalleryItem = { key: string; category: string; altFr: string; altEn: string };
+export type RealGalleryItem = { key: string; category: string; altFr: string; altEn: string; altEs: string };
 
-const gallerySet = (category: string, count: number, altFr: string, altEn: string): RealGalleryItem[] =>
+const gallerySet = (category: string, count: number, altFr: string, altEn: string, altEs: string): RealGalleryItem[] =>
   Array.from({ length: count }, (_, i) => ({
     key: `gallery/${category}-${String(i + 1).padStart(2, "0")}.webp`,
     category,
     altFr,
     altEn,
+    altEs,
   }));
 
 export const REAL_GALLERY: RealGalleryItem[] = [
-  ...gallerySet("terrasse", 12, "La terrasse du riad Dar Banat", "The terrace at Riad Dar Banat"),
-  ...gallerySet("patio", 4, "Le patio du riad Dar Banat", "The patio at Riad Dar Banat"),
-  ...gallerySet("hammam", 7, "Le hammam du riad Dar Banat", "The hammam at Riad Dar Banat"),
-  ...gallerySet("salons", 5, "Les salons du riad Dar Banat", "The lounges at Riad Dar Banat"),
-  ...gallerySet("petit-dejeuner", 2, "Petit-déjeuner marocain au riad Dar Banat", "Moroccan breakfast at Riad Dar Banat"),
-  ...gallerySet("cuisine", 2, "La cuisine du riad Dar Banat", "The kitchen at Riad Dar Banat"),
-  ...gallerySet("entree", 3, "L'entrée du riad Dar Banat", "The entrance of Riad Dar Banat"),
-  ...gallerySet("details", 2, "Détails du riad Dar Banat", "Details at Riad Dar Banat"),
+  ...gallerySet("terrasse", 12, "La terrasse du riad Dar Banat", "The terrace at Riad Dar Banat", "La terraza del riad Dar Banat"),
+  ...gallerySet("patio", 4, "Le patio du riad Dar Banat", "The patio at Riad Dar Banat", "El patio del riad Dar Banat"),
+  ...gallerySet("hammam", 7, "Le hammam du riad Dar Banat", "The hammam at Riad Dar Banat", "El hammam del riad Dar Banat"),
+  ...gallerySet("salons", 5, "Les salons du riad Dar Banat", "The lounges at Riad Dar Banat", "Los salones del riad Dar Banat"),
+  ...gallerySet("petit-dejeuner", 2, "Petit-déjeuner marocain au riad Dar Banat", "Moroccan breakfast at Riad Dar Banat", "Desayuno marroquí en el riad Dar Banat"),
+  ...gallerySet("cuisine", 2, "La cuisine du riad Dar Banat", "The kitchen at Riad Dar Banat", "La cocina del riad Dar Banat"),
+  ...gallerySet("entree", 3, "L'entrée du riad Dar Banat", "The entrance of Riad Dar Banat", "La entrada del riad Dar Banat"),
+  ...gallerySet("details", 2, "Détails du riad Dar Banat", "Details at Riad Dar Banat", "Detalles del riad Dar Banat"),
   // Life at the riad: people photos, shown with the house's agreement (owner request, 5 Dec 2026)
-  { key: "gallery/vie-du-riad-01.webp", category: "vie-du-riad", altFr: "Des voyageurs célèbrent un anniversaire au riad, drapeau marocain et gâteaux sur la table", altEn: "Guests celebrating a birthday at the riad, Moroccan flag and cakes on the table" },
-  { key: "gallery/vie-du-riad-02.webp", category: "vie-du-riad", altFr: "Un couple de voyageurs pose devant le drapeau marocain, table de fête dressée", altEn: "A couple of guests posing in front of the Moroccan flag, celebration table set" },
-  { key: "gallery/vie-du-riad-03.webp", category: "vie-du-riad", altFr: "Trois voyageurs en chapeaux de paille Dar Banat près de la piscine, bendir à la main", altEn: "Three guests in Dar Banat straw hats by the pool, bendir in hand" },
+  { key: "gallery/vie-du-riad-01.webp", category: "vie-du-riad", altFr: "Des voyageurs célèbrent un anniversaire au riad, drapeau marocain et gâteaux sur la table", altEn: "Guests celebrating a birthday at the riad, Moroccan flag and cakes on the table", altEs: "Huéspedes celebrando un cumpleaños en el riad, bandera marroquí y pasteles en la mesa" },
+  { key: "gallery/vie-du-riad-02.webp", category: "vie-du-riad", altFr: "Un couple de voyageurs pose devant le drapeau marocain, table de fête dressée", altEn: "A couple of guests posing in front of the Moroccan flag, celebration table set", altEs: "Una pareja de huéspedes posando ante la bandera marroquí, mesa de celebración puesta" },
+  { key: "gallery/vie-du-riad-03.webp", category: "vie-du-riad", altFr: "Trois voyageurs en chapeaux de paille Dar Banat près de la piscine, bendir à la main", altEn: "Three guests in Dar Banat straw hats by the pool, bendir in hand", altEs: "Tres huéspedes con sombreros de paja Dar Banat junto a la piscina, bendir en mano" },
   // Home photo journey (sticky horizontal cards): alt carries "Title|Description"
-  { key: "gallery/strip-01.webp", category: "strip", altFr: "La terrasse|Le jacuzzi face au coucher de soleil sur la médina.", altEn: "The terrace|The jacuzzi facing the sunset over the medina." },
-  { key: "gallery/strip-02.webp", category: "strip", altFr: "Le thé|Versé de haut, comme il se doit, dans la cour.", altEn: "The tea|Poured from high, as it should be, in the courtyard." },
-  { key: "gallery/strip-03.webp", category: "strip", altFr: "Le petit-déjeuner|Servi chaque matin, inclus dans chaque nuit.", altEn: "Breakfast|Served every morning, included in every night." },
-  { key: "gallery/strip-04.webp", category: "strip", altFr: "Le hammam|Tadelakt chaud et lumière des bougies.", altEn: "The hammam|Warm tadelakt and candlelight." },
-  { key: "gallery/strip-05.webp", category: "strip", altFr: "Le salon|Banquettes basses et coussins brodés.", altEn: "The salon|Low benches and embroidered cushions." },
-  { key: "gallery/strip-06.webp", category: "strip", altFr: "La nuit|Le jacuzzi sous les étoiles, la médina en contrebas.", altEn: "The night|The jacuzzi under the stars, the medina below." },
-  { key: "gallery/strip-07.webp", category: "strip", altFr: "La cour|La piscine au cœur de la maison.", altEn: "The courtyard|The pool at the heart of the house." },
-  { key: "gallery/strip-08.webp", category: "strip", altFr: "La porte|Derrière la porte dorée, la cour verte.", altEn: "The door|Behind the golden door, the green courtyard." },
-  { key: "gallery/strip-09.webp", category: "strip", altFr: "Le bain|Pétales de rose et bougies, le rituel du hammam.", altEn: "The bath|Rose petals and candles, the hammam ritual." },
+  { key: "gallery/strip-01.webp", category: "strip", altFr: "La terrasse|Le jacuzzi face au coucher de soleil sur la médina.", altEn: "The terrace|The jacuzzi facing the sunset over the medina.", altEs: "La terraza|El jacuzzi frente a la puesta de sol sobre la medina." },
+  { key: "gallery/strip-02.webp", category: "strip", altFr: "Le thé|Versé de haut, comme il se doit, dans la cour.", altEn: "The tea|Poured from high, as it should be, in the courtyard.", altEs: "El té|Servido desde lo alto, como debe ser, en el patio." },
+  { key: "gallery/strip-03.webp", category: "strip", altFr: "Le petit-déjeuner|Servi chaque matin, inclus dans chaque nuit.", altEn: "Breakfast|Served every morning, included in every night.", altEs: "El desayuno|Servido cada mañana, incluido en cada noche." },
+  { key: "gallery/strip-04.webp", category: "strip", altFr: "Le hammam|Tadelakt chaud et lumière des bougies.", altEn: "The hammam|Warm tadelakt and candlelight.", altEs: "El hammam|Tadelakt cálido y luz de velas." },
+  { key: "gallery/strip-05.webp", category: "strip", altFr: "Le salon|Banquettes basses et coussins brodés.", altEn: "The salon|Low benches and embroidered cushions.", altEs: "El salón|Banquetas bajas y cojines bordados." },
+  { key: "gallery/strip-06.webp", category: "strip", altFr: "La nuit|Le jacuzzi sous les étoiles, la médina en contrebas.", altEn: "The night|The jacuzzi under the stars, the medina below.", altEs: "La noche|El jacuzzi bajo las estrellas, la medina abajo." },
+  { key: "gallery/strip-07.webp", category: "strip", altFr: "La cour|La piscine au cœur de la maison.", altEn: "The courtyard|The pool at the heart of the house.", altEs: "El patio|La piscina en el corazón de la casa." },
+  { key: "gallery/strip-08.webp", category: "strip", altFr: "La porte|Derrière la porte dorée, la cour verte.", altEn: "The door|Behind the golden door, the green courtyard.", altEs: "La puerta|Tras la puerta dorada, el patio verde." },
+  { key: "gallery/strip-09.webp", category: "strip", altFr: "Le bain|Pétales de rose et bougies, le rituel du hammam.", altEn: "The bath|Rose petals and candles, the hammam ritual.", altEs: "El baño|Pétalos de rosa y velas, el ritual del hammam." },
   // "In pictures" home grid: one photo per space, completed with AI to square frames
-  { key: "gallery/pic-01.webp", category: "pictures", altFr: "Chambre Sara du riad Dar Banat", altEn: "Sara room at Riad Dar Banat" },
-  { key: "gallery/pic-02.webp", category: "pictures", altFr: "Terrasse et jacuzzi du riad", altEn: "Terrace and jacuzzi at the riad" },
-  { key: "gallery/pic-03.webp", category: "pictures", altFr: "Salon marocain du riad", altEn: "Moroccan salon at the riad" },
-  { key: "gallery/pic-04.webp", category: "pictures", altFr: "Hammam du riad", altEn: "Hammam at the riad" },
-  { key: "gallery/pic-05.webp", category: "pictures", altFr: "Patio et bassin du riad", altEn: "Patio and pool at the riad" },
-  { key: "gallery/pic-06.webp", category: "pictures", altFr: "Petit-déjeuner marocain au riad", altEn: "Moroccan breakfast at the riad" },
-  { key: "gallery/pic-07.webp", category: "pictures", altFr: "Jacuzzi de nuit sur la terrasse", altEn: "Night jacuzzi on the terrace" },
-  { key: "gallery/pic-08.webp", category: "pictures", altFr: "Entrée et escalier aux lanternes", altEn: "Entrance and lantern staircase" },
-  { key: "gallery/medina-jemaa.webp", category: "medina", altFr: "La médina et Jemaa el-Fnaa à quelques pas du riad", altEn: "The medina and Jemaa el-Fnaa a few steps from the riad" },
-  { key: "gallery/patio-05.webp", category: "patio", altFr: "Le thé à la menthe versé de haut, djellaba et tarbouche, pâtisseries sur la table", altEn: "Mint tea poured from high, djellaba and fez, pastries on the table" },
-  { key: "gallery/petit-dejeuner-03.webp", category: "petit-dejeuner", altFr: "Le petit-déjeuner servi à table : msemen, jus d'orange et thé, sous les arches sculptées", altEn: "Breakfast served at the table: msemen, orange juice and tea, under the carved arches" },
+  { key: "gallery/pic-01.webp", category: "pictures", altFr: "Chambre Sara du riad Dar Banat", altEn: "Sara room at Riad Dar Banat", altEs: "Habitación Sara del riad Dar Banat" },
+  { key: "gallery/pic-02.webp", category: "pictures", altFr: "Terrasse et jacuzzi du riad", altEn: "Terrace and jacuzzi at the riad", altEs: "Terraza y jacuzzi del riad" },
+  { key: "gallery/pic-03.webp", category: "pictures", altFr: "Salon marocain du riad", altEn: "Moroccan salon at the riad", altEs: "Salón marroquí del riad" },
+  { key: "gallery/pic-04.webp", category: "pictures", altFr: "Hammam du riad", altEn: "Hammam at the riad", altEs: "Hammam del riad" },
+  { key: "gallery/pic-05.webp", category: "pictures", altFr: "Patio et bassin du riad", altEn: "Patio and pool at the riad", altEs: "Patio y piscina del riad" },
+  { key: "gallery/pic-06.webp", category: "pictures", altFr: "Petit-déjeuner marocain au riad", altEn: "Moroccan breakfast at the riad", altEs: "Desayuno marroquí en el riad" },
+  { key: "gallery/pic-07.webp", category: "pictures", altFr: "Jacuzzi de nuit sur la terrasse", altEn: "Night jacuzzi on the terrace", altEs: "Jacuzzi nocturno en la terraza" },
+  { key: "gallery/pic-08.webp", category: "pictures", altFr: "Entrée et escalier aux lanternes", altEn: "Entrance and lantern staircase", altEs: "Entrada y escalera con faroles" },
+  { key: "gallery/medina-jemaa.webp", category: "medina", altFr: "La médina et Jemaa el-Fnaa à quelques pas du riad", altEn: "The medina and Jemaa el-Fnaa a few steps from the riad", altEs: "La medina y Jemaa el-Fnaa a pocos pasos del riad" },
+  { key: "gallery/patio-05.webp", category: "patio", altFr: "Le thé à la menthe versé de haut, djellaba et tarbouche, pâtisseries sur la table", altEn: "Mint tea poured from high, djellaba and fez, pastries on the table", altEs: "El té de menta servido desde lo alto, chilaba y tarbuch, dulces en la mesa" },
+  { key: "gallery/petit-dejeuner-03.webp", category: "petit-dejeuner", altFr: "Le petit-déjeuner servi à table : msemen, jus d'orange et thé, sous les arches sculptées", altEn: "Breakfast served at the table: msemen, orange juice and tea, under the carved arches", altEs: "El desayuno servido en la mesa: msemen, zumo de naranja y té, bajo los arcos tallados" },
 ];
