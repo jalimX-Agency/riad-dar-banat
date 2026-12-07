@@ -49,6 +49,7 @@ export function DateRangePicker({ checkIn, checkOut, onChange, labels, locale }:
   const [open, setOpen] = useState(false);
   const [hover, setHover] = useState<string>("");
   const rootRef = useRef<HTMLDivElement>(null);
+  const calRef = useRef<HTMLDivElement>(null);
 
   const todayISO = useMemo(() => new Date().toLocaleDateString("en-CA", { timeZone: "Africa/Casablanca" }), []);
   const today = parseISO(todayISO) as Date;
@@ -60,6 +61,8 @@ export function DateRangePicker({ checkIn, checkOut, onChange, labels, locale }:
 
   useEffect(() => {
     if (!open) return;
+    // Bring the calendar fully into view (on /book it can open below the fold)
+    calRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
     const onDoc = (e: MouseEvent) => {
       if (rootRef.current && !rootRef.current.contains(e.target as Node)) setOpen(false);
     };
@@ -160,7 +163,7 @@ export function DateRangePicker({ checkIn, checkOut, onChange, labels, locale }:
       </button>
 
       {open && (
-        <div className="db-cal" role="dialog" aria-label={`${labels.arrival} / ${labels.departure}`}>
+        <div className="db-cal" ref={calRef} role="dialog" aria-label={`${labels.arrival} / ${labels.departure}`}>
           <div className="db-cal-nav">
             <button type="button" aria-label="‹" onClick={() => shiftMonth(-1)}>
               ‹
