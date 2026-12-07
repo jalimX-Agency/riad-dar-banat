@@ -263,6 +263,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               all: t("galleryAll"),
               photos: t("galleryPhotos"),
               close: t("galleryClose"),
+              back: t("galleryBack"),
             }}
           />
         </section>

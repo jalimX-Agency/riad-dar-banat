@@ -6,7 +6,7 @@ import Image from "next/image";
 export type SpacePhoto = { src: string; alt: string };
 export type Space = { id: string; label: string; cover: string; photos: SpacePhoto[] };
 
-type Labels = { seeAll: string; all: string; photos: string; close: string };
+type Labels = { seeAll: string; all: string; photos: string; close: string; back: string };
 
 /**
  * "En images": one arch card per space of the house. Clicking a card opens
@@ -101,8 +101,11 @@ export function GallerySpaces({ spaces, labels }: { spaces: Space[]; labels: Lab
               ))}
             </div>
             <button type="button" className="db-lightbox-close" aria-label={labels.close} onClick={close}>
-              <span aria-hidden="true" />
-              <span aria-hidden="true" />
+              <span className="db-lightbox-close-x" aria-hidden="true">
+                <i />
+                <i />
+              </span>
+              {labels.close}
             </button>
           </div>
 
@@ -116,6 +119,9 @@ export function GallerySpaces({ spaces, labels }: { spaces: Space[]; labels: Lab
             </div>
           ) : (
             <div className="db-viewer">
+              <button type="button" className="db-viewer-back" onClick={() => setViewer(null)}>
+                ← {labels.back}
+              </button>
               <button type="button" className="db-viewer-nav is-prev" aria-label="‹" onClick={() => step(-1)}>
                 ‹
               </button>

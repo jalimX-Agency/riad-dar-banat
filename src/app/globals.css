@@ -735,6 +735,7 @@ h1, h2, h3 {
     overflow-x: auto;
     scrollbar-width: none;
     flex: 1;
+    min-width: 0;
   }
   .db-lightbox-tabs::-webkit-scrollbar { display: none; }
   .db-lightbox-tab {
@@ -753,25 +754,34 @@ h1, h2, h3 {
   .db-lightbox-tab:hover { border-color: var(--gold-400); color: var(--gold-400); }
   .db-lightbox-tab.is-active { background: var(--gold-500); border-color: var(--gold-500); color: var(--green-950); }
   .db-lightbox-close {
-    position: relative;
-    width: 44px;
-    height: 44px;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
     flex: none;
+    height: 44px;
+    padding: 0 18px 0 14px;
     border-radius: 999px;
-    border: 1px solid rgb(245 239 228 / 0.3);
-    background: transparent;
+    border: 1px solid var(--gold-500);
+    background: rgb(217 160 58 / 0.14);
+    color: var(--gold-400);
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
     cursor: pointer;
   }
-  .db-lightbox-close span {
+  .db-lightbox-close-x { position: relative; width: 14px; height: 14px; flex: none; }
+  .db-lightbox-close-x i {
     position: absolute;
-    left: 12px;
-    right: 12px;
+    left: 0;
+    right: 0;
     top: 50%;
-    height: 1.5px;
-    background: var(--plaster);
+    height: 2px;
+    margin-top: -1px;
+    background: currentColor;
   }
-  .db-lightbox-close span:first-child { transform: rotate(45deg); }
-  .db-lightbox-close span:last-child { transform: rotate(-45deg); }
+  .db-lightbox-close-x i:first-child { transform: rotate(45deg); }
+  .db-lightbox-close-x i:last-child { transform: rotate(-45deg); }
   .db-lightbox-grid {
     flex: 1;
     overflow-y: auto;
@@ -795,12 +805,29 @@ h1, h2, h3 {
   .db-lightbox-img { width: 100%; height: auto; display: block; transition: transform 500ms ease; }
   .db-lightbox-item:hover .db-lightbox-img { transform: scale(1.04); }
   .db-viewer {
+    position: relative;
     flex: 1;
     display: flex;
     align-items: center;
     gap: 10px;
     padding: clamp(12px, 3vw, 28px);
     min-height: 0;
+  }
+  .db-viewer-back {
+    position: absolute;
+    top: 14px;
+    left: clamp(12px, 3vw, 28px);
+    z-index: 2;
+    padding: 9px 16px;
+    border-radius: 999px;
+    border: 1px solid var(--gold-500);
+    background: rgb(217 160 58 / 0.14);
+    color: var(--gold-400);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
   }
   .db-viewer-fig { flex: 1; min-width: 0; text-align: center; margin: 0; }
   .db-viewer-img {
