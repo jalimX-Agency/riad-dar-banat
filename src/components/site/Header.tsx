@@ -101,7 +101,7 @@ export function Header() {
             />
           </Link>
 
-          <nav className="db-nav-links" aria-label="Principal">
+          <nav className="db-nav-links" aria-label={t("mainLabel")}>
             {links.map((link) => (
               <Link
                 key={link.href}

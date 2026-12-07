@@ -135,7 +135,7 @@ export function BookingFlow() {
             ))}
           </select>
         </label>
-        <button type="submit" className="db-btn db-btn--main" disabled={busy}>
+        <button type="submit" className="db-btn db-btn--main" disabled={busy || !checkIn || !checkOut}>
           {t("check")}
         </button>
       </form>

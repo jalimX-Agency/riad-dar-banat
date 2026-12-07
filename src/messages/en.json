@@ -163,7 +163,8 @@
     "rooms": "Rooms",
     "menu": "Menu",
     "close": "Close",
-    "gallery": "Gallery"
+    "gallery": "Gallery",
+    "mainLabel": "Main"
   },
   "notFound": {
     "back": "Back to home",
