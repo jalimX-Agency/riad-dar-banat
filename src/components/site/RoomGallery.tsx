@@ -70,7 +70,8 @@ export function RoomGallery({ images, name, photosLabel, closeLabel }: Props) {
           }}
         >
           <button type="button" className="db-room-gallery-main" onClick={() => setViewer(current)} aria-label={`${name} — ${current + 1}`}>
-            <Image key={images[current]} src={images[current]} alt={`${name} — ${current + 1}`} fill sizes="(min-width: 900px) 62vw, 100vw" className="object-cover" priority />
+            <Image key={`bg-${images[current]}`} src={images[current]} alt="" aria-hidden="true" fill sizes="(min-width: 900px) 62vw, 100vw" className="db-room-gallery-bg" />
+            <Image key={images[current]} src={images[current]} alt={`${name} — ${current + 1}`} fill sizes="(min-width: 900px) 62vw, 100vw" className="db-room-gallery-fg" priority />
             <span className="db-room-gallery-badge">
               {current + 1} / {images.length} {photosLabel}
             </span>
