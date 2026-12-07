@@ -16,7 +16,7 @@ export default async function ContactPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
   const [t, settings] = await Promise.all([getTranslations("contact"), getSettings()]);
-  const address = locale === "en" ? settings.addressEn : settings.addressFr;
+  const address = locale === "en" ? settings.addressEn : locale === "es" ? settings.addressEs || settings.addressFr : settings.addressFr;
   return (
     <section className="wrap pb-16 pt-36">
       <h1 className="text-display-l">{t("title")}</h1>
@@ -47,11 +47,11 @@ export default async function ContactPage({ params }: Props) {
               <p className="mt-2 text-display-s">{settings.phone || settings.whatsapp}</p>
             </div>
           )}
-          {(locale === "en" ? settings.locationEn : settings.locationFr) && (
+          {(locale === "en" ? settings.locationEn : locale === "es" ? settings.locationEs || settings.locationFr : settings.locationFr) && (
             <div>
               <h2 className="text-eyebrow text-rose">{t("nearbyLabel")}</h2>
               <ul className="mt-2 grid gap-2 text-lg">
-                {(locale === "en" ? settings.locationEn : settings.locationFr)
+                {(locale === "en" ? settings.locationEn : locale === "es" ? settings.locationEs || settings.locationFr : settings.locationFr)
                   .split("\n")
                   .map((line) => line.trim())
                   .filter(Boolean)

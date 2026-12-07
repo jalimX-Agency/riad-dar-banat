@@ -18,6 +18,7 @@ export type RealRoom = {
   photoKeys: string[]; // R2 keys, first = cover
   fr: { name: string; tagline: string; description: string; beds: string };
   en: { name: string; tagline: string; description: string; beds: string };
+  es: { name: string; tagline: string; description: string; beds: string };
 };
 
 const roomPhotos = (slug: string, count: number) =>
@@ -46,6 +47,20 @@ const largeFr = (name: string) => ({
     "Grande chambre de 30 m² avec un lit king-size et un lit simple : deux ou trois voyageurs, et un bébé peut se joindre gratuitement. Salle de bain privée (WC et douche), climatisation, chauffage et Wi-Fi. Le petit-déjeuner est inclus dans le tarif.",
   beds: "1 lit king-size + 1 lit simple",
 });
+const smallEs = (name: string) => ({
+  name,
+  tagline: "20 m² para dos, baño privado",
+  description:
+    "Habitación de 20 m² pensada para una pareja, con cama king-size y su propio baño (WC y ducha). Aire acondicionado, calefacción y Wi-Fi. El desayuno está incluido en la tarifa.",
+  beds: "1 cama king-size",
+});
+const largeEs = (name: string) => ({
+  name,
+  tagline: "30 m² para dos o tres, bebé bienvenido",
+  description:
+    "Habitación grande de 30 m² con cama king-size y cama individual: dos o tres huéspedes, y un bebé puede unirse gratis. Baño privado (WC y ducha), aire acondicionado, calefacción y Wi-Fi. El desayuno está incluido en la tarifa.",
+  beds: "1 cama king-size + 1 cama individual",
+});
 const largeEn = (name: string) => ({
   name,
   tagline: "30 m² for two or three, baby welcome",
@@ -55,30 +70,30 @@ const largeEn = (name: string) => ({
 });
 
 export const REAL_ROOMS: RealRoom[] = [
-  { slug: "razane", order: 1, basePrice: 85, extraGuestPrice: null, maxAdults: 2, sizeM2: 20, amenities: AMENITIES, photoKeys: roomPhotos("razane", 9), fr: smallFr("Razane"), en: smallEn("Razane") },
-  { slug: "sara", order: 2, basePrice: 110, extraGuestPrice: 20, maxAdults: 3, sizeM2: 30, amenities: AMENITIES, photoKeys: roomPhotos("sara", 7), fr: largeFr("Sara"), en: largeEn("Sara") },
-  { slug: "kenza", order: 3, basePrice: 110, extraGuestPrice: 20, maxAdults: 3, sizeM2: 30, amenities: AMENITIES, photoKeys: roomPhotos("kenza", 6), fr: largeFr("Kenza"), en: largeEn("Kenza") },
-  { slug: "ghita", order: 4, basePrice: 110, extraGuestPrice: 20, maxAdults: 3, sizeM2: 30, amenities: AMENITIES, photoKeys: roomPhotos("ghita", 6), fr: largeFr("Ghita"), en: largeEn("Ghita") },
-  { slug: "chahrazad", order: 5, basePrice: 85, extraGuestPrice: null, maxAdults: 2, sizeM2: 20, amenities: AMENITIES, photoKeys: roomPhotos("chahrazad", 9), fr: smallFr("Chahrazad"), en: smallEn("Chahrazad") },
-  { slug: "amira", order: 6, basePrice: 110, extraGuestPrice: 20, maxAdults: 3, sizeM2: 30, amenities: AMENITIES, photoKeys: roomPhotos("amira", 9), fr: largeFr("Amira"), en: largeEn("Amira") },
+  { slug: "razane", order: 1, basePrice: 85, extraGuestPrice: null, maxAdults: 2, sizeM2: 20, amenities: AMENITIES, photoKeys: roomPhotos("razane", 9), fr: smallFr("Razane"), en: smallEn("Razane"), es: smallEs("Razane") },
+  { slug: "sara", order: 2, basePrice: 110, extraGuestPrice: 20, maxAdults: 3, sizeM2: 30, amenities: AMENITIES, photoKeys: roomPhotos("sara", 7), fr: largeFr("Sara"), en: largeEn("Sara"), es: largeEs("Sara") },
+  { slug: "kenza", order: 3, basePrice: 110, extraGuestPrice: 20, maxAdults: 3, sizeM2: 30, amenities: AMENITIES, photoKeys: roomPhotos("kenza", 6), fr: largeFr("Kenza"), en: largeEn("Kenza"), es: largeEs("Kenza") },
+  { slug: "ghita", order: 4, basePrice: 110, extraGuestPrice: 20, maxAdults: 3, sizeM2: 30, amenities: AMENITIES, photoKeys: roomPhotos("ghita", 6), fr: largeFr("Ghita"), en: largeEn("Ghita"), es: largeEs("Ghita") },
+  { slug: "chahrazad", order: 5, basePrice: 85, extraGuestPrice: null, maxAdults: 2, sizeM2: 20, amenities: AMENITIES, photoKeys: roomPhotos("chahrazad", 9), fr: smallFr("Chahrazad"), en: smallEn("Chahrazad"), es: smallEs("Chahrazad") },
+  { slug: "amira", order: 6, basePrice: 110, extraGuestPrice: 20, maxAdults: 3, sizeM2: 30, amenities: AMENITIES, photoKeys: roomPhotos("amira", 9), fr: largeFr("Amira"), en: largeEn("Amira"), es: largeEs("Amira") },
 ];
 
 export const REAL_SERVICES: ServiceItem[] = [
-  { icon: "pool", fr: "Piscine au rez-de-chaussée, chaude ou froide", en: "Ground-floor pool, hot or cold" },
-  { icon: "jacuzzi", fr: "Jacuzzi sur la terrasse, chaud ou froid", en: "Terrace jacuzzi, hot or cold" },
-  { icon: "terrace", fr: "Coin salon marocain sur la terrasse", en: "Moroccan sitting area on the terrace" },
-  { icon: "breakfast", fr: "Petit-déjeuner inclus", en: "Breakfast included" },
-  { icon: "restaurant", fr: "Restaurant", en: "Restaurant" },
-  { icon: "reception", fr: "Réception 24 h/24", en: "24/7 reception" },
-  { icon: "room-service", fr: "Service en chambre", en: "Room service" },
-  { icon: "housekeeping", fr: "Ménage", en: "Housekeeping" },
-  { icon: "massage", fr: "Massage, spa et hammam", en: "Massage, spa and hammam" },
-  { icon: "shuttle", fr: "Navette aéroport", en: "Airport shuttle" },
-  { icon: "excursions", fr: "Excursions", en: "Excursions" },
-  { icon: "luggage", fr: "Consigne à bagages", en: "Luggage storage" },
-  { icon: "parking", fr: "Parking payant à la porte du riad, ouvert 24 h/24", en: "Paid parking at the riad door, open 24 hours" },
-  { icon: "wifi", fr: "Wi-Fi", en: "Wi-Fi" },
-  { icon: "climate", fr: "Climatisation et chauffage", en: "Air conditioning and heating" },
+  { icon: "pool", fr: "Piscine au rez-de-chaussée, chaude ou froide", en: "Ground-floor pool, hot or cold", es: "Piscina en la planta baja, caliente o fría" },
+  { icon: "jacuzzi", fr: "Jacuzzi sur la terrasse, chaud ou froid", en: "Terrace jacuzzi, hot or cold", es: "Jacuzzi en la terraza, caliente o frío" },
+  { icon: "terrace", fr: "Coin salon marocain sur la terrasse", en: "Moroccan sitting area on the terrace", es: "Rincón salón marroquí en la terraza" },
+  { icon: "breakfast", fr: "Petit-déjeuner inclus", en: "Breakfast included", es: "Desayuno incluido" },
+  { icon: "restaurant", fr: "Restaurant", en: "Restaurant", es: "Restaurante" },
+  { icon: "reception", fr: "Réception 24 h/24", en: "24/7 reception", es: "Recepción 24 h" },
+  { icon: "room-service", fr: "Service en chambre", en: "Room service", es: "Servicio de habitaciones" },
+  { icon: "housekeeping", fr: "Ménage", en: "Housekeeping", es: "Limpieza" },
+  { icon: "massage", fr: "Massage, spa et hammam", en: "Massage, spa and hammam", es: "Masaje, spa y hammam" },
+  { icon: "shuttle", fr: "Navette aéroport", en: "Airport shuttle", es: "Traslado al aeropuerto" },
+  { icon: "excursions", fr: "Excursions", en: "Excursions", es: "Excursiones" },
+  { icon: "luggage", fr: "Consigne à bagages", en: "Luggage storage", es: "Consigna de equipaje" },
+  { icon: "parking", fr: "Parking payant à la porte du riad, ouvert 24 h/24", en: "Paid parking at the riad door, open 24 hours", es: "Aparcamiento de pago a la puerta del riad, abierto 24 h" },
+  { icon: "wifi", fr: "Wi-Fi", en: "Wi-Fi", es: "Wi-Fi" },
+  { icon: "climate", fr: "Climatisation et chauffage", en: "Air conditioning and heating", es: "Aire acondicionado y calefacción" },
 ];
 
 export const REAL_SETTINGS = {
@@ -90,6 +105,7 @@ export const REAL_SETTINGS = {
   email: "info@riaddarbanat.com",
   addressFr: "24 Derb Chorafa, Arset Loughzail, Médina, Marrakech",
   addressEn: "24 Derb Chorafa, Arset Loughzail, Medina, Marrakech",
+  addressEs: "24 Derb Chorafa, Arset Loughzail, Medina, Marrakech",
   heroVideoKey: "hero/hero-v4.mp4",
   heroPosterKey: "hero/poster-v4.webp",
   locationFr: [
@@ -114,6 +130,21 @@ export const REAL_SETTINGS = {
     "Fumer est interdit à l'intérieur du riad ; la terrasse est prévue pour cela",
     "Transport et parking payant 24 h/24 à la porte du riad",
     "Le reste du séjour se règle en espèces à l'arrivée",
+  ].join("\n"),
+  locationEs: [
+    "Jemaa el-Fnaa — 5 minutos a pie",
+    "Palacio Bahia — 700 m",
+    "Museo Boucharouite — 800 m",
+    "Aeropuerto Marrakech Menara — 6 km",
+    "Transporte — a la puerta del riad",
+    "Aparcamiento de pago 24 h — a la puerta del riad",
+  ].join("\n"),
+  houseRulesEs: [
+    "Desayuno incluido en todas las tarifas",
+    "Bebés gratis en las habitaciones grandes",
+    "Prohibido fumar dentro del riad; la terraza es el lugar para ello",
+    "Transporte y aparcamiento de pago 24 h a la puerta del riad",
+    "El resto de la estancia se paga en efectivo a la llegada",
   ].join("\n"),
   houseRulesEn: [
     "Breakfast is included in every rate",

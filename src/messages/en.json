@@ -148,7 +148,7 @@
     "statRooms": "rooms, each with a private bathroom",
     "statDeposit": "deposit, balance on arrival",
     "statCheckin": "check-in, check-out at {out}",
-    "statLanguages": "languages, French and English",
+    "statLanguages": "languages: French, English, Spanish",
     "servicesKicker": "Services",
     "servicesTitle": "Everything here, without going out",
     "directBenefitDeposit": "{pct}% deposit, balance in cash on arrival",

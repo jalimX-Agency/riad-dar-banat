@@ -53,7 +53,7 @@ export type BookingEmailData = {
 };
 
 const fmtDate = (iso: string, locale: string) =>
-  new Intl.DateTimeFormat(locale === "fr" ? "fr-FR" : "en-GB", { dateStyle: "full", timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`));
+  new Intl.DateTimeFormat(locale === "fr" ? "fr-FR" : locale === "es" ? "es-ES" : "en-GB", { dateStyle: "full", timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`));
 
 const money = (n: number, currency: string) => `${n.toLocaleString("fr-FR")} ${currency}`;
 

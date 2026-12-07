@@ -5,7 +5,7 @@ import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { mediaUrl } from "@/lib/media";
-import { LanguageLink } from "./LanguageLink";
+import { LanguageMenu } from "./LanguageMenu";
 
 function RosetteDivider() {
   const petals = Array.from({ length: 8 }, (_, i) => i * 45);
@@ -115,7 +115,7 @@ export function Header() {
           </nav>
 
           <div className="db-nav-actions">
-            <LanguageLink label={t("language")} />
+            <LanguageMenu />
             <Link href="/book" className="db-btn db-btn--main">
               {t("book")}
             </Link>
@@ -151,7 +151,7 @@ export function Header() {
         <div className="db-nav-menu-foot">
           <RosetteDivider />
           <div className="db-nav-menu-actions">
-            <LanguageLink label={t("language")} />
+            <LanguageMenu />
             <Link href="/book" className="db-btn db-btn--main" tabIndex={open ? 0 : -1}>
               {t("book")}
             </Link>

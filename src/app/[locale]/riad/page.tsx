@@ -44,8 +44,8 @@ export default async function RiadPage({ params }: Props) {
     return { ...s, src: photo?.src ?? "", alt: photo?.alt || s.title };
   });
   const rules = houseRules(settings, locale);
-  const address = locale === "en" ? settings.addressEn || settings.addressFr : settings.addressFr;
-  const location = locale === "en" ? settings.locationEn || settings.locationFr : settings.locationFr;
+  const address = locale === "en" ? settings.addressEn || settings.addressFr : locale === "es" ? settings.addressEs || settings.addressFr : settings.addressFr;
+  const location = locale === "en" ? settings.locationEn || settings.locationFr : locale === "es" ? settings.locationEs || settings.locationFr : settings.locationFr;
   const mapHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${address}, Marrakech`)}`;
   return (
     <>
@@ -76,7 +76,7 @@ export default async function RiadPage({ params }: Props) {
               <Reveal key={`${service.icon}-${i}`} delay={(i % 4) * 80}>
                 <div className="db-service">
                   <ServiceIcon name={service.icon} />
-                  <p>{locale === "en" ? service.en || service.fr : service.fr || service.en}</p>
+                  <p>{locale === "en" ? service.en || service.fr : locale === "es" ? service.es || service.fr : service.fr || service.en}</p>
                 </div>
               </Reveal>
             ))}

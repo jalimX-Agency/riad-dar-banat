@@ -59,7 +59,7 @@ export async function saveRoom(form: FormData) {
       coverImage: cover,
     },
   });
-  for (const locale of ["fr", "en"] as const) {
+  for (const locale of ["fr", "en", "es"] as const) {
     const data = {
       name: str(form, `${locale}-name`),
       tagline: str(form, `${locale}-tagline`),

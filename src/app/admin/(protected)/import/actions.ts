@@ -44,7 +44,7 @@ export async function importRealData(): Promise<{ rooms: number; gallery: number
       update: data,
       create: { slug: room.slug, ...data },
     });
-    for (const locale of ["fr", "en"] as const) {
+    for (const locale of ["fr", "en", "es"] as const) {
       const t = room[locale];
       await db.roomTranslation.upsert({
         where: { roomId_locale: { roomId: saved.id, locale } },

@@ -12,12 +12,14 @@ function parseServices(form: FormData): ServiceItem[] {
   const icons = form.getAll("service-icon").map(String);
   const frs = form.getAll("service-fr").map(String);
   const ens = form.getAll("service-en").map(String);
+  const ess = form.getAll("service-es").map(String);
   const items: ServiceItem[] = [];
   for (let i = 0; i < frs.length; i++) {
     const fr = (frs[i] ?? "").trim();
     const en = (ens[i] ?? "").trim();
-    if (!fr && !en) continue;
-    items.push({ icon: (icons[i] ?? "sparkles").trim() || "sparkles", fr, en });
+    const es = (ess[i] ?? "").trim();
+    if (!fr && !en && !es) continue;
+    items.push({ icon: (icons[i] ?? "sparkles").trim() || "sparkles", fr, en, es });
   }
   return items;
 }
@@ -34,12 +36,15 @@ export async function saveSettings(form: FormData) {
     email: str(form, "email") || "info@riaddarbanat.com",
     addressFr: str(form, "addressFr"),
     addressEn: str(form, "addressEn"),
+    addressEs: str(form, "addressEs"),
     heroVideoKey: str(form, "heroVideoKey") || null,
     heroPosterKey: str(form, "heroPosterKey") || null,
     locationFr: str(form, "locationFr"),
     locationEn: str(form, "locationEn"),
+    locationEs: str(form, "locationEs"),
     houseRulesFr: str(form, "houseRulesFr"),
     houseRulesEn: str(form, "houseRulesEn"),
+    houseRulesEs: str(form, "houseRulesEs"),
     services: parseServices(form),
   };
   await db.siteSettings.upsert({ where: { id: 1 }, update: data, create: { id: 1, ...data } });

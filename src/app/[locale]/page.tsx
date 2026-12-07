@@ -102,7 +102,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     ...(heroPoster ? { image: heroPoster.startsWith("http") ? heroPoster : `${base}${heroPoster}` } : {}),
     email: settings.email,
     ...(settings.phone ? { telephone: settings.phone } : {}),
-    address: { "@type": "PostalAddress", streetAddress: locale === "en" ? settings.addressEn : settings.addressFr, addressLocality: "Marrakech", addressCountry: "MA" },
+    address: { "@type": "PostalAddress", streetAddress: locale === "en" ? settings.addressEn : locale === "es" ? settings.addressEs || settings.addressFr : settings.addressFr, addressLocality: "Marrakech", addressCountry: "MA" },
     numberOfRooms: rooms.length,
     ...(prices.length ? { priceRange: `${Math.min(...prices)}–${Math.max(...prices)} ${rooms[0].currency}` } : {}),
     makesOffer: rooms.map((r) => ({
@@ -191,7 +191,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               <Reveal key={`${service.icon}-${i}`} delay={(i % 4) * 80}>
                 <div className="db-service">
                   <ServiceIcon name={service.icon} />
-                  <p>{locale === "en" ? service.en || service.fr : service.fr || service.en}</p>
+                  <p>{locale === "en" ? service.en || service.fr : locale === "es" ? service.es || service.fr : service.fr || service.en}</p>
                 </div>
               </Reveal>
             ))}

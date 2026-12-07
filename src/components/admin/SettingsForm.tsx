@@ -136,12 +136,16 @@ export function SettingsForm({ settings }: { settings: SiteSettingsData }) {
           Address (EN)
           <input name="addressEn" defaultValue={settings.addressEn} />
         </label>
+        <label className="db-field">
+          Dirección (ES)
+          <input name="addressEs" defaultValue={settings.addressEs} />
+        </label>
       </section>
 
       <section className="grid gap-4">
         <h2 className="text-display-m">Services (page d’accueil)</h2>
         {services.map((s, i) => (
-          <div key={i} className="grid gap-3 border border-line p-4 sm:grid-cols-[160px_1fr_1fr_auto]">
+          <div key={i} className="grid gap-3 border border-line p-4 sm:grid-cols-[160px_1fr_1fr_1fr_auto]">
             <label className="db-field">
               Icône
               <select
@@ -172,6 +176,14 @@ export function SettingsForm({ settings }: { settings: SiteSettingsData }) {
                 onChange={(e) => setServices(services.map((x, j) => (j === i ? { ...x, en: e.target.value } : x)))}
               />
             </label>
+            <label className="db-field">
+              Texto ES
+              <input
+                name="service-es"
+                value={s.es ?? ""}
+                onChange={(e) => setServices(services.map((x, j) => (j === i ? { ...x, es: e.target.value } : x)))}
+              />
+            </label>
             <button
               type="button"
               className="db-btn db-btn--text self-end"
@@ -184,7 +196,7 @@ export function SettingsForm({ settings }: { settings: SiteSettingsData }) {
         <button
           type="button"
           className="db-btn db-btn--line justify-self-start"
-          onClick={() => setServices([...services, { icon: "sparkles", fr: "", en: "" }])}
+          onClick={() => setServices([...services, { icon: "sparkles", fr: "", en: "", es: "" }])}
         >
           Ajouter un service
         </button>
@@ -200,6 +212,10 @@ export function SettingsForm({ settings }: { settings: SiteSettingsData }) {
           Nearby places EN (one per line)
           <textarea name="locationEn" rows={4} defaultValue={settings.locationEn} />
         </label>
+        <label className="db-field">
+          Lugares cercanos ES (uno por línea)
+          <textarea name="locationEs" rows={4} defaultValue={settings.locationEs} />
+        </label>
       </section>
 
       <section className="grid gap-4">
@@ -211,6 +227,10 @@ export function SettingsForm({ settings }: { settings: SiteSettingsData }) {
         <label className="db-field">
           House rules EN (one per line)
           <textarea name="houseRulesEn" rows={6} defaultValue={settings.houseRulesEn} />
+        </label>
+        <label className="db-field">
+          Normas de la casa ES (una por línea)
+          <textarea name="houseRulesEs" rows={6} defaultValue={settings.houseRulesEs} />
         </label>
       </section>
 

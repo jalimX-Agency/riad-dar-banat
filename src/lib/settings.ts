@@ -7,7 +7,7 @@ import { db } from "@/lib/db";
  * only apply until the row exists (fresh database before the first import).
  */
 
-export type ServiceItem = { icon: string; fr: string; en: string };
+export type ServiceItem = { icon: string; fr: string; en: string; es?: string };
 
 export type SiteSettingsData = {
   depositRate: number;
@@ -18,12 +18,15 @@ export type SiteSettingsData = {
   email: string;
   addressFr: string;
   addressEn: string;
+  addressEs: string;
   heroVideoKey: string | null;
   heroPosterKey: string | null;
   locationFr: string;
   locationEn: string;
+  locationEs: string;
   houseRulesFr: string;
   houseRulesEn: string;
+  houseRulesEs: string;
   services: ServiceItem[];
 };
 
@@ -38,12 +41,15 @@ export const DEFAULT_SETTINGS: SiteSettingsData = {
   email: "info@riaddarbanat.com",
   addressFr: "Médina, Marrakech",
   addressEn: "Medina, Marrakech",
+  addressEs: "Medina, Marrakech",
   heroVideoKey: null,
   heroPosterKey: null,
   locationFr: "",
   locationEn: "",
+  locationEs: "",
   houseRulesFr: "",
   houseRulesEn: "",
+  houseRulesEs: "",
   services: [],
 };
 
@@ -55,6 +61,7 @@ function parseServices(value: unknown): ServiceItem[] {
       icon: typeof v.icon === "string" ? v.icon : "sparkles",
       fr: typeof v.fr === "string" ? v.fr : "",
       en: typeof v.en === "string" ? v.en : "",
+      es: typeof v.es === "string" ? v.es : "",
     }))
     .filter((s) => s.fr || s.en);
 }
@@ -72,12 +79,15 @@ async function loadSettings(): Promise<SiteSettingsData> {
       email: row.email,
       addressFr: row.addressFr,
       addressEn: row.addressEn,
+      addressEs: row.addressEs,
       heroVideoKey: row.heroVideoKey,
       heroPosterKey: row.heroPosterKey,
       locationFr: row.locationFr,
       locationEn: row.locationEn,
+      locationEs: row.locationEs,
       houseRulesFr: row.houseRulesFr,
       houseRulesEn: row.houseRulesEn,
+      houseRulesEs: row.houseRulesEs,
       services: parseServices(row.services),
     };
   } catch {
@@ -89,6 +99,6 @@ async function loadSettings(): Promise<SiteSettingsData> {
 export const getSettings = unstable_cache(loadSettings, ["site-settings"], { tags: [SETTINGS_TAG] });
 
 export function houseRules(settings: SiteSettingsData, locale: string): string[] {
-  const raw = locale === "en" ? settings.houseRulesEn : settings.houseRulesFr;
+  const raw = locale === "en" ? settings.houseRulesEn : locale === "es" ? settings.houseRulesEs || settings.houseRulesFr : settings.houseRulesFr;
   return raw.split("\n").map((s) => s.trim()).filter(Boolean);
 }

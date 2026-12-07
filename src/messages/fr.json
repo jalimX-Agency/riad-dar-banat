@@ -148,7 +148,7 @@
     "statRooms": "chambres, chacune avec salle de bain privée",
     "statDeposit": "d'acompte, le reste à l'arrivée",
     "statCheckin": "heure d'arrivée, départ à {out}",
-    "statLanguages": "langues, français et anglais",
+    "statLanguages": "langues : français, anglais, espagnol",
     "servicesKicker": "Services",
     "servicesTitle": "Tout est là, sans sortir",
     "directBenefitDeposit": "{pct} % d'acompte, le reste en espèces à l'arrivée",

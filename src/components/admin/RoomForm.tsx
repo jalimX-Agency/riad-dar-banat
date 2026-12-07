@@ -25,9 +25,10 @@ export type RoomFormData = {
   coverImage: string | null;
   fr: Translation;
   en: Translation;
+  es: Translation;
 };
 
-function TranslationFields({ locale, label, t }: { locale: "fr" | "en"; label: string; t: Translation }) {
+function TranslationFields({ locale, label, t }: { locale: "fr" | "en" | "es"; label: string; t: Translation }) {
   return (
     <fieldset className="grid gap-4 border border-line p-5">
       <legend className="px-2 font-semibold">{label}</legend>
@@ -193,6 +194,7 @@ export function RoomForm({ room }: { room: RoomFormData }) {
 
       <TranslationFields locale="fr" label="Français" t={room.fr} />
       <TranslationFields locale="en" label="English" t={room.en} />
+      <TranslationFields locale="es" label="Español" t={room.es} />
 
       <button type="submit" className="db-btn db-btn--main justify-self-start">
         Enregistrer

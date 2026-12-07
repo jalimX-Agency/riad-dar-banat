@@ -30,6 +30,7 @@ export default async function AdminRoomEdit({ params }: { params: Promise<{ id: 
     coverImage: room.coverImage,
     fr: tr("fr"),
     en: tr("en"),
+    es: tr("es"),
   };
   return (
     <>

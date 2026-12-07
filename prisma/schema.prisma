@@ -15,6 +15,7 @@ datasource db {
 enum Locale {
   fr
   en
+  es
 }
 
 enum BookingStatus {
@@ -126,12 +127,15 @@ model SiteSettings {
   email         String   @default("info@darbanat.com")
   addressFr     String   @default("Médina, Marrakech")
   addressEn     String   @default("Medina, Marrakech")
+  addressEs     String   @default("Medina, Marrakech")
   heroVideoKey  String? // R2 key, for example hero/hero.mp4
   heroPosterKey String? // R2 key, for example hero/poster.webp
   locationFr    String   @default("") // one nearby place per line, for example "Palais Bahia — 700 m"
   locationEn    String   @default("")
+  locationEs    String   @default("")
   houseRulesFr  String   @default("") // one rule per line
   houseRulesEn  String   @default("")
+  houseRulesEs  String   @default("")
   services      Json     @default("[]")
   updatedAt     DateTime @updatedAt
 }
