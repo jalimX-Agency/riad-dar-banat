@@ -150,7 +150,8 @@
     "statLanguages": "languages, French and English",
     "servicesKicker": "Services",
     "servicesTitle": "Everything here, without going out",
-    "directBenefitDeposit": "{pct}% deposit, balance in cash on arrival"
+    "directBenefitDeposit": "{pct}% deposit, balance in cash on arrival",
+    "galleryCatVieDuRiad": "Life at the riad"
   },
   "nav": {
     "book": "Book",
@@ -160,7 +161,8 @@
     "riad": "The riad",
     "rooms": "Rooms",
     "menu": "Menu",
-    "close": "Close"
+    "close": "Close",
+    "gallery": "Gallery"
   },
   "notFound": {
     "back": "Back to home",
@@ -313,5 +315,10 @@
         "p": "This policy may evolve with the site. The date at the top of the page marks the latest version."
       }
     ]
+  },
+  "gallery": {
+    "title": "The gallery",
+    "description": "Every photo of the house: terrace, patio, hammam, salons, rooms and life at the riad.",
+    "lead": "The house in pictures — the terrace, the patio, the hammam, and the moments that go with them."
   }
 }

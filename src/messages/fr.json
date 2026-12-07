@@ -150,7 +150,8 @@
     "statLanguages": "langues, français et anglais",
     "servicesKicker": "Services",
     "servicesTitle": "Tout est là, sans sortir",
-    "directBenefitDeposit": "{pct} % d'acompte, le reste en espèces à l'arrivée"
+    "directBenefitDeposit": "{pct} % d'acompte, le reste en espèces à l'arrivée",
+    "galleryCatVieDuRiad": "La vie du riad"
   },
   "nav": {
     "book": "Réserver",
@@ -160,7 +161,8 @@
     "riad": "Le riad",
     "rooms": "Chambres",
     "menu": "Menu",
-    "close": "Fermer"
+    "close": "Fermer",
+    "gallery": "Galerie"
   },
   "notFound": {
     "back": "Retour à l'accueil",
@@ -313,5 +315,10 @@
         "p": "Cette politique peut évoluer avec le site. La date indiquée en haut de page correspond à la dernière version."
       }
     ]
+  },
+  "gallery": {
+    "title": "La galerie",
+    "description": "Toutes les photos de la maison : terrasse, patio, hammam, salons, chambres et vie du riad.",
+    "lead": "La maison en images — la terrasse, le patio, le hammam, et les moments qui vont avec."
   }
 }

@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
+import { Link } from "@/i18n/navigation";
 
 export type SpacePhoto = { src: string; alt: string };
 export type Space = { id: string; label: string; cover: string; photos: SpacePhoto[] };
@@ -76,9 +77,9 @@ export function GallerySpaces({ spaces, labels }: { spaces: Space[]; labels: Lab
       </div>
 
       <div className="db-spaces-more">
-        <button type="button" className="db-btn db-btn--outline" onClick={() => setCat("all")}>
+        <Link href="/gallery" className="db-btn db-btn--outline">
           {labels.seeAll}
-        </button>
+        </Link>
       </div>
 
       {cat &&
