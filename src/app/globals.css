@@ -796,11 +796,26 @@ h1, h2, h3 {
   }
   .db-roomrow-cta:hover { background: var(--gold-400); }
   @media (max-width: 900px) {
-    .db-roomrow { grid-template-columns: 1fr; gap: 18px; }
-    .db-roomrow-arch { min-height: 240px; aspect-ratio: 16 / 10; }
-    .db-roomrow-side { border-left: none; border-top: 1px solid var(--line); padding-left: 0; padding-top: 16px; flex-direction: row; align-items: center; }
+    .db-roomrows { gap: 14px; }
+    .db-roomrow { grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 14px; border-radius: 18px; }
+    .db-roomrow-arch { min-height: 0; aspect-ratio: 16 / 9; border-radius: 110px 110px 14px 14px; }
+    .db-roomrow-name { font-size: 1.35rem; }
+    .db-roomrow-meta, .db-roomrow-beds { font-size: 0.85rem; }
+    .db-roomrow-pills { margin-top: 10px; gap: 6px; }
+    .db-roomrow-pills li { font-size: 0.7rem; padding: 4px 9px; }
+    .db-roomrow-side {
+      border-left: none;
+      border-top: 1px solid var(--line);
+      padding-left: 0;
+      padding-top: 14px;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: center;
+      gap: 14px;
+    }
     .db-roomrow-price { align-items: flex-start; text-align: left; }
-    .db-roomrow-cta { flex: none; padding: 13px 22px; }
+    .db-roomrow-price strong { font-size: 1.5rem; }
+    .db-roomrow-cta { padding: 12px 10px; font-size: 0.72rem; letter-spacing: 0.1em; white-space: nowrap; }
   }
 
   /* Room page: mosaic gallery + sticky booking card */
