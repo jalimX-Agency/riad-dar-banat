@@ -1294,11 +1294,12 @@ h1, h2, h3 {
   .db-gallery-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
   /* Light-page tab variant: the base tab style is made for the dark lightbox */
   .db-gallery-tabs .db-lightbox-tab {
-    color: var(--ink);
-    border: 1px solid var(--line-strong);
+    color: var(--accent-text);
+    border: 1.5px solid var(--gold-500);
     background: #fff;
+    font-weight: 700;
   }
-  .db-gallery-tabs .db-lightbox-tab:hover { border-color: var(--gold-500); }
+  .db-gallery-tabs .db-lightbox-tab:hover { background: rgb(217 160 58 / 0.12); }
   .db-gallery-tabs .db-lightbox-tab.is-active {
     background: var(--gold-500);
     border-color: var(--gold-500);
