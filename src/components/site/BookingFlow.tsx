@@ -157,7 +157,7 @@ export function BookingFlow() {
                   {t("adults", { count: room.maxAdults })} · {formatPrice(room.nightlyPrice, room.currency, locale)} {t("perNight")}
                 </p>
                 <p className="mt-4">
-                  {t("stayPrice")} ({t("nights", { count: nights })}) :{" "}
+                  {t("stayPrice")} ({t("nights", { count: nights })}){locale === "fr" ? " : " : ": "}
                   <strong className="text-accent-text tabular-nums">{formatPrice(room.totalPrice, room.currency, locale)}</strong>
                 </p>
                 <p className="text-ink-muted">
