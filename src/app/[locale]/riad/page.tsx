@@ -1,8 +1,13 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { RiadDescent, type DescentStage } from "@/components/site/RiadDescent";
+import { Reveal } from "@/components/site/Reveal";
+import { SectionHead } from "@/components/site/SectionHead";
+import { ServiceIcon } from "@/components/site/ServiceIcon";
 import { getGallery } from "@/lib/gallery";
+import { getSettings, houseRules } from "@/lib/settings";
 import { pageMetadata } from "@/lib/seo";
 
 type Props = { params: Promise<{ locale: string }> };
@@ -20,7 +25,7 @@ const STAGE_CATEGORIES = [["terrasse"], ["salons", "patio"], ["patio", "hammam"]
 export default async function RiadPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const [t, gallery] = await Promise.all([getTranslations("riad"), getGallery(locale)]);
+  const [t, gallery, settings] = await Promise.all([getTranslations("riad"), getGallery(locale), getSettings()]);
   const stagesRaw = t.raw("stages") as { label: string; title: string; text: string }[];
   const used = new Set<string>();
   const stages: DescentStage[] = stagesRaw.map((s, i) => {
@@ -32,6 +37,16 @@ export default async function RiadPage({ params }: Props) {
     if (photo) used.add(photo.src);
     return { ...s, src: photo?.src ?? "", alt: photo?.alt || s.title };
   });
+  const spacesRaw = t.raw("spaces") as { category: string; title: string; text: string }[];
+  const spaces = spacesRaw.map((s) => {
+    const photo = gallery.find((g) => g.category === s.category && g.src && !used.has(g.src));
+    if (photo) used.add(photo.src);
+    return { ...s, src: photo?.src ?? "", alt: photo?.alt || s.title };
+  });
+  const rules = houseRules(settings, locale);
+  const address = locale === "en" ? settings.addressEn || settings.addressFr : settings.addressFr;
+  const location = locale === "en" ? settings.locationEn || settings.locationFr : settings.locationFr;
+  const mapHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${address}, Marrakech`)}`;
   return (
     <>
       <section className="wrap pb-10 pt-36">
@@ -39,6 +54,69 @@ export default async function RiadPage({ params }: Props) {
         <p className="mt-4 max-w-2xl text-lg text-ink/75">{t("lead")}</p>
       </section>
       <RiadDescent stages={stages} />
+
+      <section className="wrap py-24">
+        <SectionHead kicker={t("spacesKicker")} title={t("spacesTitle")} />
+        <div className="mt-12 grid gap-8 sm:grid-cols-2">
+          {spaces.map((s, i) => (
+            <Reveal key={s.category} delay={(i % 2) * 100}>
+              {s.src && <Image src={s.src} alt={s.alt} width={828} height={620} sizes="(min-width: 640px) 50vw, 100vw" className="db-arch" />}
+              <h3 className="mt-5 text-display-s">{s.title}</h3>
+              <p className="mt-2 max-w-md text-ink/75">{s.text}</p>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      {settings.services.length > 0 && (
+        <section className="wrap pb-24">
+          <SectionHead kicker={t("servicesKicker")} title={t("servicesTitle")} />
+          <div className="mt-12 grid grid-cols-2 gap-4 md:grid-cols-4">
+            {settings.services.map((service, i) => (
+              <Reveal key={`${service.icon}-${i}`} delay={(i % 4) * 80}>
+                <div className="db-service">
+                  <ServiceIcon name={service.icon} />
+                  <p>{locale === "en" ? service.en || service.fr : service.fr || service.en}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <section className="wrap grid gap-12 pb-24 md:grid-cols-2">
+        <Reveal>
+          <SectionHead kicker={t("locationKicker")} title={t("locationTitle")} />
+          <p className="mt-6 text-lg font-semibold">{address}</p>
+          {location && <p className="mt-3 max-w-md text-ink/75">{location}</p>}
+          <p className="mt-6">
+            <a href={mapHref} target="_blank" rel="noreferrer" className="db-btn db-btn--main">
+              {t("seeMap")}
+            </a>
+          </p>
+        </Reveal>
+        <Reveal delay={120}>
+          <SectionHead kicker={t("knowKicker")} title={t("knowTitle")} />
+          <ul className="db-know mt-6">
+            <li>
+              <span>{t("checkIn")}</span>
+              <strong>{settings.checkInTime}</strong>
+            </li>
+            <li>
+              <span>{t("checkOut")}</span>
+              <strong>{settings.checkOutTime}</strong>
+            </li>
+            <li>
+              <span>{t("breakfastNote")}</span>
+            </li>
+            {rules.map((r) => (
+              <li key={r}>
+                <span>{r}</span>
+              </li>
+            ))}
+          </ul>
+        </Reveal>
+      </section>
       <section data-theme="dark" className="bg-ground text-ink">
         <div className="wrap py-20 text-center">
           <h2 className="text-display-m">{t("closingTitle")}</h2>

@@ -1290,6 +1290,18 @@ h1, h2, h3 {
     line-height: 1.12;
     text-wrap: balance;
   }
+  /* Riad page: good-to-know list */
+  .db-know { list-style: none; padding: 0; margin: 0; display: grid; gap: 0; max-width: 480px; }
+  .db-know li {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 2px;
+    border-bottom: 1px solid var(--line);
+    color: var(--ink);
+  }
+  .db-know li strong { font-family: var(--font-display); color: var(--accent-text); }
+
   .db-service {
     display: grid;
     gap: 10px;

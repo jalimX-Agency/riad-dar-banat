@@ -190,7 +190,41 @@
     "closingTitle": "Venez voir.",
     "closingLead": "Choisissez vos dates : nous vous montrons les chambres libres et le prix du séjour.",
     "closingCta": "Réserver",
-    "closingRooms": "Voir les chambres"
+    "closingRooms": "Voir les chambres",
+    "spacesKicker": "Les espaces",
+    "spacesTitle": "La maison, pièce par pièce",
+    "spaces": [
+      {
+        "category": "hammam",
+        "title": "Le hammam",
+        "text": "Vapeur, gommage au savon noir, puis le thé. Le hammam est dans la maison, pas au bout de la médina."
+      },
+      {
+        "category": "salons",
+        "title": "Le salon marocain",
+        "text": "Banquettes basses, zellige, et la lumière qui tourne avec le jour. C'est là qu'on se pose après la médina."
+      },
+      {
+        "category": "cuisine",
+        "title": "La cuisine",
+        "text": "Le petit-déjeuner se prépare ici : pain chaud, huile d'olive, confiture d'oranges. Et le thé, toujours."
+      },
+      {
+        "category": "terrasse",
+        "title": "La terrasse et le jacuzzi",
+        "text": "Le jacuzzi regarde les toits de la médina. Le matin, c'est le petit-déjeuner ; le soir, la lumière sur l'Atlas."
+      }
+    ],
+    "servicesKicker": "Services",
+    "servicesTitle": "Tout est là, sans sortir",
+    "locationKicker": "Emplacement",
+    "locationTitle": "Au cœur de la médina",
+    "knowKicker": "Bon à savoir",
+    "knowTitle": "Avant d'arriver",
+    "checkIn": "Arrivée",
+    "checkOut": "Départ",
+    "breakfastNote": "Petit-déjeuner inclus dans chaque chambre.",
+    "seeMap": "Voir sur la carte"
   },
   "room": {
     "amenities": "Équipements",

@@ -190,7 +190,41 @@
     "closingTitle": "Come and see.",
     "closingLead": "Choose your dates: we will show you the free rooms and the price of the stay.",
     "closingCta": "Book",
-    "closingRooms": "See the rooms"
+    "closingRooms": "See the rooms",
+    "spacesKicker": "The spaces",
+    "spacesTitle": "The house, room by room",
+    "spaces": [
+      {
+        "category": "hammam",
+        "title": "The hammam",
+        "text": "Steam, a black-soap scrub, then tea. The hammam is in the house, not at the far end of the medina."
+      },
+      {
+        "category": "salons",
+        "title": "The Moroccan salon",
+        "text": "Low banquettes, zellij, and light that turns with the day. This is where you land after the medina."
+      },
+      {
+        "category": "cuisine",
+        "title": "The kitchen",
+        "text": "Breakfast is made here: warm bread, olive oil, orange jam. And tea, always."
+      },
+      {
+        "category": "terrasse",
+        "title": "The terrace and jacuzzi",
+        "text": "The jacuzzi looks over the medina rooftops. Mornings it is breakfast; evenings, the light on the Atlas."
+      }
+    ],
+    "servicesKicker": "Services",
+    "servicesTitle": "Everything is here, without going out",
+    "locationKicker": "Location",
+    "locationTitle": "In the heart of the medina",
+    "knowKicker": "Good to know",
+    "knowTitle": "Before you arrive",
+    "checkIn": "Check-in",
+    "checkOut": "Check-out",
+    "breakfastNote": "Breakfast included with every room.",
+    "seeMap": "See on the map"
   },
   "room": {
     "amenities": "Amenities",
