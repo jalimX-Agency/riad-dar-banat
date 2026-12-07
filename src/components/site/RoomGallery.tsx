@@ -81,9 +81,6 @@ export function RoomGallery({ images, name, photosLabel, closeLabel }: Props) {
               </button>
               <figure className="db-viewer-fig">
                 <Image src={images[viewer]} alt={`${name} — ${viewer + 1}`} width={1600} height={1100} sizes="92vw" className="db-viewer-img" priority />
-                <figcaption className="db-viewer-cap">
-                  {name} · {viewer + 1} / {images.length}
-                </figcaption>
               </figure>
               <button type="button" className="db-viewer-nav is-next" aria-label="›" onClick={() => step(1)}>
                 ›
