@@ -88,7 +88,19 @@ export default async function RiadPage({ params }: Props) {
         <Reveal>
           <SectionHead kicker={t("locationKicker")} title={t("locationTitle")} />
           <p className="mt-6 text-lg font-semibold">{address}</p>
-          {location && <p className="mt-3 max-w-md text-ink/75">{location}</p>}
+          {location && (
+            <ul className="db-know mt-3">
+              {location
+                .split(/[·•\n]/)
+                .map((s) => s.trim())
+                .filter(Boolean)
+                .map((s) => (
+                  <li key={s}>
+                    <span>{s}</span>
+                  </li>
+                ))}
+            </ul>
+          )}
           <p className="mt-6">
             <a href={mapHref} target="_blank" rel="noreferrer" className="db-btn db-btn--main">
               {t("seeMap")}
@@ -105,9 +117,6 @@ export default async function RiadPage({ params }: Props) {
             <li>
               <span>{t("checkOut")}</span>
               <strong>{settings.checkOutTime}</strong>
-            </li>
-            <li>
-              <span>{t("breakfastNote")}</span>
             </li>
             {rules.map((r) => (
               <li key={r}>
