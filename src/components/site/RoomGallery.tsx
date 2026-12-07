@@ -13,11 +13,14 @@ type Props = {
 
 /**
  * Room gallery: asymmetric mosaic (large arched photo + stacked column),
- * "N photos" badge, fullscreen viewer with counter and prev/next.
+ * gold arrows and swipe on the main photo, "1 / N photos" badge, "+N" veil
+ * on the last thumbnail opening the viewer at the first hidden photo, and a
+ * fullscreen viewer with counter and prev/next.
  */
 export function RoomGallery({ images, name, photosLabel, closeLabel }: Props) {
   const [viewer, setViewer] = useState<number | null>(null);
   const [current, setCurrent] = useState(0);
+  const [touchX, setTouchX] = useState<number | null>(null);
   const slide = useCallback(
     (d: number) => setCurrent((c) => (c + d + images.length) % images.length),
     [images.length],
@@ -26,12 +29,19 @@ export function RoomGallery({ images, name, photosLabel, closeLabel }: Props) {
     (d: number) => setViewer((v) => (v === null ? v : (v + d + images.length) % images.length)),
     [images.length],
   );
+  // Closing the viewer leaves the main photo on the photo last viewed.
+  const closeViewer = useCallback(() => {
+    setViewer((v) => {
+      if (v !== null) setCurrent(v);
+      return null;
+    });
+  }, []);
 
   useEffect(() => {
     if (viewer === null) return;
     document.body.style.overflow = "hidden";
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setViewer(null);
+      if (e.key === "Escape") closeViewer();
       if (e.key === "ArrowRight") step(1);
       if (e.key === "ArrowLeft") step(-1);
     };
@@ -40,7 +50,7 @@ export function RoomGallery({ images, name, photosLabel, closeLabel }: Props) {
       document.body.style.overflow = "";
       window.removeEventListener("keydown", onKey);
     };
-  }, [viewer, step]);
+  }, [viewer, step, closeViewer]);
 
   if (images.length === 0) return null;
   const side = images.slice(1, 4);
@@ -48,7 +58,17 @@ export function RoomGallery({ images, name, photosLabel, closeLabel }: Props) {
   return (
     <>
       <div className="db-room-gallery">
-        <div className="db-room-gallery-mainwrap">
+        <div
+          className="db-room-gallery-mainwrap"
+          onTouchStart={(e) => setTouchX(e.touches[0].clientX)}
+          onTouchEnd={(e) => {
+            if (touchX === null) return;
+            const dx = e.changedTouches[0].clientX - touchX;
+            if (dx < -40) slide(1);
+            if (dx > 40) slide(-1);
+            setTouchX(null);
+          }}
+        >
           <button type="button" className="db-room-gallery-main" onClick={() => setViewer(current)} aria-label={`${name} — ${current + 1}`}>
             <Image key={images[current]} src={images[current]} alt={`${name} — ${current + 1}`} fill sizes="(min-width: 900px) 62vw, 100vw" className="object-cover" priority />
             <span className="db-room-gallery-badge">
@@ -73,7 +93,7 @@ export function RoomGallery({ images, name, photosLabel, closeLabel }: Props) {
                 key={src}
                 type="button"
                 className={`db-room-gallery-thumb ${current === i + 1 ? "is-active" : ""}`}
-                onClick={() => (i === side.length - 1 && images.length > 4 ? setViewer(i + 1) : setCurrent(i + 1))}
+                onClick={() => (i === side.length - 1 && images.length > 4 ? setViewer(4) : setCurrent(i + 1))}
                 aria-label={`${name} — ${i + 2}`}
               >
                 <Image src={src} alt={`${name} — ${i + 2}`} fill sizes="(min-width: 900px) 24vw, 33vw" className="object-cover" />
@@ -95,7 +115,7 @@ export function RoomGallery({ images, name, photosLabel, closeLabel }: Props) {
               <p className="db-room-viewer-count">
                 {name} · {viewer + 1} / {images.length}
               </p>
-              <button type="button" className="db-lightbox-close" aria-label={closeLabel} onClick={() => setViewer(null)}>
+              <button type="button" className="db-lightbox-close" aria-label={closeLabel} onClick={closeViewer}>
                 <span className="db-lightbox-close-x" aria-hidden="true">
                   <i />
                   <i />
