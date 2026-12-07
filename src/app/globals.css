@@ -137,17 +137,23 @@ h1, h2, h3 {
     /* Phone bar: no FR/EN (language switch lives in the opened menu) */
     .db-nav-actions .db-lang-link { display: none; }
     .db-nav-actions .db-btn { padding: 9px 14px; font-size: 0.82rem; white-space: nowrap; }
-    /* Hamburger button: three gold lines, becomes an X when open */
+    /* Hamburger button: gold disc with dark lines (visible on iOS over the hero video), becomes an X when open */
     .db-nav-burger {
       width: 44px;
       height: 44px;
-      padding: 0 10px;
+      padding: 0 12px;
       border: none;
-      color: var(--gold-500);
+      border-radius: 999px;
+      background: var(--gold-500);
+      color: var(--green-950);
+      box-shadow: 0 2px 10px rgb(1 28 14 / 0.35);
+      -webkit-appearance: none;
+      appearance: none;
       touch-action: manipulation;
       -webkit-tap-highlight-color: transparent;
     }
-    .db-nav-bar.is-solid .db-nav-burger { color: var(--accent-text); }
+    .db-nav-burger span { height: 2px; border-radius: 2px; }
+    .db-nav-bar.is-solid .db-nav-burger { color: var(--green-950); }
   }
   .db-nav-menu {
     position: fixed;
