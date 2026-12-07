@@ -1373,7 +1373,10 @@ h1, h2, h3 {
     display: block;
     width: 100%;
     padding: 10px 14px;
-    border: 1px solid var(--line-strong);
+    border: none;
+    -webkit-appearance: none;
+    appearance: none;
+    box-shadow: inset 0 0 0 1px var(--line-strong);
     border-radius: 12px;
     background: #fff;
     margin-bottom: 0.35rem;
