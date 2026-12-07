@@ -90,8 +90,8 @@ export const REAL_SETTINGS = {
   email: "info@riaddarbanat.com",
   addressFr: "24 Derb Chorafa, Arset Loughzail, Médina, Marrakech",
   addressEn: "24 Derb Chorafa, Arset Loughzail, Medina, Marrakech",
-  heroVideoKey: "hero/hero-v3.mp4",
-  heroPosterKey: "hero/poster-v3.webp",
+  heroVideoKey: "hero/hero-v4.mp4",
+  heroPosterKey: "hero/poster-v4.webp",
   locationFr: [
     "Jemaa el-Fnaa — 5 minutes à pied",
     "Palais Bahia — 700 m",
