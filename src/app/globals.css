@@ -123,50 +123,31 @@ h1, h2, h3 {
     background: currentColor;
     transition: transform 300ms ease;
   }
-  .db-nav-burger.is-open span:first-child { transform: translateY(4.25px) rotate(45deg); }
-  .db-nav-burger.is-open span:last-child { transform: translateY(-4.25px) rotate(-45deg); }
-  .db-nav-burger-label { display: none; }
+  .db-nav-burger.is-open span:first-child { transform: translateY(8.5px) rotate(45deg); }
+  .db-nav-burger.is-open span:nth-child(2) { opacity: 0; }
+  .db-nav-burger.is-open span:last-child { transform: translateY(-8.5px) rotate(-45deg); }
   .db-lang-compact { display: none; }
-  /* Phone header: logo, FR / EN, gold book button, MENU word */
+  /* Phone header: emblem, gold book button, hamburger (FR/EN inside menu) */
   @media (max-width: 859px) {
     .db-nav-inner { gap: 10px; }
     .db-nav-logo { min-width: 44px; }
     .db-nav-logo .logo-gold, .db-nav-logo .logo-green { display: none; }
     .db-nav-logo .logo-emblem { display: block; height: 40px; width: auto; aspect-ratio: 1; object-fit: contain; }
     .db-nav-actions { gap: 12px; }
-    .db-lang-full { display: none; }
-    .db-lang-compact {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 0.82rem;
-      letter-spacing: 0.08em;
-    }
-    .db-lang-compact .is-current { color: var(--gold-500); }
-    .db-lang-sep { opacity: 0.55; }
+    /* Phone bar: no FR/EN (language switch lives in the opened menu) */
+    .db-nav-actions .db-lang-link { display: none; }
     .db-nav-actions .db-btn { padding: 9px 14px; font-size: 0.82rem; white-space: nowrap; }
+    /* Hamburger button: three gold lines, becomes an X when open */
     .db-nav-burger {
-      width: auto;
-      min-width: 64px;
+      width: 44px;
       height: 44px;
-      padding: 0 6px;
+      padding: 0 10px;
       border: none;
-      flex-direction: row;
-      align-items: center;
-      justify-content: center;
+      color: var(--gold-500);
       touch-action: manipulation;
       -webkit-tap-highlight-color: transparent;
     }
-    .db-nav-burger .db-nav-burger-label {
-      display: block;
-      height: auto;
-      background: none;
-      color: var(--gold-500);
-      font-size: 0.85rem;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-    }
+    .db-nav-bar.is-solid .db-nav-burger { color: var(--accent-text); }
   }
   .db-nav-menu {
     position: fixed;
