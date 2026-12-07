@@ -779,7 +779,7 @@ h1, h2, h3 {
   .db-roomrow:hover .db-roomrow-arch img { transform: scale(1.06); }
   .db-roomrow-badge {
     position: absolute;
-    top: 12px;
+    bottom: 12px;
     right: 12px;
     padding: 4px 10px;
     border-radius: 999px;
