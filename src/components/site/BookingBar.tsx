@@ -25,9 +25,20 @@ export function BookingBar({ roomSlug }: { roomSlug?: string }) {
   const nights =
     checkIn && checkOut ? Math.round((Date.parse(checkOut) - Date.parse(checkIn)) / 86400000) : 0;
 
+  // Picking an arrival moves an empty or earlier departure to the next day,
+  // so the guest never submits a range the booking page would reject.
+  // Date-only strings are parsed as UTC, so the arithmetic cannot drift.
+  const handleCheckIn = (value: string) => {
+    setCheckIn(value);
+    if (value && (!checkOut || checkOut <= value)) {
+      const next = new Date(Date.parse(value) + 86400000);
+      setCheckOut(next.toISOString().slice(0, 10));
+    }
+  };
+
   return (
     <form
-      className="db-booking db-booking--2030"
+      className="db-booking db-booking--luxe"
       onSubmit={(e) => {
         e.preventDefault();
         const params = new URLSearchParams({ checkIn, checkOut, guests: String(guests) });
@@ -37,7 +48,7 @@ export function BookingBar({ roomSlug }: { roomSlug?: string }) {
     >
       <label className="db-field db-field--2030">
         <span className="db-field-label">{t("arrival")}</span>
-        <input type="date" required min={today} value={checkIn} onChange={(e) => setCheckIn(e.target.value)} />
+        <input type="date" required min={today} value={checkIn} onChange={(e) => handleCheckIn(e.target.value)} />
       </label>
       <span className="db-booking-arrow" aria-hidden="true">
         →
@@ -46,7 +57,7 @@ export function BookingBar({ roomSlug }: { roomSlug?: string }) {
         <span className="db-field-label">{t("departure")}</span>
         <input type="date" required min={checkIn || today} value={checkOut} onChange={(e) => setCheckOut(e.target.value)} />
       </label>
-      <div className="db-field db-field--2030">
+      <div className="db-field db-field--2030 db-field--guests">
         <span className="db-field-label" id="db-guests-label">
           {t("guests")}
         </span>
@@ -57,6 +68,7 @@ export function BookingBar({ roomSlug }: { roomSlug?: string }) {
               type="button"
               role="radio"
               aria-checked={guests === n}
+              aria-label={t("adults", { count: n })}
               className={guests === n ? "is-active" : ""}
               onClick={() => setGuests(n)}
             >

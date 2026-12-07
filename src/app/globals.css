@@ -1308,6 +1308,9 @@ h1, h2, h3 {
     pointer-events: none;
   }
   .db-field--2030 { display: block; margin: 0; }
+  /* The base .db-booking label rule adds a bottom margin that would lift the
+     two date fields above the guests segment and the submit button. */
+  .db-booking--2030 > label.db-field--2030 { margin-bottom: 0; }
   .db-field--2030 .db-field-label {
     display: block;
     margin-bottom: 8px;
@@ -1356,6 +1359,10 @@ h1, h2, h3 {
     transition: background 200ms ease, color 200ms ease;
   }
   .db-guests-seg button.is-active { background: var(--gold-500); color: var(--green-950); }
+  .db-guests-seg button:focus-visible, .db-booking-submit:focus-visible {
+    outline: 2px solid var(--gold-400);
+    outline-offset: 2px;
+  }
   .db-booking-submit {
     display: inline-flex;
     align-items: center;
@@ -1378,6 +1385,9 @@ h1, h2, h3 {
   @media (max-width: 900px) {
     .db-booking--luxe { grid-template-columns: 1fr 1fr; }
     .db-booking-arrow { display: none; }
+    /* Guests take the full second row so the tablet layout stays balanced
+       instead of leaving an empty half-row beside the segment. */
+    .db-booking--2030 .db-field--guests { grid-column: 1 / -1; }
     .db-booking-submit { grid-column: 1 / -1; justify-content: center; }
   }
   @media (max-width: 480px) {
