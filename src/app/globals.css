@@ -724,7 +724,47 @@ h1, h2, h3 {
     background: var(--surface);
     box-shadow: 0 14px 34px rgb(1 28 14 / 0.07);
   }
-  .db-roomrow-media { display: block; }
+  .db-roomrow-media { display: block; position: relative; }
+  /* Mini-carousel arrows + dots on the room row photo */
+  .db-roomrow-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 36px;
+    height: 36px;
+    border-radius: 999px;
+    border: none;
+    background: var(--gold-500);
+    color: var(--green-950);
+    font-size: 1.3rem;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 2px 10px rgb(1 28 14 / 0.35);
+    z-index: 2;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .db-roomrow-arrow.is-prev { left: 10px; }
+  .db-roomrow-arrow.is-next { right: 10px; }
+  .db-roomrow-dots {
+    position: absolute;
+    left: 50%;
+    bottom: 12px;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 5px;
+    z-index: 2;
+  }
+  .db-roomrow-dots i {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: rgb(245 239 228 / 0.55);
+    transition: background 200ms ease, transform 200ms ease;
+  }
+  .db-roomrow-dots i.is-active { background: var(--gold-500); transform: scale(1.35); }
   .db-roomrow-arch {
     position: relative;
     display: block;

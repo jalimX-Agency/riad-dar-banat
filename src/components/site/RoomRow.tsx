@@ -1,8 +1,8 @@
-import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { formatPrice } from "@/lib/format";
 import type { RoomView } from "@/lib/rooms";
+import { RoomRowMedia } from "@/components/site/RoomRowMedia";
 
 /**
  * Rooms list row (Berber Towers structure, Dar Banat design):
@@ -18,14 +18,7 @@ export function RoomRow({ room, locale }: { room: RoomView; locale: string }) {
   const extra = room.amenities.length - pills.length;
   return (
     <article className="db-roomrow">
-      <Link href={`/rooms/${room.slug}`} className="db-roomrow-media" aria-label={room.name}>
-        {room.cover && (
-          <span className="db-roomrow-arch">
-            <Image src={room.cover} alt={room.name} fill sizes="(min-width: 900px) 26vw, 100vw" className="object-cover" />
-            {room.images.length > 1 && <span className="db-roomrow-badge">1 / {room.images.length}</span>}
-          </span>
-        )}
-      </Link>
+      <RoomRowMedia slug={room.slug} name={room.name} images={room.images} />
       <div className="db-roomrow-body">
         {room.floor >= 0 && <p className="db-roomrow-kicker">{t(`floor.${room.floor}`)}</p>}
         <h3 className="db-roomrow-name">
