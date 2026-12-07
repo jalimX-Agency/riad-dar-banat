@@ -1337,6 +1337,8 @@ h1, h2, h3 {
     box-shadow: 0 0 0 3px rgb(217 160 58 / 0.22);
   }
   .db-field--2030 input[type="date"]::-webkit-calendar-picker-indicator { cursor: pointer; opacity: 0.65; }
+  /* iOS centres the date value inside the field; keep it left like the labels. */
+  .db-field--2030 input[type="date"]::-webkit-date-and-time-value { text-align: left; }
   .db-booking-arrow { align-self: center; padding-top: 18px; color: var(--gold-500); font-size: 1.2rem; }
   .db-guests-seg {
     display: grid;
@@ -1360,6 +1362,10 @@ h1, h2, h3 {
   }
   .db-guests-seg button.is-active { background: var(--gold-500); color: var(--green-950); }
   .db-guests-seg button:focus-visible, .db-booking-submit:focus-visible {
+    outline: 2px solid var(--gold-500);
+    outline-offset: 2px;
+  }
+  .db-guests-seg button:focus-visible, .db-booking-submit:focus-visible {
     outline: 2px solid var(--gold-400);
     outline-offset: 2px;
   }
@@ -1382,9 +1388,15 @@ h1, h2, h3 {
     font-size: 0.78rem;
     font-weight: 700;
   }
+  @media (prefers-reduced-motion: reduce) {
+    .db-booking-submit:hover { transform: none; }
+  }
   @media (max-width: 900px) {
     .db-booking--luxe { grid-template-columns: 1fr 1fr; }
     .db-booking-arrow { display: none; }
+    /* Guests take the full second row so the tablet layout stays balanced
+       instead of leaving an empty half-row beside the segment. */
+    .db-booking--luxe .db-field--guests { grid-column: 1 / -1; }
     /* Guests take the full second row so the tablet layout stays balanced
        instead of leaving an empty half-row beside the segment. */
     .db-booking--2030 .db-field--guests { grid-column: 1 / -1; }
