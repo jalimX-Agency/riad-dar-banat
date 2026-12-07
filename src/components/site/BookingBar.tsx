@@ -38,7 +38,7 @@ export function BookingBar({ roomSlug }: { roomSlug?: string }) {
 
   return (
     <form
-      className="db-booking db-booking--luxe"
+      className="db-booking db-booking--pill"
       onSubmit={(e) => {
         e.preventDefault();
         const params = new URLSearchParams({ checkIn, checkOut, guests: String(guests) });
@@ -57,27 +57,21 @@ export function BookingBar({ roomSlug }: { roomSlug?: string }) {
         <span className="db-field-label">{t("departure")}</span>
         <input type="date" required min={checkIn || today} value={checkOut} onChange={(e) => setCheckOut(e.target.value)} />
       </label>
-      <div className="db-field db-field--2030 db-field--guests">
-        <span className="db-field-label" id="db-guests-label">
-          {t("guests")}
-        </span>
-        <div className="db-guests-seg" role="radiogroup" aria-labelledby="db-guests-label">
+      <label className="db-field db-field--2030 db-field--guests">
+        <span className="db-field-label">{t("guests")}</span>
+        <select value={guests} onChange={(e) => setGuests(Number(e.target.value))} aria-label={t("guests")}>
           {[1, 2, 3].map((n) => (
-            <button
-              key={n}
-              type="button"
-              role="radio"
-              aria-checked={guests === n}
-              aria-label={t("adults", { count: n })}
-              className={guests === n ? "is-active" : ""}
-              onClick={() => setGuests(n)}
-            >
-              {n}
-            </button>
+            <option key={n} value={n}>
+              {t("adults", { count: n })}
+            </option>
           ))}
-        </div>
-      </div>
+        </select>
+      </label>
       <button type="submit" className="db-btn db-btn--main db-booking-submit" lang={locale}>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" />
+          <path d="m20 20-3.8-3.8" />
+        </svg>
         {t("check")}
         {nights > 0 && <span className="db-booking-nights">{t("nights", { count: nights })}</span>}
       </button>
