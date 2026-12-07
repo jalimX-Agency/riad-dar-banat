@@ -54,6 +54,11 @@ export function RoomGallery({ images, name, photosLabel, closeLabel }: Props) {
             {side.map((src, i) => (
               <button key={src} type="button" className="db-room-gallery-thumb" onClick={() => setViewer(i + 1)} aria-label={`${name} — ${i + 2}`}>
                 <Image src={src} alt={`${name} — ${i + 2}`} fill sizes="(min-width: 900px) 24vw, 33vw" className="object-cover" />
+                {i === side.length - 1 && images.length > 4 && (
+                  <span className="db-room-gallery-more" aria-hidden="true">
+                    +{images.length - 4}
+                  </span>
+                )}
               </button>
             ))}
           </div>
