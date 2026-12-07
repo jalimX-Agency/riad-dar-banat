@@ -633,6 +633,203 @@ h1, h2, h3 {
   /* Booking button: gold in both themes (owner request) */
   .db-btn--main { background: var(--gold-500); color: var(--green-950); }
   .db-btn--main:hover { background: var(--gold-400); }
+  .db-btn--outline {
+    border: 1px solid var(--accent-text);
+    color: var(--accent-text);
+    background: transparent;
+    padding: 14px 30px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 250ms ease, color 250ms ease;
+  }
+  .db-btn--outline:hover { background: var(--accent-text); color: var(--plaster); }
+
+  /* "En images": arch cards per space + lightbox gallery */
+  .db-spaces {
+    margin-top: 3rem;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 18px;
+  }
+  .db-space-card {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    text-align: center;
+  }
+  .db-space-arch {
+    position: relative;
+    display: block;
+    aspect-ratio: 3 / 4.1;
+    border-radius: 999px 999px 18px 18px;
+    overflow: hidden;
+    box-shadow: 0 18px 38px rgb(1 28 14 / 0.16);
+    outline: 1px solid rgb(217 160 58 / 0.35);
+    outline-offset: 5px;
+  }
+  .db-space-arch img { transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1); }
+  .db-space-card:hover .db-space-arch img { transform: scale(1.07); }
+  .db-space-shade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 55%, rgb(1 28 14 / 0.42));
+  }
+  .db-space-count {
+    position: absolute;
+    left: 50%;
+    bottom: 14px;
+    transform: translateX(-50%);
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: rgb(1 28 14 / 0.55);
+    color: var(--gold-400);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    backdrop-filter: blur(4px);
+  }
+  .db-space-name {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    color: var(--ink);
+    letter-spacing: 0.02em;
+  }
+  .db-spaces-more { margin-top: 2.6rem; text-align: center; }
+  @media (max-width: 900px) {
+    .db-spaces { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .db-space-card.is-wide { grid-column: span 2; }
+    .db-space-card.is-wide .db-space-arch { aspect-ratio: 16 / 9; border-radius: 140px 140px 18px 18px; }
+    .db-space-name { font-size: 1.05rem; }
+  }
+
+  .db-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    background: var(--green-950);
+    color: var(--plaster);
+    display: flex;
+    flex-direction: column;
+    animation: db-lightbox-in 300ms ease;
+  }
+  @keyframes db-lightbox-in { from { opacity: 0; } to { opacity: 1; } }
+  .db-lightbox-bar {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px clamp(16px, 4vw, 40px);
+    border-bottom: 1px solid rgb(245 239 228 / 0.14);
+  }
+  .db-lightbox-tabs {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    flex: 1;
+  }
+  .db-lightbox-tabs::-webkit-scrollbar { display: none; }
+  .db-lightbox-tab {
+    padding: 9px 18px;
+    border-radius: 999px;
+    border: 1px solid rgb(245 239 228 / 0.3);
+    background: transparent;
+    color: var(--plaster);
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background 200ms ease, color 200ms ease, border-color 200ms ease;
+  }
+  .db-lightbox-tab:hover { border-color: var(--gold-400); color: var(--gold-400); }
+  .db-lightbox-tab.is-active { background: var(--gold-500); border-color: var(--gold-500); color: var(--green-950); }
+  .db-lightbox-close {
+    position: relative;
+    width: 44px;
+    height: 44px;
+    flex: none;
+    border-radius: 999px;
+    border: 1px solid rgb(245 239 228 / 0.3);
+    background: transparent;
+    cursor: pointer;
+  }
+  .db-lightbox-close span {
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    top: 50%;
+    height: 1.5px;
+    background: var(--plaster);
+  }
+  .db-lightbox-close span:first-child { transform: rotate(45deg); }
+  .db-lightbox-close span:last-child { transform: rotate(-45deg); }
+  .db-lightbox-grid {
+    flex: 1;
+    overflow-y: auto;
+    padding: clamp(16px, 3vw, 32px);
+    columns: 3;
+    column-gap: 14px;
+  }
+  @media (max-width: 900px) { .db-lightbox-grid { columns: 2; } }
+  .db-lightbox-item {
+    display: block;
+    width: 100%;
+    margin: 0 0 14px;
+    padding: 0;
+    border: none;
+    border-radius: 14px;
+    overflow: hidden;
+    background: none;
+    cursor: pointer;
+    break-inside: avoid;
+  }
+  .db-lightbox-img { width: 100%; height: auto; display: block; transition: transform 500ms ease; }
+  .db-lightbox-item:hover .db-lightbox-img { transform: scale(1.04); }
+  .db-viewer {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: clamp(12px, 3vw, 28px);
+    min-height: 0;
+  }
+  .db-viewer-fig { flex: 1; min-width: 0; text-align: center; margin: 0; }
+  .db-viewer-img {
+    max-width: 100%;
+    max-height: calc(100svh - 210px);
+    width: auto;
+    height: auto;
+    margin: 0 auto;
+    border-radius: 14px;
+    object-fit: contain;
+  }
+  .db-viewer-cap { margin-top: 14px; font-size: 0.9rem; color: rgb(245 239 228 / 0.75); }
+  .db-viewer-nav {
+    flex: none;
+    width: 48px;
+    height: 48px;
+    border-radius: 999px;
+    border: 1px solid rgb(245 239 228 / 0.3);
+    background: transparent;
+    color: var(--plaster);
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .db-viewer-nav:hover { border-color: var(--gold-400); color: var(--gold-400); }
+  @media (max-width: 640px) {
+    .db-viewer { padding: 12px 8px; }
+    .db-viewer-nav { width: 40px; height: 40px; }
+  }
 
   /* Photo journey: sticky horizontal scroll of large landscape cards */
   .db-journey { position: relative; height: 320vh; }

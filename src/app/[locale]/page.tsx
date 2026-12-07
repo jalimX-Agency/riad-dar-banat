@@ -4,6 +4,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { BookingBar } from "@/components/site/BookingBar";
 import { HomeHero } from "@/components/site/HomeHero";
 import { JsonLd } from "@/components/site/JsonLd";
+import { GallerySpaces, type Space } from "@/components/site/GallerySpaces";
 import { PhotoJourney } from "@/components/site/PhotoJourney";
 import { Reveal } from "@/components/site/Reveal";
 import { RoomCard } from "@/components/site/RoomCard";
@@ -43,6 +44,29 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   };
   const riadPhoto = byCategory(["patio", "house"]) ?? gallery[0];
   const photoItems = gallery.filter((g) => g.src).map((g) => ({ src: g.src as string, alt: g.alt }));
+
+  // "En images": one arch card per space, each opening its own gallery.
+  // No people photos here (owner request): vie-du-riad and the two
+  // people shots stay out of this section.
+  const PEOPLE_KEYS = ["gallery/patio-05.webp", "gallery/petit-dejeuner-03.webp"];
+  const SPACE_DEFS: { id: string; labelKey: string; cover: string }[] = [
+    { id: "terrasse", labelKey: "galleryCatTerrasse", cover: "gallery/terrasse-02.webp" },
+    { id: "hammam", labelKey: "galleryCatHammam", cover: "gallery/hammam-01.webp" },
+    { id: "salons", labelKey: "galleryCatSalons", cover: "gallery/salons-01.webp" },
+    { id: "cuisine", labelKey: "galleryCatCuisine", cover: "gallery/cuisine-02.webp" },
+    { id: "details", labelKey: "galleryCatDetails", cover: "gallery/details-02.webp" },
+    { id: "patio", labelKey: "galleryCatPatio", cover: "gallery/patio-01.webp" },
+    { id: "petit-dejeuner", labelKey: "galleryCatPetitDejeuner", cover: "gallery/petit-dejeuner-02.webp" },
+    { id: "entree", labelKey: "galleryCatEntree", cover: "gallery/entree-01.webp" },
+  ];
+  const spaces: Space[] = SPACE_DEFS.flatMap((def) => {
+    const photos = gallery
+      .filter((g) => g.category === def.id && g.src && !PEOPLE_KEYS.some((k) => g.src.endsWith(k)))
+      .map((g) => ({ src: g.src as string, alt: g.alt }));
+    if (photos.length === 0) return [];
+    const cover = photos.find((p) => p.src.endsWith(def.cover))?.src ?? photos[0].src;
+    return [{ id: def.id, label: t(def.labelKey), cover, photos }];
+  });
   const journeyItems = gallery
     .filter((g) => g.category === "strip" && g.src)
     .map((g) => {
@@ -229,18 +253,18 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         </div>
       </section>
 
-      {gallery.length > 0 && (
+      {spaces.length > 0 && (
         <section className="wrap py-24">
           <SectionHead kicker={t("galleryKicker")} title={t("galleryTitle")} />
-          <div className="mt-12 grid grid-cols-2 gap-4 md:grid-cols-4">
-            {gallery.filter((g) => g.category !== "strip" && g.category !== "pictures" && g.category !== "medina").slice(0, 4).map((g, i) =>
-              g.src ? (
-                <Reveal key={g.id} delay={i * 100} className="db-gallery-item">
-                  <Image src={g.src} alt={g.alt} width={620} height={620} sizes="(min-width: 768px) 25vw, 50vw" className="db-gallery-img aspect-square w-full object-cover" />
-                </Reveal>
-              ) : null,
-            )}
-          </div>
+          <GallerySpaces
+            spaces={spaces}
+            labels={{
+              seeAll: t("gallerySeeAll"),
+              all: t("galleryAll"),
+              photos: t("galleryPhotos"),
+              close: t("galleryClose"),
+            }}
+          />
         </section>
       )}
     </>
