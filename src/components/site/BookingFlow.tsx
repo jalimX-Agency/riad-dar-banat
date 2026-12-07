@@ -205,7 +205,8 @@ export function BookingFlow() {
               <div>
                 <h3 className="text-display-m">{room.name}</h3>
                 <p className="mt-2 text-ink-muted">
-                  {t("adults", { count: room.maxAdults })} · {formatPrice(room.nightlyPrice, room.currency, locale)} {t("perNight")}
+                  {t("adults", { count: guests })} · {formatPrice(room.nightlyPrice, room.currency, locale)} {t("perNight")}
+                  {room.maxAdults > guests && <> ({t("capacity", { count: room.maxAdults })})</>}
                 </p>
                 <p className="mt-4">
                   {t("stayPrice")} ({t("nights", { count: nights })}){locale === "fr" ? " : " : ": "}

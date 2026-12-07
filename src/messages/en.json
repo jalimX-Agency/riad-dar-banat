@@ -21,6 +21,7 @@
     "departure": "Departure",
     "guests": "Guests",
     "adults": "{count, plural, one {# adult} other {# adults}}",
+    "capacity": "up to {count, plural, one {# adult} other {# adults}}",
     "check": "Check dates",
     "nights": "{count, plural, one {# night} other {# nights}}",
     "stayPrice": "Stay price",
