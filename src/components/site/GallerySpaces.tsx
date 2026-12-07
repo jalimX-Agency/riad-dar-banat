@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { createPortal } from "react-dom";
 import Image from "next/image";
 
 export type SpacePhoto = { src: string; alt: string };
@@ -80,8 +81,9 @@ export function GallerySpaces({ spaces, labels }: { spaces: Space[]; labels: Lab
         </button>
       </div>
 
-      {cat && (
-        <div className="db-lightbox" role="dialog" aria-modal="true" aria-label={labels.seeAll}>
+      {cat &&
+        createPortal(
+          <div className="db-lightbox" role="dialog" aria-modal="true" aria-label={labels.seeAll}>
           <div className="db-lightbox-bar">
             <div className="db-lightbox-tabs" role="tablist">
               {tabs.map((tab) => (
@@ -144,8 +146,9 @@ export function GallerySpaces({ spaces, labels }: { spaces: Space[]; labels: Lab
               </button>
             </div>
           )}
-        </div>
-      )}
+          </div>,
+          document.body,
+        )}
     </>
   );
 }
