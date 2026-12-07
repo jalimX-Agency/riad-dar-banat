@@ -1356,6 +1356,83 @@ h1, h2, h3 {
     .db-booking .db-field input, .db-booking .db-field select { font-size: 15px; padding-inline: 10px; }
   }
 
+  /* Custom range calendar */
+  .db-daterange { display: contents; }
+  .db-booking--pill, .db-booking { position: relative; }
+  .db-date-trigger {
+    text-align: left;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font: inherit;
+    min-width: 0;
+  }
+  .db-date-value { display: block; font-size: 1.05rem; font-weight: 600; color: var(--ink); white-space: nowrap; }
+  /* Boxed triggers inside the /book form (not the pill bar) */
+  .db-booking:not(.db-booking--pill) .db-date-trigger {
+    display: block;
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid var(--line-strong);
+    border-radius: 12px;
+    background: #fff;
+    margin-bottom: 0.35rem;
+  }
+  .db-booking:not(.db-booking--pill) .db-booking-arrow { display: none; }
+  .db-booking:not(.db-booking--pill) .db-field--2030 { border-left: none; padding-left: 14px; }
+  .db-date-value.is-empty { color: var(--ink-muted); font-weight: 500; }
+  .db-cal {
+    position: absolute;
+    top: calc(100% + 12px);
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 60;
+    padding: 20px 22px 14px;
+    border-radius: 20px;
+    border: 1px solid var(--line);
+    background: #fff;
+    box-shadow: 0 24px 60px rgb(1 28 14 / 0.22);
+    color: var(--ink);
+  }
+  .db-cal-nav { display: flex; justify-content: space-between; margin-bottom: 6px; }
+  .db-cal-nav button {
+    width: 34px;
+    height: 34px;
+    border-radius: 999px;
+    border: 1px solid var(--line-strong);
+    background: #fff;
+    color: var(--accent-text);
+    font-size: 1.1rem;
+    cursor: pointer;
+  }
+  .db-cal-nav button:hover { border-color: var(--gold-500); }
+  .db-cal-months { display: flex; gap: 28px; }
+  .db-cal-title { margin: 0 0 10px; font-family: var(--font-display); font-size: 1rem; text-transform: capitalize; text-align: center; }
+  .db-cal-weekdays { display: grid; grid-template-columns: repeat(7, 40px); margin-bottom: 6px; }
+  .db-cal-weekdays span { text-align: center; font-size: 0.72rem; font-weight: 700; color: var(--ink-muted); text-transform: uppercase; }
+  .db-cal-grid { display: grid; grid-template-columns: repeat(7, 40px); gap: 2px; }
+  .db-cal-day {
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 999px;
+    background: transparent;
+    font: inherit;
+    font-size: 0.92rem;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .db-cal-day:hover:not(:disabled) { background: rgb(217 160 58 / 0.18); }
+  .db-cal-day.is-inrange { background: rgb(217 160 58 / 0.22); border-radius: 8px; }
+  .db-cal-day.is-edge { background: var(--gold-500); color: var(--green-950); font-weight: 700; }
+  .db-cal-day.is-today { box-shadow: inset 0 0 0 1.5px var(--gold-500); }
+  .db-cal-day.is-disabled { color: rgb(20 38 27 / 0.28); cursor: default; }
+  @media (max-width: 760px) {
+    .db-cal { left: 0; right: 0; transform: none; }
+    .db-cal-months { justify-content: center; }
+    .db-cal-month:last-child { display: none; }
+  }
+
   /* Booking bar pill: white capsule, hairline dividers, gold search button */
   .db-booking--pill {
     display: grid;

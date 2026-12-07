@@ -53,7 +53,8 @@
       "taken": "This room was just booked for these dates. Choose other dates or another room.",
       "generic": "Something did not work. Try again, or write to us."
     },
-    "description": "Choose your dates: the free rooms and the price of the stay. A 20% deposit confirms, the rest on arrival."
+    "description": "Choose your dates: the free rooms and the price of the stay. A 20% deposit confirms, the rest on arrival.",
+    "selectDates": "Select a date"
   },
   "contact": {
     "title": "Contact",

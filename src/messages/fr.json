@@ -53,7 +53,8 @@
       "taken": "Cette chambre vient d'être réservée pour ces dates. Choisissez d'autres dates ou une autre chambre.",
       "generic": "Quelque chose n'a pas fonctionné. Réessayez, ou écrivez-nous."
     },
-    "description": "Choisissez vos dates : les chambres libres et le prix du séjour. Acompte de 20 % pour confirmer, le reste à l'arrivée."
+    "description": "Choisissez vos dates : les chambres libres et le prix du séjour. Acompte de 20 % pour confirmer, le reste à l'arrivée.",
+    "selectDates": "Choisir une date"
   },
   "contact": {
     "title": "Contact",

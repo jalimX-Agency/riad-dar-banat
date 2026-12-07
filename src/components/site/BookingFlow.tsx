@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { DateRangePicker } from "@/components/site/DateRangePicker";
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
@@ -14,13 +15,6 @@ export function BookingFlow() {
   const t = useTranslations("book");
   const locale = useLocale();
   const params = useSearchParams();
-  // Client-only: computing "today" during render differs between server and
-  // browser and breaks hydration on the date inputs' min attribute.
-  const [today, setToday] = useState("");
-  useEffect(() => {
-    setToday(new Date().toLocaleDateString("en-CA", { timeZone: "Africa/Casablanca" }));
-  }, []);
-
   const [step, setStep] = useState<Step>("dates");
   const [checkIn, setCheckIn] = useState(params.get("checkIn") ?? "");
   const [checkOut, setCheckOut] = useState(params.get("checkOut") ?? "");
@@ -121,14 +115,16 @@ export function BookingFlow() {
           void search();
         }}
       >
-        <label className="db-field">
-          {t("arrival")}
-          <input type="date" required min={today} value={checkIn} onChange={(e) => setCheckIn(e.target.value)} />
-        </label>
-        <label className="db-field">
-          {t("departure")}
-          <input type="date" required min={checkIn || today} value={checkOut} onChange={(e) => setCheckOut(e.target.value)} />
-        </label>
+        <DateRangePicker
+          checkIn={checkIn}
+          checkOut={checkOut}
+          onChange={(ci, co) => {
+            setCheckIn(ci);
+            setCheckOut(co);
+          }}
+          labels={{ arrival: t("arrival"), departure: t("departure"), placeholder: t("selectDates") }}
+          locale={locale}
+        />
         <label className="db-field">
           {t("guests")}
           <select value={guests} onChange={(e) => setGuests(Number(e.target.value))}>
