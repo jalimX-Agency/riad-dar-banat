@@ -17,6 +17,11 @@ type Props = {
  */
 export function RoomGallery({ images, name, photosLabel, closeLabel }: Props) {
   const [viewer, setViewer] = useState<number | null>(null);
+  const [current, setCurrent] = useState(0);
+  const slide = useCallback(
+    (d: number) => setCurrent((c) => (c + d + images.length) % images.length),
+    [images.length],
+  );
   const step = useCallback(
     (d: number) => setViewer((v) => (v === null ? v : (v + d + images.length) % images.length)),
     [images.length],
@@ -43,16 +48,34 @@ export function RoomGallery({ images, name, photosLabel, closeLabel }: Props) {
   return (
     <>
       <div className="db-room-gallery">
-        <button type="button" className="db-room-gallery-main" onClick={() => setViewer(0)} aria-label={`${name} — 1`}>
-          <Image src={images[0]} alt={`${name} — 1`} fill sizes="(min-width: 900px) 62vw, 100vw" className="object-cover" priority />
-          <span className="db-room-gallery-badge">
-            {images.length} {photosLabel}
-          </span>
-        </button>
+        <div className="db-room-gallery-mainwrap">
+          <button type="button" className="db-room-gallery-main" onClick={() => setViewer(current)} aria-label={`${name} — ${current + 1}`}>
+            <Image key={images[current]} src={images[current]} alt={`${name} — ${current + 1}`} fill sizes="(min-width: 900px) 62vw, 100vw" className="object-cover" priority />
+            <span className="db-room-gallery-badge">
+              {current + 1} / {images.length} {photosLabel}
+            </span>
+          </button>
+          {images.length > 1 && (
+            <>
+              <button type="button" className="db-room-gallery-arrow is-prev" aria-label="‹" onClick={() => slide(-1)}>
+                ‹
+              </button>
+              <button type="button" className="db-room-gallery-arrow is-next" aria-label="›" onClick={() => slide(1)}>
+                ›
+              </button>
+            </>
+          )}
+        </div>
         {side.length > 0 && (
           <div className="db-room-gallery-side">
             {side.map((src, i) => (
-              <button key={src} type="button" className="db-room-gallery-thumb" onClick={() => setViewer(i + 1)} aria-label={`${name} — ${i + 2}`}>
+              <button
+                key={src}
+                type="button"
+                className={`db-room-gallery-thumb ${current === i + 1 ? "is-active" : ""}`}
+                onClick={() => (i === side.length - 1 && images.length > 4 ? setViewer(i + 1) : setCurrent(i + 1))}
+                aria-label={`${name} — ${i + 2}`}
+              >
                 <Image src={src} alt={`${name} — ${i + 2}`} fill sizes="(min-width: 900px) 24vw, 33vw" className="object-cover" />
                 {i === side.length - 1 && images.length > 4 && (
                   <span className="db-room-gallery-more" aria-hidden="true">
