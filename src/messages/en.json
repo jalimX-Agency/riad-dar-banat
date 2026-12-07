@@ -197,7 +197,12 @@
     "back": "All rooms",
     "book": "Book this room",
     "houseRules": "House rules",
-    "checkInOut": "Check-in from {in} · check-out by {out}"
+    "checkInOut": "Check-in from {in} · check-out by {out}",
+    "atGlance": "At a glance",
+    "photos": "photos",
+    "deposit": "20% deposit on booking, balance in cash on arrival",
+    "otherRooms": "Other rooms",
+    "close": "Close"
   },
   "rooms": {
     "breakfast": "Breakfast included",

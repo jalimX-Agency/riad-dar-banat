@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { JsonLd } from "@/components/site/JsonLd";
+import { RoomCard } from "@/components/site/RoomCard";
+import { RoomGallery } from "@/components/site/RoomGallery";
 import { formatPrice } from "@/lib/format";
 import { mediaUrl } from "@/lib/media";
 import { localePath } from "@/i18n/routing";
@@ -68,6 +69,14 @@ export default async function RoomPage({ params }: Props) {
       url: `${base}${localePath(locale, "/book")}?room=${room.slug}`,
     },
   };
+  const others = (await getRooms(locale)).filter((r) => r.slug !== room.slug).slice(0, 3);
+  const glance = [
+    t("guests", { count: room.maxAdults }),
+    room.sizeM2 ? t("size", { size: room.sizeM2 }) : "",
+    room.floor >= 0 ? t(`floor.${room.floor}`) : "",
+    room.view,
+    room.breakfastIncluded ? t("breakfast") : "",
+  ].filter(Boolean);
   return (
     <article className="wrap pb-24 pt-32">
       <JsonLd data={hotelRoom} />
@@ -77,64 +86,79 @@ export default async function RoomPage({ params }: Props) {
       <h1 className="mt-6 text-display-l">{room.name}</h1>
       <p className="mt-3 font-semibold text-accent-text">{meta}</p>
       {room.tagline && <p className="mt-6 max-w-[60ch] text-lead">{room.tagline}</p>}
-      {gallery.length > 0 && (
-        <div className="mt-10 grid gap-4 md:grid-cols-3">
-          {gallery.map((src, i) => (
-            <Image
-              key={src}
-              src={src}
-              alt={`${room.name} — ${i + 1}`}
-              width={828}
-              height={787}
-              sizes="(min-width: 768px) 33vw, 100vw"
-              priority={i === 0}
-              className={i === 0 ? "db-arch md:col-span-2" : "db-arch"}
-            />
-          ))}
-        </div>
-      )}
-      {room.description && <p className="mt-10 max-w-[68ch]">{room.description}</p>}
-      {room.beds && <p className="mt-6 max-w-[68ch]">{room.beds}</p>}
-      {room.amenities.length > 0 && (
-        <div className="mt-10">
-          <h2 className="text-display-m">{tRoom("amenities")}</h2>
-          <ul className="mt-6 grid max-w-[68ch] gap-3 sm:grid-cols-2">
-            {room.amenities.map((key) => (
-              <li key={key} className="flex gap-3">
+
+      <RoomGallery images={gallery} name={room.name} photosLabel={tRoom("photos")} closeLabel={tRoom("close")} />
+
+      <div className="db-room-body">
+        <div className="db-room-main">
+          {glance.length > 0 && (
+            <div className="db-glance">
+              <h2 className="db-glance-title">{tRoom("atGlance")}</h2>
+              <ul className="db-glance-list">
+                {glance.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+          {room.description && <p className="mt-10 max-w-[68ch]">{room.description}</p>}
+          {room.beds && <p className="mt-6 max-w-[68ch]">{room.beds}</p>}
+          {room.amenities.length > 0 && (
+            <div className="mt-10">
+              <h2 className="text-display-m">{tRoom("amenities")}</h2>
+              <ul className="mt-6 grid max-w-[68ch] gap-3 sm:grid-cols-2">
+                {room.amenities.map((key) => (
+                  <li key={key} className="flex gap-3">
+                    <span aria-hidden className="mt-2 h-1.5 w-1.5 shrink-0 bg-gold-500" />
+                    <span>{tAmenities.has(key) ? tAmenities(key) : key}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+          <div className="mt-12 max-w-[68ch]">
+            <h2 className="text-display-m">{tRoom("houseRules")}</h2>
+            <ul className="mt-6 grid gap-3">
+              <li className="flex gap-3">
                 <span aria-hidden className="mt-2 h-1.5 w-1.5 shrink-0 bg-gold-500" />
-                <span>{tAmenities.has(key) ? tAmenities(key) : key}</span>
+                <span>{tRoom("checkInOut", { in: settings.checkInTime, out: settings.checkOutTime })}</span>
               </li>
+              {rules.map((rule) => (
+                <li key={rule} className="flex gap-3">
+                  <span aria-hidden className="mt-2 h-1.5 w-1.5 shrink-0 bg-gold-500" />
+                  <span>{rule}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <aside className="db-booking-card">
+          <p className="db-booking-price">
+            <strong>{formatPrice(room.basePrice, room.currency, locale)}</strong> {t("perNight")}
+          </p>
+          {room.extraGuestPrice ? (
+            <p className="db-booking-note">{t("priceForGuests", { price: formatPrice(room.basePrice + room.extraGuestPrice, room.currency, locale), count: room.maxAdults })}</p>
+          ) : null}
+          {room.breakfastIncluded && <p className="db-booking-note">{t("breakfast")}</p>}
+          <Link href={`/book?room=${room.slug}`} className="db-btn db-btn--main db-booking-cta">
+            {tRoom("book")}
+          </Link>
+          <p className="db-booking-note">{tRoom("deposit")}</p>
+          <p className="db-booking-note">{tRoom("checkInOut", { in: settings.checkInTime, out: settings.checkOutTime })}</p>
+        </aside>
+      </div>
+
+      {others.length > 0 && (
+        <div className="mt-20">
+          <h2 className="text-display-m">{tRoom("otherRooms")}</h2>
+          <div className="mt-8 grid gap-8 md:grid-cols-3">
+            {others.map((r) => (
+              <RoomCard key={r.id} room={r} locale={locale} />
             ))}
-          </ul>
+          </div>
         </div>
       )}
-      <div className="mt-12 flex flex-wrap items-center gap-6">
-        <p className="text-xl">
-          <strong className="font-semibold text-accent-text tabular-nums">{formatPrice(room.basePrice, room.currency, locale)}</strong> {t("perNight")}
-          {room.extraGuestPrice ? (
-            <> · {t("priceForGuests", { price: formatPrice(room.basePrice + room.extraGuestPrice, room.currency, locale), count: room.maxAdults })}</>
-          ) : null}
-          {room.breakfastIncluded && <> · {t("breakfast")}</>}
-        </p>
-        <Link href={`/book?room=${room.slug}`} className="db-btn db-btn--main">
-          {tRoom("book")}
-        </Link>
-      </div>
-      <div className="mt-12 max-w-[68ch]">
-        <h2 className="text-display-m">{tRoom("houseRules")}</h2>
-        <ul className="mt-6 grid gap-3">
-          <li className="flex gap-3">
-            <span aria-hidden className="mt-2 h-1.5 w-1.5 shrink-0 bg-gold-500" />
-            <span>{tRoom("checkInOut", { in: settings.checkInTime, out: settings.checkOutTime })}</span>
-          </li>
-          {rules.map((rule) => (
-            <li key={rule} className="flex gap-3">
-              <span aria-hidden className="mt-2 h-1.5 w-1.5 shrink-0 bg-gold-500" />
-              <span>{rule}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
     </article>
   );
 }
