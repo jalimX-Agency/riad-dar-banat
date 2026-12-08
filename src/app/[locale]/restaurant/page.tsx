@@ -24,16 +24,31 @@ export default async function RestaurantPage({ params }: Props) {
   const moments = t.raw("moments") as { title: string; text: string }[];
   const dishes = t.raw("dishes") as { name: string; text: string }[];
 
-  const byCat = (cats: string[]) => gallery.filter((g) => cats.includes(g.category));
+  // Each photo must literally show what its text claims (house rule), so
+  // slots name their photo by gallery key, with a category fallback in
+  // priority order if the admin ever removes that photo.
   const used = new Set<string>();
-  const pick = (cats: string[]) => {
-    const found = byCat(cats).find((g) => !used.has(g.id));
+  const pick = (key: string, cats: string[]) => {
+    const byKey = gallery.find((g) => g.key === key && !used.has(g.id));
+    const found =
+      byKey ??
+      cats
+        .map((cat) => gallery.find((g) => g.category === cat && !used.has(g.id)))
+        .find((g) => g !== undefined);
     if (found) used.add(found.id);
     return found;
   };
-  const hero = pick(["petit-dejeuner", "patio", "cuisine"]);
-  const trio = [pick(["cuisine", "salons"]), pick(["petit-dejeuner", "terrasse"]), pick(["patio", "petit-dejeuner"])];
-  const momentPhotos = [pick(["petit-dejeuner", "terrasse"]), pick(["cuisine", "salons"]), pick(["patio", "terrasse"])];
+  const hero = pick("gallery/petit-dejeuner-01.webp", ["petit-dejeuner", "cuisine", "patio"]);
+  const trio = [
+    pick("gallery/patio-01.webp", ["patio", "salons"]),
+    pick("gallery/petit-dejeuner-03.webp", ["petit-dejeuner", "cuisine"]),
+    pick("gallery/salons-06.webp", ["salons", "cuisine"]),
+  ];
+  const momentPhotos = [
+    pick("gallery/petit-dejeuner-02.webp", ["petit-dejeuner", "terrasse"]),
+    pick("gallery/cuisine-01.webp", ["cuisine", "salons"]),
+    pick("gallery/patio-05.webp", ["patio", "terrasse"]),
+  ];
 
   const marquee = dishes.map((d) => d.name).join("  ·  ");
 

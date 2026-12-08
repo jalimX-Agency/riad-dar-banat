@@ -20,6 +20,7 @@ export const getGallery = cache(async (locale: string) => {
   if (!process.env.DATABASE_URL) return [];
   return (await loadGallery()).map((g) => ({
     id: g.id,
+    key: g.key,
     category: g.category,
     src: mediaUrl(g.key),
     alt: locale === "en" ? g.altEn || g.altFr : locale === "es" ? g.altEs || g.altEn || g.altFr : g.altFr || g.altEn,
