@@ -183,7 +183,8 @@
     "mainLabel": "Principal",
     "menu": "Menú",
     "riad": "El riad",
-    "rooms": "Habitaciones"
+    "rooms": "Habitaciones",
+    "restaurant": "Restaurante"
   },
   "notFound": {
     "back": "Volver al inicio",
@@ -328,5 +329,56 @@
     "seeRoom": "Ver la habitación",
     "size": "{size} m²",
     "title": "Habitaciones"
+  },
+  "restaurant": {
+    "title": "El restaurante",
+    "description": "La mesa del riad Dar Banat: desayuno marroquí, tajines, cuscús y té a la menta, servidos en el patio y en la terraza.",
+    "kicker": "La mesa del riad",
+    "lead": "La cocina marroquí de la casa, preparada cada día: desayuno generoso, tajines a fuego lento, cuscús del viernes y té servido desde lo alto — en el patio, en el salón o en la terraza.",
+    "momentsTitle": "Tres momentos, una misma mesa",
+    "moments": [
+      {
+        "title": "El desayuno",
+        "text": "Servido cada mañana e incluido en cada noche: pan casero, msemen, aceitunas, aceite de oliva, miel, mermeladas, zumo de naranja natural, café y té a la menta."
+      },
+      {
+        "title": "Almuerzo y cena",
+        "text": "Tajines de verduras, pollo con limones confitados, cuscús real, pastilla y sopas del día — la carta sigue el mercado y las estaciones."
+      },
+      {
+        "title": "El té del patio",
+        "text": "Té a la menta servido desde lo alto, cuernos de gacela y dulces de la casa, a la sombra del patio o frente a la puesta de sol."
+      }
+    ],
+    "dishesTitle": "Platos de la casa",
+    "dishes": [
+      {
+        "name": "Tajín de pollo con limón confitado",
+        "text": "Cocido a fuego lento, aceitunas verdes y limones confitados de la casa."
+      },
+      {
+        "name": "Cuscús real",
+        "text": "Sémola enrollada a mano, verduras del mercado, pollo y cordero."
+      },
+      {
+        "name": "Pastilla",
+        "text": "Hojas crujientes, pollo, almendras y canela."
+      },
+      {
+        "name": "Harira y chebakia",
+        "text": "La sopa tradicional, dátiles y dulces de miel."
+      },
+      {
+        "name": "Ensaladas marroquíes",
+        "text": "Zaalouk, taktouka y ensaladas frescas con hierbas."
+      },
+      {
+        "name": "Té a la menta",
+        "text": "Servido desde lo alto, como debe ser, en el patio."
+      }
+    ],
+    "note": "Las comidas se reservan en recepción o con tu reserva — cuéntanos tus gustos y dietas, la cocina se adapta.",
+    "cta": "Reservar una habitación",
+    "ctaContact": "Escríbenos"
   }
 }

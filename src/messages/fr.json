@@ -170,7 +170,8 @@
     "menu": "Menu",
     "close": "Fermer",
     "gallery": "Galerie",
-    "mainLabel": "Principal"
+    "mainLabel": "Principal",
+    "restaurant": "Restaurant"
   },
   "notFound": {
     "back": "Retour à l'accueil",
@@ -328,5 +329,56 @@
     "title": "La galerie",
     "description": "Toutes les photos de la maison : terrasse, patio, hammam, salons, chambres et vie du riad.",
     "lead": "La maison en images — la terrasse, le patio, le hammam, et les moments qui vont avec."
+  },
+  "restaurant": {
+    "title": "Le restaurant",
+    "description": "La table du riad Dar Banat : petit-déjeuner marocain, tajines, couscous et thé à la menthe, servis dans la cour et sur la terrasse.",
+    "kicker": "La table du riad",
+    "lead": "La cuisine marocaine de la maison, préparée chaque jour : petit-déjeuner généreux, tajines mijotés, couscous du vendredi et thé versé de haut — dans la cour, au salon ou sur la terrasse.",
+    "momentsTitle": "Trois moments, une même table",
+    "moments": [
+      {
+        "title": "Le petit-déjeuner",
+        "text": "Servi chaque matin et inclus dans chaque nuit : pain maison, msemen, olives, huile d'olive, miel, confitures, jus d'orange frais, café et thé à la menthe."
+      },
+      {
+        "title": "Le déjeuner & le dîner",
+        "text": "Tajines de légumes, poulet aux citrons confits, couscous royal, pastilla et soupes du jour — la carte suit le marché et les saisons."
+      },
+      {
+        "title": "Le thé de la cour",
+        "text": "Le thé à la menthe versé de haut, les cornes de gazelle et les pâtisseries de la maison, à l'ombre du patio ou face au coucher de soleil."
+      }
+    ],
+    "dishesTitle": "Les plats de la maison",
+    "dishes": [
+      {
+        "name": "Tajine poulet citron confit",
+        "text": "Mijoté lentement, olives vertes et citrons confits de la maison."
+      },
+      {
+        "name": "Couscous royal",
+        "text": "Semoule roulée main, légumes du marché, poulet et agneau."
+      },
+      {
+        "name": "Pastilla",
+        "text": "Feuilles croustillantes, poulet, amandes et cannelle."
+      },
+      {
+        "name": "Harira & chebakia",
+        "text": "La soupe traditionnelle, dattes et douceurs au miel."
+      },
+      {
+        "name": "Salades marocaines",
+        "text": "Zaalouk, taktouka et salades fraîches aux herbes."
+      },
+      {
+        "name": "Thé à la menthe",
+        "text": "Versé de haut, comme il se doit, dans la cour."
+      }
+    ],
+    "note": "Les repas se réservent à la réception ou lors de votre réservation — dites-nous vos envies et vos régimes, la cuisine s'adapte.",
+    "cta": "Réserver une chambre",
+    "ctaContact": "Nous écrire"
   }
 }

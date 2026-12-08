@@ -8,7 +8,7 @@ const base = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const rooms = await getRooms(routing.defaultLocale);
-  const paths = ["", "/rooms", "/riad", "/gallery", "/contact", "/book", "/privacy", ...rooms.map((r) => `/rooms/${r.slug}`)];
+  const paths = ["", "/rooms", "/riad", "/restaurant", "/gallery", "/contact", "/book", "/privacy", ...rooms.map((r) => `/rooms/${r.slug}`)];
   return paths.flatMap((p) =>
     routing.locales.map((locale) => ({
       url: `${base}${localePath(locale, p)}`,

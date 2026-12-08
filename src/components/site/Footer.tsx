@@ -19,6 +19,7 @@ export async function Footer() {
     { href: "/", label: nav("home") },
     { href: "/rooms", label: nav("rooms") },
     { href: "/riad", label: nav("riad") },
+    { href: "/restaurant", label: nav("restaurant") },
     { href: "/gallery", label: nav("gallery") },
     { href: "/rooms", label: nav("book") },
     { href: "/contact", label: nav("contact") },

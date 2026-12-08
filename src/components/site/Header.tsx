@@ -60,6 +60,7 @@ export function Header() {
   const links = [
     { href: "/rooms", label: t("rooms") },
     { href: "/riad", label: t("riad") },
+    { href: "/restaurant", label: t("restaurant") },
     { href: "/gallery", label: t("gallery") },
     { href: "/contact", label: t("contact") },
   ] as const;

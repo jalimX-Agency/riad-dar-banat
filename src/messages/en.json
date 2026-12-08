@@ -170,7 +170,8 @@
     "menu": "Menu",
     "close": "Close",
     "gallery": "Gallery",
-    "mainLabel": "Main"
+    "mainLabel": "Main",
+    "restaurant": "Restaurant"
   },
   "notFound": {
     "back": "Back to home",
@@ -328,5 +329,56 @@
     "title": "The gallery",
     "description": "Every photo of the house: terrace, patio, hammam, salons, rooms and life at the riad.",
     "lead": "The house in pictures — the terrace, the patio, the hammam, and the moments that go with them."
+  },
+  "restaurant": {
+    "title": "The restaurant",
+    "description": "The table at Riad Dar Banat: Moroccan breakfast, tagines, couscous and mint tea, served in the courtyard and on the terrace.",
+    "kicker": "The riad table",
+    "lead": "The house's Moroccan cooking, made fresh every day: a generous breakfast, slow-simmered tagines, Friday couscous and tea poured from high — in the courtyard, the salon or on the terrace.",
+    "momentsTitle": "Three moments, one table",
+    "moments": [
+      {
+        "title": "Breakfast",
+        "text": "Served every morning and included in every night: house bread, msemen, olives, olive oil, honey, jams, fresh orange juice, coffee and mint tea."
+      },
+      {
+        "title": "Lunch & dinner",
+        "text": "Vegetable tagines, chicken with preserved lemons, royal couscous, pastilla and soups of the day — the menu follows the market and the seasons."
+      },
+      {
+        "title": "Tea in the courtyard",
+        "text": "Mint tea poured from high, gazelle horns and house pastries, in the shade of the patio or facing the sunset."
+      }
+    ],
+    "dishesTitle": "House dishes",
+    "dishes": [
+      {
+        "name": "Chicken tagine, preserved lemon",
+        "text": "Slowly simmered, green olives and house-preserved lemons."
+      },
+      {
+        "name": "Royal couscous",
+        "text": "Hand-rolled semolina, market vegetables, chicken and lamb."
+      },
+      {
+        "name": "Pastilla",
+        "text": "Crisp leaves, chicken, almonds and cinnamon."
+      },
+      {
+        "name": "Harira & chebakia",
+        "text": "The traditional soup, dates and honey sweets."
+      },
+      {
+        "name": "Moroccan salads",
+        "text": "Zaalouk, taktouka and fresh herb salads."
+      },
+      {
+        "name": "Mint tea",
+        "text": "Poured from high, as it should be, in the courtyard."
+      }
+    ],
+    "note": "Meals are booked at reception or with your reservation — tell us your wishes and diets, the kitchen adapts.",
+    "cta": "Book a room",
+    "ctaContact": "Write to us"
   }
 }
