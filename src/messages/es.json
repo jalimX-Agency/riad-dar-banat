@@ -60,7 +60,8 @@
     "roomDirectLead": "Elige tus fechas: aparecerá el precio de tu estancia y luego dejarás tus datos.",
     "checkRoom": "Ver precio y reservar",
     "roomUnavailable": "{name} no está disponible para estas fechas.",
-    "seeOtherRooms": "Ver las demás habitaciones"
+    "seeOtherRooms": "Ver las demás habitaciones",
+    "capacity": "hasta {count, plural, one {# adulto} other {# adultos}}"
   },
   "contact": {
     "address": "Medina, Marrakech, Marruecos",
