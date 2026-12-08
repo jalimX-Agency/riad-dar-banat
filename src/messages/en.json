@@ -54,7 +54,13 @@
       "generic": "Something did not work. Try again, or write to us."
     },
     "description": "Choose your dates: the free rooms and the price of the stay. A 20% deposit confirms, the rest on arrival.",
-    "selectDates": "Select a date"
+    "selectDates": "Select a date",
+    "forThree": "for 3 guests",
+    "breakfastIncluded": "Breakfast included",
+    "roomDirectLead": "Pick your dates: your stay price appears, then you leave your details.",
+    "checkRoom": "See price and book",
+    "roomUnavailable": "{name} is not available for these dates.",
+    "seeOtherRooms": "See the other rooms"
   },
   "contact": {
     "title": "Contact",

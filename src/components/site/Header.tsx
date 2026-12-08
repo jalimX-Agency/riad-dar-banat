@@ -116,7 +116,7 @@ export function Header() {
 
           <div className="db-nav-actions">
             <LanguageMenu />
-            <Link href="/book" className="db-btn db-btn--main">
+            <Link href="/rooms" className="db-btn db-btn--main">
               {t("book")}
             </Link>
             <button
@@ -152,7 +152,7 @@ export function Header() {
           <RosetteDivider />
           <div className="db-nav-menu-actions">
             <LanguageMenu />
-            <Link href="/book" className="db-btn db-btn--main" tabIndex={open ? 0 : -1}>
+            <Link href="/rooms" className="db-btn db-btn--main" tabIndex={open ? 0 : -1}>
               {t("book")}
             </Link>
           </div>

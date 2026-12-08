@@ -131,7 +131,7 @@ export default async function RiadPage({ params }: Props) {
           <h2 className="text-display-m">{t("closingTitle")}</h2>
           <p className="mx-auto mt-4 max-w-xl text-ink/80">{t("closingLead")}</p>
           <div className="mt-8 flex flex-wrap justify-center gap-4">
-            <Link href="/book" className="bg-gold-500 px-6 py-3 font-semibold text-green-950">{t("closingCta")}</Link>
+            <Link href="/rooms" className="bg-gold-500 px-6 py-3 font-semibold text-green-950">{t("closingCta")}</Link>
             <Link href="/rooms" className="border border-ink/40 px-6 py-3 font-semibold">{t("closingRooms")}</Link>
           </div>
         </div>

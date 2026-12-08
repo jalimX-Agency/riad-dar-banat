@@ -1,1 +1,332 @@
-{"amenities": {"airConditioning": "Aire acondicionado", "balcony": "Balcón privado", "coffee": "Cafetera y hervidor", "courtyard": "Acceso directo al patio", "hairdryer": "Secador de pelo", "heatedFloors": "Suelo radiante", "heating": "Calefacción", "privateBathroom": "Baño privado, ducha caliente", "safe": "Caja fuerte", "tadelakt": "Paredes de tadelakt", "terrace": "Terraza privada", "wifi": "Wi-Fi", "zellijShower": "Ducha de zellige"}, "book": {"adults": "{count, plural, one {# adulto} other {# adultos}}", "arrival": "Llegada", "available": "Disponible", "balance": "Resto a pagar a la llegada", "changeDates": "Cambiar las fechas", "check": "Ver disponibilidad", "choose": "Elegir esta habitación", "confirm": "Enviar la solicitud", "departure": "Salida", "deposit": "Anticipo del 20%", "description": "Elige tus fechas: las habitaciones libres y el precio de la estancia. Anticipo del 20% para confirmar, el resto a la llegada.", "doneLead": "Confirmamos tu reserva en 24 horas y te enviamos por correo los detalles del anticipo del 20%. El resto se paga a la llegada.", "doneTitle": "Gracias, tu solicitud ha sido enviada.", "email": "Correo electrónico", "errors": {"dates": "Elige una llegada y una salida válidas (salida después de la llegada).", "email": "Indica un correo válido.", "generic": "Algo no ha funcionado. Inténtalo de nuevo, o escríbenos.", "guests": "Elige el número de huéspedes.", "name": "Indica tu nombre.", "past": "La llegada no puede ser en el pasado.", "taken": "Esta habitación acaba de reservarse para estas fechas. Elige otras fechas u otra habitación.", "tooLong": "Para una estancia de más de 60 noches, escríbenos directamente."}, "guests": "Huéspedes", "lead": "Elige tus fechas: te mostramos las habitaciones libres y el precio de la estancia.", "name": "Nombre completo", "nights": "{count, plural, one {# noche} other {# noches}}", "notes": "Peticiones especiales", "optional": "opcional", "perNight": "por noche", "phone": "Teléfono (WhatsApp)", "reference": "Referencia", "selectDates": "Elegir una fecha", "stayPrice": "Precio de la estancia", "summary": "Tu estancia", "title": "Reservar", "total": "Total", "unavailable": "No disponible para estas fechas", "yourDetails": "Tus datos"}, "contact": {"address": "Medina, Marrakech, Marruecos", "addressLabel": "Dirección", "description": "Escríbenos: una pregunta sobre una habitación, una llegada tardía, una estancia más larga.", "email": "info@riaddarbanat.com", "emailField": "Correo electrónico", "emailLabel": "Correo electrónico", "errors": {"email": "Este correo parece incompleto.", "generic": "El envío no ha funcionado. Inténtalo de nuevo.", "message": "Escribe unas palabras.", "name": "Dinos tu nombre."}, "formTitle": "Escríbenos", "lead": "Una pregunta sobre una habitación, una llegada tardía, una estancia más larga: escríbenos.", "mapLink": "Ver en el mapa", "message": "Tu mensaje", "name": "Tu nombre", "nearbyLabel": "Cerca de aquí", "phone": "Teléfono (opcional)", "phoneLabel": "Teléfono", "send": "Enviar", "sentLead": "Gracias. Respondemos en el día, casi siempre por la mañana.", "sentTitle": "Mensaje enviado.", "title": "Contacto"}, "footer": {"contactTitle": "Contacto", "exploreTitle": "Explorar", "legalTitle": "Legal", "privacy": "Política de privacidad", "rights": "Todos los derechos reservados.", "tagline": "Una puerta dorada, un patio verde, seis habitaciones en la medina."}, "gallery": {"description": "Todas las fotos de la casa: terraza, patio, hammam, salones, habitaciones y vida del riad.", "lead": "La casa en imágenes — la terraza, el patio, el hammam, y los momentos que los acompañan.", "title": "La galería"}, "home": {"description": "Dar Banat, casa de huéspedes en la medina de Marrakech. Seis habitaciones alrededor de un patio, desayuno en la terraza, reserva directa.", "directBenefitDeposit": "{pct}% de anticipo, el resto en efectivo a la llegada", "directBenefits": ["20% de anticipo, el resto en efectivo a la llegada", "Desayuno en la terraza incluido", "La casa te responde en directo"], "directCta": "Comprobar disponibilidad", "directKicker": "Reserva directa", "directTitle": "Reserva en directo, sin intermediarios", "galleryAll": "Todas", "galleryBack": "Volver", "galleryCatCuisine": "La cocina", "galleryCatDetails": "Los detalles", "galleryCatEntree": "La entrada", "galleryCatHammam": "El hammam", "galleryCatPatio": "El patio", "galleryCatPetitDejeuner": "El desayuno", "galleryCatSalons": "Los salones", "galleryCatTerrasse": "La terraza", "galleryCatVieDuRiad": "La vida del riad", "galleryClose": "Cerrar", "galleryKicker": "En imágenes", "galleryPhotos": "fotos", "gallerySeeAll": "Ver toda la galería", "galleryTitle": "En imágenes", "heroAlt": "El patio de Dar Banat", "kicker": "Riad · Medina de Marrakech", "lead": "Una puerta dorada, y un patio verde detrás de ella.", "marquee": ["Riad Dar Banat", "Medina de Marrakech", "Desayuno en la terraza", "Reserva directa", "20% de anticipo, el resto a la llegada"], "moments": [{"text": "Pan caliente, miel, té de menta. La medina despierta abajo, la terraza es tuya.", "title": "El desayuno en la terraza"}, {"text": "Las linternas se encienden, el zellige guarda el frescor del día. Un té, un libro, el silencio.", "title": "El patio, al anochecer"}, {"text": "Los zocos empiezan a unos pasos. Te mostramos el camino, y el camino de vuelta.", "title": "La medina a la puerta"}], "momentsKicker": "La casa a lo largo del día", "momentsTitle": "Momentos, no servicios", "riadKicker": "La casa", "riadLead": "Dar Banat significa la casa de las chicas. Se entra por una puerta dorada, se queda uno por el silencio del patio.", "riadLink": "Descubrir el riad", "riadTitle": "La casa", "roomsKicker": "Estancia", "roomsLead": "Seis habitaciones alrededor del patio. El desayuno es en la terraza, cada mañana.", "roomsTitle": "Las habitaciones", "scrollCue": "Desliza", "seeAllRooms": "Todas las habitaciones", "seoTitle": "Casa de huéspedes en la medina de Marrakech", "servicesKicker": "Servicios", "servicesTitle": "Todo está aquí, sin salir", "statCheckin": "hora de llegada, salida a las {out}", "statDeposit": "de anticipo, el resto a la llegada", "statLanguages": "idiomas: francés, inglés y español", "statRooms": "habitaciones, cada una con baño privado", "statement": "Seis habitaciones. Un patio verde. Y la calma, tras la puerta.", "title": "Tras la puerta"}, "nav": {"book": "Reservar", "close": "Cerrar", "contact": "Contacto", "gallery": "Galería", "home": "Inicio", "language": "Español", "mainLabel": "Principal", "menu": "Menú", "riad": "El riad", "rooms": "Habitaciones"}, "notFound": {"back": "Volver al inicio", "title": "Página no encontrada"}, "privacy": {"description": "Cómo Dar Banat recoge y usa tus datos: reservas, mensajes, cookies y tus derechos.", "intro": "Esta página explica, de forma sencilla, qué datos recogemos en este sitio, por qué, y qué puedes pedirnos. No vendemos ningún dato y no mostramos publicidad.", "sections": [{"h": "Quiénes somos", "p": "Dar Banat es una casa de huéspedes situada en la medina de Marrakech, Marruecos. Para cualquier pregunta sobre tus datos, escríbenos a info@riaddarbanat.com."}, {"h": "Los datos que recogemos", "p": "Cuando solicitas una reserva: tu nombre, tu correo, tu teléfono, tus fechas de estancia, el número de huéspedes y tus notas. Cuando nos escribes: tu nombre, tu correo, tu teléfono (opcional) y tu mensaje. En este sitio no se recoge ningún dato de pago: las condiciones del anticipo se te confirman por correo."}, {"h": "Por qué los usamos", "p": "Solo para tratar tu solicitud de reserva, confirmártela por correo, responder a tus mensajes y organizar tu estancia. No los usamos para publicidad ni para perfiles, y nunca los vendemos."}, {"h": "Quién tiene acceso", "p": "Solo el equipo de la casa consulta tus solicitudes. Nuestros proveedores técnicos — alojamiento del sitio, base de datos, almacenamiento de fotos y envío de correos — tratan estos datos únicamente para que el sitio funcione, sin usarlos por cuenta propia."}, {"h": "Cuánto tiempo los guardamos", "p": "Las reservas se conservan durante la estancia y luego se archivan de forma limitada por nuestras obligaciones contables. Los mensajes se guardan el tiempo de su tratamiento. Puedes pedir la supresión de tus datos en cualquier momento."}, {"h": "Cookies", "p": "Este sitio no usa cookies publicitarias ni de medición de audiencia. Solo existe una cookie técnica: protege el espacio de administración de la casa y no concierne a los visitantes."}, {"h": "Tus derechos", "p": "Puedes pedir el acceso a tus datos, su rectificación o su supresión, conforme a la ley marroquí 09-08 y, para los visitantes de la Unión Europea, al RGPD. Escríbenos a info@riaddarbanat.com: respondemos en unos días."}, {"h": "Seguridad", "p": "El acceso a la administración está protegido por una contraseña cifrada y las conexiones al sitio van cifradas (HTTPS). Tus datos de reserva nunca se muestran públicamente."}, {"h": "Cambios en esta página", "p": "Esta política puede evolucionar con el sitio. La fecha indicada al principio de la página corresponde a la última versión."}], "title": "Política de privacidad", "updated": "Última actualización: diciembre de 2026"}, "riad": {"breakfastNote": "Desayuno incluido en cada habitación.", "checkIn": "Llegada", "checkOut": "Salida", "closingCta": "Reservar", "closingLead": "Elige tus fechas: te mostramos las habitaciones libres y el precio de la estancia.", "closingRooms": "Ver las habitaciones", "closingTitle": "Ven a verlo.", "description": "La terraza, las habitaciones, el patio: baja por la casa, planta a planta.", "knowKicker": "Bueno saber", "knowTitle": "Antes de llegar", "lead": "La casa se baja: primero la terraza, luego las habitaciones, luego el patio.", "locationKicker": "Ubicación", "locationTitle": "En el corazón de la medina", "seeMap": "Ver en el mapa", "servicesKicker": "Servicios", "servicesTitle": "Todo está aquí, sin salir", "spaces": [{"category": "hammam", "text": "Vapor, exfoliación con jabón negro, y luego el té. El hammam está en la casa, no al otro extremo de la medina.", "title": "El hammam"}, {"category": "salons", "text": "Banquetas bajas, zellige, y la luz que gira con el día. Es donde uno se posa después de la medina.", "title": "El salón marroquí"}, {"category": "cuisine", "text": "El desayuno se prepara aquí: pan caliente, aceite de oliva, mermelada de naranja. Y el té, siempre.", "title": "La cocina"}, {"category": "terrasse", "text": "El jacuzzi mira a los tejados de la medina. Por la mañana, el desayuno; al atardecer, la luz sobre el Atlas.", "title": "La terraza y el jacuzzi"}], "spacesKicker": "Los espacios", "spacesTitle": "La casa, pieza a pieza", "stages": [{"label": "La terraza", "text": "Por la mañana, la luz llega temprano. Pan caliente, aceite de oliva, mermelada de naranja — y el té, siempre.", "title": "El desayuno es en la terraza."}, {"label": "Las habitaciones", "text": "Cada habitación da al patio o a la terraza. Tadelakt, zellige, y ventanas que cierran bien.", "title": "Seis habitaciones alrededor del patio."}, {"label": "El patio", "text": "El agua de la fuente, la sombra al mediodía. Aquí es donde la casa respira.", "title": "El patio, en el centro."}], "title": "El riad"}, "room": {"amenities": "Equipamiento", "atGlance": "De un vistazo", "back": "Todas las habitaciones", "book": "Reservar esta habitación", "checkInOut": "Llegada a partir de las {in} · salida antes de las {out}", "close": "Cerrar", "deposit": "Anticipo del 20% al reservar, resto en efectivo a la llegada", "houseRules": "Normas de la casa", "otherRooms": "Otras habitaciones", "photos": "fotos"}, "rooms": {"breakfast": "Desayuno incluido", "description": "Habitaciones y suites alrededor del patio, desayuno incluido. Reserva en directo.", "descriptionRange": "{count} habitaciones y suites alrededor del patio, de {min} a {max} la noche, desayuno incluido. Reserva en directo.", "empty": "Las habitaciones llegan pronto.", "floor": {"0": "Planta baja", "1": "Primera planta", "2": "Segunda planta"}, "guests": "{count, plural, one {# huésped} other {# huéspedes}}", "lead": "Habitaciones alrededor del patio, cada una con su luz. El desayuno se sirve en la terraza.", "perNight": "por noche", "priceForGuests": "{price} para {count} personas", "rules": ["Llegada a partir de las 13:00, salida hasta las 12:00.", "Un anticipo del 20% confirma la reserva; el resto se paga a la llegada.", "El desayuno está incluido en cada noche."], "rulesTitle": "Bueno saber", "seeRoom": "Ver la habitación", "size": "{size} m²", "title": "Habitaciones"}}
+{
+  "amenities": {
+    "airConditioning": "Aire acondicionado",
+    "balcony": "Balcón privado",
+    "coffee": "Cafetera y hervidor",
+    "courtyard": "Acceso directo al patio",
+    "hairdryer": "Secador de pelo",
+    "heatedFloors": "Suelo radiante",
+    "heating": "Calefacción",
+    "privateBathroom": "Baño privado, ducha caliente",
+    "safe": "Caja fuerte",
+    "tadelakt": "Paredes de tadelakt",
+    "terrace": "Terraza privada",
+    "wifi": "Wi-Fi",
+    "zellijShower": "Ducha de zellige"
+  },
+  "book": {
+    "adults": "{count, plural, one {# adulto} other {# adultos}}",
+    "arrival": "Llegada",
+    "available": "Disponible",
+    "balance": "Resto a pagar a la llegada",
+    "changeDates": "Cambiar las fechas",
+    "check": "Ver disponibilidad",
+    "choose": "Elegir esta habitación",
+    "confirm": "Enviar la solicitud",
+    "departure": "Salida",
+    "deposit": "Anticipo del 20%",
+    "description": "Elige tus fechas: las habitaciones libres y el precio de la estancia. Anticipo del 20% para confirmar, el resto a la llegada.",
+    "doneLead": "Confirmamos tu reserva en 24 horas y te enviamos por correo los detalles del anticipo del 20%. El resto se paga a la llegada.",
+    "doneTitle": "Gracias, tu solicitud ha sido enviada.",
+    "email": "Correo electrónico",
+    "errors": {
+      "dates": "Elige una llegada y una salida válidas (salida después de la llegada).",
+      "email": "Indica un correo válido.",
+      "generic": "Algo no ha funcionado. Inténtalo de nuevo, o escríbenos.",
+      "guests": "Elige el número de huéspedes.",
+      "name": "Indica tu nombre.",
+      "past": "La llegada no puede ser en el pasado.",
+      "taken": "Esta habitación acaba de reservarse para estas fechas. Elige otras fechas u otra habitación.",
+      "tooLong": "Para una estancia de más de 60 noches, escríbenos directamente."
+    },
+    "guests": "Huéspedes",
+    "lead": "Elige tus fechas: te mostramos las habitaciones libres y el precio de la estancia.",
+    "name": "Nombre completo",
+    "nights": "{count, plural, one {# noche} other {# noches}}",
+    "notes": "Peticiones especiales",
+    "optional": "opcional",
+    "perNight": "por noche",
+    "phone": "Teléfono (WhatsApp)",
+    "reference": "Referencia",
+    "selectDates": "Elegir una fecha",
+    "stayPrice": "Precio de la estancia",
+    "summary": "Tu estancia",
+    "title": "Reservar",
+    "total": "Total",
+    "unavailable": "No disponible para estas fechas",
+    "yourDetails": "Tus datos",
+    "forThree": "para 3 personas",
+    "breakfastIncluded": "Desayuno incluido",
+    "roomDirectLead": "Elige tus fechas: aparecerá el precio de tu estancia y luego dejarás tus datos.",
+    "checkRoom": "Ver precio y reservar",
+    "roomUnavailable": "{name} no está disponible para estas fechas.",
+    "seeOtherRooms": "Ver las demás habitaciones"
+  },
+  "contact": {
+    "address": "Medina, Marrakech, Marruecos",
+    "addressLabel": "Dirección",
+    "description": "Escríbenos: una pregunta sobre una habitación, una llegada tardía, una estancia más larga.",
+    "email": "info@riaddarbanat.com",
+    "emailField": "Correo electrónico",
+    "emailLabel": "Correo electrónico",
+    "errors": {
+      "email": "Este correo parece incompleto.",
+      "generic": "El envío no ha funcionado. Inténtalo de nuevo.",
+      "message": "Escribe unas palabras.",
+      "name": "Dinos tu nombre."
+    },
+    "formTitle": "Escríbenos",
+    "lead": "Una pregunta sobre una habitación, una llegada tardía, una estancia más larga: escríbenos.",
+    "mapLink": "Ver en el mapa",
+    "message": "Tu mensaje",
+    "name": "Tu nombre",
+    "nearbyLabel": "Cerca de aquí",
+    "phone": "Teléfono (opcional)",
+    "phoneLabel": "Teléfono",
+    "send": "Enviar",
+    "sentLead": "Gracias. Respondemos en el día, casi siempre por la mañana.",
+    "sentTitle": "Mensaje enviado.",
+    "title": "Contacto"
+  },
+  "footer": {
+    "contactTitle": "Contacto",
+    "exploreTitle": "Explorar",
+    "legalTitle": "Legal",
+    "privacy": "Política de privacidad",
+    "rights": "Todos los derechos reservados.",
+    "tagline": "Una puerta dorada, un patio verde, seis habitaciones en la medina."
+  },
+  "gallery": {
+    "description": "Todas las fotos de la casa: terraza, patio, hammam, salones, habitaciones y vida del riad.",
+    "lead": "La casa en imágenes — la terraza, el patio, el hammam, y los momentos que los acompañan.",
+    "title": "La galería"
+  },
+  "home": {
+    "description": "Dar Banat, casa de huéspedes en la medina de Marrakech. Seis habitaciones alrededor de un patio, desayuno en la terraza, reserva directa.",
+    "directBenefitDeposit": "{pct}% de anticipo, el resto en efectivo a la llegada",
+    "directBenefits": [
+      "20% de anticipo, el resto en efectivo a la llegada",
+      "Desayuno en la terraza incluido",
+      "La casa te responde en directo"
+    ],
+    "directCta": "Comprobar disponibilidad",
+    "directKicker": "Reserva directa",
+    "directTitle": "Reserva en directo, sin intermediarios",
+    "galleryAll": "Todas",
+    "galleryBack": "Volver",
+    "galleryCatCuisine": "La cocina",
+    "galleryCatDetails": "Los detalles",
+    "galleryCatEntree": "La entrada",
+    "galleryCatHammam": "El hammam",
+    "galleryCatPatio": "El patio",
+    "galleryCatPetitDejeuner": "El desayuno",
+    "galleryCatSalons": "Los salones",
+    "galleryCatTerrasse": "La terraza",
+    "galleryCatVieDuRiad": "La vida del riad",
+    "galleryClose": "Cerrar",
+    "galleryKicker": "En imágenes",
+    "galleryPhotos": "fotos",
+    "gallerySeeAll": "Ver toda la galería",
+    "galleryTitle": "En imágenes",
+    "heroAlt": "El patio de Dar Banat",
+    "kicker": "Riad · Medina de Marrakech",
+    "lead": "Una puerta dorada, y un patio verde detrás de ella.",
+    "marquee": [
+      "Riad Dar Banat",
+      "Medina de Marrakech",
+      "Desayuno en la terraza",
+      "Reserva directa",
+      "20% de anticipo, el resto a la llegada"
+    ],
+    "moments": [
+      {
+        "text": "Pan caliente, miel, té de menta. La medina despierta abajo, la terraza es tuya.",
+        "title": "El desayuno en la terraza"
+      },
+      {
+        "text": "Las linternas se encienden, el zellige guarda el frescor del día. Un té, un libro, el silencio.",
+        "title": "El patio, al anochecer"
+      },
+      {
+        "text": "Los zocos empiezan a unos pasos. Te mostramos el camino, y el camino de vuelta.",
+        "title": "La medina a la puerta"
+      }
+    ],
+    "momentsKicker": "La casa a lo largo del día",
+    "momentsTitle": "Momentos, no servicios",
+    "riadKicker": "La casa",
+    "riadLead": "Dar Banat significa la casa de las chicas. Se entra por una puerta dorada, se queda uno por el silencio del patio.",
+    "riadLink": "Descubrir el riad",
+    "riadTitle": "La casa",
+    "roomsKicker": "Estancia",
+    "roomsLead": "Seis habitaciones alrededor del patio. El desayuno es en la terraza, cada mañana.",
+    "roomsTitle": "Las habitaciones",
+    "scrollCue": "Desliza",
+    "seeAllRooms": "Todas las habitaciones",
+    "seoTitle": "Casa de huéspedes en la medina de Marrakech",
+    "servicesKicker": "Servicios",
+    "servicesTitle": "Todo está aquí, sin salir",
+    "statCheckin": "hora de llegada, salida a las {out}",
+    "statDeposit": "de anticipo, el resto a la llegada",
+    "statLanguages": "idiomas: francés, inglés y español",
+    "statRooms": "habitaciones, cada una con baño privado",
+    "statement": "Seis habitaciones. Un patio verde. Y la calma, tras la puerta.",
+    "title": "Tras la puerta"
+  },
+  "nav": {
+    "book": "Reservar",
+    "close": "Cerrar",
+    "contact": "Contacto",
+    "gallery": "Galería",
+    "home": "Inicio",
+    "language": "Español",
+    "mainLabel": "Principal",
+    "menu": "Menú",
+    "riad": "El riad",
+    "rooms": "Habitaciones"
+  },
+  "notFound": {
+    "back": "Volver al inicio",
+    "title": "Página no encontrada"
+  },
+  "privacy": {
+    "description": "Cómo Dar Banat recoge y usa tus datos: reservas, mensajes, cookies y tus derechos.",
+    "intro": "Esta página explica, de forma sencilla, qué datos recogemos en este sitio, por qué, y qué puedes pedirnos. No vendemos ningún dato y no mostramos publicidad.",
+    "sections": [
+      {
+        "h": "Quiénes somos",
+        "p": "Dar Banat es una casa de huéspedes situada en la medina de Marrakech, Marruecos. Para cualquier pregunta sobre tus datos, escríbenos a info@riaddarbanat.com."
+      },
+      {
+        "h": "Los datos que recogemos",
+        "p": "Cuando solicitas una reserva: tu nombre, tu correo, tu teléfono, tus fechas de estancia, el número de huéspedes y tus notas. Cuando nos escribes: tu nombre, tu correo, tu teléfono (opcional) y tu mensaje. En este sitio no se recoge ningún dato de pago: las condiciones del anticipo se te confirman por correo."
+      },
+      {
+        "h": "Por qué los usamos",
+        "p": "Solo para tratar tu solicitud de reserva, confirmártela por correo, responder a tus mensajes y organizar tu estancia. No los usamos para publicidad ni para perfiles, y nunca los vendemos."
+      },
+      {
+        "h": "Quién tiene acceso",
+        "p": "Solo el equipo de la casa consulta tus solicitudes. Nuestros proveedores técnicos — alojamiento del sitio, base de datos, almacenamiento de fotos y envío de correos — tratan estos datos únicamente para que el sitio funcione, sin usarlos por cuenta propia."
+      },
+      {
+        "h": "Cuánto tiempo los guardamos",
+        "p": "Las reservas se conservan durante la estancia y luego se archivan de forma limitada por nuestras obligaciones contables. Los mensajes se guardan el tiempo de su tratamiento. Puedes pedir la supresión de tus datos en cualquier momento."
+      },
+      {
+        "h": "Cookies",
+        "p": "Este sitio no usa cookies publicitarias ni de medición de audiencia. Solo existe una cookie técnica: protege el espacio de administración de la casa y no concierne a los visitantes."
+      },
+      {
+        "h": "Tus derechos",
+        "p": "Puedes pedir el acceso a tus datos, su rectificación o su supresión, conforme a la ley marroquí 09-08 y, para los visitantes de la Unión Europea, al RGPD. Escríbenos a info@riaddarbanat.com: respondemos en unos días."
+      },
+      {
+        "h": "Seguridad",
+        "p": "El acceso a la administración está protegido por una contraseña cifrada y las conexiones al sitio van cifradas (HTTPS). Tus datos de reserva nunca se muestran públicamente."
+      },
+      {
+        "h": "Cambios en esta página",
+        "p": "Esta política puede evolucionar con el sitio. La fecha indicada al principio de la página corresponde a la última versión."
+      }
+    ],
+    "title": "Política de privacidad",
+    "updated": "Última actualización: diciembre de 2026"
+  },
+  "riad": {
+    "breakfastNote": "Desayuno incluido en cada habitación.",
+    "checkIn": "Llegada",
+    "checkOut": "Salida",
+    "closingCta": "Reservar",
+    "closingLead": "Elige tus fechas: te mostramos las habitaciones libres y el precio de la estancia.",
+    "closingRooms": "Ver las habitaciones",
+    "closingTitle": "Ven a verlo.",
+    "description": "La terraza, las habitaciones, el patio: baja por la casa, planta a planta.",
+    "knowKicker": "Bueno saber",
+    "knowTitle": "Antes de llegar",
+    "lead": "La casa se baja: primero la terraza, luego las habitaciones, luego el patio.",
+    "locationKicker": "Ubicación",
+    "locationTitle": "En el corazón de la medina",
+    "seeMap": "Ver en el mapa",
+    "servicesKicker": "Servicios",
+    "servicesTitle": "Todo está aquí, sin salir",
+    "spaces": [
+      {
+        "category": "hammam",
+        "text": "Vapor, exfoliación con jabón negro, y luego el té. El hammam está en la casa, no al otro extremo de la medina.",
+        "title": "El hammam"
+      },
+      {
+        "category": "salons",
+        "text": "Banquetas bajas, zellige, y la luz que gira con el día. Es donde uno se posa después de la medina.",
+        "title": "El salón marroquí"
+      },
+      {
+        "category": "cuisine",
+        "text": "El desayuno se prepara aquí: pan caliente, aceite de oliva, mermelada de naranja. Y el té, siempre.",
+        "title": "La cocina"
+      },
+      {
+        "category": "terrasse",
+        "text": "El jacuzzi mira a los tejados de la medina. Por la mañana, el desayuno; al atardecer, la luz sobre el Atlas.",
+        "title": "La terraza y el jacuzzi"
+      }
+    ],
+    "spacesKicker": "Los espacios",
+    "spacesTitle": "La casa, pieza a pieza",
+    "stages": [
+      {
+        "label": "La terraza",
+        "text": "Por la mañana, la luz llega temprano. Pan caliente, aceite de oliva, mermelada de naranja — y el té, siempre.",
+        "title": "El desayuno es en la terraza."
+      },
+      {
+        "label": "Las habitaciones",
+        "text": "Cada habitación da al patio o a la terraza. Tadelakt, zellige, y ventanas que cierran bien.",
+        "title": "Seis habitaciones alrededor del patio."
+      },
+      {
+        "label": "El patio",
+        "text": "El agua de la fuente, la sombra al mediodía. Aquí es donde la casa respira.",
+        "title": "El patio, en el centro."
+      }
+    ],
+    "title": "El riad"
+  },
+  "room": {
+    "amenities": "Equipamiento",
+    "atGlance": "De un vistazo",
+    "back": "Todas las habitaciones",
+    "book": "Reservar esta habitación",
+    "checkInOut": "Llegada a partir de las {in} · salida antes de las {out}",
+    "close": "Cerrar",
+    "deposit": "Anticipo del 20% al reservar, resto en efectivo a la llegada",
+    "houseRules": "Normas de la casa",
+    "otherRooms": "Otras habitaciones",
+    "photos": "fotos"
+  },
+  "rooms": {
+    "breakfast": "Desayuno incluido",
+    "description": "Habitaciones y suites alrededor del patio, desayuno incluido. Reserva en directo.",
+    "descriptionRange": "{count} habitaciones y suites alrededor del patio, de {min} a {max} la noche, desayuno incluido. Reserva en directo.",
+    "empty": "Las habitaciones llegan pronto.",
+    "floor": {
+      "0": "Planta baja",
+      "1": "Primera planta",
+      "2": "Segunda planta"
+    },
+    "guests": "{count, plural, one {# huésped} other {# huéspedes}}",
+    "lead": "Habitaciones alrededor del patio, cada una con su luz. El desayuno se sirve en la terraza.",
+    "perNight": "por noche",
+    "priceForGuests": "{price} para {count} personas",
+    "rules": [
+      "Llegada a partir de las 13:00, salida hasta las 12:00.",
+      "Un anticipo del 20% confirma la reserva; el resto se paga a la llegada.",
+      "El desayuno está incluido en cada noche."
+    ],
+    "rulesTitle": "Bueno saber",
+    "seeRoom": "Ver la habitación",
+    "size": "{size} m²",
+    "title": "Habitaciones"
+  }
+}

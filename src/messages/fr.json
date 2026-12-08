@@ -54,7 +54,13 @@
       "generic": "Quelque chose n'a pas fonctionné. Réessayez, ou écrivez-nous."
     },
     "description": "Choisissez vos dates : les chambres libres et le prix du séjour. Acompte de 20 % pour confirmer, le reste à l'arrivée.",
-    "selectDates": "Choisir une date"
+    "selectDates": "Choisir une date",
+    "forThree": "pour 3 personnes",
+    "breakfastIncluded": "Petit-déjeuner inclus",
+    "roomDirectLead": "Choisissez vos dates : le prix de votre séjour s'affiche, puis vous laissez vos coordonnées.",
+    "checkRoom": "Voir le prix et réserver",
+    "roomUnavailable": "{name} n'est pas disponible pour ces dates.",
+    "seeOtherRooms": "Voir les autres chambres"
   },
   "contact": {
     "title": "Contact",

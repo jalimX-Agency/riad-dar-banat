@@ -5,7 +5,7 @@ import { DateRangePicker } from "@/components/site/DateRangePicker";
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
-import { checkAvailability, submitBooking } from "@/app/[locale]/book/actions";
+import { checkAvailability, getRoomForBooking, submitBooking } from "@/app/[locale]/book/actions";
 import type { RoomAvailability } from "@/lib/booking";
 import { formatPrice } from "@/lib/format";
 
@@ -25,6 +25,20 @@ export function BookingFlow() {
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [reference, setReference] = useState("");
+  const roomSlug = params.get("room");
+  const [roomInfo, setRoomInfo] = useState<Awaited<ReturnType<typeof getRoomForBooking>>>(null);
+  const [roomUnavailable, setRoomUnavailable] = useState(false);
+
+  // Direct "book this room" entry: load the room card so the guest lands
+  // on one form (room + dates + details), same booking system.
+  useEffect(() => {
+    if (!roomSlug) return;
+    void getRoomForBooking(locale, roomSlug).then((info) => {
+      setRoomInfo(info);
+      if (info) setGuests((g) => Math.min(g, info.maxAdults));
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [roomSlug, locale]);
 
   const search = useCallback(async () => {
     setBusy(true);
@@ -41,8 +55,12 @@ export function BookingFlow() {
     const wanted = params.get("room");
     const preselected = wanted ? res.rooms.find((r) => r.slug === wanted && r.available) : undefined;
     if (preselected) {
+      setRoomUnavailable(false);
       setChosen(preselected);
       setStep("details");
+    } else if (wanted) {
+      setRoomUnavailable(true);
+      setStep("dates");
     } else {
       setStep("results");
     }
@@ -108,6 +126,39 @@ export function BookingFlow() {
 
   return (
     <div>
+      {roomInfo && step !== "details" && (
+        <article className="mb-10 grid gap-6 border-t border-line pt-8 md:grid-cols-[280px_1fr]">
+          {roomInfo.cover && <Image src={roomInfo.cover} alt={roomInfo.name} width={560} height={520} sizes="280px" className="db-arch" />}
+          <div>
+            <h2 className="text-display-m">{roomInfo.name}</h2>
+            <p className="mt-2 text-ink-muted">
+              {formatPrice(roomInfo.basePrice, roomInfo.currency, locale)} {t("perNight")}
+              {roomInfo.extraGuestPrice !== null && roomInfo.maxAdults > 2
+                ? ` · ${formatPrice(roomInfo.basePrice + roomInfo.extraGuestPrice, roomInfo.currency, locale)} ${t("forThree")}`
+                : ""}
+            </p>
+            <p className="mt-2">{t("breakfastIncluded")}</p>
+            <p className="mt-4 text-ink-muted">{t("roomDirectLead")}</p>
+          </div>
+        </article>
+      )}
+      {roomUnavailable && roomInfo && (
+        <div className="mb-8">
+          <p role="alert" className="font-semibold text-error">
+            {t("roomUnavailable", { name: roomInfo.name })}
+          </p>
+          <button
+            type="button"
+            className="db-btn db-btn--main mt-4"
+            onClick={() => {
+              setRoomUnavailable(false);
+              setStep("results");
+            }}
+          >
+            {t("seeOtherRooms")}
+          </button>
+        </div>
+      )}
       <form
         className="db-booking"
         onSubmit={(e) => {
@@ -128,7 +179,7 @@ export function BookingFlow() {
         <label className="db-field">
           {t("guests")}
           <select value={guests} onChange={(e) => setGuests(Number(e.target.value))}>
-            {[1, 2, 3].map((n) => (
+            {[1, 2, 3].filter((n) => !roomInfo || n <= roomInfo.maxAdults).map((n) => (
               <option key={n} value={n}>
                 {t("adults", { count: n })}
               </option>
@@ -136,7 +187,7 @@ export function BookingFlow() {
           </select>
         </label>
         <button type="submit" className="db-btn db-btn--main" disabled={busy || !checkIn || !checkOut}>
-          {t("check")}
+          {roomInfo ? t("checkRoom") : t("check")}
         </button>
       </form>
 

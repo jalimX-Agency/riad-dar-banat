@@ -228,7 +228,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           <Reveal>
             <SectionHead kicker={t("directKicker")} title={t("directTitle")} />
             <p className="mt-8">
-              <Link href="/book" className="db-btn db-btn--main">
+              <Link href="/rooms" className="db-btn db-btn--main">
                 {t("directCta")}
               </Link>
             </p>
