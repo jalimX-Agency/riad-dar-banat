@@ -1971,3 +1971,14 @@ h1, h2, h3 {
   .db-adm-side { position: static; height: auto; }
   .db-adm-wrap { margin-left: 0; width: 100%; }
 }
+
+/* Room month view */
+.db-cal-roomlink { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.db-adm-roomgrid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; max-width: 560px; }
+.db-adm-roomdow { text-align: center; font-weight: 800; color: var(--gold-700); font-size: 12px; padding: 4px 0; }
+.db-adm-roomday { aspect-ratio: 1; border-radius: 12px; border: 1px solid #f0e8d5; background: #fff; display: flex; align-items: center; justify-content: center; }
+.db-adm-roomday.is-today { box-shadow: inset 0 0 0 2px var(--gold-500); }
+.db-adm-roomday.db-cal-confirmed { background: #7fae8f; color: #fff; }
+.db-adm-roomday.db-cal-requested { background: var(--gold-500); color: #2a1f08; }
+.db-adm-roomday.db-cal-blocked { background: repeating-linear-gradient(45deg, #e8dcc0 0 6px, #fffdf7 6px 12px); }
+.db-adm-roomday-n { font-weight: 700; font-size: 14px; background: none; border: 0; cursor: pointer; width: 100%; height: 100%; }

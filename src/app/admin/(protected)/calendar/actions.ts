@@ -23,5 +23,6 @@ export async function toggleBlockedDay(form: FormData) {
   } else {
     await db.blockedDate.create({ data: { roomId, startDate: start, endDate: end, reason: "Bloqué depuis le calendrier" } });
   }
-  redirect(`/admin/calendar?m=${month}`);
+  const room = str(form, "room");
+  redirect(`/admin/calendar?m=${month}${room ? `&room=${room}` : ""}`);
 }
