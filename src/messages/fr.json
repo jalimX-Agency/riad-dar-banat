@@ -93,7 +93,7 @@
     "nearbyLabel": "À proximité",
     "callLabel": "Appeler",
     "bookingLabel": "Réservez aussi sur Booking.com",
-      "whatsappLabel": "WhatsApp",
+    "whatsappLabel": "WhatsApp",
     "outline": "Contact",
     "phonesTitle": "Appelez la maison",
     "writeTitle": "Ou écrivez-nous"
@@ -281,7 +281,20 @@
     "title": "Chambres",
     "description": "Chambres et suites autour de la cour, petit-déjeuner inclus. Réservez en direct.",
     "priceForGuests": "{price} pour {count} personnes",
-    "descriptionRange": "{count} chambres et suites autour de la cour, de {min} à {max} la nuit, petit-déjeuner inclus. Réservez en direct."
+    "descriptionRange": "{count} chambres et suites autour de la cour, de {min} à {max} la nuit, petit-déjeuner inclus. Réservez en direct.",
+    "filters": "Filtres",
+    "filterAll": "Toutes",
+    "filterGuests": "Voyageurs",
+    "filterBudget": "Budget par nuit",
+    "filterSize": "Surface",
+    "filterSort": "Trier par",
+    "sortRecommended": "Recommandé",
+    "sortPriceAsc": "Prix croissant",
+    "sortPriceDesc": "Prix décroissant",
+    "sortSizeDesc": "Plus grandes d'abord",
+    "filterReset": "Réinitialiser",
+    "filterCount": "{count, plural, one {# chambre} other {# chambres}}",
+    "filterEmpty": "Aucune chambre ne correspond à ces filtres."
   },
   "footer": {
     "tagline": "Une porte dorée, une cour verte, six chambres dans la médina.",

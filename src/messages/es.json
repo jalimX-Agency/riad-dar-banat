@@ -93,7 +93,7 @@
     "title": "Contacto",
     "callLabel": "Llamar",
     "bookingLabel": "Reserva también en Booking.com",
-      "whatsappLabel": "WhatsApp",
+    "whatsappLabel": "WhatsApp",
     "outline": "Contacto",
     "phonesTitle": "Llama a la casa",
     "writeTitle": "O escríbenos"
@@ -338,7 +338,20 @@
     "rulesTitle": "Bueno saber",
     "seeRoom": "Ver la habitación",
     "size": "{size} m²",
-    "title": "Habitaciones"
+    "title": "Habitaciones",
+    "filters": "Filtros",
+    "filterAll": "Todas",
+    "filterGuests": "Huéspedes",
+    "filterBudget": "Presupuesto por noche",
+    "filterSize": "Superficie",
+    "filterSort": "Ordenar por",
+    "sortRecommended": "Recomendado",
+    "sortPriceAsc": "Precio: de menor a mayor",
+    "sortPriceDesc": "Precio: de mayor a menor",
+    "sortSizeDesc": "Más grandes primero",
+    "filterReset": "Restablecer",
+    "filterCount": "{count, plural, one {# habitación} other {# habitaciones}}",
+    "filterEmpty": "Ninguna habitación coincide con estos filtros."
   },
   "restaurant": {
     "title": "El restaurante",

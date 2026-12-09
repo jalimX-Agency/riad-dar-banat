@@ -1,0 +1,110 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import { useTranslations } from "next-intl";
+import { RoomRow } from "@/components/site/RoomRow";
+import type { RoomView } from "@/lib/rooms";
+
+type Sort = "recommended" | "priceAsc" | "priceDesc" | "sizeDesc";
+
+export function RoomsFilter({ rooms, locale }: { rooms: RoomView[]; locale: string }) {
+  const t = useTranslations("rooms");
+  const [guests, setGuests] = useState(0);
+  const [budget, setBudget] = useState(0);
+  const [size, setSize] = useState(0);
+  const [sort, setSort] = useState<Sort>("recommended");
+  const [open, setOpen] = useState(false);
+
+  const filtered = useMemo(() => {
+    const list = rooms.filter((r) => {
+      if (guests > 0 && r.maxAdults < guests) return false;
+      if (budget > 0 && r.basePrice > budget) return false;
+      if (size > 0 && (r.sizeM2 ?? 0) < size) return false;
+      return true;
+    });
+    if (sort === "priceAsc") return [...list].sort((a, b) => a.basePrice - b.basePrice);
+    if (sort === "priceDesc") return [...list].sort((a, b) => b.basePrice - a.basePrice);
+    if (sort === "sizeDesc") return [...list].sort((a, b) => (b.sizeM2 ?? 0) - (a.sizeM2 ?? 0));
+    return list;
+  }, [rooms, guests, budget, size, sort]);
+
+  const reset = () => {
+    setGuests(0);
+    setBudget(0);
+    setSize(0);
+    setSort("recommended");
+  };
+  const active = guests > 0 || budget > 0 || size > 0 || sort !== "recommended";
+
+  const chip = (on: boolean) => (on ? "db-filter-chip is-on" : "db-filter-chip");
+
+  return (
+    <div className="db-rooms-layout">
+      <button type="button" className="db-filter-toggle" onClick={() => setOpen((v) => !v)} aria-expanded={open}>
+        {t("filters")} {active ? "•" : ""} {open ? "▴" : "▾"}
+      </button>
+      <aside className={open ? "db-filter-side is-open" : "db-filter-side"}>
+        <div className="db-filter-head">
+          <h2>{t("filters")}</h2>
+          {active && (
+            <button type="button" className="db-filter-reset" onClick={reset}>
+              {t("filterReset")}
+            </button>
+          )}
+        </div>
+
+        <div className="db-filter-group">
+          <h3>{t("filterGuests")}</h3>
+          <div className="db-filter-chips">
+            <button type="button" className={chip(guests === 0)} onClick={() => setGuests(0)}>{t("filterAll")}</button>
+            <button type="button" className={chip(guests === 2)} onClick={() => setGuests(2)}>2</button>
+            <button type="button" className={chip(guests === 3)} onClick={() => setGuests(3)}>3+</button>
+          </div>
+        </div>
+
+        <div className="db-filter-group">
+          <h3>{t("filterBudget")}</h3>
+          <div className="db-filter-chips">
+            <button type="button" className={chip(budget === 0)} onClick={() => setBudget(0)}>{t("filterAll")}</button>
+            <button type="button" className={chip(budget === 90)} onClick={() => setBudget(90)}>≤ 90 €</button>
+            <button type="button" className={chip(budget === 110)} onClick={() => setBudget(110)}>≤ 110 €</button>
+            <button type="button" className={chip(budget === 130)} onClick={() => setBudget(130)}>≤ 130 €</button>
+          </div>
+        </div>
+
+        <div className="db-filter-group">
+          <h3>{t("filterSize")}</h3>
+          <div className="db-filter-chips">
+            <button type="button" className={chip(size === 0)} onClick={() => setSize(0)}>{t("filterAll")}</button>
+            <button type="button" className={chip(size === 20)} onClick={() => setSize(20)}>20 m²</button>
+            <button type="button" className={chip(size === 30)} onClick={() => setSize(30)}>30 m²</button>
+          </div>
+        </div>
+
+        <div className="db-filter-group">
+          <h3>{t("filterSort")}</h3>
+          <select className="db-filter-select" value={sort} onChange={(e) => setSort(e.target.value as Sort)}>
+            <option value="recommended">{t("sortRecommended")}</option>
+            <option value="priceAsc">{t("sortPriceAsc")}</option>
+            <option value="priceDesc">{t("sortPriceDesc")}</option>
+            <option value="sizeDesc">{t("sortSizeDesc")}</option>
+          </select>
+        </div>
+
+        <p className="db-filter-count">{t("filterCount", { count: filtered.length })}</p>
+      </aside>
+
+      <div className="db-roomrows">
+        {filtered.map((room) => (
+          <RoomRow key={room.id} room={room} locale={locale} />
+        ))}
+        {filtered.length === 0 && (
+          <div className="db-filter-empty">
+            <p>{t("filterEmpty")}</p>
+            <button type="button" className="db-filter-reset" onClick={reset}>{t("filterReset")}</button>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { BookingBar } from "@/components/site/BookingBar";
 import { Reveal } from "@/components/site/Reveal";
-import { RoomRow } from "@/components/site/RoomRow";
+import { RoomsFilter } from "@/components/site/RoomsFilter";
 import { formatPrice } from "@/lib/format";
 import { getRooms } from "@/lib/rooms";
 import { pageMetadata } from "@/lib/seo";
@@ -42,13 +42,7 @@ export default async function RoomsPage({ params }: Props) {
         </div>
       </Reveal>
       {rooms.length === 0 && <p className="mt-6 text-ink-muted">{t("empty")}</p>}
-      <div className="db-roomrows">
-        {rooms.map((room, i) => (
-          <Reveal key={room.id} delay={(i % 3) * 100}>
-            <RoomRow room={room} locale={locale} />
-          </Reveal>
-        ))}
-      </div>
+      <RoomsFilter rooms={rooms} locale={locale} />
       {rooms.length > 0 && (
         <div className="mt-20 max-w-[68ch]">
           <h2 className="text-display-m">{t("rulesTitle")}</h2>
