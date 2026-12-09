@@ -33,10 +33,8 @@ async function handle(req: Request) {
   const text = String(data.text ?? data.html ?? "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
   if (!from || !text) return NextResponse.json({ ok: true, skipped: true });
 
-  const msg = await prisma.message.findFirst({
-    where: { email: { equals: from, mode: "insensitive" } },
-    orderBy: { createdAt: "desc" },
-  });
+  const candidates = await prisma.message.findMany({ orderBy: { createdAt: "desc" }, take: 100 });
+  const msg = candidates.find((m) => m.email.toLowerCase() === from);
   if (!msg) return NextResponse.json({ ok: true, skipped: true });
 
   await (prisma as unknown as { messageReply: { create: (a: unknown) => Promise<unknown> } }).messageReply.create({
