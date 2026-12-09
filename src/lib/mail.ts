@@ -22,14 +22,17 @@ export function houseEmail() {
  * reach the house inbox without extra env configuration.
  */
 export async function houseNotifyEmail(): Promise<string> {
-  const fromEnv = houseEmail();
-  if (fromEnv) return fromEnv;
+  // The admin "E-mail actif" setting wins over env, so the owner can switch
+  // test/production routing from the settings page alone.
   try {
     const { getSettings } = await import("@/lib/settings");
     const settings = await getSettings();
-    return settings.notifyEmail || settings.email || "";
+    if (settings.notifyEmail) return settings.notifyEmail;
+    const fromEnv = houseEmail();
+    if (fromEnv) return fromEnv;
+    return settings.email || "";
   } catch {
-    return "";
+    return houseEmail() || "";
   }
 }
 
