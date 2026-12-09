@@ -13,7 +13,18 @@ export default async function ProtectedLayout({ children }: { children: React.Re
     <div className="db-admin">
       <KeepSession />
       <AdminNav pendingBookings={pendingBookings} unreadMessages={unreadMessages} />
-      <main className="db-adm-main">{children}</main>
+      <div className="db-adm-wrap">
+        <div className="db-adm-topbar">
+          <form action="/admin/bookings" className="db-adm-search">
+            <input name="q" placeholder="Rechercher un client, une référence, un téléphone…" />
+          </form>
+          <div className="db-adm-user">
+            <span className="db-adm-av">A</span>
+            <strong>Admin</strong>
+          </div>
+        </div>
+        <main className="db-adm-main">{children}</main>
+      </div>
     </div>
   );
 }
