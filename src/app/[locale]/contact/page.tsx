@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ContactForm } from "@/components/site/ContactForm";
 import { pageMetadata } from "@/lib/seo";
 import { getSettings } from "@/lib/settings";
-import { getGallery } from "@/lib/gallery";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -19,14 +17,11 @@ const digits = (n: string) => n.replace(/[^0-9]/g, "");
 export default async function ContactPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const [t, settings, gallery] = await Promise.all([getTranslations("contact"), getSettings(), getGallery(locale)]);
+  const [t, settings] = await Promise.all([getTranslations("contact"), getSettings()]);
   const address = locale === "en" ? settings.addressEn : locale === "es" ? settings.addressEs || settings.addressFr : settings.addressFr;
   const nearby = (locale === "en" ? settings.locationEn : locale === "es" ? settings.locationEs || settings.locationFr : settings.locationFr)
     .split("\n").map((l) => l.trim()).filter(Boolean);
   const phones = [settings.phone, settings.phone2].filter(Boolean);
-  const strip = ["gallery/patio-01.webp", "gallery/terrasse-01.webp", "gallery/hammam-01.webp"]
-    .map((k) => gallery.find((g) => g.key === k))
-    .filter(Boolean);
   return (
     <section className="wrap db-contact2">
       <p className="db-kicker">{t("phonesTitle")}</p>
@@ -75,15 +70,6 @@ export default async function ContactPage({ params }: Props) {
         </div>
       </div>
 
-      {strip.length > 0 && (
-        <div className="db-contact2-strip">
-          {strip.map((g) => g && (
-            <figure key={g.id} className="db-rest-frame">
-              <Image src={g.src} alt={g.alt} width={640} height={480} sizes="(max-width: 760px) 100vw, 380px" />
-            </figure>
-          ))}
-        </div>
-      )}
     </section>
   );
 }
