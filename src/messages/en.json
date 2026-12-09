@@ -92,7 +92,8 @@
     "phoneLabel": "Phone",
     "nearbyLabel": "Nearby",
     "callLabel": "Call",
-    "whatsappLabel": "WhatsApp",
+    "bookingLabel": "Book us on Booking.com too",
+      "whatsappLabel": "WhatsApp",
     "outline": "Contact",
     "phonesTitle": "Call the house",
     "writeTitle": "Or write to us"

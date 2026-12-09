@@ -16,6 +16,7 @@ export type SiteSettingsData = {
   phone: string;
   phone2: string;
   notifyEmail: string;
+  bookingUrl: string;
   whatsapp: string;
   email: string;
   addressFr: string;
@@ -41,6 +42,7 @@ export const DEFAULT_SETTINGS: SiteSettingsData = {
   phone: "",
   phone2: "",
   notifyEmail: "",
+  bookingUrl: "",
   whatsapp: "",
   email: "info@riaddarbanat.com",
   addressFr: "Médina, Marrakech",
@@ -81,6 +83,7 @@ async function loadSettings(): Promise<SiteSettingsData> {
       phone: row.phone,
       phone2: (row as { phone2?: string }).phone2 ?? "",
       notifyEmail: (row as { notifyEmail?: string }).notifyEmail ?? "",
+      bookingUrl: (row as { bookingUrl?: string }).bookingUrl ?? "",
       whatsapp: row.whatsapp,
       email: row.email,
       addressFr: row.addressFr,
@@ -102,7 +105,7 @@ async function loadSettings(): Promise<SiteSettingsData> {
   }
 }
 
-export const getSettings = unstable_cache(loadSettings, ["site-settings-v3"], { tags: [SETTINGS_TAG] });
+export const getSettings = unstable_cache(loadSettings, ["site-settings-v4"], { tags: [SETTINGS_TAG] });
 
 export function houseRules(settings: SiteSettingsData, locale: string): string[] {
   const raw = locale === "en" ? settings.houseRulesEn : locale === "es" ? settings.houseRulesEs || settings.houseRulesFr : settings.houseRulesFr;

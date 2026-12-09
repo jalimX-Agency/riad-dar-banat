@@ -131,6 +131,10 @@ export function SettingsForm({ settings }: { settings: SiteSettingsData }) {
             E-mail de notification (réservations + contact, vide = e-mail du site)
             <input name="notifyEmail" defaultValue={settings.notifyEmail} />
           </label>
+          <label>
+            Lien Booking.com (vide = masqué)
+            <input name="bookingUrl" defaultValue={settings.bookingUrl} />
+          </label>
           <label className="db-field">
             WhatsApp
             <input name="whatsapp" defaultValue={settings.whatsapp} />

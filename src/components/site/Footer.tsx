@@ -75,6 +75,13 @@ export async function Footer() {
                   </a>
                 </li>
               )}
+              {settings.bookingUrl && (
+                <li>
+                  <a href={settings.bookingUrl} target="_blank" rel="noreferrer" className="hover:text-accent-text">
+                    {contact("bookingLabel")}
+                  </a>
+                </li>
+              )}
               <li>
                 <a
                   href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`}

@@ -92,7 +92,8 @@
     "sentTitle": "Mensaje enviado.",
     "title": "Contacto",
     "callLabel": "Llamar",
-    "whatsappLabel": "WhatsApp",
+    "bookingLabel": "Reserva también en Booking.com",
+      "whatsappLabel": "WhatsApp",
     "outline": "Contacto",
     "phonesTitle": "Llama a la casa",
     "writeTitle": "O escríbenos"

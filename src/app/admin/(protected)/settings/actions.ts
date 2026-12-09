@@ -34,6 +34,7 @@ export async function saveSettings(form: FormData) {
     phone: str(form, "phone"),
     phone2: str(form, "phone2"),
     notifyEmail: str(form, "notifyEmail"),
+    bookingUrl: str(form, "bookingUrl"),
     whatsapp: str(form, "whatsapp"),
     email: str(form, "email") || "info@riaddarbanat.com",
     addressFr: str(form, "addressFr"),
