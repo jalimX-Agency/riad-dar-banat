@@ -24,38 +24,38 @@ export default async function ContactPage({ params }: Props) {
   const nearby = (locale === "en" ? settings.locationEn : locale === "es" ? settings.locationEs || settings.locationFr : settings.locationFr)
     .split("\n").map((l) => l.trim()).filter(Boolean);
   const phones = [settings.phone, settings.phone2].filter(Boolean);
-  const photo = gallery.find((g) => g.key === "gallery/patio-01.webp") ?? gallery.find((g) => g.category === "patio");
+  const strip = ["gallery/patio-01.webp", "gallery/terrasse-01.webp", "gallery/hammam-01.webp"]
+    .map((k) => gallery.find((g) => g.key === k))
+    .filter(Boolean);
   return (
-    <>
-      <section className="db-contact-hero">
-        <div className="wrap db-contact-hero-inner">
-          <p className="db-kicker">{t("phonesTitle")}</p>
-          <h1 className="db-contact-outline">{t("outline")}</h1>
-          <p className="db-contact-lead">{t("lead")}</p>
-          <div className="db-contact-phones">
-            {phones.map((p) => (
-              <div key={p} className="db-contact-phone">
-                <a className="db-contact-num" href={`tel:+${digits(p)}`} dir="ltr">{p}</a>
-                <div className="db-contact-actions">
-                  <a className="db-contact-pill" href={`tel:+${digits(p)}`}>{t("callLabel")}</a>
-                  <a className="db-contact-pill db-contact-pill--wa" href={`https://wa.me/${digits(p)}`} target="_blank" rel="noreferrer">{t("whatsappLabel")}</a>
-                </div>
-              </div>
-            ))}
-          </div>
-          <a className="db-contact-email" href={`mailto:${settings.email}`}>{settings.email}</a>
-        </div>
-        {photo && (
-          <figure className="db-contact-photo db-rest-frame">
-            <Image src={photo.src} alt={photo.alt} width={900} height={1150} sizes="(max-width: 900px) 100vw, 420px" />
-          </figure>
-        )}
-      </section>
-      <section className="wrap db-contact-grid">
-        <div className="db-contact-info">
+    <section className="wrap db-contact2">
+      <p className="db-kicker">{t("phonesTitle")}</p>
+      <h1 className="db-contact2-title">{t("title")}</h1>
+      <p className="db-contact2-lead">{t("lead")}</p>
+
+      <div className="db-contact2-phones">
+        {phones.map((p) => (
+          <article key={p} className="db-contact2-card">
+            <p className="db-contact2-cardlabel">{t("phoneLabel")}</p>
+            <a className="db-contact2-num" href={`tel:+${digits(p)}`} dir="ltr">{p}</a>
+            <div className="db-contact2-actions">
+              <a className="db-btn db-btn--main" href={`tel:+${digits(p)}`}>{t("callLabel")}</a>
+              <a className="db-contact2-wa" href={`https://wa.me/${digits(p)}`} target="_blank" rel="noreferrer">{t("whatsappLabel")}</a>
+            </div>
+          </article>
+        ))}
+        <article className="db-contact2-card db-contact2-card--mail">
+          <p className="db-contact2-cardlabel">{t("emailLabel")}</p>
+          <a className="db-contact2-mail" href={`mailto:${settings.email}`}>{settings.email}</a>
+          <p className="db-contact2-mailnote">{t("sentLead")}</p>
+        </article>
+      </div>
+
+      <div className="db-contact2-grid">
+        <div className="db-contact2-info">
           <div>
             <h2 className="db-kicker">{t("addressLabel")}</h2>
-            <p className="db-contact-address">{address}</p>
+            <p className="db-contact2-address">{address}</p>
             <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`} target="_blank" rel="noreferrer" className="db-btn db-btn--main mt-4 inline-flex">
               {t("mapLink")}
             </a>
@@ -63,17 +63,27 @@ export default async function ContactPage({ params }: Props) {
           {nearby.length > 0 && (
             <div>
               <h2 className="db-kicker">{t("nearbyLabel")}</h2>
-              <ul className="db-contact-nearby">
+              <ul className="db-contact2-nearby">
                 {nearby.map((line) => <li key={line}>{line}</li>)}
               </ul>
             </div>
           )}
         </div>
-        <div className="db-contact-formwrap">
-          <h2 className="db-contact-writetitle">{t("writeTitle")}</h2>
+        <div>
+          <h2 className="db-contact2-writetitle">{t("writeTitle")}</h2>
           <ContactForm />
         </div>
-      </section>
-    </>
+      </div>
+
+      {strip.length > 0 && (
+        <div className="db-contact2-strip">
+          {strip.map((g) => g && (
+            <figure key={g.id} className="db-rest-frame">
+              <Image src={g.src} alt={g.alt} width={640} height={480} sizes="(max-width: 760px) 100vw, 380px" />
+            </figure>
+          ))}
+        </div>
+      )}
+    </section>
   );
 }

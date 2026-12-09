@@ -1742,3 +1742,32 @@ h1, h2, h3 {
   .db-contact-grid { grid-template-columns: 1fr; }
   .db-contact-hero-inner { padding-top: 120px; }
 }
+
+/* Contact v2 — light, card-based (distinct from restaurant) */
+.db-contact2 { padding: 150px 24px 100px; max-width: 1200px; }
+.db-contact2-title { font-family: var(--font-display, Marcellus, serif); font-size: clamp(52px, 8vw, 104px); line-height: 1; color: #0c2a20; margin-top: 10px; }
+.db-contact2-lead { max-width: 54ch; margin-top: 16px; font-size: 1.15rem; color: rgba(12,42,32,.75); }
+.db-contact2-phones { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 46px; }
+.db-contact2-card { background: #fffdf7; border: 1px solid rgba(217,160,58,.55); border-radius: 18px; padding: 26px 24px; box-shadow: 0 18px 40px rgba(12,42,32,.08); }
+.db-contact2-cardlabel { letter-spacing: .22em; text-transform: uppercase; font-size: .72rem; font-weight: 700; color: #b07d1e; }
+.db-contact2-num { display: block; font-family: var(--font-display, Marcellus, serif); font-size: clamp(22px, 2.4vw, 32px); color: #0c2a20; margin-top: 10px; }
+.db-contact2-num:hover { color: #b07d1e; }
+.db-contact2-actions { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+.db-contact2-wa { background: #25d366; color: #07301a; border-radius: 999px; padding: 10px 22px; font-weight: 700; display: inline-flex; align-items: center; }
+.db-contact2-wa:hover { background: #1eb857; }
+.db-contact2-mail { display: block; font-family: var(--font-display, Marcellus, serif); font-size: clamp(17px, 1.8vw, 22px); color: #0c2a20; margin-top: 10px; text-decoration: underline; text-underline-offset: 5px; text-decoration-color: rgba(217,160,58,.8); word-break: break-all; }
+.db-contact2-mailnote { color: rgba(12,42,32,.65); margin-top: 14px; font-size: .95rem; }
+.db-contact2-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: clamp(32px, 5vw, 72px); margin-top: 70px; }
+.db-contact2-info { display: grid; gap: 44px; align-content: start; }
+.db-contact2-address { font-family: var(--font-display, Marcellus, serif); font-size: clamp(21px, 2.4vw, 30px); margin-top: 10px; color: #0c2a20; }
+.db-contact2-nearby { display: grid; gap: 8px; margin-top: 12px; font-size: 1.05rem; }
+.db-contact2-writetitle { font-family: var(--font-display, Marcellus, serif); font-size: clamp(26px, 3.4vw, 40px); margin-bottom: 18px; color: #0c2a20; }
+.db-contact2-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 80px; }
+.db-contact2-strip figure { margin: 0; aspect-ratio: 4/3; }
+.db-contact2-strip img { width: 100%; height: 100%; object-fit: cover; display: block; }
+@media (max-width: 900px) {
+  .db-contact2-phones { grid-template-columns: 1fr; }
+  .db-contact2-grid { grid-template-columns: 1fr; }
+  .db-contact2-strip { grid-template-columns: 1fr; }
+  .db-contact2 { padding-top: 120px; }
+}
