@@ -2169,3 +2169,8 @@ button.db-adm-tab { border: 0; cursor: pointer; font: inherit; }
 .db-room-widget .db-cal-months { gap: 0; }
 .db-room-widget .db-cal-months > *:nth-child(2) { display: none; }
 .db-room-widget .db-cal-month { width: 100%; }
+
+/* Room widget: calendar opens attached under the date fields, inside the card */
+.db-room-widget .db-daterange { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; align-items: center; position: relative; }
+.db-room-widget .db-cal { position: absolute; top: calc(100% + 8px); left: 0; right: 0; width: auto; max-width: none; transform: none; z-index: 80; }
+.db-room-widget .db-date-trigger { text-align: left; }
