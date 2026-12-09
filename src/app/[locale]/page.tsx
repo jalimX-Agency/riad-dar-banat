@@ -23,7 +23,9 @@ const base = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "home" });
-  return pageMetadata({ locale, path: "", title: t("seoTitle"), description: t("description") });
+  const meta = pageMetadata({ locale, path: "", title: t("seoTitle"), description: t("description") });
+  // The home title already leads with the brand; keep the layout template from appending it again.
+  return { ...meta, title: { absolute: t("seoTitle") } };
 }
 
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
@@ -96,7 +98,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const lodging = {
     "@context": "https://schema.org",
     "@type": "LodgingBusiness",
-    name: "Dar Banat",
+    name: "Riad Dar Banat",
+    alternateName: "Dar Banat",
     description: t("description"),
     url: `${base}${localePath(locale, "")}`,
     ...(heroPoster ? { image: heroPoster.startsWith("http") ? heroPoster : `${base}${heroPoster}` } : {}),

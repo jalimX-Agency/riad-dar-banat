@@ -27,7 +27,7 @@ export function pageMetadata({ locale, path, title, description, imageKey = "her
     },
     openGraph: {
       type: "website",
-      siteName: "Dar Banat",
+      siteName: "Riad Dar Banat",
       locale: locale === "fr" ? "fr_FR" : locale === "es" ? "es_ES" : "en_GB",
       title,
       description,

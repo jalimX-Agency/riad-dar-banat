@@ -13,7 +13,7 @@ export const revalidate = 86400;
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
-  title: { default: "Dar Banat", template: "%s | Dar Banat" },
+  title: { default: "Riad Dar Banat", template: "%s | Riad Dar Banat" },
   manifest: "/site.webmanifest",
   icons: { icon: [{ url: "/favicon.ico", sizes: "any" }, { url: "/icon.svg", type: "image/svg+xml" }], apple: "/apple-touch-icon.png" },
 };
