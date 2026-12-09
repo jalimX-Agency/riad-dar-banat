@@ -35,14 +35,14 @@ export async function houseNotifyEmail(): Promise<string> {
 
 export type MailResult = { ok: boolean; reason: string };
 
-export async function sendMailDetailed(to: string, subject: string, text: string): Promise<MailResult> {
+export async function sendMailDetailed(to: string, subject: string, text: string, replyTo?: string): Promise<MailResult> {
   if (!to) return { ok: false, reason: "no-address" };
   if (!mailConfigured()) return { ok: false, reason: "not-configured" };
   try {
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ from: process.env.MAIL_FROM, to: [to], subject, text }),
+      body: JSON.stringify({ from: process.env.MAIL_FROM, to: [to], subject, text, ...(replyTo ? { reply_to: replyTo } : {}) }),
     });
     if (!res.ok) {
       const body = await res.text().catch(() => "");
@@ -54,7 +54,7 @@ export async function sendMailDetailed(to: string, subject: string, text: string
   }
 }
 
-export async function sendMail(to: string, subject: string, text: string): Promise<boolean> {
+export async function sendMail(to: string, subject: string, text: string, replyTo?: string): Promise<boolean> {
   if (!to) return false;
   if (!mailConfigured()) {
     console.info(`[mail:skipped] to=${to} subject="${subject}" (RESEND_API_KEY/MAIL_FROM not set)`);
@@ -64,7 +64,7 @@ export async function sendMail(to: string, subject: string, text: string): Promi
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ from: process.env.MAIL_FROM, to: [to], subject, text }),
+      body: JSON.stringify({ from: process.env.MAIL_FROM, to: [to], subject, text, ...(replyTo ? { reply_to: replyTo } : {}) }),
     });
     if (!res.ok) console.error(`[mail:failed] to=${to} status=${res.status}`);
     return res.ok;

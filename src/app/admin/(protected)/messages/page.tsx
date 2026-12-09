@@ -1,7 +1,7 @@
 import { requireUser } from "@/lib/admin/guard";
 import { db } from "@/lib/db";
 import { getSettings, type SiteSettingsData } from "@/lib/settings";
-import { deleteMessage, setMessageRead } from "./actions";
+import { deleteMessage, sendReply, setMessageRead } from "./actions";
 
 export const dynamic = "force-dynamic";
 
@@ -56,7 +56,8 @@ function whatsappHref(m: Msg): string | null {
   return `https://wa.me/${digits}?text=${encodeURIComponent(text)}`;
 }
 
-export default async function AdminMessagesPage() {
+export default async function AdminMessagesPage({ searchParams }: { searchParams: Promise<{ reply?: string; to?: string; reason?: string }> }) {
+  const sp = await searchParams;
   await requireUser();
   const [messages, settings] = await Promise.all([
     db.message.findMany({ orderBy: { createdAt: "desc" } }),
@@ -71,6 +72,9 @@ export default async function AdminMessagesPage() {
           <h1 className="db-adm-h1">Messages{unread > 0 ? ` · ${unread} non lu${unread > 1 ? "s" : ""}` : ""}</h1>
         </div>
       </div>
+      {sp.reply === "sent" && <p className="db-adm-banner db-adm-banner--ok">Réponse envoyée à {sp.to} — elle arrive dans sa boîte e-mail, envoyée depuis le site (réponses vers {settings.email}).</p>}
+      {sp.reply === "failed" && <p className="db-adm-banner db-adm-banner--err">Envoi impossible pour le moment ({sp.reason}). Le domaine doit être vérifié dans Resend — en attendant, utilisez « Répondre par e-mail ».</p>}
+      {sp.reply === "empty" && <p className="db-adm-banner db-adm-banner--err">Écrivez d&apos;abord votre réponse.</p>}
       {messages.length === 0 && (
         <section className="db-adm-card"><p className="db-adm-mut">Aucun message pour le moment. Les messages du formulaire de contact arrivent ici.</p></section>
       )}
@@ -92,8 +96,18 @@ export default async function AdminMessagesPage() {
                 </span>
               </div>
               <p className="db-adm-msg-body">{m.body}</p>
+              <details className="db-adm-reply">
+                <summary className="db-adm-act db-adm-act--mail">Répondre ici</summary>
+                <form action={sendReply} className="db-adm-reply-form">
+                  <input type="hidden" name="id" value={m.id} />
+                  <textarea name="reply" rows={6} placeholder={m.locale === "en" ? "Write your reply… (greeting and signature are added automatically)" : m.locale === "es" ? "Escriba su respuesta… (saludo y firma automáticos)" : "Écrivez votre réponse… (bonjour et signature ajoutés automatiquement)"} />
+                  <div className="db-adm-actions">
+                    <button type="submit" className="db-adm-act db-adm-act--mail">Envoyer la réponse</button>
+                    <a href={mailtoHref(m, settings)} className="db-adm-act db-adm-act--wa">Ouvrir dans mon e-mail à la place</a>
+                  </div>
+                </form>
+              </details>
               <div className="db-adm-actions">
-                <a href={mailtoHref(m, settings)} className="db-adm-act db-adm-act--mail">Répondre par e-mail</a>
                 {wa && (
                   <a href={wa} target="_blank" rel="noreferrer" className="db-adm-act db-adm-act--ok">Répondre sur WhatsApp</a>
                 )}
