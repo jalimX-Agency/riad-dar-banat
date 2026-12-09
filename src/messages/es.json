@@ -87,7 +87,12 @@
     "send": "Enviar",
     "sentLead": "Gracias. Respondemos en el día, casi siempre por la mañana.",
     "sentTitle": "Mensaje enviado.",
-    "title": "Contacto"
+    "title": "Contacto",
+    "callLabel": "Llamar",
+    "whatsappLabel": "WhatsApp",
+    "outline": "Contacto",
+    "phonesTitle": "Llama a la casa",
+    "writeTitle": "O escríbenos"
   },
   "footer": {
     "contactTitle": "Contacto",

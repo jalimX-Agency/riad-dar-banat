@@ -1712,3 +1712,33 @@ h1, h2, h3 {
 }
 
 .db-rest-dishes { overflow: hidden; }
+
+/* Contact 2030 + WhatsApp float */
+.db-contact-hero { position: relative; background: #0c2a20; color: #f3ead8; overflow: hidden; }
+.db-contact-hero-inner { padding: 150px 24px 90px; position: relative; z-index: 1; max-width: 1200px; }
+.db-contact-hero .db-kicker { color: #d9a03a; }
+.db-contact-outline { font-family: var(--font-display, Marcellus, serif); font-size: clamp(64px, 14vw, 190px); line-height: .95; text-transform: uppercase; color: transparent; -webkit-text-stroke: 1.5px rgba(243,234,216,.85); }
+.db-contact-lead { max-width: 52ch; margin-top: 18px; font-size: 1.125rem; color: rgba(243,234,216,.88); }
+.db-contact-phones { display: grid; gap: 34px; margin-top: 48px; }
+.db-contact-num { font-family: var(--font-display, Marcellus, serif); font-size: clamp(30px, 5.4vw, 64px); color: #f3ead8; letter-spacing: .02em; }
+.db-contact-num:hover { color: #d9a03a; }
+.db-contact-actions { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+.db-contact-pill { border: 1px solid rgba(217,160,58,.8); color: #f3ead8; border-radius: 999px; padding: 9px 22px; font-weight: 600; }
+.db-contact-pill:hover { background: #d9a03a; color: #0c2a20; }
+.db-contact-pill--wa { background: #25d366; border-color: #25d366; color: #07301a; }
+.db-contact-pill--wa:hover { background: #1eb857; color: #07301a; }
+.db-contact-email { display: inline-block; margin-top: 44px; font-family: var(--font-display, Marcellus, serif); font-size: clamp(19px, 2.6vw, 30px); color: #d9a03a; text-decoration: underline; text-underline-offset: 6px; }
+.db-contact-photo { position: absolute; right: clamp(12px, 4vw, 64px); top: 50%; transform: translateY(-50%); width: min(380px, 34vw); aspect-ratio: 4/5; margin: 0; }
+.db-contact-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.db-contact-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: clamp(32px, 5vw, 72px); padding: 80px 24px 110px; max-width: 1200px; }
+.db-contact-info { display: grid; gap: 44px; align-content: start; }
+.db-contact-address { font-family: var(--font-display, Marcellus, serif); font-size: clamp(21px, 2.4vw, 30px); margin-top: 10px; }
+.db-contact-nearby { display: grid; gap: 8px; margin-top: 12px; font-size: 1.05rem; }
+.db-contact-writetitle { font-family: var(--font-display, Marcellus, serif); font-size: clamp(26px, 3.4vw, 40px); margin-bottom: 18px; }
+.db-wa-float { position: fixed; right: 20px; bottom: 20px; z-index: 60; width: 58px; height: 58px; border-radius: 50%; background: #25d366; color: #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 12px 28px rgba(7,48,26,.35); }
+.db-wa-float:hover { background: #1eb857; transform: translateY(-2px); }
+@media (max-width: 900px) {
+  .db-contact-photo { display: none; }
+  .db-contact-grid { grid-template-columns: 1fr; }
+  .db-contact-hero-inner { padding-top: 120px; }
+}

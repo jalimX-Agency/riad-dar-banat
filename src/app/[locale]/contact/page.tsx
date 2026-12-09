@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ContactForm } from "@/components/site/ContactForm";
 import { pageMetadata } from "@/lib/seo";
 import { getSettings } from "@/lib/settings";
+import { getGallery } from "@/lib/gallery";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -12,58 +14,66 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return pageMetadata({ locale, path: "/contact", title: t("title"), description: t("description") });
 }
 
+const digits = (n: string) => n.replace(/[^0-9]/g, "");
+
 export default async function ContactPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const [t, settings] = await Promise.all([getTranslations("contact"), getSettings()]);
+  const [t, settings, gallery] = await Promise.all([getTranslations("contact"), getSettings(), getGallery(locale)]);
   const address = locale === "en" ? settings.addressEn : locale === "es" ? settings.addressEs || settings.addressFr : settings.addressFr;
+  const nearby = (locale === "en" ? settings.locationEn : locale === "es" ? settings.locationEs || settings.locationFr : settings.locationFr)
+    .split("\n").map((l) => l.trim()).filter(Boolean);
+  const phones = [settings.phone, settings.phone2].filter(Boolean);
+  const photo = gallery.find((g) => g.key === "gallery/patio-01.webp") ?? gallery.find((g) => g.category === "patio");
   return (
-    <section className="wrap pb-16 pt-36">
-      <h1 className="text-display-l">{t("title")}</h1>
-      <p className="mt-4 max-w-2xl text-lg text-ink/75">{t("lead")}</p>
-      <div className="mt-10 grid gap-10 lg:grid-cols-[1fr_1.4fr]">
-        <div className="space-y-8">
+    <>
+      <section className="db-contact-hero">
+        <div className="wrap db-contact-hero-inner">
+          <p className="db-kicker">{t("phonesTitle")}</p>
+          <h1 className="db-contact-outline">{t("outline")}</h1>
+          <p className="db-contact-lead">{t("lead")}</p>
+          <div className="db-contact-phones">
+            {phones.map((p) => (
+              <div key={p} className="db-contact-phone">
+                <a className="db-contact-num" href={`tel:+${digits(p)}`} dir="ltr">{p}</a>
+                <div className="db-contact-actions">
+                  <a className="db-contact-pill" href={`tel:+${digits(p)}`}>{t("callLabel")}</a>
+                  <a className="db-contact-pill db-contact-pill--wa" href={`https://wa.me/${digits(p)}`} target="_blank" rel="noreferrer">{t("whatsappLabel")}</a>
+                </div>
+              </div>
+            ))}
+          </div>
+          <a className="db-contact-email" href={`mailto:${settings.email}`}>{settings.email}</a>
+        </div>
+        {photo && (
+          <figure className="db-contact-photo db-rest-frame">
+            <Image src={photo.src} alt={photo.alt} width={900} height={1150} sizes="(max-width: 900px) 100vw, 420px" />
+          </figure>
+        )}
+      </section>
+      <section className="wrap db-contact-grid">
+        <div className="db-contact-info">
           <div>
-            <h2 className="text-eyebrow text-rose">{t("addressLabel")}</h2>
-            <p className="mt-2 text-display-s">{address}</p>
-            <a
-              href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`}
-              target="_blank"
-              rel="noreferrer"
-              className="mt-2 inline-block font-semibold text-green-700 underline"
-            >
+            <h2 className="db-kicker">{t("addressLabel")}</h2>
+            <p className="db-contact-address">{address}</p>
+            <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`} target="_blank" rel="noreferrer" className="db-btn db-btn--main mt-4 inline-flex">
               {t("mapLink")}
             </a>
           </div>
-          <div>
-            <h2 className="text-eyebrow text-rose">{t("emailLabel")}</h2>
-            <a href={`mailto:${settings.email}`} className="mt-2 inline-block text-display-s underline">
-              {settings.email}
-            </a>
-          </div>
-          {(settings.phone || settings.whatsapp) && (
+          {nearby.length > 0 && (
             <div>
-              <h2 className="text-eyebrow text-rose">{t("phoneLabel")}</h2>
-              <p className="mt-2 text-display-s">{settings.phone || settings.whatsapp}</p>
-            </div>
-          )}
-          {(locale === "en" ? settings.locationEn : locale === "es" ? settings.locationEs || settings.locationFr : settings.locationFr) && (
-            <div>
-              <h2 className="text-eyebrow text-rose">{t("nearbyLabel")}</h2>
-              <ul className="mt-2 grid gap-2 text-lg">
-                {(locale === "en" ? settings.locationEn : locale === "es" ? settings.locationEs || settings.locationFr : settings.locationFr)
-                  .split("\n")
-                  .map((line) => line.trim())
-                  .filter(Boolean)
-                  .map((line) => (
-                    <li key={line}>{line}</li>
-                  ))}
+              <h2 className="db-kicker">{t("nearbyLabel")}</h2>
+              <ul className="db-contact-nearby">
+                {nearby.map((line) => <li key={line}>{line}</li>)}
               </ul>
             </div>
           )}
         </div>
-        <ContactForm />
-      </div>
-    </section>
+        <div className="db-contact-formwrap">
+          <h2 className="db-contact-writetitle">{t("writeTitle")}</h2>
+          <ContactForm />
+        </div>
+      </section>
+    </>
   );
 }

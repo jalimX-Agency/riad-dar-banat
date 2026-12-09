@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { setRequestLocale, getMessages } from "next-intl/server";
 import { Footer } from "@/components/site/Footer";
+import { WhatsAppFloat } from "@/components/site/WhatsAppFloat";
 import { Header } from "@/components/site/Header";
 import { routing } from "@/i18n/routing";
 import { fontClasses } from "../fonts";
@@ -33,6 +34,7 @@ export default async function SiteLayout({ children, params }: { children: React
           <Header />
           <main className="flex-1">{children}</main>
           <Footer />
+          <WhatsAppFloat locale={locale} />
         </NextIntlClientProvider>
       </body>
     </html>

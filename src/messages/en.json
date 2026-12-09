@@ -87,7 +87,12 @@
       "generic": "Sending failed. Please try again."
     },
     "phoneLabel": "Phone",
-    "nearbyLabel": "Nearby"
+    "nearbyLabel": "Nearby",
+    "callLabel": "Call",
+    "whatsappLabel": "WhatsApp",
+    "outline": "Contact",
+    "phonesTitle": "Call the house",
+    "writeTitle": "Or write to us"
   },
   "home": {
     "title": "Behind the door",

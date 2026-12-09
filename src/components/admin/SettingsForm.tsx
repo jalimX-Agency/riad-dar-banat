@@ -123,6 +123,10 @@ export function SettingsForm({ settings }: { settings: SiteSettingsData }) {
             Téléphone
             <input name="phone" defaultValue={settings.phone} />
           </label>
+          <label>
+            Téléphone 2
+            <input name="phone2" defaultValue={settings.phone2} />
+          </label>
           <label className="db-field">
             WhatsApp
             <input name="whatsapp" defaultValue={settings.whatsapp} />

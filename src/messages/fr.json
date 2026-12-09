@@ -87,7 +87,12 @@
       "generic": "L'envoi n'a pas marché. Réessayez."
     },
     "phoneLabel": "Téléphone",
-    "nearbyLabel": "À proximité"
+    "nearbyLabel": "À proximité",
+    "callLabel": "Appeler",
+    "whatsappLabel": "WhatsApp",
+    "outline": "Contact",
+    "phonesTitle": "Appelez la maison",
+    "writeTitle": "Ou écrivez-nous"
   },
   "home": {
     "title": "Derrière la porte",

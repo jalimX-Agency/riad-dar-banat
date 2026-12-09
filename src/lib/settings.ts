@@ -14,6 +14,7 @@ export type SiteSettingsData = {
   checkInTime: string;
   checkOutTime: string;
   phone: string;
+  phone2: string;
   whatsapp: string;
   email: string;
   addressFr: string;
@@ -37,6 +38,7 @@ export const DEFAULT_SETTINGS: SiteSettingsData = {
   checkInTime: "13:00",
   checkOutTime: "12:00",
   phone: "",
+  phone2: "",
   whatsapp: "",
   email: "info@riaddarbanat.com",
   addressFr: "Médina, Marrakech",
@@ -75,6 +77,7 @@ async function loadSettings(): Promise<SiteSettingsData> {
       checkInTime: row.checkInTime,
       checkOutTime: row.checkOutTime,
       phone: row.phone,
+      phone2: (row as { phone2?: string }).phone2 ?? "",
       whatsapp: row.whatsapp,
       email: row.email,
       addressFr: row.addressFr,
