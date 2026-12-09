@@ -23,53 +23,60 @@ export default async function ContactPage({ params }: Props) {
     .split("\n").map((l) => l.trim()).filter(Boolean);
   const phones = [settings.phone, settings.phone2].filter(Boolean);
   return (
-    <section className="wrap db-contact2">
-      <p className="db-kicker">{t("phonesTitle")}</p>
-      <h1 className="db-contact2-title">{t("title")}</h1>
-      <p className="db-contact2-lead">{t("lead")}</p>
+    <section className="db-contact3">
+      <div className="wrap db-contact3-inner">
+        <div className="db-contact3-badge" aria-hidden="true">
+          <svg viewBox="0 0 120 120">
+            <defs><path id="db-badge-circle" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0" /></defs>
+            <text><textPath href="#db-badge-circle">RIAD DAR BANAT · MARRAKECH · MÉDINA · </textPath></text>
+          </svg>
+          <span className="db-contact3-badge-star">✦</span>
+        </div>
+        <p className="db-kicker">{t("phonesTitle")}</p>
+        <h1 className="db-contact3-title">{t("title")}</h1>
+        <p className="db-contact3-lead">{t("lead")}</p>
 
-      <div className="db-contact2-phones">
-        {phones.map((p) => (
-          <article key={p} className="db-contact2-card">
-            <p className="db-contact2-cardlabel">{t("phoneLabel")}</p>
-            <a className="db-contact2-num" href={`tel:+${digits(p)}`} dir="ltr">{p}</a>
-            <div className="db-contact2-actions">
-              <a className="db-btn db-btn--main" href={`tel:+${digits(p)}`}>{t("callLabel")}</a>
-              <a className="db-contact2-wa" href={`https://wa.me/${digits(p)}`} target="_blank" rel="noreferrer">{t("whatsappLabel")}</a>
+        <div className="db-contact3-numbers">
+          {phones.map((p, i) => (
+            <div key={p} className="db-contact3-row">
+              <span className="db-contact3-index" dir="ltr">{`0${i + 1}`}</span>
+              <a className="db-contact3-num" href={`tel:+${digits(p)}`} dir="ltr">{p}</a>
+              <span className="db-contact3-rowactions">
+                <a className="db-contact3-pill" href={`tel:+${digits(p)}`}>{t("callLabel")}</a>
+                <a className="db-contact3-pill db-contact3-pill--wa" href={`https://wa.me/${digits(p)}`} target="_blank" rel="noreferrer">{t("whatsappLabel")}</a>
+              </span>
             </div>
-          </article>
-        ))}
-        <article className="db-contact2-card db-contact2-card--mail">
-          <p className="db-contact2-cardlabel">{t("emailLabel")}</p>
-          <a className="db-contact2-mail" href={`mailto:${settings.email}`}>{settings.email}</a>
-          <p className="db-contact2-mailnote">{t("sentLead")}</p>
-        </article>
-      </div>
-
-      <div className="db-contact2-grid">
-        <div className="db-contact2-info">
-          <div>
-            <h2 className="db-kicker">{t("addressLabel")}</h2>
-            <p className="db-contact2-address">{address}</p>
-            <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`} target="_blank" rel="noreferrer" className="db-btn db-btn--main mt-4 inline-flex">
-              {t("mapLink")}
-            </a>
+          ))}
+          <div className="db-contact3-row">
+            <span className="db-contact3-index" dir="ltr">@</span>
+            <a className="db-contact3-mail" href={`mailto:${settings.email}`}>{settings.email}</a>
           </div>
-          {nearby.length > 0 && (
-            <div>
-              <h2 className="db-kicker">{t("nearbyLabel")}</h2>
-              <ul className="db-contact2-nearby">
-                {nearby.map((line) => <li key={line}>{line}</li>)}
-              </ul>
-            </div>
-          )}
         </div>
-        <div>
-          <h2 className="db-contact2-writetitle">{t("writeTitle")}</h2>
-          <ContactForm />
+
+        <div className="db-contact3-grid">
+          <div className="db-contact3-info">
+            <div>
+              <h2 className="db-kicker">{t("addressLabel")}</h2>
+              <p className="db-contact3-address">{address}</p>
+              <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`} target="_blank" rel="noreferrer" className="db-contact3-pill mt-4 inline-flex">
+                {t("mapLink")}
+              </a>
+            </div>
+            {nearby.length > 0 && (
+              <div>
+                <h2 className="db-kicker">{t("nearbyLabel")}</h2>
+                <ul className="db-contact3-nearby">
+                  {nearby.map((line) => <li key={line}>{line}</li>)}
+                </ul>
+              </div>
+            )}
+          </div>
+          <div className="db-contact3-form">
+            <h2 className="db-contact3-writetitle">{t("writeTitle")}</h2>
+            <ContactForm />
+          </div>
         </div>
       </div>
-
     </section>
   );
 }
