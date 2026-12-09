@@ -304,7 +304,10 @@
     "stayClear": "Changer les dates",
     "stayTotal": "{total} pour {nights, plural, one {# nuit} other {# nuits}}",
     "stayNone": "Aucune chambre libre pour ces dates. Essayez d'autres dates ou écrivez-nous sur WhatsApp.",
-    "reserveNow": "Réserver"
+    "reserveNow": "Réserver",
+    "bookedDates": "Réservée pour ces dates",
+    "changeDates": "Changer les dates",
+    "availableCount": "{count, plural, one {# chambre disponible} other {# chambres disponibles}}"
   },
   "footer": {
     "tagline": "Une porte dorée, une cour verte, six chambres dans la médina.",

@@ -2155,3 +2155,10 @@ button.db-adm-tab { border: 0; cursor: pointer; font: inherit; }
 .db-room-widget-ok { font-weight: 700; color: #1c6b3a; background: rgba(28,107,58,.08); border: 1px solid rgba(28,107,58,.3); border-radius: 12px; padding: 10px 12px; }
 .db-room-widget-no { font-weight: 600; color: #9a3412; background: rgba(154,52,18,.07); border: 1px solid rgba(154,52,18,.3); border-radius: 12px; padding: 10px 12px; }
 .db-room-widget .db-booking-cta:disabled { opacity: .45; cursor: not-allowed; }
+
+/* Booked rooms shown below available ones */
+.db-roomrow--booked { opacity: .72; }
+.db-roomrow--booked .db-roomrow-price strong { color: rgba(23,61,44,.55); }
+.db-roomrow-booked { color: #9a3412; font-weight: 700; margin-top: 10px; }
+.db-roomrow-cta--ghost { background: transparent !important; color: #173d2c !important; border: 1.5px solid rgba(23,61,44,.45) !important; }
+.db-roomrow-cta--ghost:hover { border-color: #d9a03a !important; color: #b07d1e !important; }

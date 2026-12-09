@@ -361,7 +361,10 @@
     "stayClear": "Cambiar las fechas",
     "stayTotal": "{total} por {nights, plural, one {# noche} other {# noches}}",
     "stayNone": "Ninguna habitación libre para estas fechas. Pruebe otras fechas o escríbanos por WhatsApp.",
-    "reserveNow": "Reservar"
+    "reserveNow": "Reservar",
+    "bookedDates": "Reservada para estas fechas",
+    "changeDates": "Cambiar las fechas",
+    "availableCount": "{count, plural, one {# habitación disponible} other {# habitaciones disponibles}}"
   },
   "restaurant": {
     "title": "El restaurante",

@@ -53,7 +53,7 @@ export default async function RoomsPage({ params, searchParams }: Props & { sear
         <p className="mt-6 max-w-[60ch] text-lead text-ink-muted">{t("lead")}</p>
       </Reveal>
       <Reveal delay={120}>
-        <div className="mt-10">
+        <div className="mt-10" id="db-rooms-bar">
           <Suspense><BookingBar /></Suspense>
         </div>
       </Reveal>

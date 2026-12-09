@@ -8,7 +8,7 @@ import { RoomRowMedia } from "@/components/site/RoomRowMedia";
  * Rooms list row (Berber Towers structure, Dar Banat design):
  * arched photo left, details + amenity pills center, price + CTA right.
  */
-export function RoomRow({ room, locale, stay }: { room: RoomView; locale: string; stay?: { checkIn: string; checkOut: string; guests: number; nights: number; available: Record<string, { available: boolean; totalPrice: number; depositDue: number }> } }) {
+export function RoomRow({ room, locale, stay, booked = false }: { room: RoomView; locale: string; stay?: { checkIn: string; checkOut: string; guests: number; nights: number; available: Record<string, { available: boolean; totalPrice: number; depositDue: number }> }; booked?: boolean }) {
   const stayQuery = stay ? `?checkIn=${stay.checkIn}&checkOut=${stay.checkOut}&guests=${stay.guests}` : "";
   const stayInfo = stay?.available[room.slug];
   const t = useTranslations("rooms");
@@ -19,7 +19,7 @@ export function RoomRow({ room, locale, stay }: { room: RoomView; locale: string
   const pills = room.amenities.filter((a) => tAmenities.has(a)).slice(0, 6);
   const extra = room.amenities.length - pills.length;
   return (
-    <article className="db-roomrow">
+    <article className={booked ? "db-roomrow db-roomrow--booked" : "db-roomrow"}>
       <RoomRowMedia slug={room.slug} name={room.name} images={room.images} />
       <div className="db-roomrow-body">
         {room.floor >= 0 && <p className="db-roomrow-kicker">{t(`floor.${room.floor}`)}</p>}
@@ -47,7 +47,14 @@ export function RoomRow({ room, locale, stay }: { room: RoomView; locale: string
           {room.breakfastIncluded && <span className="db-roomrow-extra">{t("breakfast")}</span>}
           {stay && stayInfo && <span className="db-roomrow-total">{t("stayTotal", { total: formatPrice(stayInfo.totalPrice, room.currency, locale), nights: stay.nights })}</span>}
         </p>
-        {stay ? (
+        {booked ? (
+          <>
+            <p className="db-roomrow-booked">{t("bookedDates")}</p>
+            <a href="#db-rooms-bar" className="db-roomrow-cta db-roomrow-cta--ghost">
+              {t("changeDates")}
+            </a>
+          </>
+        ) : stay ? (
           <Link href={`/book?room=${room.slug}&checkIn=${stay.checkIn}&checkOut=${stay.checkOut}&guests=${stay.guests}`} className="db-roomrow-cta">
             {t("reserveNow")}
           </Link>

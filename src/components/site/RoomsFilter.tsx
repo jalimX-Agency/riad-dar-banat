@@ -112,12 +112,15 @@ export function RoomsFilter({ rooms, locale, stay }: { rooms: RoomView[]; locale
           </select>
         </div>
 
-        <p className="db-filter-count">{t("filterCount", { count: filtered.length })}</p>
+        <p className="db-filter-count">{stay ? t("availableCount", { count: filtered.filter((r) => stay.available[r.slug]?.available).length }) : t("filterCount", { count: filtered.length })}</p>
       </aside>
 
       <div className="db-roomrows">
-        {filtered.map((room) => (
+        {(stay ? filtered.filter((r) => stay.available[r.slug]?.available) : filtered).map((room) => (
           <RoomRow key={room.id} room={room} locale={locale} stay={stay ?? undefined} />
+        ))}
+        {stay && filtered.filter((r) => !stay.available[r.slug]?.available).map((room) => (
+          <RoomRow key={room.id} room={room} locale={locale} stay={stay} booked />
         ))}
         {filtered.length === 0 && (
           <div className="db-filter-empty">
