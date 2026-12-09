@@ -1831,3 +1831,61 @@ h1, h2, h3 {
 .db-cal-today { background: #d9a03a; color: #fff; }
 .db-cal-nav { border: 1px solid var(--line, #e3ddd2); padding: 2px 10px; border-radius: 999px; }
 .db-cal-dot { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 4px; vertical-align: -1px; border: 1px solid var(--line, #e3ddd2); }
+
+/* ===== Admin 2030 — Daylight ===== */
+.db-admin { display: flex; min-height: 100svh; background: radial-gradient(900px 480px at 92% -10%, rgba(217,160,58,.20), transparent), var(--plaster); color: var(--ink); }
+.db-adm-side { width: 236px; flex: none; background: #fdfaf2; border-right: 1px solid var(--plaster-deep); padding: 26px 18px; display: flex; flex-direction: column; gap: 6px; position: sticky; top: 0; height: 100svh; }
+.db-adm-logo { font-family: var(--font-display); font-size: 24px; color: var(--green-900); }
+.db-adm-logo span { color: var(--gold-600); }
+.db-adm-sub { font-size: 11px; letter-spacing: .28em; text-transform: uppercase; color: var(--gold-700); margin-bottom: 24px; }
+.db-adm-nav { display: flex; flex-direction: column; gap: 5px; }
+.db-adm-link { display: flex; align-items: center; gap: 10px; padding: 11px 15px; border-radius: 999px; color: var(--green-700); text-decoration: none; font-size: 14.5px; }
+.db-adm-link:hover { background: #efe5cf; }
+.db-adm-link.is-active { background: var(--green-900); color: var(--plaster); font-weight: 700; }
+.db-adm-badge { margin-left: auto; background: var(--gold-500); color: var(--green-950); font-size: 11px; font-weight: 800; border-radius: 999px; padding: 1px 8px; }
+.db-adm-out { margin-top: auto; text-align: left; background: none; border: 0; color: var(--gold-700); font-size: 13.5px; padding: 10px 15px; cursor: pointer; }
+.db-adm-main { flex: 1; min-width: 0; padding: 30px 34px 60px; }
+.db-adm-top { display: flex; justify-content: space-between; align-items: end; gap: 16px; flex-wrap: wrap; margin-bottom: 22px; }
+.db-adm-date { color: var(--gold-700); font-size: 12.5px; letter-spacing: .14em; text-transform: uppercase; text-transform: capitalize; }
+.db-adm-h1 { font-family: var(--font-display); font-size: clamp(26px, 3.4vw, 36px); font-weight: 500; margin-top: 4px; }
+.db-adm-cta { background: var(--green-900); color: var(--plaster); border-radius: 999px; padding: 12px 22px; font-weight: 800; font-size: 14px; text-decoration: none; }
+.db-adm-cta:hover { background: var(--green-700); }
+.db-adm-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 16px; margin-bottom: 18px; }
+.db-adm-kpi { background: #fffdf7; border: 1px solid var(--plaster-deep); border-radius: 120px 120px 22px 22px; padding: 28px 18px 20px; text-align: center; text-decoration: none; color: inherit; box-shadow: 0 10px 30px rgba(5,40,26,.06); display: flex; flex-direction: column; gap: 2px; }
+.db-adm-kpi:hover { border-color: var(--gold-500); }
+.db-adm-kpi-n { font-family: var(--font-display); font-size: 44px; line-height: 1; color: var(--green-900); }
+.db-adm-kpi-l { font-weight: 700; font-size: 13.5px; margin-top: 8px; }
+.db-adm-kpi-s { color: var(--gold-700); font-size: 12px; }
+.db-adm-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 16px; }
+@media (max-width: 900px) { .db-adm-grid { grid-template-columns: 1fr; } }
+.db-adm-card { background: #fffdf7; border: 1px solid var(--plaster-deep); border-radius: 26px; padding: 22px; box-shadow: 0 10px 30px rgba(5,40,26,.05); }
+.db-adm-card h2 { font-family: var(--font-display); font-weight: 500; font-size: 20px; margin-bottom: 12px; }
+.db-adm-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 11px 0; border-top: 1px solid #efe5cf; font-size: 14px; flex-wrap: wrap; }
+.db-adm-arr { display: flex; gap: 12px; align-items: center; padding: 10px 0; border-top: 1px solid #efe5cf; font-size: 14px; }
+.db-adm-av { width: 40px; height: 40px; flex: none; border-radius: 50% 50% 50% 8px; background: var(--gold-foil); display: flex; align-items: center; justify-content: center; font-weight: 800; color: var(--green-950); }
+.db-adm-mut { color: var(--gold-700); font-size: 12.5px; }
+.db-adm-pill { font-size: 11px; font-weight: 800; letter-spacing: .06em; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+.db-adm-pill--conf { background: #dcefe2; color: #1e5b3f; }
+.db-adm-pill--req { background: #f7e3b5; color: #8a5c00; }
+.db-adm-pill--can { background: #f3d9de; color: #8a2f42; }
+.db-adm-pill--new { background: var(--green-900); color: var(--plaster); margin-left: auto; }
+.db-adm-login { min-height: 100svh; display: grid; place-content: center; background: radial-gradient(800px 460px at 50% -10%, rgba(217,160,58,.28), transparent), var(--plaster); padding: 24px; }
+.db-adm-login-card { background: #fffdf7; border: 1px solid var(--plaster-deep); border-radius: 160px 160px 26px 26px; padding: 44px 36px 32px; width: min(400px, 92vw); text-align: center; box-shadow: 0 18px 50px rgba(5,40,26,.10); }
+.db-adm-login-card form { text-align: left; margin-top: 18px; }
+/* Admin pages: cards, fields, buttons */
+.db-admin .text-display-m { font-family: var(--font-display); font-weight: 500; }
+.db-admin article { background: #fffdf7; border: 1px solid var(--plaster-deep) !important; border-radius: 20px; padding: 18px !important; box-shadow: 0 8px 24px rgba(5,40,26,.05); }
+.db-admin section { border-radius: 22px; }
+.db-admin input, .db-admin select, .db-admin textarea { border: 1px solid var(--line-strong); border-radius: 12px; padding: 9px 12px; background: #fff; font: inherit; }
+.db-admin input:focus, .db-admin select:focus, .db-admin textarea:focus { outline: 2px solid var(--gold-500); outline-offset: 1px; }
+.db-admin .db-btn { border-radius: 999px; }
+.db-admin .db-cal { background: #fffdf7; border-radius: 16px; overflow: hidden; }
+.db-admin .db-cal-confirmed { background: var(--green-600); }
+.db-admin .db-cal-requested { background: var(--gold-500); }
+@media (max-width: 760px) {
+  .db-admin { flex-direction: column; }
+  .db-adm-side { width: auto; height: auto; position: static; flex-direction: row; flex-wrap: wrap; align-items: center; }
+  .db-adm-nav { flex-direction: row; flex-wrap: wrap; }
+  .db-adm-out { margin-top: 0; margin-left: auto; }
+  .db-adm-main { padding: 22px 16px 48px; }
+}

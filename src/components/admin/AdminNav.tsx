@@ -4,32 +4,40 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { signOut } from "next-auth/react";
 
-const links = [
-  { href: "/admin", label: "Tableau de bord" },
-  { href: "/admin/rooms", label: "Chambres" },
-  { href: "/admin/gallery", label: "Galerie" },
-  { href: "/admin/bookings", label: "Réservations" },
-  { href: "/admin/calendar", label: "Calendrier" },
-  { href: "/admin/messages", label: "Messages" },
-  { href: "/admin/settings", label: "Réglages du site" },
-  { href: "/admin/import", label: "Import données réelles" },
-];
+type Props = { pendingBookings: number; unreadMessages: number };
 
-export function AdminNav() {
+export function AdminNav({ pendingBookings, unreadMessages }: Props) {
   const pathname = usePathname();
+  const links = [
+    { href: "/admin", label: "Tableau de bord", badge: 0 },
+    { href: "/admin/calendar", label: "Calendrier", badge: 0 },
+    { href: "/admin/bookings", label: "Réservations", badge: pendingBookings },
+    { href: "/admin/messages", label: "Messages", badge: unreadMessages },
+    { href: "/admin/rooms", label: "Chambres", badge: 0 },
+    { href: "/admin/gallery", label: "Galerie", badge: 0 },
+    { href: "/admin/settings", label: "Réglages du site", badge: 0 },
+    { href: "/admin/import", label: "Import données", badge: 0 },
+  ];
   return (
-    <nav className="flex flex-wrap items-center gap-2 border-b border-line pb-4">
-      {links.map((l) => {
-        const active = l.href === "/admin" ? pathname === "/admin" : pathname.startsWith(l.href);
-        return (
-          <Link key={l.href} href={l.href} className={active ? "db-btn db-btn--main" : "db-btn db-btn--line"}>
-            {l.label}
-          </Link>
-        );
-      })}
-      <button type="button" className="db-btn db-btn--text ml-auto" onClick={() => signOut({ callbackUrl: "/admin/login" })}>
+    <aside className="db-adm-side">
+      <div className="db-adm-logo">
+        Dar <span>Banat</span>
+      </div>
+      <p className="db-adm-sub">Administration</p>
+      <nav className="db-adm-nav">
+        {links.map((l) => {
+          const active = l.href === "/admin" ? pathname === "/admin" : pathname.startsWith(l.href);
+          return (
+            <Link key={l.href} href={l.href} className={active ? "db-adm-link is-active" : "db-adm-link"}>
+              {l.label}
+              {l.badge > 0 && <span className="db-adm-badge">{l.badge}</span>}
+            </Link>
+          );
+        })}
+      </nav>
+      <button type="button" className="db-adm-out" onClick={() => signOut({ callbackUrl: "/admin/login" })}>
         Se déconnecter
       </button>
-    </nav>
+    </aside>
   );
 }
