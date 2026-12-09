@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { Suspense } from "react";
 import { BookingBar } from "@/components/site/BookingBar";
 import { Reveal } from "@/components/site/Reveal";
 import { RoomsFilter } from "@/components/site/RoomsFilter";
@@ -53,7 +54,7 @@ export default async function RoomsPage({ params, searchParams }: Props & { sear
       </Reveal>
       <Reveal delay={120}>
         <div className="mt-10">
-          <BookingBar />
+          <Suspense><BookingBar /></Suspense>
         </div>
       </Reveal>
       {rooms.length === 0 && <p className="mt-6 text-ink-muted">{t("empty")}</p>}

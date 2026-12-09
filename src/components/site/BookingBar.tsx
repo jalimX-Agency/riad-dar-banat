@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
+import { useSearchParams } from "next/navigation";
 import { DateRangePicker } from "@/components/site/DateRangePicker";
 
 /**
@@ -13,9 +14,13 @@ export function BookingBar({ roomSlug }: { roomSlug?: string }) {
   const t = useTranslations("book");
   const locale = useLocale();
   const router = useRouter();
-  const [checkIn, setCheckIn] = useState("");
-  const [checkOut, setCheckOut] = useState("");
-  const [guests, setGuests] = useState(2);
+  const searchParams = useSearchParams();
+  const [checkIn, setCheckIn] = useState(searchParams.get("checkIn") ?? "");
+  const [checkOut, setCheckOut] = useState(searchParams.get("checkOut") ?? "");
+  const [guests, setGuests] = useState(() => {
+    const g = Number(searchParams.get("guests"));
+    return Number.isFinite(g) && g >= 1 && g <= 6 ? g : 2;
+  });
 
   const nights =
     checkIn && checkOut ? Math.round((Date.parse(checkOut) - Date.parse(checkIn)) / 86400000) : 0;
