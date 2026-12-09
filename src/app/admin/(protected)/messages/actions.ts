@@ -49,7 +49,7 @@ export async function clearThread(formData: FormData) {
   await requireUser();
   const id = String(formData.get("id") || "");
   if (id) {
-    await db.messageReply.deleteMany({ where: { messageId: id } });
+    await (db as unknown as { messageReply: { deleteMany: (a: unknown) => Promise<unknown> } }).messageReply.deleteMany({ where: { messageId: id } });
   }
   revalidatePath("/admin/messages");
 }

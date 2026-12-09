@@ -31,7 +31,7 @@ export async function POST(req: Request) {
   });
   if (!msg) return NextResponse.json({ ok: true, skipped: true });
 
-  await prisma.messageReply.create({
+  await (prisma as unknown as { messageReply: { create: (a: unknown) => Promise<unknown> } }).messageReply.create({
     data: { messageId: msg.id, body: text.slice(0, 4000), fromGuest: true },
   });
   await prisma.message.update({ where: { id: msg.id }, data: { readAt: null } });
