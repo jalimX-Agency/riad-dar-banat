@@ -37,7 +37,7 @@ export async function houseNotifyEmail(): Promise<string> {
 }
 
 
-const EMAIL_LOGO = "https://media.riaddarbanat.com/brand/logo/email-logo.png";
+const EMAIL_LOGO = "https://media.riaddarbanat.com/brand/logo/email-logo-gold.png";
 
 const EMAIL_STRINGS: Record<string, { tagline: string; whatsappCta: string }> = {
   fr: { tagline: "Maison d'hôtes — Médina de Marrakech", whatsappCta: "Écrire sur WhatsApp" },
@@ -139,7 +139,7 @@ export function brandedHtml(subject: string, text: string, locale = "fr"): strin
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center">
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#fffdf7;border-radius:18px;overflow:hidden;border:1px solid #e4d5ae;">
     <tr><td class="pad" style="background:#173d2c;padding:22px 28px;border-bottom:3px solid #d9a03a;">
-      <img src="${EMAIL_LOGO}" alt="Riad Dar Banat" width="220" style="display:block;max-width:100%;background:#fffdf7;border-radius:10px;padding:8px 12px;">
+      <img src="${EMAIL_LOGO}" alt="Riad Dar Banat" width="220" style="display:block;max-width:100%;">
     </td></tr>
     <tr><td class="pad" style="padding:26px 28px 8px;">
       <h1 style="margin:0 0 16px;font-size:21px;color:#173d2c;font-weight:normal;">${esc(subject)}</h1>
@@ -148,7 +148,7 @@ export function brandedHtml(subject: string, text: string, locale = "fr"): strin
     </td></tr>
     <tr><td class="pad" style="padding:10px 28px 26px;">
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
-        <td class="sig-logo" style="padding-right:16px;border-right:3px solid #d9a03a;vertical-align:middle;"><img src="${EMAIL_LOGO}" alt="Dar Banat" width="150" style="display:block;max-width:100%;background:#ffffff;border:1px solid #e4d5ae;border-radius:8px;padding:6px 8px;"></td>
+        <td class="sig-logo" style="padding-right:16px;border-right:3px solid #d9a03a;vertical-align:middle;"><img src="${EMAIL_LOGO}" alt="Dar Banat" width="150" style="display:block;max-width:100%;"></td>
         <td class="sig-text" style="padding-left:16px;font-family:Arial,sans-serif;font-size:13px;color:#24352b;line-height:1.7;vertical-align:middle;">
           <strong style="letter-spacing:.06em;">RIAD DAR BANAT</strong><br>
           <em style="color:#6b5a33;">${strings.tagline}</em><br>
