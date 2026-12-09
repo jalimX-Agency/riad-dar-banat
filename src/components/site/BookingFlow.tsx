@@ -44,8 +44,16 @@ export function BookingFlow({ houseWhatsapp = "" }: { houseWhatsapp?: string }) 
   const search = useCallback(async () => {
     setBusy(true);
     setError(null);
-    const res = await checkAvailability(locale, { checkIn, checkOut, guests });
+    let res = await checkAvailability(locale, { checkIn, checkOut, guests }).catch(() => null);
+    if (!res) {
+      await new Promise((r) => setTimeout(r, 1500));
+      res = await checkAvailability(locale, { checkIn, checkOut, guests }).catch(() => null);
+    }
     setBusy(false);
+    if (!res) {
+      setError(t("errors.generic"));
+      return;
+    }
     if (!res.ok) {
       setError(t(`errors.${res.error}`));
       setStep("dates");
@@ -72,6 +80,9 @@ export function BookingFlow({ houseWhatsapp = "" }: { houseWhatsapp?: string }) 
     if (params.get("checkIn") && params.get("checkOut")) void search();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  const directEntry = Boolean(roomSlug && checkIn && checkOut);
+  const directLoading = directEntry && step !== "details" && step !== "done" && !roomUnavailable;
 
   async function onSubmitBooking(values: WizardValues) {
     if (!chosen) return;
@@ -140,7 +151,10 @@ export function BookingFlow({ houseWhatsapp = "" }: { houseWhatsapp?: string }) 
 
   return (
     <div>
-      {roomInfo && step !== "details" && (
+      {directLoading && (
+        <p className="db-wizard-lead" role="status">{t("checkingRoom")}</p>
+      )}
+      {roomInfo && step !== "details" && !directLoading && (
         <article className="mb-10 grid gap-6 border-t border-line pt-8 md:grid-cols-[280px_1fr]">
           {roomInfo.cover && <Image src={roomInfo.cover} alt={roomInfo.name} width={560} height={520} sizes="280px" className="db-arch" />}
           <div>
@@ -173,7 +187,7 @@ export function BookingFlow({ houseWhatsapp = "" }: { houseWhatsapp?: string }) 
           </button>
         </div>
       )}
-      {step !== "details" && (
+      {step !== "details" && !directLoading && (
       <form
         className="db-booking"
         onSubmit={(e) => {

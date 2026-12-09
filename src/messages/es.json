@@ -96,7 +96,8 @@
     "noPaymentNow": "Sin pago ahora. Este sitio no le cobrará nada.",
     "roomLabel": "Habitación",
     "perNightLabel": "Precio por noche",
-    "goodToKnow": "Bueno saber"
+    "goodToKnow": "Bueno saber",
+    "checkingRoom": "Comprobando la habitación…"
   },
   "contact": {
     "address": "Medina, Marrakech, Marruecos",

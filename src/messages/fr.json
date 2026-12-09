@@ -96,7 +96,8 @@
     "noPaymentNow": "Aucun paiement maintenant. Ce site ne vous débitera rien.",
     "roomLabel": "Chambre",
     "perNightLabel": "Prix par nuit",
-    "goodToKnow": "Bon à savoir"
+    "goodToKnow": "Bon à savoir",
+    "checkingRoom": "Vérification de la chambre…"
   },
   "contact": {
     "title": "Contact",
