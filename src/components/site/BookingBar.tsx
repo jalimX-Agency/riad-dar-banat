@@ -27,7 +27,7 @@ export function BookingBar({ roomSlug }: { roomSlug?: string }) {
         e.preventDefault();
         const params = new URLSearchParams({ checkIn, checkOut, guests: String(guests) });
         if (roomSlug) params.set("room", roomSlug);
-        router.push(`/book?${params.toString()}`);
+        router.push(`/rooms?${params.toString()}`);
       }}
     >
       <DateRangePicker

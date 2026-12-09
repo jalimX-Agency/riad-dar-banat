@@ -29,8 +29,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 // TODO: booking widget with dates and availability
-export default async function RoomPage({ params }: Props) {
+export default async function RoomPage({ params, searchParams }: Props & { searchParams: Promise<{ checkIn?: string; checkOut?: string; guests?: string }> }) {
   const { locale, slug } = await params;
+  const sp = await searchParams;
+  const stayQuery = sp.checkIn && sp.checkOut ? `&checkIn=${sp.checkIn}&checkOut=${sp.checkOut}&guests=${sp.guests ?? 2}` : "";
   setRequestLocale(locale);
   const room = await getRoom(locale, slug);
   if (!room) notFound();
@@ -141,7 +143,7 @@ export default async function RoomPage({ params }: Props) {
             <p className="db-booking-note">{t("priceForGuests", { price: formatPrice(room.basePrice + room.extraGuestPrice, room.currency, locale), count: room.maxAdults })}</p>
           ) : null}
           {room.breakfastIncluded && <p className="db-booking-note">{t("breakfast")}</p>}
-          <Link href={`/book?room=${room.slug}`} className="db-btn db-btn--main db-booking-cta">
+          <Link href={`/book?room=${room.slug}${stayQuery}`} className="db-btn db-btn--main db-booking-cta">
             {tRoom("book")}
           </Link>
           <p className="db-booking-note">{tRoom("deposit")}</p>

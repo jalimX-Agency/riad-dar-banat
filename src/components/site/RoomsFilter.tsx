@@ -7,7 +7,15 @@ import type { RoomView } from "@/lib/rooms";
 
 type Sort = "recommended" | "priceAsc" | "priceDesc" | "sizeDesc";
 
-export function RoomsFilter({ rooms, locale }: { rooms: RoomView[]; locale: string }) {
+export type StayInfo = {
+  checkIn: string;
+  checkOut: string;
+  guests: number;
+  nights: number;
+  available: Record<string, { available: boolean; totalPrice: number; depositDue: number }>;
+};
+
+export function RoomsFilter({ rooms, locale, stay }: { rooms: RoomView[]; locale: string; stay?: StayInfo | null }) {
   const t = useTranslations("rooms");
   const [guests, setGuests] = useState(0);
   const [budget, setBudget] = useState(0);
@@ -29,7 +37,7 @@ export function RoomsFilter({ rooms, locale }: { rooms: RoomView[]; locale: stri
     if (sort === "priceDesc") return [...list].sort((a, b) => priceFor(b) - priceFor(a));
     if (sort === "sizeDesc") return [...list].sort((a, b) => (b.sizeM2 ?? 0) - (a.sizeM2 ?? 0));
     return list;
-  }, [rooms, guests, budget, size, sort]);
+  }, [rooms, guests, budget, size, sort, stay]);
 
   const reset = () => {
     setGuests(0);
@@ -42,6 +50,16 @@ export function RoomsFilter({ rooms, locale }: { rooms: RoomView[]; locale: stri
   const chip = (on: boolean) => (on ? "db-filter-chip is-on" : "db-filter-chip");
 
   return (
+    <>
+      {stay && (
+        <div className="db-stay-banner">
+          <div>
+            <strong>{t("stayTitle")}</strong>
+            <span>{t("stayLine", { checkIn: stay.checkIn, checkOut: stay.checkOut, nights: stay.nights, guests: stay.guests })}</span>
+          </div>
+          <a className="db-stay-clear" href={locale === "fr" ? "/rooms" : `/${locale}/rooms`}>{t("stayClear")}</a>
+        </div>
+      )}
     <div className="db-rooms-layout">
       <button type="button" className="db-filter-toggle" onClick={() => setOpen((v) => !v)} aria-expanded={open}>
         {t("filters")} {active ? "•" : ""} {open ? "▴" : "▾"}
@@ -99,15 +117,16 @@ export function RoomsFilter({ rooms, locale }: { rooms: RoomView[]; locale: stri
 
       <div className="db-roomrows">
         {filtered.map((room) => (
-          <RoomRow key={room.id} room={room} locale={locale} />
+          <RoomRow key={room.id} room={room} locale={locale} stay={stay ?? undefined} />
         ))}
         {filtered.length === 0 && (
           <div className="db-filter-empty">
-            <p>{t("filterEmpty")}</p>
+            <p>{stay ? t("stayNone") : t("filterEmpty")}</p>
             <button type="button" className="db-filter-reset" onClick={reset}>{t("filterReset")}</button>
           </div>
         )}
       </div>
     </div>
+    </>
   );
 }

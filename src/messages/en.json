@@ -294,7 +294,12 @@
     "sortSizeDesc": "Largest first",
     "filterReset": "Reset",
     "filterCount": "{count, plural, one {# room} other {# rooms}}",
-    "filterEmpty": "No room matches these filters."
+    "filterEmpty": "No room matches these filters.",
+    "stayTitle": "Available rooms",
+    "stayLine": "From {checkIn} to {checkOut} · {nights, plural, one {# night} other {# nights}} · {guests, plural, one {# guest} other {# guests}}",
+    "stayClear": "Change dates",
+    "stayTotal": "{total} for {nights, plural, one {# night} other {# nights}}",
+    "stayNone": "No room is free for these dates. Try other dates or message us on WhatsApp."
   },
   "footer": {
     "tagline": "A gold door, a green courtyard, six rooms in the medina.",

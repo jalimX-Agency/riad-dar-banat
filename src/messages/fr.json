@@ -294,7 +294,12 @@
     "sortSizeDesc": "Plus grandes d'abord",
     "filterReset": "Réinitialiser",
     "filterCount": "{count, plural, one {# chambre} other {# chambres}}",
-    "filterEmpty": "Aucune chambre ne correspond à ces filtres."
+    "filterEmpty": "Aucune chambre ne correspond à ces filtres.",
+    "stayTitle": "Chambres disponibles",
+    "stayLine": "Du {checkIn} au {checkOut} · {nights, plural, one {# nuit} other {# nuits}} · {guests, plural, one {# voyageur} other {# voyageurs}}",
+    "stayClear": "Changer les dates",
+    "stayTotal": "{total} pour {nights, plural, one {# nuit} other {# nuits}}",
+    "stayNone": "Aucune chambre libre pour ces dates. Essayez d'autres dates ou écrivez-nous sur WhatsApp."
   },
   "footer": {
     "tagline": "Une porte dorée, une cour verte, six chambres dans la médina.",

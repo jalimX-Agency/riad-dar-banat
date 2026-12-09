@@ -351,7 +351,12 @@
     "sortSizeDesc": "Más grandes primero",
     "filterReset": "Restablecer",
     "filterCount": "{count, plural, one {# habitación} other {# habitaciones}}",
-    "filterEmpty": "Ninguna habitación coincide con estos filtros."
+    "filterEmpty": "Ninguna habitación coincide con estos filtros.",
+    "stayTitle": "Habitaciones disponibles",
+    "stayLine": "Del {checkIn} al {checkOut} · {nights, plural, one {# noche} other {# noches}} · {guests, plural, one {# huésped} other {# huéspedes}}",
+    "stayClear": "Cambiar las fechas",
+    "stayTotal": "{total} por {nights, plural, one {# noche} other {# noches}}",
+    "stayNone": "Ninguna habitación libre para estas fechas. Pruebe otras fechas o escríbanos por WhatsApp."
   },
   "restaurant": {
     "title": "El restaurante",
