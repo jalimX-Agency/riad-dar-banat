@@ -151,6 +151,13 @@ export function BookingFlow({ houseWhatsapp = "" }: { houseWhatsapp?: string }) 
 
   return (
     <div>
+      {step !== "details" && step !== "done" && (
+        <>
+          <h1 className="db-wizard-heading">{t("title")}</h1>
+          <p className="db-wizard-lead">{t("lead")}</p>
+          <div className="mt-10" />
+        </>
+      )}
       {directLoading && (
         <p className="db-wizard-lead" role="status">{t("checkingRoom")}</p>
       )}
