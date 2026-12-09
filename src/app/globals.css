@@ -1809,3 +1809,7 @@ h1, h2, h3 {
   .db-contact3-rowactions { margin-left: 0; }
   .db-contact3-inner { padding-top: 120px; }
 }
+
+.db-contact3-booking { margin-top: 1rem; }
+.db-contact3-booking a { color: var(--gold, #d9a03a); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.db-contact3-booking a:hover { opacity: .85; }

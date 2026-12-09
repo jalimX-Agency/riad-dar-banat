@@ -35,6 +35,11 @@ export default async function ContactPage({ params }: Props) {
         <p className="db-kicker">{t("phonesTitle")}</p>
         <h1 className="db-contact3-title">{t("title")}</h1>
         <p className="db-contact3-lead">{t("lead")}</p>
+        {settings.bookingUrl && (
+          <p className="db-contact3-booking">
+            <a href={settings.bookingUrl} target="_blank" rel="noreferrer">{t("bookingLabel")} ↗</a>
+          </p>
+        )}
 
         <div className="db-contact3-numbers">
           {phones.map((p, i) => (

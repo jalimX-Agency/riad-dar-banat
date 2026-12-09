@@ -104,6 +104,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     url: `${base}${localePath(locale, "")}`,
     ...(heroPoster ? { image: heroPoster.startsWith("http") ? heroPoster : `${base}${heroPoster}` } : {}),
     email: settings.email,
+    ...(settings.bookingUrl ? { sameAs: [settings.bookingUrl] } : {}),
     ...(() => {
       const telephones = [settings.phone, settings.phone2].filter(Boolean);
       return telephones.length ? { telephone: telephones } : {};
