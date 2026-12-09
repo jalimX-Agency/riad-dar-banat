@@ -299,7 +299,8 @@
     "stayLine": "From {checkIn} to {checkOut} · {nights, plural, one {# night} other {# nights}} · {guests, plural, one {# guest} other {# guests}}",
     "stayClear": "Change dates",
     "stayTotal": "{total} for {nights, plural, one {# night} other {# nights}}",
-    "stayNone": "No room is free for these dates. Try other dates or message us on WhatsApp."
+    "stayNone": "No room is free for these dates. Try other dates or message us on WhatsApp.",
+    "reserveNow": "Reserve"
   },
   "footer": {
     "tagline": "A gold door, a green courtyard, six rooms in the medina.",

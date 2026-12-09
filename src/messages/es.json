@@ -356,7 +356,8 @@
     "stayLine": "Del {checkIn} al {checkOut} · {nights, plural, one {# noche} other {# noches}} · {guests, plural, one {# huésped} other {# huéspedes}}",
     "stayClear": "Cambiar las fechas",
     "stayTotal": "{total} por {nights, plural, one {# noche} other {# noches}}",
-    "stayNone": "Ninguna habitación libre para estas fechas. Pruebe otras fechas o escríbanos por WhatsApp."
+    "stayNone": "Ninguna habitación libre para estas fechas. Pruebe otras fechas o escríbanos por WhatsApp.",
+    "reserveNow": "Reservar"
   },
   "restaurant": {
     "title": "El restaurante",

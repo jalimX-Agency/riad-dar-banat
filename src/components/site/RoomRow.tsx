@@ -47,9 +47,15 @@ export function RoomRow({ room, locale, stay }: { room: RoomView; locale: string
           {room.breakfastIncluded && <span className="db-roomrow-extra">{t("breakfast")}</span>}
           {stay && stayInfo && <span className="db-roomrow-total">{t("stayTotal", { total: formatPrice(stayInfo.totalPrice, room.currency, locale), nights: stay.nights })}</span>}
         </p>
-        <Link href={`/rooms/${room.slug}${stayQuery}`} className="db-roomrow-cta">
-          {t("seeRoom")}
-        </Link>
+        {stay ? (
+          <Link href={`/book?room=${room.slug}&checkIn=${stay.checkIn}&checkOut=${stay.checkOut}&guests=${stay.guests}`} className="db-roomrow-cta">
+            {t("reserveNow")}
+          </Link>
+        ) : (
+          <Link href={`/rooms/${room.slug}`} className="db-roomrow-cta">
+            {t("seeRoom")}
+          </Link>
+        )}
       </div>
     </article>
   );
