@@ -34,7 +34,7 @@ export async function POST(req: Request) {
   await prisma.messageReply.create({
     data: { messageId: msg.id, body: text.slice(0, 4000), fromGuest: true },
   });
-  await prisma.message.update({ where: { id: msg.id }, data: { read: false } });
+  await prisma.message.update({ where: { id: msg.id }, data: { readAt: null } });
   await sendMail(
     await houseNotifyEmail(),
     `Réponse du client — ${msg.name}`,
