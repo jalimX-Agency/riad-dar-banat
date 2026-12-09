@@ -34,15 +34,15 @@ export default async function AdminRoomEdit({ params }: { params: Promise<{ id: 
   };
   return (
     <>
-      <p>
-        <Link href="/admin/rooms" className="db-btn db-btn--text">
-          Toutes les chambres
-        </Link>
-      </p>
-      <h1 className="mt-4 text-display-m">{data.fr.name || room.slug}</h1>
-      <div className="mt-8">
-        <RoomForm room={data} />
+      <Link href="/admin/rooms" className="db-adm-back">← Toutes les chambres</Link>
+      <div className="db-adm-top" style={{ marginTop: 10 }}>
+        <div>
+          <p className="db-adm-date">{data.basePrice} {data.currency} / nuit{data.sizeM2 ? ` · ${data.sizeM2} m²` : ""} · {data.maxAdults} voyageur(s)</p>
+          <h1 className="db-adm-h1">{data.fr.name || room.slug}</h1>
+        </div>
+        <span className={`db-adm-pill ${data.active ? "db-adm-pill--conf" : "db-adm-pill--can"}`}>{data.active ? "En ligne" : "Hors ligne"}</span>
       </div>
+      <RoomForm room={data} />
     </>
   );
 }

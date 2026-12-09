@@ -59,7 +59,7 @@ function MediaField({
       </p>
       {uploading && <p>Envoi en cours…</p>}
       {error && (
-        <p role="alert" className="font-semibold text-error">
+        <p role="alert" className="db-adm-banner db-adm-banner--err">
           {error}
         </p>
       )}
@@ -73,9 +73,17 @@ export function SettingsForm({ settings }: { settings: SiteSettingsData }) {
   );
 
   return (
-    <form action={saveSettings} className="grid max-w-[860px] gap-8">
-      <section className="grid gap-4">
-        <h2 className="text-display-m">Hero (page d’accueil)</h2>
+    <form action={saveSettings} className="grid gap-5" style={{ maxWidth: 960 }}>
+      <nav className="db-adm-tabs" style={{ marginTop: 0 }}>
+        <a className="db-adm-tab" href="#reg-hero">Hero</a>
+        <a className="db-adm-tab" href="#reg-resa">Réservation</a>
+        <a className="db-adm-tab" href="#reg-contact">Contact</a>
+        <a className="db-adm-tab" href="#reg-services">Services</a>
+        <a className="db-adm-tab" href="#reg-lieu">Emplacement</a>
+        <a className="db-adm-tab" href="#reg-regles">Règles</a>
+      </nav>
+      <section id="reg-hero" className="db-adm-panel grid gap-4">
+        <div className="db-adm-panelhead"><span className="db-adm-num">1</span><h2>Hero (page d’accueil)</h2></div>
         <MediaField
           label="Vidéo hero (MP4, 60 Mo max)"
           name="heroVideoKey"
@@ -94,8 +102,8 @@ export function SettingsForm({ settings }: { settings: SiteSettingsData }) {
         />
       </section>
 
-      <section className="grid gap-4">
-        <h2 className="text-display-m">Réservation</h2>
+      <section id="reg-resa" className="db-adm-panel grid gap-4">
+        <div className="db-adm-panelhead"><span className="db-adm-num">2</span><h2>Réservation</h2></div>
         <div className="grid gap-4 sm:grid-cols-3">
           <label className="db-field">
             Acompte (% du total)
@@ -112,8 +120,8 @@ export function SettingsForm({ settings }: { settings: SiteSettingsData }) {
         </div>
       </section>
 
-      <section className="grid gap-4">
-        <h2 className="text-display-m">Contact</h2>
+      <section id="reg-contact" className="db-adm-panel grid gap-4">
+        <div className="db-adm-panelhead"><span className="db-adm-num">3</span><h2>Contact</h2></div>
         <div className="grid gap-4 sm:grid-cols-2">
           <label className="db-field">
             E-mail
@@ -123,11 +131,11 @@ export function SettingsForm({ settings }: { settings: SiteSettingsData }) {
             Téléphone
             <input name="phone" defaultValue={settings.phone} />
           </label>
-          <label>
+          <label className="db-field">
             Téléphone 2
             <input name="phone2" defaultValue={settings.phone2} />
           </label>
-          <label>
+          <label className="db-field">
             E-mail de notification (réservations + contact, vide = e-mail du site)
             <input name="notifyEmail" defaultValue={settings.notifyEmail} />
             <span className="mt-1 flex flex-wrap items-center gap-2">
@@ -137,7 +145,7 @@ export function SettingsForm({ settings }: { settings: SiteSettingsData }) {
               <small>Envoie un e-mail de test à l&apos;adresse ci-dessus, sans enregistrer.</small>
             </span>
           </label>
-          <label>
+          <label className="db-field">
             Lien Booking.com (vide = masqué)
             <input name="bookingUrl" defaultValue={settings.bookingUrl} />
           </label>
@@ -160,10 +168,10 @@ export function SettingsForm({ settings }: { settings: SiteSettingsData }) {
         </label>
       </section>
 
-      <section className="grid gap-4">
-        <h2 className="text-display-m">Services (page d’accueil)</h2>
+      <section id="reg-services" className="db-adm-panel grid gap-4">
+        <div className="db-adm-panelhead"><span className="db-adm-num">4</span><h2>Services (page d’accueil)</h2></div>
         {services.map((s, i) => (
-          <div key={i} className="grid gap-3 border border-line p-4 sm:grid-cols-[160px_1fr_1fr_1fr_auto]">
+          <div key={i} className="db-adm-svcrow">
             <label className="db-field">
               Icône
               <select
@@ -220,8 +228,8 @@ export function SettingsForm({ settings }: { settings: SiteSettingsData }) {
         </button>
       </section>
 
-      <section className="grid gap-4">
-        <h2 className="text-display-m">Emplacement (page contact)</h2>
+      <section id="reg-lieu" className="db-adm-panel grid gap-4">
+        <div className="db-adm-panelhead"><span className="db-adm-num">5</span><h2>Emplacement (page contact)</h2></div>
         <label className="db-field">
           Lieux à proximité FR (un par ligne)
           <textarea name="locationFr" rows={4} defaultValue={settings.locationFr} />
@@ -236,8 +244,8 @@ export function SettingsForm({ settings }: { settings: SiteSettingsData }) {
         </label>
       </section>
 
-      <section className="grid gap-4">
-        <h2 className="text-display-m">Règles de la maison</h2>
+      <section id="reg-regles" className="db-adm-panel grid gap-4">
+        <div className="db-adm-panelhead"><span className="db-adm-num">6</span><h2>Règles de la maison</h2></div>
         <label className="db-field">
           Règles FR (une par ligne)
           <textarea name="houseRulesFr" rows={6} defaultValue={settings.houseRulesFr} />
@@ -252,9 +260,12 @@ export function SettingsForm({ settings }: { settings: SiteSettingsData }) {
         </label>
       </section>
 
-      <button type="submit" className="db-btn db-btn--main justify-self-start">
-        Enregistrer les réglages
-      </button>
+      <div className="db-adm-savebar">
+        <p>Les changements sont visibles sur le site dès l’enregistrement.</p>
+        <button type="submit" className="db-btn db-btn--main">
+          Enregistrer les réglages
+        </button>
+      </div>
     </form>
   );
 }

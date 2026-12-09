@@ -67,14 +67,19 @@ export function ImportPanel() {
   }
 
   return (
-    <div className="grid max-w-[760px] gap-5 border border-line p-6">
-      <h2 className="text-display-m">Charger les données réelles du riad</h2>
+    <div className="db-adm-panel grid gap-5" style={{ maxWidth: 820 }}>
+      <div className="db-adm-panelhead"><span className="db-adm-num">↓</span><h2>Charger les données réelles du riad</h2></div>
       <p>
         Déposez le fichier <strong>photos-ready.zip</strong> : les photos et la vidéo hero partent dans R2, puis les
         chambres réelles (Razane, Sara, Kenza, Ghita, Chahrazad, Amira — prix en euros, petit-déjeuner inclus), la
         galerie et les réglages du site sont créés dans la base de données. Les anciennes chambres de démonstration
         sont désactivées. Tout reste modifiable ensuite dans le tableau de bord.
       </p>
+      <div className="db-adm-steps">
+        <p className="db-adm-step"><span className="db-adm-num">1</span> Choisissez le fichier <strong>photos-ready.zip</strong> ci-dessous.</p>
+        <p className="db-adm-step"><span className="db-adm-num">2</span> Les photos et la vidéo hero partent dans R2, une par une.</p>
+        <p className="db-adm-step"><span className="db-adm-num">3</span> Les chambres, la galerie et les réglages sont créés — tout reste modifiable ensuite.</p>
+      </div>
       <label className="db-field">
         Fichier photos-ready.zip
         <input
@@ -87,9 +92,9 @@ export function ImportPanel() {
           }}
         />
       </label>
-      {progress && <p className={status === "done" ? "font-semibold text-accent-text" : ""}>{progress}</p>}
+      {progress && <p className={status === "done" ? "db-adm-banner db-adm-banner--ok" : status === "error" ? "db-adm-banner db-adm-banner--err" : "db-adm-banner"} style={status !== "done" && status !== "error" ? { background: "#fdf6e3", color: "#5c4310" } : undefined}>{progress}</p>}
       {failed.length > 0 && (
-        <div role="alert" className="font-semibold text-error">
+        <div role="alert" className="db-adm-banner db-adm-banner--err">
           <p>{failed.length} fichier(s) non envoyés :</p>
           <ul className="mt-2 grid gap-1 text-sm">
             {failed.map((k) => (

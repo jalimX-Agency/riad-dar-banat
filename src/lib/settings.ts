@@ -105,7 +105,7 @@ async function loadSettings(): Promise<SiteSettingsData> {
   }
 }
 
-export const getSettings = unstable_cache(loadSettings, ["site-settings-v4"], { tags: [SETTINGS_TAG] });
+export const getSettings = unstable_cache(loadSettings, ["site-settings-v5"], { tags: [SETTINGS_TAG] });
 
 export function houseRules(settings: SiteSettingsData, locale: string): string[] {
   const raw = locale === "en" ? settings.houseRulesEn : locale === "es" ? settings.houseRulesEs || settings.houseRulesFr : settings.houseRulesFr;

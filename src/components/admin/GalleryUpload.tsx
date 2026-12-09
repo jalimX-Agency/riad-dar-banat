@@ -27,17 +27,19 @@ export function GalleryUpload() {
   }
 
   return (
-    <form action={addGalleryImage} className="grid max-w-[860px] gap-4 border border-line p-5">
-      <h2 className="text-display-m">Ajouter une photo</h2>
+    <form action={addGalleryImage} className="db-adm-panel grid gap-4">
+      <div className="db-adm-panelhead"><span className="db-adm-num">+</span><h2>Ajouter une photo</h2></div>
       <input type="hidden" name="key" value={key} />
+      <div className="db-adm-drop">
       <label className="db-field">
         Photo (JPEG/PNG/WebP, 8 Mo max)
         <input type="file" accept="image/jpeg,image/png,image/webp" onChange={onUpload} disabled={uploading} required />
       </label>
-      {uploading && <p>Envoi en cours…</p>}
-      {key && <p className="font-semibold text-accent-text">Photo envoyée, prête à enregistrer.</p>}
+      {uploading && <p className="db-adm-mut">Envoi en cours…</p>}
+      {key && <p><span className="db-adm-pill db-adm-pill--conf">Photo envoyée — prête à enregistrer</span></p>}
+      </div>
       {error && (
-        <p role="alert" className="font-semibold text-error">
+        <p role="alert" className="db-adm-banner db-adm-banner--err">
           {error}
         </p>
       )}

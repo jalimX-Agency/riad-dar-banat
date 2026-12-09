@@ -31,8 +31,8 @@ export type RoomFormData = {
 
 function TranslationFields({ locale, label, t, hidden }: { locale: "fr" | "en" | "es"; label: string; t: Translation; hidden?: boolean }) {
   return (
-    <fieldset className="grid gap-4 border border-line p-5" style={hidden ? { display: "none" } : undefined}>
-      <legend className="px-2 font-semibold">{label}</legend>
+    <fieldset className="db-adm-panel grid gap-4" style={hidden ? { display: "none" } : undefined}>
+      <legend>{label}</legend>
       <label className="db-field">
         Nom
         <input name={`${locale}-name`} defaultValue={t.name} required />
@@ -88,7 +88,9 @@ export function RoomForm({ room }: { room: RoomFormData }) {
   }
 
   return (
-    <form action={saveRoom} className="grid max-w-[860px] gap-6">
+    <form action={saveRoom} className="grid gap-5" style={{ maxWidth: 960 }}>
+      <section className="db-adm-panel grid gap-4">
+        <div className="db-adm-panelhead"><span className="db-adm-num">1</span><h2>Prix et capacité</h2></div>
       <input type="hidden" name="id" value={room.id} />
       {images.map((key) => (
         <input key={key} type="hidden" name="images" value={key} />
@@ -142,11 +144,13 @@ export function RoomForm({ room }: { room: RoomFormData }) {
         </label>
       </div>
 
-      <fieldset className="grid gap-3 border border-line p-5">
-        <legend className="px-2 font-semibold">Équipements</legend>
-        <div className="grid gap-2 sm:grid-cols-3">
+      </section>
+
+      <fieldset className="db-adm-panel grid gap-3">
+        <legend>Équipements</legend>
+        <div className="db-adm-chips">
           {AMENITIES.map((a) => (
-            <label key={a.key} className="flex items-center gap-2">
+            <label key={a.key} className="db-adm-chip">
               <input name={`amenity-${a.key}`} type="checkbox" defaultChecked={room.amenities.includes(a.key)} />
               {a.fr}
             </label>
@@ -154,7 +158,7 @@ export function RoomForm({ room }: { room: RoomFormData }) {
         </div>
       </fieldset>
 
-      <fieldset className="grid gap-4 border border-line p-5">
+      <fieldset className="db-adm-panel grid gap-4">
         <legend className="px-2 font-semibold">Photos</legend>
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
           {images.map((key) => {
@@ -189,7 +193,7 @@ export function RoomForm({ room }: { room: RoomFormData }) {
         </label>
         {uploading && <p>Envoi en cours…</p>}
         {uploadError && (
-          <p role="alert" className="font-semibold text-error">
+          <p role="alert" className="db-adm-banner db-adm-banner--err">
             {uploadError}
           </p>
         )}
@@ -206,9 +210,12 @@ export function RoomForm({ room }: { room: RoomFormData }) {
       <TranslationFields locale="en" label="English" t={room.en} hidden={lang !== "en"} />
       <TranslationFields locale="es" label="Español" t={room.es} hidden={lang !== "es"} />
 
-      <button type="submit" className="db-btn db-btn--main justify-self-start">
-        Enregistrer
-      </button>
+      <div className="db-adm-savebar">
+        <p>Prix, photos et textes FR / EN / ES de cette chambre.</p>
+        <button type="submit" className="db-btn db-btn--main">
+          Enregistrer la chambre
+        </button>
+      </div>
     </form>
   );
 }
