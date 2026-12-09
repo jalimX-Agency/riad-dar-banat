@@ -8,6 +8,14 @@ import { sendMail, houseNotifyEmail } from "@/lib/mail";
  * Requires Resend Inbound enabled for the domain (MX records) in Resend.
  */
 export async function POST(req: Request) {
+  try {
+    return await handle(req);
+  } catch (e) {
+    return NextResponse.json({ ok: false, error: e instanceof Error ? e.message : String(e) }, { status: 500 });
+  }
+}
+
+async function handle(req: Request) {
   const secret = process.env.RESEND_WEBHOOK_SECRET;
   if (secret && req.headers.get("x-webhook-secret") !== secret) {
     return NextResponse.json({ ok: false }, { status: 401 });
