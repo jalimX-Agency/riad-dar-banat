@@ -23,10 +23,6 @@ export default async function ProtectedLayout({ children }: { children: React.Re
           <Suspense>
             <AdminLang />
           </Suspense>
-          <div className="db-adm-user">
-            <span className="db-adm-av">A</span>
-            <strong>Admin</strong>
-          </div>
         </div>
         <main className="db-adm-main">{children}</main>
       </div>
