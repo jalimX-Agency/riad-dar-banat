@@ -2141,8 +2141,8 @@ button.db-adm-tab { border: 0; cursor: pointer; font: inherit; }
 }
 
 /* Stay banner on rooms */
-.db-stay-banner { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; background: #173d2c; color: #f3ead8; border-radius: 18px; padding: 18px 22px; margin-top: 28px; }
+.db-stay-banner { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; background: #fffdf7; border: 1px solid rgba(217,160,58,.55); color: #173d2c; border-radius: 18px; padding: 16px 22px; margin-top: 28px; box-shadow: 0 14px 34px rgba(23,61,44,.06); }
 .db-stay-banner strong { font-family: var(--font-display, Marcellus, serif); font-size: 20px; display: block; }
-.db-stay-banner span { color: rgba(243,234,216,.85); }
-.db-stay-clear { color: #d9a03a; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; white-space: nowrap; }
+.db-stay-banner span { color: rgba(23,61,44,.75); }
+.db-stay-clear { color: #b07d1e; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; white-space: nowrap; }
 .db-roomrow-total { display: block; margin-top: 8px; font-weight: 800; color: #b07d1e; }
