@@ -36,6 +36,42 @@ export async function houseNotifyEmail(): Promise<string> {
   }
 }
 
+
+const EMAIL_LOGO = "https://media.riaddarbanat.com/brand/logo/email-logo.png";
+
+function brandedHtml(subject: string, text: string): string {
+  const esc = (v: string) => v.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const paras = text
+    .split(/\n{2,}/)
+    .map((block) => `<p style="margin:0 0 14px;line-height:1.65;color:#24352b;font-size:15px;">${esc(block).replace(/\n/g, "<br>")}</p>`)
+    .join("");
+  return `<!doctype html><html><body style="margin:0;background:#f3ecdd;padding:24px 12px;font-family:Georgia,'Times New Roman',serif;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center">
+  <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;background:#fffdf7;border-radius:18px;overflow:hidden;border:1px solid #e4d5ae;">
+    <tr><td style="background:#173d2c;padding:22px 28px;">
+      <img src="${EMAIL_LOGO}" alt="Riad Dar Banat" width="220" style="display:block;background:#fffdf7;border-radius:10px;padding:8px 12px;">
+    </td></tr>
+    <tr><td style="padding:26px 28px 8px;">
+      <h1 style="margin:0 0 16px;font-size:21px;color:#173d2c;font-weight:normal;">${esc(subject)}</h1>
+      ${paras}
+    </td></tr>
+    <tr><td style="padding:10px 28px 26px;">
+      <table role="presentation" cellpadding="0" cellspacing="0"><tr>
+        <td style="padding-right:16px;border-right:3px solid #d9a03a;"><img src="${EMAIL_LOGO}" alt="Dar Banat" width="150" style="display:block;"></td>
+        <td style="padding-left:16px;font-family:Arial,sans-serif;font-size:13px;color:#24352b;line-height:1.7;">
+          <strong style="letter-spacing:.06em;">RIAD DAR BANAT</strong><br>
+          <em style="color:#6b5a33;">Maison d'hôtes — Médina de Marrakech</em><br>
+          +212 657-088732 · +212 660-675718<br>
+          <a href="mailto:info@riaddarbanat.com" style="color:#173d2c;">info@riaddarbanat.com</a><br>
+          <a href="https://riaddarbanat.com" style="color:#b07d1e;font-weight:bold;">riaddarbanat.com</a><br>
+          24 Derb Chorafa, Arset Loughzail, Marrakech
+        </td>
+      </tr></table>
+    </td></tr>
+  </table>
+  </td></tr></table></body></html>`;
+}
+
 export type MailResult = { ok: boolean; reason: string };
 
 export async function sendMailDetailed(to: string, subject: string, text: string, replyTo?: string): Promise<MailResult> {
@@ -45,7 +81,7 @@ export async function sendMailDetailed(to: string, subject: string, text: string
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ from: process.env.MAIL_FROM, to: [to], subject, text, ...(replyTo ? { reply_to: replyTo } : {}) }),
+      body: JSON.stringify({ from: process.env.MAIL_FROM, to: [to], subject, text, html: brandedHtml(subject, text), ...(replyTo ? { reply_to: replyTo } : {}) }),
     });
     if (!res.ok) {
       const body = await res.text().catch(() => "");
@@ -67,7 +103,7 @@ export async function sendMail(to: string, subject: string, text: string, replyT
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ from: process.env.MAIL_FROM, to: [to], subject, text, ...(replyTo ? { reply_to: replyTo } : {}) }),
+      body: JSON.stringify({ from: process.env.MAIL_FROM, to: [to], subject, text, html: brandedHtml(subject, text), ...(replyTo ? { reply_to: replyTo } : {}) }),
     });
     if (!res.ok) console.error(`[mail:failed] to=${to} status=${res.status}`);
     return res.ok;
