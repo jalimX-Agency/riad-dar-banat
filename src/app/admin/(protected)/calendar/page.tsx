@@ -179,7 +179,7 @@ export default async function AdminCalendar({ searchParams }: { searchParams: Pr
                         <form action={toggleBlockedDay}>
                           <input type="hidden" name="roomId" value={r.id} />
                           <input type="hidden" name="day" value={dayIso} />
-                          <input type="hidden" name="month" value={iso(monthStart).slice(0, 7)} /><input type="hidden" name="room" value={sel.slug} />
+                          <input type="hidden" name="month" value={iso(monthStart).slice(0, 7)} />
                           <button type="submit" aria-label={`${roomName(r)} ${dayIso} — ${st.label}`} className="db-cal-link" />
                         </form>
                       )}
