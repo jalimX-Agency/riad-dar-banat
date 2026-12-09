@@ -1667,3 +1667,10 @@ h1, h2, h3 {
   .db-rest-dish-text { text-align: left; }
   .db-rest-dish-dots { display: none; }
 }
+
+/* Restaurant v3 — straight editorial frames, no arches */
+.db-rest-frame { border-radius: 18px; overflow: hidden; box-shadow: 0 24px 50px rgba(12,42,32,.22); }
+.db-rest-frame img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.db-rest-trio .db-rest-frame { height: 100%; }
+.db-rest-moment .db-rest-frame { aspect-ratio: 4/3; }
+.db-rest-caption { margin-top: 10px; font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: #d9a03a; }

@@ -38,16 +38,18 @@ export default async function RestaurantPage({ params }: Props) {
     if (found) used.add(found.id);
     return found;
   };
-  const hero = pick("gallery/petit-dejeuner-01.webp", ["petit-dejeuner", "cuisine", "patio"]);
+  // Moroccan cooking photos (admin gallery, category "restaurant") so
+  // every photo literally shows the dish its text names.
+  const hero = pick("gallery/restaurant-tagine.webp", ["restaurant", "petit-dejeuner"]);
   const trio = [
-    pick("gallery/patio-01.webp", ["patio", "salons"]),
-    pick("gallery/petit-dejeuner-03.webp", ["petit-dejeuner", "cuisine"]),
-    pick("gallery/salons-06.webp", ["salons", "cuisine"]),
+    pick("gallery/restaurant-breakfast.webp", ["restaurant", "petit-dejeuner"]),
+    pick("gallery/restaurant-couscous.webp", ["restaurant", "cuisine"]),
+    pick("gallery/restaurant-pastilla.webp", ["restaurant", "cuisine"]),
   ];
   const momentPhotos = [
-    pick("gallery/petit-dejeuner-02.webp", ["petit-dejeuner", "terrasse"]),
-    pick("gallery/cuisine-01.webp", ["cuisine", "salons"]),
-    pick("gallery/patio-05.webp", ["patio", "terrasse"]),
+    pick("gallery/restaurant-msemen.webp", ["restaurant", "petit-dejeuner"]),
+    pick("gallery/restaurant-harira.webp", ["restaurant", "cuisine"]),
+    pick("gallery/restaurant-tea.webp", ["restaurant", "patio"]),
   ];
 
   const marquee = dishes.map((d) => d.name).join("  ·  ");
@@ -69,18 +71,18 @@ export default async function RestaurantPage({ params }: Props) {
           <p className="db-rest-hero-lead">{t("lead")}</p>
           <div className="db-rest-trio">
             {trio[0] && (
-              <figure className="tall">
-                <Image src={trio[0].src} alt={trio[0].alt} width={720} height={980} sizes="(max-width: 760px) 50vw, 360px" className="db-arch" />
+              <figure className="tall db-rest-frame">
+                <Image src={trio[0].src} alt={trio[0].alt} width={720} height={980} sizes="(max-width: 760px) 50vw, 360px" />
               </figure>
             )}
             {trio[1] && (
-              <figure className="wide">
-                <Image src={trio[1].src} alt={trio[1].alt} width={960} height={820} sizes="(max-width: 760px) 100vw, 480px" className="db-arch" />
+              <figure className="wide db-rest-frame">
+                <Image src={trio[1].src} alt={trio[1].alt} width={960} height={820} sizes="(max-width: 760px) 100vw, 480px" />
               </figure>
             )}
             {trio[2] && (
-              <figure className="tall">
-                <Image src={trio[2].src} alt={trio[2].alt} width={720} height={980} sizes="(max-width: 760px) 50vw, 360px" className="db-arch" />
+              <figure className="tall db-rest-frame">
+                <Image src={trio[2].src} alt={trio[2].alt} width={720} height={980} sizes="(max-width: 760px) 50vw, 360px" />
               </figure>
             )}
           </div>
@@ -105,7 +107,9 @@ export default async function RestaurantPage({ params }: Props) {
                   <p className="mt-3 max-w-[44ch] text-ink-muted">{m.text}</p>
                 </div>
                 {momentPhotos[i] && (
-                  <Image src={momentPhotos[i].src} alt={momentPhotos[i].alt} width={960} height={720} sizes="(max-width: 760px) 100vw, 440px" className="db-arch" />
+                  <figure className="db-rest-frame">
+                    <Image src={momentPhotos[i].src} alt={momentPhotos[i].alt} width={960} height={720} sizes="(max-width: 760px) 100vw, 440px" />
+                  </figure>
                 )}
               </article>
             </Reveal>
