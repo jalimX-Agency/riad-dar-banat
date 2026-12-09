@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
 import { useSearchParams } from "next/navigation";
@@ -24,6 +24,16 @@ export function BookingBar({ roomSlug }: { roomSlug?: string }) {
 
   const nights =
     checkIn && checkOut ? Math.round((Date.parse(checkOut) - Date.parse(checkIn)) / 86400000) : 0;
+
+  // As soon as both dates are chosen, go straight to the filtered rooms.
+  const initial = useRef({ checkIn, checkOut, guests });
+  useEffect(() => {
+    if (!checkIn || !checkOut || nights < 1) return;
+    if (checkIn === initial.current.checkIn && checkOut === initial.current.checkOut && guests === initial.current.guests) return;
+    const params = new URLSearchParams({ checkIn, checkOut, guests: String(guests) });
+    if (roomSlug) params.set("room", roomSlug);
+    router.push(`/rooms?${params.toString()}`);
+  }, [checkIn, checkOut, guests, nights, roomSlug, router]);
 
   return (
     <form
