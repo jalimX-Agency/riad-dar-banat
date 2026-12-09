@@ -17,9 +17,6 @@ export default async function ProtectedLayout({ children }: { children: React.Re
       <AdminNav pendingBookings={pendingBookings} unreadMessages={unreadMessages} />
       <div className="db-adm-wrap">
         <div className="db-adm-topbar">
-          <form action="/admin/bookings" className="db-adm-search">
-            <input name="q" placeholder="Rechercher un client, une référence, un téléphone…" />
-          </form>
           <Suspense>
             <AdminLang />
           </Suspense>
