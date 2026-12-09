@@ -1,0 +1,44 @@
+import { NextResponse } from "next/server";
+import { db as prisma } from "@/lib/db";
+import { sendMail, houseNotifyEmail } from "@/lib/mail";
+
+/**
+ * Resend inbound webhook: when a guest replies to a site e-mail, append the
+ * reply to the same admin conversation (matched by sender address).
+ * Requires Resend Inbound enabled for the domain (MX records) in Resend.
+ */
+export async function POST(req: Request) {
+  const secret = process.env.RESEND_WEBHOOK_SECRET;
+  if (secret && req.headers.get("x-webhook-secret") !== secret) {
+    return NextResponse.json({ ok: false }, { status: 401 });
+  }
+  let payload: Record<string, unknown>;
+  try {
+    payload = (await req.json()) as Record<string, unknown>;
+  } catch {
+    return NextResponse.json({ ok: false }, { status: 400 });
+  }
+  const data = (payload.data ?? payload) as Record<string, unknown>;
+  const fromRaw = String(data.from ?? "");
+  const emailMatch = fromRaw.match(/[\w.+-]+@[\w-]+\.[\w.]+/);
+  const from = emailMatch ? emailMatch[0].toLowerCase() : "";
+  const text = String(data.text ?? data.html ?? "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+  if (!from || !text) return NextResponse.json({ ok: true, skipped: true });
+
+  const msg = await prisma.message.findFirst({
+    where: { email: { equals: from, mode: "insensitive" } },
+    orderBy: { createdAt: "desc" },
+  });
+  if (!msg) return NextResponse.json({ ok: true, skipped: true });
+
+  await prisma.messageReply.create({
+    data: { messageId: msg.id, body: text.slice(0, 4000), fromGuest: true },
+  });
+  await prisma.message.update({ where: { id: msg.id }, data: { read: false } });
+  await sendMail(
+    await houseNotifyEmail(),
+    `Réponse du client — ${msg.name}`,
+    `${msg.name} (${from}) a répondu :\n\n${text.slice(0, 1000)}\n\nLire et répondre : https://riaddarbanat.com/admin/messages`,
+  );
+  return NextResponse.json({ ok: true });
+}

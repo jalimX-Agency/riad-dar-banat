@@ -44,3 +44,12 @@ export async function sendReply(formData: FormData) {
   }
   redirect(`/admin/messages?reply=failed&reason=${encodeURIComponent(result.reason)}`);
 }
+
+export async function clearThread(formData: FormData) {
+  await requireUser();
+  const id = String(formData.get("id") || "");
+  if (id) {
+    await db.messageReply.deleteMany({ where: { messageId: id } });
+  }
+  revalidatePath("/admin/messages");
+}
