@@ -2057,3 +2057,6 @@ button.db-adm-tab { border: 0; cursor: pointer; font: inherit; }
 @media (min-width: 900px) { .db-adm-svcrow { grid-template-columns: 150px 1fr 1fr 1fr auto; align-items: end; } }
 .db-adm-back { display: inline-flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 700; color: var(--gold-700); text-decoration: none; }
 .db-adm-back:hover { color: #2a1f08; }
+.db-adm-savebar .db-btn--main { background: #d9a03a; color: #2a1f08; border: 0; border-radius: 999px; padding: 12px 24px; font-weight: 800; cursor: pointer; }
+.db-adm-savebar .db-btn--main:hover { background: #e9b84f; }
+.db-adm-galbody .db-adm-act--mail { background: #d9a03a; }
