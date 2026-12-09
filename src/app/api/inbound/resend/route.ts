@@ -37,11 +37,10 @@ async function handle(req: Request) {
   const msg = candidates.find((m) => m.email.toLowerCase() === from);
   if (!msg) return NextResponse.json({ ok: true, skipped: true });
 
-  await (prisma as unknown as { messageReply: { create: (a: unknown) => Promise<unknown> } }).messageReply.create({
-    data: { messageId: msg.id, body: text.slice(0, 4000), fromGuest: true },
-  });
+  await prisma.$executeRaw`INSERT INTO "MessageReply" ("id", "messageId", "body", "fromGuest", "sentAt") VALUES (${crypto.randomUUID()}, ${msg.id}, ${text.slice(0, 4000)}, true, now())`;
   await prisma.message.update({ where: { id: msg.id }, data: { readAt: null } });
-  await sendMail(
+  try {
+    await sendMail(
     await houseNotifyEmail(),
     `Réponse du client — ${msg.name}`,
     `${msg.name} (${from}) a répondu :\n\n${text.slice(0, 1000)}\n\nLire et répondre : https://riaddarbanat.com/admin/messages`,
