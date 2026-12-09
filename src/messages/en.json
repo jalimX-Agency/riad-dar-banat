@@ -382,6 +382,81 @@
     "cta": "Book a room",
     "ctaContact": "Write to us",
     "outlineA": "The Moroccan",
-    "outlineB": "table"
+    "outlineB": "table",
+    "menuTitle": "The menu",
+    "menuCategories": [
+      {
+        "title": "Breakfast",
+        "items": [
+          {
+            "name": "House bread & msemen",
+            "text": "Served warm, with honey and olive oil."
+          },
+          {
+            "name": "Baghrir & jams",
+            "text": "Thousand-hole pancakes, house jams."
+          },
+          {
+            "name": "Fresh orange juice",
+            "text": "Pressed every morning."
+          },
+          {
+            "name": "Coffee & mint tea",
+            "text": "To start the day well."
+          }
+        ]
+      },
+      {
+        "title": "Starters",
+        "items": [
+          {
+            "name": "Moroccan salads",
+            "text": "Zaalouk, taktouka and fresh herb salads."
+          },
+          {
+            "name": "Harira & chebakia",
+            "text": "The traditional soup, dates and honey sweets."
+          }
+        ]
+      },
+      {
+        "title": "Main dishes",
+        "items": [
+          {
+            "name": "Chicken tagine, preserved lemon",
+            "text": "Slowly simmered, green olives and house-preserved lemons."
+          },
+          {
+            "name": "Vegetable tagine",
+            "text": "Market vegetables, simmered with gentle spices."
+          },
+          {
+            "name": "Royal couscous",
+            "text": "Hand-rolled semolina, market vegetables, chicken and lamb."
+          },
+          {
+            "name": "Pastilla",
+            "text": "Crisp leaves, chicken, almonds and cinnamon."
+          }
+        ]
+      },
+      {
+        "title": "Sweets & tea",
+        "items": [
+          {
+            "name": "Gazelle horns",
+            "text": "Fine almond pastry with orange blossom."
+          },
+          {
+            "name": "House pastries",
+            "text": "Sweets of the day, from the kitchen."
+          },
+          {
+            "name": "Mint tea",
+            "text": "Poured from high, as it should be, in the courtyard."
+          }
+        ]
+      }
+    ]
   }
 }

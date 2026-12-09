@@ -382,6 +382,81 @@
     "cta": "Reservar una habitación",
     "ctaContact": "Escríbenos",
     "outlineA": "La mesa",
-    "outlineB": "marroquí"
+    "outlineB": "marroquí",
+    "menuTitle": "La carta",
+    "menuCategories": [
+      {
+        "title": "El desayuno",
+        "items": [
+          {
+            "name": "Pan casero y msemen",
+            "text": "Servidos calientes, con miel y aceite de oliva."
+          },
+          {
+            "name": "Baghrir y mermeladas",
+            "text": "Crepes de mil agujeros, mermeladas de la casa."
+          },
+          {
+            "name": "Zumo de naranja natural",
+            "text": "Exprimido cada mañana."
+          },
+          {
+            "name": "Café y té de menta",
+            "text": "Para empezar bien el día."
+          }
+        ]
+      },
+      {
+        "title": "Entrantes",
+        "items": [
+          {
+            "name": "Ensaladas marroquíes",
+            "text": "Zaalouk, taktouka y ensaladas frescas con hierbas."
+          },
+          {
+            "name": "Harira y chebakia",
+            "text": "La sopa tradicional, dátiles y dulces de miel."
+          }
+        ]
+      },
+      {
+        "title": "Platos",
+        "items": [
+          {
+            "name": "Tajín de pollo con limón confitado",
+            "text": "Cocido a fuego lento, aceitunas verdes y limones confitados de la casa."
+          },
+          {
+            "name": "Tajín de verduras",
+            "text": "Verduras del mercado, cocidas con especias suaves."
+          },
+          {
+            "name": "Cuscús real",
+            "text": "Sémola enrollada a mano, verduras del mercado, pollo y cordero."
+          },
+          {
+            "name": "Pastilla",
+            "text": "Hojas crujientes, pollo, almendras y canela."
+          }
+        ]
+      },
+      {
+        "title": "Dulces y té",
+        "items": [
+          {
+            "name": "Cuernos de gacela",
+            "text": "Pastelería fina de almendra y azahar."
+          },
+          {
+            "name": "Dulces de la casa",
+            "text": "Dulces del día, según la cocina."
+          },
+          {
+            "name": "Té de menta",
+            "text": "Servido desde lo alto, como debe ser, en el patio."
+          }
+        ]
+      }
+    ]
   }
 }

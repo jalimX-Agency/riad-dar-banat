@@ -23,6 +23,7 @@ export default async function RestaurantPage({ params }: Props) {
   const [t, gallery] = await Promise.all([getTranslations("restaurant"), getGallery(locale)]);
   const moments = t.raw("moments") as { title: string; text: string }[];
   const dishes = t.raw("dishes") as { name: string; text: string }[];
+  const menuCategories = t.raw("menuCategories") as { title: string; items: { name: string; text: string }[] }[];
 
   // Each photo must literally show what its text claims (house rule), so
   // slots name their photo by gallery key, with a category fallback in
@@ -51,6 +52,9 @@ export default async function RestaurantPage({ params }: Props) {
     pick("gallery/restaurant-harira.webp", ["restaurant", "cuisine"]),
     pick("gallery/restaurant-tea.webp", ["restaurant", "patio"]),
   ];
+  // Menu photos reuse the same dish photos (breakfast, harira, tagine,
+  // tea) so each menu category shows the food it names.
+  const menuPhotos = [trio[0], momentPhotos[1], hero, momentPhotos[2]];
 
   const marquee = dishes.map((d) => d.name).join("  ·  ");
 
@@ -120,17 +124,35 @@ export default async function RestaurantPage({ params }: Props) {
       <section className="db-rest-dishes">
         <div className="wrap py-24">
           <p className="db-kicker">{t("kicker")}</p>
-          <h2 className="text-display-l">{t("dishesTitle")}</h2>
-          <div className="mt-10">
-            {dishes.map((d) => (
-              <article key={d.name} className="db-rest-dish">
-                <h3 className="db-rest-dish-name">{d.name}</h3>
-                <span className="db-rest-dish-dots" aria-hidden="true" />
-                <p className="db-rest-dish-text">{d.text}</p>
-              </article>
-            ))}
-          </div>
-          <p className="mt-12 max-w-[60ch] text-lead" style={{ color: "rgba(243,234,216,.85)" }}>{t("note")}</p>
+          <h2 className="text-display-l">{t("menuTitle")}</h2>
+          <div className="db-rest-menu2">
+            {menuCategories.map((cat, ci) => {
+              const photo = menuPhotos[ci];
+              return (
+                <section key={cat.title} className={`db-rest-menu2-cat${ci % 2 ? " flip" : ""}`}>
+                  <span className="db-rest-menu2-ghost" aria-hidden="true">{cat.title}</span>
+                  {photo && (
+                    <figure className="db-rest-frame db-rest-menu2-photo">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={photo.src} alt={photo.alt} loading="lazy" />
+                    </figure>
+                  )}
+                  <div className="db-rest-menu2-items">
+                    <h3 className="db-rest-menu2-title">{cat.title}</h3>
+                    {cat.items.map((d, i) => (
+                      <article key={d.name} className="db-rest-menu2-item">
+                        <span className="db-rest-menu2-num" dir="ltr">{`0${i + 1}`}</span>
+                        <div>
+                          <h4 className="db-rest-menu2-name">{d.name}</h4>
+                          <p className="db-rest-menu2-text">{d.text}</p>
+                        </div>
+                      </article>
+                    ))}
+                  </div>
+                </section>
+              );
+            })}
+          </div>          <p className="mt-12 max-w-[60ch] text-lead" style={{ color: "rgba(243,234,216,.85)" }}>{t("note")}</p>
           <div className="mt-8 flex flex-wrap gap-4">
             <Link href="/rooms" className="db-btn db-btn--main">{t("cta")}</Link>
             <Link href="/contact" className="db-btn db-btn--text">{t("ctaContact")}</Link>

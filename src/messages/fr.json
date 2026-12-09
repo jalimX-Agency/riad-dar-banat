@@ -382,6 +382,81 @@
     "cta": "Réserver une chambre",
     "ctaContact": "Nous écrire",
     "outlineA": "La table",
-    "outlineB": "marocaine"
+    "outlineB": "marocaine",
+    "menuTitle": "La carte",
+    "menuCategories": [
+      {
+        "title": "Le petit-déjeuner",
+        "items": [
+          {
+            "name": "Pain maison & msemen",
+            "text": "Servis chauds, miel et huile d'olive."
+          },
+          {
+            "name": "Baghrir & confitures",
+            "text": "Crêpes mille trous, confitures de la maison."
+          },
+          {
+            "name": "Jus d'orange frais",
+            "text": "Pressé chaque matin."
+          },
+          {
+            "name": "Café & thé à la menthe",
+            "text": "Pour bien commencer la journée."
+          }
+        ]
+      },
+      {
+        "title": "Entrées",
+        "items": [
+          {
+            "name": "Salades marocaines",
+            "text": "Zaalouk, taktouka et salades fraîches aux herbes."
+          },
+          {
+            "name": "Harira & chebakia",
+            "text": "La soupe traditionnelle, dattes et douceurs au miel."
+          }
+        ]
+      },
+      {
+        "title": "Plats",
+        "items": [
+          {
+            "name": "Tajine poulet citron confit",
+            "text": "Mijoté lentement, olives vertes et citrons confits de la maison."
+          },
+          {
+            "name": "Tajine de légumes",
+            "text": "Légumes du marché, mijotés aux épices douces."
+          },
+          {
+            "name": "Couscous royal",
+            "text": "Semoule roulée main, légumes du marché, poulet et agneau."
+          },
+          {
+            "name": "Pastilla",
+            "text": "Feuilles croustillantes, poulet, amandes et cannelle."
+          }
+        ]
+      },
+      {
+        "title": "Douceurs & thé",
+        "items": [
+          {
+            "name": "Cornes de gazelle",
+            "text": "Pâtisserie fine aux amandes et à la fleur d'oranger."
+          },
+          {
+            "name": "Pâtisseries de la maison",
+            "text": "Douceurs du jour, selon la cuisine."
+          },
+          {
+            "name": "Thé à la menthe",
+            "text": "Versé de haut, comme il se doit, dans la cour."
+          }
+        ]
+      }
+    ]
   }
 }
