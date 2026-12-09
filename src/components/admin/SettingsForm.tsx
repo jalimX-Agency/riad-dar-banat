@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { saveSettings } from "@/app/admin/(protected)/settings/actions";
+import { saveSettings, sendTestEmail } from "@/app/admin/(protected)/settings/actions";
 import type { ServiceItem, SiteSettingsData } from "@/lib/settings";
 
 const ICONS = [
@@ -130,6 +130,12 @@ export function SettingsForm({ settings }: { settings: SiteSettingsData }) {
           <label>
             E-mail de notification (réservations + contact, vide = e-mail du site)
             <input name="notifyEmail" defaultValue={settings.notifyEmail} />
+            <span className="mt-1 flex flex-wrap items-center gap-2">
+              <button type="submit" formAction={sendTestEmail} className="db-btn db-btn--line">
+                Tester cet e-mail
+              </button>
+              <small>Envoie un e-mail de test à l&apos;adresse ci-dessus, sans enregistrer.</small>
+            </span>
           </label>
           <label>
             Lien Booking.com (vide = masqué)

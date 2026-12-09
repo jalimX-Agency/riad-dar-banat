@@ -59,7 +59,7 @@ export async function saveSettings(form: FormData) {
 
 export async function sendTestEmail(form: FormData) {
   await requireUser();
-  const to = str(form, "testEmail");
+  const to = str(form, "testEmail") || str(form, "notifyEmail");
   const result = await sendMailDetailed(
     to,
     "Test e-mail — Riad Dar Banat",
