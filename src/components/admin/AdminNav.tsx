@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { signOut } from "next-auth/react";
+import { useState } from "react";
 
 type Props = { pendingBookings: number; unreadMessages: number };
 
@@ -19,6 +20,7 @@ const ICONS: Record<string, React.ReactNode> = {
 
 export function AdminNav({ pendingBookings, unreadMessages }: Props) {
   const pathname = usePathname();
+  const [open, setOpen] = useState(false);
   const links = [
     { href: "/admin", label: "Tableau de bord", badge: 0 },
     { href: "/admin/calendar", label: "Calendrier", badge: 0 },
@@ -29,8 +31,19 @@ export function AdminNav({ pendingBookings, unreadMessages }: Props) {
     { href: "/admin/settings", label: "Réglages du site", badge: 0 },
     { href: "/admin/import", label: "Import données", badge: 0 },
   ];
+  const totalBadges = pendingBookings + unreadMessages;
   return (
-    <aside className="db-adm-side">
+    <>
+      <div className="db-adm-mobilebar">
+        <div className="db-adm-logo">Dar <span>Banat</span></div>
+        <button type="button" className="db-adm-burger" aria-label="Menu" onClick={() => setOpen(true)}>
+          <span /><span /><span />
+          {totalBadges > 0 && <em className="db-adm-burger-badge">{totalBadges}</em>}
+        </button>
+      </div>
+      {open && <button type="button" className="db-adm-backdrop" aria-label="Fermer" onClick={() => setOpen(false)} />}
+      <aside className={open ? "db-adm-side is-open" : "db-adm-side"}>
+        <button type="button" className="db-adm-close" aria-label="Fermer le menu" onClick={() => setOpen(false)}>✕</button>
       <div className="db-adm-logo">
         Dar <span>Banat</span>
       </div>
@@ -39,7 +52,7 @@ export function AdminNav({ pendingBookings, unreadMessages }: Props) {
         {links.map((l) => {
           const active = l.href === "/admin" ? pathname === "/admin" : pathname.startsWith(l.href);
           return (
-            <Link key={l.href} href={l.href} className={active ? "db-adm-link is-active" : "db-adm-link"}>
+            <Link key={l.href} href={l.href} onClick={() => setOpen(false)} className={active ? "db-adm-link is-active" : "db-adm-link"}>
               <span className="db-adm-ic">{ICONS[l.href]}</span>
               {l.label}
               {l.badge > 0 && <span className="db-adm-badge">{l.badge}</span>}
@@ -50,11 +63,12 @@ export function AdminNav({ pendingBookings, unreadMessages }: Props) {
       <div className="db-adm-promo">
         <strong>{pendingBookings} demande{pendingBookings > 1 ? "s" : ""} en attente</strong>
         <p>Confirmez-les pour bloquer les dates aux visiteurs.</p>
-        <Link href="/admin/bookings?status=REQUESTED">Voir les demandes</Link>
+        <Link href="/admin/bookings?status=REQUESTED" onClick={() => setOpen(false)}>Voir les demandes</Link>
       </div>
       <button type="button" className="db-adm-out" onClick={() => signOut({ callbackUrl: "/admin/login" })}>
         Se déconnecter
       </button>
-    </aside>
+      </aside>
+    </>
   );
 }
