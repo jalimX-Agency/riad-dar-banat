@@ -2165,7 +2165,7 @@ button.db-adm-tab { border: 0; cursor: pointer; font: inherit; }
 
 /* Room widget calendar fits the card */
 .db-booking-card { position: relative; z-index: 30; }
-.db-room-widget .db-cal { right: 0; left: auto; z-index: 70; max-width: min(340px, 92vw); }
+.db-room-widget .db-cal { right: 0; left: auto; transform: none; z-index: 70; width: min(340px, 92vw); }
 .db-room-widget .db-cal-months { gap: 0; }
 .db-room-widget .db-cal-months > *:nth-child(2) { display: none; }
 .db-room-widget .db-cal-month { width: 100%; }
