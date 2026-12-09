@@ -42,7 +42,7 @@ export async function setBookingStatus(form: FormData) {
         },
         status,
       );
-      await sendMail(booking.guestEmail, mail.subject, mail.text);
+      await sendMail(booking.guestEmail, mail.subject, mail.text, settings.notifyEmail || settings.email);
     } catch {
       // status change already saved; email failure must not break the admin action
     }

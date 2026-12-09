@@ -223,7 +223,7 @@ export async function sendBookingEmails(d: BookingEmailData) {
   }
   const guest = bookingGuestEmail(data);
   const house = bookingHouseEmail(data);
-  await sendMail(data.guestEmail, guest.subject, guest.text);
+  await sendMail(data.guestEmail, guest.subject, guest.text, await houseNotifyEmail());
   await sendMail(await houseNotifyEmail(), house.subject, house.text);
 }
 

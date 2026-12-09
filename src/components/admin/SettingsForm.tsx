@@ -136,7 +136,7 @@ export function SettingsForm({ settings }: { settings: SiteSettingsData }) {
             <input name="phone2" defaultValue={settings.phone2} />
           </label>
           <label className="db-field">
-            E-mail de notification (réservations + contact, vide = e-mail du site)
+            E-mail actif — tout passe par cette adresse (notifications réservations + contact, réponses des clients, tests). Mettez votre e-mail pour tester, puis celui du riad (info@riaddarbanat.com) pour la production. Vide = e-mail du site.
             <input name="notifyEmail" defaultValue={settings.notifyEmail} />
             <span className="mt-1 flex flex-wrap items-center gap-2">
               <button type="submit" formAction={sendTestEmail} className="db-btn db-btn--line">
