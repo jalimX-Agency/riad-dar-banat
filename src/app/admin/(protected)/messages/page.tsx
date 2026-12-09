@@ -72,7 +72,7 @@ export default async function AdminMessagesPage({ searchParams }: { searchParams
           <h1 className="db-adm-h1">Messages{unread > 0 ? ` · ${unread} non lu${unread > 1 ? "s" : ""}` : ""}</h1>
         </div>
       </div>
-      {sp.reply === "sent" && <p className="db-adm-banner db-adm-banner--ok">Réponse envoyée à {sp.to} — elle arrive dans sa boîte e-mail, envoyée depuis le site (réponses vers {settings.email}).</p>}
+      {sp.reply === "sent" && <p className="db-adm-banner db-adm-banner--ok">Réponse envoyée à {sp.to} — elle arrive dans sa boîte e-mail, envoyée depuis le site (ses réponses reviennent vers l&apos;e-mail actif : {settings.notifyEmail || settings.email}).</p>}
       {sp.reply === "failed" && <p className="db-adm-banner db-adm-banner--err">Envoi impossible pour le moment ({sp.reason}). Le domaine doit être vérifié dans Resend — en attendant, utilisez « Répondre par e-mail ».</p>}
       {sp.reply === "empty" && <p className="db-adm-banner db-adm-banner--err">Écrivez d&apos;abord votre réponse.</p>}
       {messages.length === 0 && (
