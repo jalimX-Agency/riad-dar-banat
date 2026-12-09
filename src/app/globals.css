@@ -1962,3 +1962,12 @@ h1, h2, h3 {
 .db-adm-msg-body { margin: 14px 0 16px; white-space: pre-wrap; line-height: 1.6; }
 .db-adm-act--mail { background: var(--gold-foil); color: #2a1f08; }
 .db-admin .db-btn--main { color: #2a1f08; }
+
+/* Admin fixed sidebar layout */
+.db-adm-side { position: fixed; left: 0; top: 0; bottom: 0; height: 100svh; overflow-y: auto; z-index: 30; }
+.db-adm-wrap { margin-left: 236px; width: calc(100% - 236px); }
+.db-adm-main { padding-top: 18px; }
+@media (max-width: 760px) {
+  .db-adm-side { position: static; height: auto; }
+  .db-adm-wrap { margin-left: 0; width: 100%; }
+}
