@@ -314,7 +314,11 @@
     "deposit": "Anticipo del 20% al reservar, resto en efectivo a la llegada",
     "houseRules": "Normas de la casa",
     "otherRooms": "Otras habitaciones",
-    "photos": "fotos"
+    "photos": "fotos",
+    "pickDates": "Elija sus fechas para comprobar la disponibilidad.",
+    "checking": "Comprobando disponibilidad…",
+    "availableFor": "Disponible · {nights, plural, one {# noche} other {# noches}} · Total {total} · Depósito {deposit}",
+    "unavailable": "Estas fechas no están disponibles para esta habitación. Pruebe otras fechas."
   },
   "rooms": {
     "breakfast": "Desayuno incluido",

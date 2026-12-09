@@ -2146,3 +2146,12 @@ button.db-adm-tab { border: 0; cursor: pointer; font: inherit; }
 .db-stay-banner span { color: rgba(23,61,44,.75); }
 .db-stay-clear { color: #b07d1e; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; white-space: nowrap; }
 .db-roomrow-total { display: block; margin-top: 8px; font-weight: 800; color: #b07d1e; }
+
+/* Room page booking widget */
+.db-room-widget { display: grid; gap: 12px; margin-top: 16px; }
+.db-room-widget-guests { display: grid; gap: 6px; font-size: .85rem; color: rgba(23,61,44,.75); }
+.db-room-widget-guests select { height: 44px; border: 1px solid rgba(23,61,44,.25); border-radius: 12px; padding: 0 12px; background: #fff; color: #173d2c; }
+.db-room-widget-hint { font-size: .92rem; color: rgba(23,61,44,.7); }
+.db-room-widget-ok { font-weight: 700; color: #1c6b3a; background: rgba(28,107,58,.08); border: 1px solid rgba(28,107,58,.3); border-radius: 12px; padding: 10px 12px; }
+.db-room-widget-no { font-weight: 600; color: #9a3412; background: rgba(154,52,18,.07); border: 1px solid rgba(154,52,18,.3); border-radius: 12px; padding: 10px 12px; }
+.db-room-widget .db-booking-cta:disabled { opacity: .45; cursor: not-allowed; }

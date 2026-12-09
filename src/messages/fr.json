@@ -257,7 +257,11 @@
     "photos": "photos",
     "deposit": "Acompte de 20 % à la réservation, solde en espèces à l’arrivée",
     "otherRooms": "Autres chambres",
-    "close": "Fermer"
+    "close": "Fermer",
+    "pickDates": "Choisissez vos dates pour vérifier la disponibilité.",
+    "checking": "Vérification des disponibilités…",
+    "availableFor": "Disponible · {nights, plural, one {# nuit} other {# nuits}} · Total {total} · Acompte {deposit}",
+    "unavailable": "Ces dates ne sont pas disponibles pour cette chambre. Essayez d'autres dates."
   },
   "rooms": {
     "breakfast": "Petit-déjeuner inclus",

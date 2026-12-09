@@ -5,6 +5,7 @@ import { Link } from "@/i18n/navigation";
 import { JsonLd } from "@/components/site/JsonLd";
 import { RoomCard } from "@/components/site/RoomCard";
 import { RoomGallery } from "@/components/site/RoomGallery";
+import { RoomBookingWidget } from "@/components/site/RoomBookingWidget";
 import { formatPrice } from "@/lib/format";
 import { mediaUrl } from "@/lib/media";
 import { localePath } from "@/i18n/routing";
@@ -143,9 +144,7 @@ export default async function RoomPage({ params, searchParams }: Props & { searc
             <p className="db-booking-note">{t("priceForGuests", { price: formatPrice(room.basePrice + room.extraGuestPrice, room.currency, locale), count: room.maxAdults })}</p>
           ) : null}
           {room.breakfastIncluded && <p className="db-booking-note">{t("breakfast")}</p>}
-          <Link href={`/book?room=${room.slug}${stayQuery}`} className="db-btn db-btn--main db-booking-cta">
-            {tRoom("book")}
-          </Link>
+          <RoomBookingWidget slug={room.slug} maxAdults={room.maxAdults} currency={room.currency} initialCheckIn={sp.checkIn ?? ""} initialCheckOut={sp.checkOut ?? ""} initialGuests={Number(sp.guests) || 2} />
           <p className="db-booking-note">{tRoom("deposit")}</p>
           <p className="db-booking-note">{tRoom("checkInOut", { in: settings.checkInTime, out: settings.checkOutTime })}</p>
         </aside>

@@ -257,7 +257,11 @@
     "photos": "photos",
     "deposit": "20% deposit on booking, balance in cash on arrival",
     "otherRooms": "Other rooms",
-    "close": "Close"
+    "close": "Close",
+    "pickDates": "Pick your dates to check availability.",
+    "checking": "Checking availability…",
+    "availableFor": "Available · {nights, plural, one {# night} other {# nights}} · Total {total} · Deposit {deposit}",
+    "unavailable": "These dates are not available for this room. Try other dates."
   },
   "rooms": {
     "breakfast": "Breakfast included",
