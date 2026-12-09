@@ -2223,3 +2223,6 @@ button.db-adm-tab { border: 0; cursor: pointer; font: inherit; }
   .db-wizard-grid, .db-wizard-extras { grid-template-columns: 1fr; }
   .db-wizard-review div { grid-template-columns: 1fr; gap: 2px; }
 }
+
+.db-room-widget .db-date-value { font-size: .95rem; white-space: normal; }
+.db-room-widget .db-date-trigger { min-width: 0; }

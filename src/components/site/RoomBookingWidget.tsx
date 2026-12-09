@@ -35,7 +35,11 @@ export function RoomBookingWidget({ slug, maxAdults, currency, initialCheckIn = 
     }
     let cancelled = false;
     setState("checking");
-    checkAvailability(locale, { checkIn, checkOut, guests })
+    const attempt = (tries: number) => checkAvailability(locale, { checkIn, checkOut, guests }).catch((e) => {
+      if (tries < 2) return new Promise((r) => setTimeout(r, 1500)).then(() => attempt(tries + 1));
+      throw e;
+    });
+    attempt(0)
       .then((res) => {
         if (cancelled) return;
         if (!res.ok) {
