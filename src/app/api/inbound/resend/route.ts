@@ -47,3 +47,7 @@ async function handle(req: Request) {
   );
   return NextResponse.json({ ok: true });
 }
+
+export async function GET() {
+  return NextResponse.json({ ok: true, v: 3 });
+}
