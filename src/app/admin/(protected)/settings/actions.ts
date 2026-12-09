@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { requireUser } from "@/lib/admin/guard";
 import { db } from "@/lib/db";
 import { SETTINGS_TAG, type ServiceItem } from "@/lib/settings";
+import { sendMailDetailed } from "@/lib/mail";
 
 const str = (form: FormData, key: string) => String(form.get(key) ?? "").trim();
 
@@ -53,4 +54,16 @@ export async function saveSettings(form: FormData) {
   await db.siteSettings.upsert({ where: { id: 1 }, update: data, create: { id: 1, ...data } });
   revalidateTag(SETTINGS_TAG);
   redirect("/admin/settings?saved=1");
+}
+
+
+export async function sendTestEmail(form: FormData) {
+  await requireUser();
+  const to = str(form, "testEmail");
+  const result = await sendMailDetailed(
+    to,
+    "Test e-mail — Riad Dar Banat",
+    "Ceci est un e-mail de test envoyé depuis l'administration du site Riad Dar Banat. Si vous le recevez, l'envoi d'e-mails fonctionne : les notifications de réservations et de messages arriveront à cette adresse.",
+  );
+  redirect(`/admin/settings?test=${result.ok ? "sent" : "failed"}&to=${encodeURIComponent(to)}&reason=${encodeURIComponent(result.reason)}`);
 }

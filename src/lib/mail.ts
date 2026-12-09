@@ -33,6 +33,27 @@ export async function houseNotifyEmail(): Promise<string> {
   }
 }
 
+export type MailResult = { ok: boolean; reason: string };
+
+export async function sendMailDetailed(to: string, subject: string, text: string): Promise<MailResult> {
+  if (!to) return { ok: false, reason: "no-address" };
+  if (!mailConfigured()) return { ok: false, reason: "not-configured" };
+  try {
+    const res = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ from: process.env.MAIL_FROM, to: [to], subject, text }),
+    });
+    if (!res.ok) {
+      const body = await res.text().catch(() => "");
+      return { ok: false, reason: `resend-${res.status}:${body.slice(0, 180)}` };
+    }
+    return { ok: true, reason: "sent" };
+  } catch (err) {
+    return { ok: false, reason: `network:${err instanceof Error ? err.message : "unknown"}` };
+  }
+}
+
 export async function sendMail(to: string, subject: string, text: string): Promise<boolean> {
   if (!to) return false;
   if (!mailConfigured()) {

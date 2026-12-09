@@ -1813,3 +1813,21 @@ h1, h2, h3 {
 .db-contact3-booking { margin-top: 1rem; }
 .db-contact3-booking a { color: var(--gold, #d9a03a); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
 .db-contact3-booking a:hover { opacity: .85; }
+
+.db-cal-scroll { overflow-x: auto; }
+.db-cal { border-collapse: collapse; min-width: 760px; width: 100%; font-size: 12px; }
+.db-cal th, .db-cal td { border: 1px solid var(--line, #e3ddd2); padding: 0; text-align: center; }
+.db-cal thead th { padding: 4px 0; font-weight: 600; }
+.db-cal thead th span { display: block; line-height: 1.2; }
+.db-cal-room { text-align: left !important; padding: 6px 10px !important; white-space: nowrap; font-weight: 600; background: var(--surface, #fff); position: sticky; left: 0; }
+.db-cal-cell { height: 30px; min-width: 24px; }
+.db-cal-link { display: block; width: 100%; height: 30px; cursor: pointer; background: transparent; border: 0; }
+.db-cal-free { background: #fff; }
+.db-cal-free:hover { background: #f3ead9; }
+.db-cal-confirmed { background: #2e5d4b; }
+.db-cal-requested { background: #d9a03a; }
+.db-cal-blocked { background: repeating-linear-gradient(45deg, #d8d2c4 0 5px, #efe9dc 5px 10px); }
+.db-cal-past { opacity: .45; }
+.db-cal-today { background: #d9a03a; color: #fff; }
+.db-cal-nav { border: 1px solid var(--line, #e3ddd2); padding: 2px 10px; border-radius: 999px; }
+.db-cal-dot { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 4px; vertical-align: -1px; border: 1px solid var(--line, #e3ddd2); }
