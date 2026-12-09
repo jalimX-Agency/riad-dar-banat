@@ -2082,3 +2082,32 @@ button.db-adm-tab { border: 0; cursor: pointer; font: inherit; }
   .db-adm-nav { flex-direction: column; }
   .db-adm-wrap { margin-left: 0; width: 100%; }
 }
+
+/* Contact v4 — light, form beside the numbers */
+.db-contact3 { background: radial-gradient(1000px 520px at 88% -8%, rgba(217,160,58,.18), transparent 60%), #f6efe0; color: #173d2c; }
+.db-contact3 .db-kicker { color: #b07d1e; }
+.db-contact3-title { color: #173d2c; }
+.db-contact3-lead { color: rgba(23,61,44,.78); }
+.db-contact3-badge text { fill: #b07d1e; }
+.db-contact3-badge-star { color: #b07d1e; }
+.db-contact3-cols { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(32px, 5vw, 72px); margin-top: 56px; align-items: start; }
+.db-contact3-numbers { margin-top: 0; border-top: 1px solid rgba(176,125,30,.45); }
+.db-contact3-row { border-bottom: 1px solid rgba(176,125,30,.45); padding: clamp(16px, 2.6vw, 28px) 0; }
+.db-contact3-num { color: #173d2c; -webkit-text-stroke: 0; font-size: clamp(28px, 4.6vw, 58px); }
+.db-contact3-num:hover { color: #b07d1e; -webkit-text-stroke-color: transparent; }
+.db-contact3-mail { color: #173d2c; font-size: clamp(19px, 2.8vw, 34px); text-decoration-color: rgba(176,125,30,.8); }
+.db-contact3-mail:hover { color: #b07d1e; }
+.db-contact3-pill { border-color: rgba(176,125,30,.85); color: #173d2c; }
+.db-contact3-pill:hover { background: #d9a03a; color: #2a1f08; }
+.db-contact3-info { margin-top: 44px; }
+.db-contact3-nearby { color: rgba(23,61,44,.8); }
+.db-contact3-form { position: sticky; top: 110px; }
+.db-contact3-writetitle { color: #173d2c; }
+.db-contact3-form .db-card { background: #fffdf7; border: 1px solid rgba(217,160,58,.55); color: #173d2c; box-shadow: 0 24px 50px rgba(23,61,44,.10); }
+.db-contact3-form .db-input { background: #fff; border-color: rgba(23,61,44,.25); color: #173d2c; }
+.db-contact3-form label { color: rgba(23,61,44,.85); }
+.db-contact3-booking a { color: #b07d1e; }
+@media (max-width: 900px) {
+  .db-contact3-cols { grid-template-columns: 1fr; }
+  .db-contact3-form { position: static; }
+}
