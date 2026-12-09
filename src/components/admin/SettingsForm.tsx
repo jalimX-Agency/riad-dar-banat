@@ -127,6 +127,10 @@ export function SettingsForm({ settings }: { settings: SiteSettingsData }) {
             Téléphone 2
             <input name="phone2" defaultValue={settings.phone2} />
           </label>
+          <label>
+            E-mail de notification (réservations + contact, vide = e-mail du site)
+            <input name="notifyEmail" defaultValue={settings.notifyEmail} />
+          </label>
           <label className="db-field">
             WhatsApp
             <input name="whatsapp" defaultValue={settings.whatsapp} />

@@ -125,6 +125,7 @@ model SiteSettings {
   checkOutTime  String   @default("12:00")
   phone         String   @default("")
   phone2        String   @default("")
+  notifyEmail   String   @default("")
   whatsapp      String   @default("")
   email         String   @default("info@darbanat.com")
   addressFr     String   @default("Médina, Marrakech")

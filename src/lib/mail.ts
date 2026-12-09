@@ -27,7 +27,7 @@ export async function houseNotifyEmail(): Promise<string> {
   try {
     const { getSettings } = await import("@/lib/settings");
     const settings = await getSettings();
-    return settings.email || "";
+    return settings.notifyEmail || settings.email || "";
   } catch {
     return "";
   }
