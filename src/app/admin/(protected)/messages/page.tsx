@@ -60,7 +60,7 @@ export default async function AdminMessagesPage({ searchParams }: { searchParams
   const sp = await searchParams;
   await requireUser();
   const [messages, settings] = await Promise.all([
-    db.message.findMany({ orderBy: { createdAt: "desc" } }),
+    (db.message.findMany as (a: unknown) => Promise<Array<{ id: string; name: string; email: string; phone: string | null; body: string; locale: string; readAt: Date | null; createdAt: Date; replies: Array<{ id: string; body: string; sentAt: Date }> }>>)({ orderBy: { createdAt: "desc" }, include: { replies: { orderBy: { sentAt: "asc" } } } }),
     getSettings(),
   ]);
   const unread = messages.filter((m) => !m.readAt).length;
@@ -96,8 +96,18 @@ export default async function AdminMessagesPage({ searchParams }: { searchParams
                 </span>
               </div>
               <p className="db-adm-msg-body">{m.body}</p>
+              {m.replies.length > 0 && (
+                <div className="db-adm-thread">
+                  {m.replies.map((r) => (
+                    <div key={r.id} className="db-adm-reply-sent">
+                      <span className="db-adm-mut">Réponse envoyée · {fmt.format(r.sentAt)}</span>
+                      <p>{r.body}</p>
+                    </div>
+                  ))}
+                </div>
+              )}
               <details className="db-adm-reply">
-                <summary className="db-adm-act db-adm-act--mail">Répondre ici</summary>
+                <summary className="db-adm-act db-adm-act--mail">{m.replies.length > 0 ? "Répondre à nouveau" : "Répondre ici"}</summary>
                 <form action={sendReply} className="db-adm-reply-form">
                   <input type="hidden" name="id" value={m.id} />
                   <textarea name="reply" rows={6} placeholder={m.locale === "en" ? "Write your reply… (greeting and signature are added automatically)" : m.locale === "es" ? "Escriba su respuesta… (saludo y firma automáticos)" : "Écrivez votre réponse… (bonjour et signature ajoutés automatiquement)"} />

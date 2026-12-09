@@ -38,6 +38,7 @@ export async function sendReply(formData: FormData) {
   const body = `${greeting}\n\n${text}\n\n${closing}\n${signature}`;
   const result = await sendMailDetailed(msg.email, subject, body, settings.email);
   if (result.ok) {
+    await (db as unknown as { messageReply: { create: (a: { data: { messageId: string; body: string } }) => Promise<unknown> } }).messageReply.create({ data: { messageId: id, body: text } });
     await db.message.update({ where: { id }, data: { readAt: new Date() } });
     redirect(`/admin/messages?reply=sent&to=${encodeURIComponent(msg.email)}`);
   }

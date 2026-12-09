@@ -106,14 +106,23 @@ model GalleryImage {
 }
 
 model Message {
-  id        String    @id @default(cuid())
+  id        String         @id @default(cuid())
   name      String
   email     String
   phone     String?
   body      String
-  locale    String    @default("fr")
+  locale    String         @default("fr")
   readAt    DateTime?
-  createdAt DateTime  @default(now())
+  createdAt DateTime       @default(now())
+  replies   MessageReply[]
+}
+
+model MessageReply {
+  id        String   @id @default(cuid())
+  messageId String
+  message   Message  @relation(fields: [messageId], references: [id], onDelete: Cascade)
+  body      String
+  sentAt    DateTime @default(now())
 }
 
 // Site-wide content managed from the admin dashboard (no business data in code).

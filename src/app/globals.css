@@ -1992,3 +1992,8 @@ h1, h2, h3 {
 .db-adm-reply summary::-webkit-details-marker { display: none; }
 .db-adm-reply-form { margin-top: 12px; display: grid; gap: 10px; }
 .db-adm-reply-form textarea { width: 100%; border: 1.5px solid var(--gold-500); border-radius: 14px; padding: 12px 14px; font: inherit; background: #fff; }
+
+/* Message thread */
+.db-adm-thread { display: grid; gap: 10px; margin: 0 0 14px; }
+.db-adm-reply-sent { background: #faf3df; border: 1px solid var(--gold-300); border-radius: 16px 16px 16px 6px; padding: 12px 16px; margin-left: 8%; }
+.db-adm-reply-sent p { white-space: pre-wrap; margin-top: 4px; }
