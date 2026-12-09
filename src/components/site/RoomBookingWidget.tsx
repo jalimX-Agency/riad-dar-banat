@@ -69,7 +69,7 @@ export function RoomBookingWidget({ slug, maxAdults, currency, initialCheckIn = 
           setCheckIn(ci);
           setCheckOut(co);
         }}
-        labels={{ arrival: t("arrival"), departure: t("departure"), placeholder: t("selectDate") }}
+        labels={{ arrival: t("arrival"), departure: t("departure"), placeholder: t("selectDates") }}
         locale={locale}
       />
       <label className="db-room-widget-guests">
