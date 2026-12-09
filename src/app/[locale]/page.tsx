@@ -101,7 +101,10 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     url: `${base}${localePath(locale, "")}`,
     ...(heroPoster ? { image: heroPoster.startsWith("http") ? heroPoster : `${base}${heroPoster}` } : {}),
     email: settings.email,
-    ...(settings.phone ? { telephone: settings.phone } : {}),
+    ...(() => {
+      const telephones = [settings.phone, settings.phone2].filter(Boolean);
+      return telephones.length ? { telephone: telephones } : {};
+    })(),
     address: { "@type": "PostalAddress", streetAddress: locale === "en" ? settings.addressEn : locale === "es" ? settings.addressEs || settings.addressFr : settings.addressFr, addressLocality: "Marrakech", addressCountry: "MA" },
     numberOfRooms: rooms.length,
     ...(prices.length ? { priceRange: `${Math.min(...prices)}–${Math.max(...prices)} ${rooms[0].currency}` } : {}),

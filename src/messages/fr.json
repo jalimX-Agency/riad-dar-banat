@@ -44,6 +44,9 @@
     "doneTitle": "Merci, votre demande est envoyée.",
     "doneLead": "Nous confirmons votre réservation sous 24 heures et vous envoyons les détails de l'acompte de 20 % par e-mail. Le reste se paie à l'arrivée.",
     "reference": "Référence",
+    "whatsappLead": "Vous voulez une réponse plus vite ? Écrivez-nous sur WhatsApp avec votre référence : la maison vous répond en direct.",
+    "whatsappCta": "Écrire à la maison sur WhatsApp",
+    "whatsappMsg": "Bonjour Dar Banat, je viens d'envoyer une demande de réservation (référence {reference}, {room}, arrivée {checkIn}). Merci de me confirmer l'acompte.",
     "errors": {
       "dates": "Choisissez une arrivée et un départ valides (départ après l'arrivée).",
       "past": "L'arrivée ne peut pas être dans le passé.",

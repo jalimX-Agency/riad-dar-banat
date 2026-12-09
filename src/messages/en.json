@@ -44,6 +44,9 @@
     "doneTitle": "Thank you, your request is sent.",
     "doneLead": "We confirm your booking within 24 hours and email you the 20% deposit details. The balance is paid on arrival.",
     "reference": "Reference",
+    "whatsappLead": "Want a faster answer? Message us on WhatsApp with your reference: the house replies directly.",
+    "whatsappCta": "Message the house on WhatsApp",
+    "whatsappMsg": "Hello Dar Banat, I have just sent a booking request (reference {reference}, {room}, arrival {checkIn}). Please confirm the deposit details.",
     "errors": {
       "dates": "Choose a valid arrival and departure (departure after arrival).",
       "past": "Arrival cannot be in the past.",

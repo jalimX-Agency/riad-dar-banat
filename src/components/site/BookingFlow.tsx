@@ -11,7 +11,7 @@ import { formatPrice } from "@/lib/format";
 
 type Step = "dates" | "results" | "details" | "done";
 
-export function BookingFlow() {
+export function BookingFlow({ houseWhatsapp = "" }: { houseWhatsapp?: string }) {
   const t = useTranslations("book");
   const locale = useLocale();
   const params = useSearchParams();
@@ -120,6 +120,21 @@ export function BookingFlow() {
             {t("reference")} : <strong>{reference}</strong>
           </p>
         </div>
+        {houseWhatsapp.replace(/\D/g, "") && (
+          <div className="mt-8">
+            <p className="max-w-[52ch] text-ink-muted">{t("whatsappLead")}</p>
+            <a
+              className="db-btn db-btn--main mt-4 inline-flex"
+              href={`https://wa.me/${houseWhatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(
+                t("whatsappMsg", { reference, room: chosen.name, checkIn }),
+              )}`}
+              target="_blank"
+              rel="noreferrer"
+            >
+              {t("whatsappCta")}
+            </a>
+          </div>
+        )}
       </div>
     );
   }

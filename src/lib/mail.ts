@@ -50,6 +50,7 @@ export type BookingEmailData = {
   currency: string;
   locale: string;
   notes: string;
+  houseWhatsapp?: string;
 };
 
 const fmtDate = (iso: string, locale: string) =>
@@ -60,6 +61,8 @@ const money = (n: number, currency: string, locale = "fr") =>
 
 export function bookingGuestEmail(d: BookingEmailData) {
   const balance = d.totalPrice - d.depositDue;
+  const waDigits = (d.houseWhatsapp ?? "").replace(/\D/g, "");
+  const waLine = (label: string, sep = " : ") => (waDigits ? `${label}${sep}https://wa.me/${waDigits} (${d.houseWhatsapp})` : "");
   if (d.locale === "fr") {
     return {
       subject: `Votre demande de réservation — Dar Banat (réf. ${d.reference})`,
@@ -77,6 +80,7 @@ export function bookingGuestEmail(d: BookingEmailData) {
         `Reste à régler à l'arrivée : ${money(balance, d.currency)}`,
         ``,
         `Nous vous écrivons très vite avec les instructions pour l'acompte. Votre réservation est confirmée dès réception de celui-ci.`,
+        ...(waDigits ? [``, waLine("Une question ? Écrivez-nous sur WhatsApp")] : []),
         ``,
         `Référence : ${d.reference}`,
         `Dar Banat — ${siteUrl()}`,
@@ -100,6 +104,7 @@ export function bookingGuestEmail(d: BookingEmailData) {
         `Resto a pagar a la llegada: ${money(balance, d.currency, "es")}`,
         ``,
         `Te escribiremos muy pronto con las instrucciones para el anticipo. Tu reserva quedará confirmada en cuanto lo recibamos.`,
+        ...(waDigits ? [``, waLine("¿Una pregunta? Escríbenos por WhatsApp", ": ")] : []),
         ``,
         `Referencia: ${d.reference}`,
         `Dar Banat — ${siteUrl()}`,
@@ -122,6 +127,7 @@ export function bookingGuestEmail(d: BookingEmailData) {
       `Balance on arrival: ${money(balance, d.currency)}`,
       ``,
       `We will write back very soon with the deposit instructions. Your booking is confirmed once the deposit arrives.`,
+      ...(waDigits ? [``, waLine("A question? Message us on WhatsApp", ": ")] : []),
       ``,
       `Reference: ${d.reference}`,
       `Dar Banat — ${siteUrl()}`,
@@ -141,6 +147,7 @@ export function bookingHouseEmail(d: BookingEmailData) {
       `Total : ${money(d.totalPrice, d.currency)} · Acompte 20 % : ${money(d.depositDue, d.currency)}`,
       ``,
       `Client : ${d.guestName} <${d.guestEmail}>${d.guestPhone ? ` · ${d.guestPhone}` : ""}`,
+      d.guestPhone.replace(/\D/g, "").length >= 8 ? `WhatsApp client : https://wa.me/${d.guestPhone.replace(/\D/g, "")}` : ``,
       d.notes ? `Demandes : ${d.notes}` : ``,
       ``,
       `Confirmer ou annuler : ${siteUrl()}/admin/bookings`,
@@ -151,9 +158,19 @@ export function bookingHouseEmail(d: BookingEmailData) {
 }
 
 export async function sendBookingEmails(d: BookingEmailData) {
-  const guest = bookingGuestEmail(d);
-  const house = bookingHouseEmail(d);
-  await sendMail(d.guestEmail, guest.subject, guest.text);
+  let data = d;
+  if (!data.houseWhatsapp) {
+    try {
+      const { getSettings } = await import("@/lib/settings");
+      const settings = await getSettings();
+      data = { ...d, houseWhatsapp: settings.whatsapp || settings.phone };
+    } catch {
+      // Settings unavailable: emails still go out without the WhatsApp line.
+    }
+  }
+  const guest = bookingGuestEmail(data);
+  const house = bookingHouseEmail(data);
+  await sendMail(data.guestEmail, guest.subject, guest.text);
   await sendMail(houseEmail(), house.subject, house.text);
 }
 

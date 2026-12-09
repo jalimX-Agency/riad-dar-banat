@@ -56,7 +56,25 @@ export async function Footer() {
                   {settings.email}
                 </a>
               </li>
-              {(settings.phone || settings.whatsapp) && <li>{settings.phone || settings.whatsapp}</li>}
+              {[settings.phone, settings.phone2].filter(Boolean).map((p) => (
+                <li key={p}>
+                  <a href={`tel:${p.replace(/[^+\d]/g, "")}`} className="hover:text-accent-text">
+                    {p}
+                  </a>
+                </li>
+              ))}
+              {(settings.whatsapp || settings.phone) && (
+                <li>
+                  <a
+                    href={`https://wa.me/${(settings.whatsapp || settings.phone).replace(/\D/g, "")}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="hover:text-accent-text"
+                  >
+                    {contact("whatsappLabel")}
+                  </a>
+                </li>
+              )}
               <li>
                 <a
                   href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`}
