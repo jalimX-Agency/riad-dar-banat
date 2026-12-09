@@ -16,14 +16,17 @@ export function RoomsFilter({ rooms, locale }: { rooms: RoomView[]; locale: stri
   const [open, setOpen] = useState(false);
 
   const filtered = useMemo(() => {
+    // Base price covers up to 2 guests; each guest beyond adds extraGuestPrice
+    // (same rule as the room row's "price for N guests" line).
+    const priceFor = (r: RoomView) => r.basePrice + (guests > 2 ? (r.extraGuestPrice ?? 0) * (guests - 2) : 0);
     const list = rooms.filter((r) => {
       if (guests > 0 && r.maxAdults < guests) return false;
-      if (budget > 0 && r.basePrice > budget) return false;
-      if (size > 0 && (r.sizeM2 ?? 0) < size) return false;
+      if (budget > 0 && priceFor(r) > budget) return false;
+      if (size > 0 && (r.sizeM2 ?? 0) !== size) return false;
       return true;
     });
-    if (sort === "priceAsc") return [...list].sort((a, b) => a.basePrice - b.basePrice);
-    if (sort === "priceDesc") return [...list].sort((a, b) => b.basePrice - a.basePrice);
+    if (sort === "priceAsc") return [...list].sort((a, b) => priceFor(a) - priceFor(b));
+    if (sort === "priceDesc") return [...list].sort((a, b) => priceFor(b) - priceFor(a));
     if (sort === "sizeDesc") return [...list].sort((a, b) => (b.sizeM2 ?? 0) - (a.sizeM2 ?? 0));
     return list;
   }, [rooms, guests, budget, size, sort]);
