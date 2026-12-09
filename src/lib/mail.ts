@@ -15,6 +15,24 @@ export function houseEmail() {
   return process.env.HOUSE_EMAIL || process.env.ADMIN_EMAIL || "";
 }
 
+/**
+ * Where house notifications (contact messages, new bookings) land:
+ * HOUSE_EMAIL / ADMIN_EMAIL env when set, otherwise the contact e-mail
+ * from the admin settings (info@riaddarbanat.com) — so notifications
+ * reach the house inbox without extra env configuration.
+ */
+export async function houseNotifyEmail(): Promise<string> {
+  const fromEnv = houseEmail();
+  if (fromEnv) return fromEnv;
+  try {
+    const { getSettings } = await import("@/lib/settings");
+    const settings = await getSettings();
+    return settings.email || "";
+  } catch {
+    return "";
+  }
+}
+
 export async function sendMail(to: string, subject: string, text: string): Promise<boolean> {
   if (!to) return false;
   if (!mailConfigured()) {
@@ -171,7 +189,7 @@ export async function sendBookingEmails(d: BookingEmailData) {
   const guest = bookingGuestEmail(data);
   const house = bookingHouseEmail(data);
   await sendMail(data.guestEmail, guest.subject, guest.text);
-  await sendMail(houseEmail(), house.subject, house.text);
+  await sendMail(await houseNotifyEmail(), house.subject, house.text);
 }
 
 export async function sendContactNotification(m: { name: string; email: string; phone?: string | null; body: string; locale: string }) {
@@ -186,5 +204,5 @@ export async function sendContactNotification(m: { name: string; email: string; 
     ``,
     `Lire et répondre : ${siteUrl()}/admin/messages`,
   ].join("\n");
-  await sendMail(houseEmail(), subject, text);
+  await sendMail(await houseNotifyEmail(), subject, text);
 }
