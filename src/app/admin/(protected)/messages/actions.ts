@@ -36,7 +36,7 @@ export async function sendReply(formData: FormData) {
   const closing = msg.locale === "en" ? "Warm regards," : msg.locale === "es" ? "Un cordial saludo," : "Bien cordialement,";
   const subject = msg.locale === "en" ? "Re: Your message — Riad Dar Banat" : msg.locale === "es" ? "Re: Su mensaje — Riad Dar Banat" : "Re : Votre message — Riad Dar Banat";
   const body = `${greeting}\n\n${text}\n\n${closing}\n${signature}`;
-  const result = await sendMailDetailed(msg.email, subject, body, settings.notifyEmail || settings.email);
+  const result = await sendMailDetailed(msg.email, subject, body, settings.notifyEmail || settings.email, msg.locale);
   if (result.ok) {
     await (db as unknown as { messageReply: { create: (a: { data: { messageId: string; body: string } }) => Promise<unknown> } }).messageReply.create({ data: { messageId: id, body: text } });
     await db.message.update({ where: { id }, data: { readAt: new Date() } });

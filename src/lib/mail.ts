@@ -39,28 +39,119 @@ export async function houseNotifyEmail(): Promise<string> {
 
 const EMAIL_LOGO = "https://media.riaddarbanat.com/brand/logo/email-logo.png";
 
-function brandedHtml(subject: string, text: string): string {
+const EMAIL_STRINGS: Record<string, { tagline: string; whatsappCta: string }> = {
+  fr: { tagline: "Maison d'hôtes — Médina de Marrakech", whatsappCta: "Écrire sur WhatsApp" },
+  en: { tagline: "Guest house — Marrakech Medina", whatsappCta: "Message us on WhatsApp" },
+  es: { tagline: "Casa de huéspedes — Medina de Marrakech", whatsappCta: "Escríbenos por WhatsApp" },
+};
+
+// Lines that only repeat what the HTML signature already shows. They stay in
+// the plain-text version, but are dropped from the HTML body to avoid a
+// duplicated name/address block right above the signature.
+const SIGN_OFF_LINE =
+  /^(Riad Dar Banat|Dar Banat)( —.*)?$|^24 Derb Chorafa.*$|^\+212 6[\d\s-]*$|^info@riaddarbanat\.com$|^Dar Banat — https?:\/\/.*$/;
+
+export function brandedHtml(subject: string, text: string, locale = "fr"): string {
+  const strings = EMAIL_STRINGS[locale] ?? EMAIL_STRINGS.fr;
   const esc = (v: string) => v.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-  const paras = text
+
+  const linkify = (v: string) => {
+    const anchors: string[] = [];
+    let out = esc(v).replace(/https:\/\/wa\.me\/(\d+) \(([^)]+)\)/g, (_m, digits: string, label: string) => {
+      anchors.push(`<a href="https://wa.me/${digits}" style="color:#b07d1e;font-weight:bold;text-decoration:none;">${label}</a>`);
+      return `\u0001${anchors.length - 1}\u0001`;
+    });
+    out = out.replace(/https?:\/\/[^\s<]+/g, (url) => `<a href="${url}" style="color:#b07d1e;font-weight:bold;">${url}</a>`);
+    return out.replace(/\u0001(\d+)\u0001/g, (_m, i: string) => anchors[Number(i)]);
+  };
+
+  const waDigits = text.match(/wa\.me\/(\d+)/)?.[1];
+
+  const blocks = text
     .split(/\n{2,}/)
-    .map((block) => `<p style="margin:0 0 14px;line-height:1.65;color:#24352b;font-size:15px;">${esc(block).replace(/\n/g, "<br>")}</p>`)
-    .join("");
-  return `<!doctype html><html><body style="margin:0;background:#f3ecdd;padding:24px 12px;font-family:Georgia,'Times New Roman',serif;">
+    .map((block) =>
+      block
+        .split("\n")
+        .filter((line) => !SIGN_OFF_LINE.test(line.trim()))
+        // The WhatsApp call-to-action button below carries this line in HTML.
+        .filter((line) => !(waDigits && /^\s*WhatsApp[^:]*:/i.test(line)))
+        .join("\n")
+        .trim(),
+    )
+    .filter((block) => block.length > 0);
+
+  const detailRow = (line: string) => {
+    const m = line.match(/^([^:]{2,40}?)\s*:\s*(.+)$/);
+    // Sentence lines like "Bonne nouvelle : votre réservation est confirmée."
+    // are prose, not recap rows.
+    if (!m || m[2].trim().endsWith(".")) return null;
+    return `<tr><td style="padding:5px 14px 5px 0;font-family:Arial,sans-serif;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:#6b5a33;vertical-align:top;white-space:nowrap;">${esc(m[1].trim())}</td><td style="padding:5px 0;font-size:15px;color:#173d2c;vertical-align:top;">${linkify(m[2].trim())}</td></tr>`;
+  };
+
+  // Render each block line by line: a run of 3+ "Label : value" lines (the
+  // booking recap) becomes a details box, everything else stays a paragraph.
+  const renderBlock = (block: string) => {
+    const out: string[] = [];
+    let prose: string[] = [];
+    let run: { line: string; row: string }[] = [];
+    const flushProse = () => {
+      if (prose.length) out.push(`<p style="margin:0 0 14px;line-height:1.65;color:#24352b;font-size:15px;">${prose.map(linkify).join("<br>")}</p>`);
+      prose = [];
+    };
+    const flushRun = () => {
+      if (run.length >= 3) {
+        flushProse();
+        out.push(`<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 16px;background:#faf3df;border:1px solid #e4d5ae;border-radius:12px;"><tr><td style="padding:14px 18px;"><table role="presentation" cellpadding="0" cellspacing="0">${run.map((r) => r.row).join("")}</table></td></tr></table>`);
+      } else if (run.length) {
+        // Short label runs stay readable as plain lines.
+        prose.push(...run.map((r) => r.line));
+      }
+      run = [];
+    };
+    for (const line of block.split("\n")) {
+      const row = detailRow(line);
+      if (row) run.push({ line, row });
+      else {
+        flushRun();
+        prose.push(line);
+      }
+    }
+    flushRun();
+    flushProse();
+    return out.join("");
+  };
+
+  const paras = blocks.map(renderBlock).join("");
+  const cta = waDigits
+    ? `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:6px 0 18px;"><tr><td style="background:#d9a03a;border-radius:999px;"><a href="https://wa.me/${waDigits}" style="display:inline-block;padding:11px 22px;font-family:Arial,sans-serif;font-size:14px;font-weight:bold;color:#173d2c;text-decoration:none;">${strings.whatsappCta}</a></td></tr></table>`
+    : "";
+
+  return `<!doctype html><html lang="${locale}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+  @media only screen and (max-width:480px){
+    .pad{padding-left:18px!important;padding-right:18px!important;}
+    .sig-logo,.sig-text{display:block!important;width:100%!important;}
+    .sig-logo{border-right:none!important;border-bottom:3px solid #d9a03a;padding:0 0 12px!important;}
+    .sig-text{padding:12px 0 0!important;}
+    h1{font-size:19px!important;}
+  }
+  </style></head><body style="margin:0;background:#f3ecdd;padding:24px 12px;font-family:Georgia,'Times New Roman',serif;">
+  <div style="display:none;max-height:0;overflow:hidden;">${esc(subject)}</div>
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center">
-  <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;background:#fffdf7;border-radius:18px;overflow:hidden;border:1px solid #e4d5ae;">
-    <tr><td style="background:#173d2c;padding:22px 28px;">
-      <img src="${EMAIL_LOGO}" alt="Riad Dar Banat" width="220" style="display:block;background:#fffdf7;border-radius:10px;padding:8px 12px;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#fffdf7;border-radius:18px;overflow:hidden;border:1px solid #e4d5ae;">
+    <tr><td class="pad" style="background:#173d2c;padding:22px 28px;border-bottom:3px solid #d9a03a;">
+      <img src="${EMAIL_LOGO}" alt="Riad Dar Banat" width="220" style="display:block;max-width:100%;background:#fffdf7;border-radius:10px;padding:8px 12px;">
     </td></tr>
-    <tr><td style="padding:26px 28px 8px;">
+    <tr><td class="pad" style="padding:26px 28px 8px;">
       <h1 style="margin:0 0 16px;font-size:21px;color:#173d2c;font-weight:normal;">${esc(subject)}</h1>
       ${paras}
+      ${cta}
     </td></tr>
-    <tr><td style="padding:10px 28px 26px;">
-      <table role="presentation" cellpadding="0" cellspacing="0"><tr>
-        <td style="padding-right:16px;border-right:3px solid #d9a03a;"><img src="${EMAIL_LOGO}" alt="Dar Banat" width="150" style="display:block;"></td>
-        <td style="padding-left:16px;font-family:Arial,sans-serif;font-size:13px;color:#24352b;line-height:1.7;">
+    <tr><td class="pad" style="padding:10px 28px 26px;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
+        <td class="sig-logo" style="padding-right:16px;border-right:3px solid #d9a03a;vertical-align:middle;"><img src="${EMAIL_LOGO}" alt="Dar Banat" width="150" style="display:block;max-width:100%;background:#ffffff;border:1px solid #e4d5ae;border-radius:8px;padding:6px 8px;"></td>
+        <td class="sig-text" style="padding-left:16px;font-family:Arial,sans-serif;font-size:13px;color:#24352b;line-height:1.7;vertical-align:middle;">
           <strong style="letter-spacing:.06em;">RIAD DAR BANAT</strong><br>
-          <em style="color:#6b5a33;">Maison d'hôtes — Médina de Marrakech</em><br>
+          <em style="color:#6b5a33;">${strings.tagline}</em><br>
           +212 657-088732 · +212 660-675718<br>
           <a href="mailto:info@riaddarbanat.com" style="color:#173d2c;">info@riaddarbanat.com</a><br>
           <a href="https://riaddarbanat.com" style="color:#b07d1e;font-weight:bold;">riaddarbanat.com</a><br>
@@ -74,14 +165,14 @@ function brandedHtml(subject: string, text: string): string {
 
 export type MailResult = { ok: boolean; reason: string };
 
-export async function sendMailDetailed(to: string, subject: string, text: string, replyTo?: string): Promise<MailResult> {
+export async function sendMailDetailed(to: string, subject: string, text: string, replyTo?: string, locale = "fr"): Promise<MailResult> {
   if (!to) return { ok: false, reason: "no-address" };
   if (!mailConfigured()) return { ok: false, reason: "not-configured" };
   try {
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ from: process.env.MAIL_FROM, to: [to], subject, text, html: brandedHtml(subject, text), ...(replyTo ? { reply_to: replyTo } : {}) }),
+      body: JSON.stringify({ from: process.env.MAIL_FROM, to: [to], subject, text, html: brandedHtml(subject, text, locale), ...(replyTo ? { reply_to: replyTo } : {}) }),
     });
     if (!res.ok) {
       const body = await res.text().catch(() => "");
@@ -93,7 +184,7 @@ export async function sendMailDetailed(to: string, subject: string, text: string
   }
 }
 
-export async function sendMail(to: string, subject: string, text: string, replyTo?: string): Promise<boolean> {
+export async function sendMail(to: string, subject: string, text: string, replyTo?: string, locale = "fr"): Promise<boolean> {
   if (!to) return false;
   if (!mailConfigured()) {
     console.info(`[mail:skipped] to=${to} subject="${subject}" (RESEND_API_KEY/MAIL_FROM not set)`);
@@ -103,7 +194,7 @@ export async function sendMail(to: string, subject: string, text: string, replyT
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ from: process.env.MAIL_FROM, to: [to], subject, text, html: brandedHtml(subject, text), ...(replyTo ? { reply_to: replyTo } : {}) }),
+      body: JSON.stringify({ from: process.env.MAIL_FROM, to: [to], subject, text, html: brandedHtml(subject, text, locale), ...(replyTo ? { reply_to: replyTo } : {}) }),
     });
     if (!res.ok) console.error(`[mail:failed] to=${to} status=${res.status}`);
     return res.ok;
@@ -262,7 +353,7 @@ export async function sendBookingEmails(d: BookingEmailData) {
   }
   const guest = bookingGuestEmail(data);
   const house = bookingHouseEmail(data);
-  await sendMail(data.guestEmail, guest.subject, guest.text, await houseNotifyEmail());
+  await sendMail(data.guestEmail, guest.subject, guest.text, await houseNotifyEmail(), data.locale);
   await sendMail(await houseNotifyEmail(), house.subject, house.text);
 }
 
