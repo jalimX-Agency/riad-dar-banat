@@ -1936,3 +1936,16 @@ h1, h2, h3 {
 .db-admin .db-cal-confirmed { background: #7fae8f; }
 .db-admin .db-cal-requested { background: var(--gold-500); }
 @media (max-width: 760px) { .db-adm-topbar { padding: 16px 16px 0; } .db-adm-promo { display: none; } }
+
+/* Calendar fixes */
+.db-admin { align-items: flex-start; }
+.db-adm-side { align-self: flex-start; }
+.db-cal-scroll { overflow-x: auto; border-radius: 16px; border: 1px solid var(--plaster-deep); background: #fffdf7; }
+.db-cal { border-collapse: separate; border-spacing: 0; width: max-content; min-width: 100%; }
+.db-cal th, .db-cal td { min-width: 34px; height: 34px; text-align: center; font-size: 12px; }
+.db-cal .db-cal-room { position: sticky; left: 0; z-index: 2; min-width: 110px; text-align: left; padding: 8px 12px; background: #2a1f08; color: var(--gold-300); }
+.db-cal thead th { background: #2a1f08; color: var(--gold-300); padding: 6px 2px; }
+.db-cal thead th span { display: block; line-height: 1.15; }
+.db-cal td { border-bottom: 1px solid #f0e8d5; border-right: 1px solid #f6efe0; }
+.db-cal td button, .db-cal td a { display: block; width: 100%; height: 100%; min-height: 34px; }
+.db-cal-today { box-shadow: inset 0 0 0 2px var(--gold-500); }

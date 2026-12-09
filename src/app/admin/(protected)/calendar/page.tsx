@@ -2,6 +2,7 @@ import Link from "next/link";
 import { requireUser } from "@/lib/admin/guard";
 import { db } from "@/lib/db";
 import { toggleBlockedDay } from "./actions";
+import { setBookingStatus } from "../bookings/actions";
 
 const DAY = 86400000;
 const iso = (d: Date) => d.toISOString().slice(0, 10);
@@ -30,7 +31,7 @@ export default async function AdminCalendar({ searchParams }: { searchParams: Pr
   const cellState = (roomId: string, dayIso: string) => {
     const t = new Date(`${dayIso}T00:00:00.000Z`).getTime();
     const b = bookings.find((x) => x.roomId === roomId && x.checkIn.getTime() <= t && x.checkOut.getTime() > t);
-    if (b) return { kind: b.status === "CONFIRMED" ? "confirmed" : "requested", label: `${b.guestName} · ${iso(b.checkIn)} → ${iso(b.checkOut)}` };
+    if (b) return { kind: b.status === "CONFIRMED" ? "confirmed" : "requested", label: `${b.guestName} · ${iso(b.checkIn)} → ${iso(b.checkOut)}`, ref: b.id.slice(-8).toUpperCase() };
     const bl = blocked.find((x) => (x.roomId === roomId || x.roomId === null) && x.startDate.getTime() <= t && x.endDate.getTime() > t);
     if (bl) return { kind: "blocked", label: bl.reason || "Bloqué" };
     return { kind: "free", label: "Libre — cliquer pour bloquer" };
@@ -81,7 +82,7 @@ export default async function AdminCalendar({ searchParams }: { searchParams: Pr
                   return (
                     <td key={i} className={`db-cal-cell db-cal-${st.kind}${past ? " db-cal-past" : ""}`} title={st.label}>
                       {st.kind === "confirmed" || st.kind === "requested" ? (
-                        <Link href="/admin/bookings" aria-label={st.label} className="db-cal-link" />
+                        <Link href={`/admin/bookings?q=${"ref" in st ? st.ref : ""}`} aria-label={st.label} className="db-cal-link" />
                       ) : (
                         <form action={toggleBlockedDay}>
                           <input type="hidden" name="roomId" value={r.id} />
@@ -99,8 +100,36 @@ export default async function AdminCalendar({ searchParams }: { searchParams: Pr
         </table>
       </div>
       <p className="mt-4 text-small text-ink-muted">
-        Les réservations confirmées bloquent les dates pour les visiteurs du site. Les demandes en attente (or) ne bloquent pas encore — confirmez-les dans <Link href="/admin/bookings" className="underline">Réservations</Link>. Pour une réservation Booking.com, bloquez les dates ici d&apos;un clic.
+        Les réservations confirmées bloquent les dates pour les visiteurs du site. Les demandes en attente (or) ne bloquent pas encore — confirmez-les ci-dessous ou dans <Link href="/admin/bookings" className="underline">Réservations</Link>. Pour une réservation Booking.com, bloquez les dates ici d&apos;un clic.
       </p>
+
+      <section className="db-adm-card" style={{ marginTop: 18 }}>
+        <h2>Demandes à confirmer</h2>
+        {bookings.filter((b) => b.status === "REQUESTED").length === 0 ? (
+          <p className="db-adm-mut">Aucune demande en attente ce mois-ci.</p>
+        ) : (
+          bookings.filter((b) => b.status === "REQUESTED").map((b) => (
+            <div key={b.id} className="db-adm-row">
+              <span>
+                <strong>{b.guestName}</strong>{" "}
+                <span className="db-adm-mut">
+                  · {roomName(rooms.find((r) => r.id === b.roomId) ?? { slug: "", translations: [] })} · {iso(b.checkIn)} → {iso(b.checkOut)} · {Number(b.totalPrice)} {b.currency} · réf {b.id.slice(-8).toUpperCase()}
+                </span>
+              </span>
+              <span className="db-adm-actions">
+                <form action={setBookingStatus}>
+                  <input type="hidden" name="id" value={b.id} /><input type="hidden" name="status" value="CONFIRMED" />
+                  <button type="submit" className="db-adm-act db-adm-act--ok">Confirmer</button>
+                </form>
+                <form action={setBookingStatus}>
+                  <input type="hidden" name="id" value={b.id} /><input type="hidden" name="status" value="CANCELLED" />
+                  <button type="submit" className="db-adm-act db-adm-act--no">Annuler</button>
+                </form>
+              </span>
+            </div>
+          ))
+        )}
+      </section>
     </>
   );
 }
