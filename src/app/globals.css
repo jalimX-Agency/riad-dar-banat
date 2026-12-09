@@ -2018,3 +2018,7 @@ h1, h2, h3 {
 .db-adm-lang.is-active { background: var(--gold-500); color: #2a1f08; }
 .db-adm-lang--site { background: #2a1f08; color: var(--gold-300); }
 button.db-adm-tab { border: 0; cursor: pointer; font: inherit; }
+
+.db-adm-ic { width: 20px; height: 20px; flex: none; display: inline-flex; }
+.db-adm-ic svg { width: 20px; height: 20px; }
+.db-adm-link.is-active .db-adm-ic { color: var(--gold-600); }
