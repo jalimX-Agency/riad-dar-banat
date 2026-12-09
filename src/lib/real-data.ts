@@ -104,6 +104,7 @@ export const REAL_SETTINGS = {
   phone2: "+212 660-675718",
   whatsapp: "+212 657-088732",
   email: "info@riaddarbanat.com",
+  bookingUrl: "https://www.booking.com/hotel/ma/riad-dar-banat-mrksh.fr.html",
   addressFr: "24 Derb Chorafa, Arset Loughzail, Médina, Marrakech",
   addressEn: "24 Derb Chorafa, Arset Loughzail, Medina, Marrakech",
   addressEs: "24 Derb Chorafa, Arset Loughzail, Medina, Marrakech",
