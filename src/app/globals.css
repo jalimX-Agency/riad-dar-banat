@@ -2011,3 +2011,10 @@ h1, h2, h3 {
 .db-adm-roomprice { font-family: var(--font-display); font-size: 21px; color: var(--gold-700); white-space: nowrap; }
 .db-adm-roomprice small { font-size: 12px; }
 .db-adm-roombody .db-adm-actions { margin-top: 14px; }
+
+/* Admin language pills */
+.db-adm-langs { display: inline-flex; gap: 6px; align-items: center; }
+.db-adm-lang { padding: 8px 14px; border-radius: 999px; background: #efe5cf; color: #33503f; font-size: 13px; font-weight: 700; text-decoration: none; }
+.db-adm-lang.is-active { background: var(--gold-500); color: #2a1f08; }
+.db-adm-lang--site { background: #2a1f08; color: var(--gold-300); }
+button.db-adm-tab { border: 0; cursor: pointer; font: inherit; }
