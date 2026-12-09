@@ -1949,3 +1949,16 @@ h1, h2, h3 {
 .db-cal td { border-bottom: 1px solid #f0e8d5; border-right: 1px solid #f6efe0; }
 .db-cal td button, .db-cal td a { display: block; width: 100%; height: 100%; min-height: 34px; }
 .db-cal-today { box-shadow: inset 0 0 0 2px var(--gold-500); }
+
+/* Messages inbox */
+.db-adm-msglist { display: grid; gap: 14px; }
+.db-adm-msg { background: #fffdf7; border: 1px solid var(--plaster-deep); border-radius: 22px; padding: 20px 22px; box-shadow: 0 8px 24px rgba(42,31,8,.05); }
+.db-adm-msg.is-new { border-color: var(--gold-500); box-shadow: 0 10px 28px rgba(181,122,30,.14); }
+.db-adm-msg-head { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.db-adm-av--lg { width: 48px; height: 48px; font-size: 16px; }
+.db-adm-msg-who { display: flex; flex-direction: column; }
+.db-adm-msg-who strong { font-family: var(--font-display); font-size: 19px; font-weight: 500; }
+.db-adm-msg-meta { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+.db-adm-msg-body { margin: 14px 0 16px; white-space: pre-wrap; line-height: 1.6; }
+.db-adm-act--mail { background: var(--gold-foil); color: #2a1f08; }
+.db-admin .db-btn--main { color: #2a1f08; }
