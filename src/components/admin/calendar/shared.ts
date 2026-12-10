@@ -19,7 +19,9 @@ export const isWeekend = (iso: string) => {
 };
 
 export const STATUS: Record<CalBooking["status"], { label: string; cls: string }> = {
-  REQUESTED: { label: "Demande à confirmer", cls: "is-req" },
+  REQUESTED: { label: "En attente", cls: "is-req" },
+  PAYMENT_PENDING: { label: "Paiement en attente", cls: "is-pay" },
+  PAYMENT_REVIEW: { label: "Paiement en vérification", cls: "is-rev" },
   CONFIRMED: { label: "Confirmée", cls: "is-conf" },
 };
 

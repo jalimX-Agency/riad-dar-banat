@@ -44,7 +44,7 @@ export function BookingPanel({ booking, rooms, onClose, onChanged }: { booking: 
 
 function Details({ booking, room, onEdit, onChanged }: { booking: CalBooking; room?: CalRoom; onEdit: () => void; onChanged: () => void }) {
   const [pending, start] = useTransition();
-  const act = (status: "CONFIRMED" | "CANCELLED") =>
+  const act = (status: "PAYMENT_PENDING" | "PAYMENT_REVIEW" | "CONFIRMED" | "CANCELLED") =>
     start(async () => {
       if (status === "CANCELLED" && !window.confirm(`Annuler la réservation de ${booking.guest} ? Le client reçoit un e-mail et les nuits redeviennent libres.`)) return;
       const r = await setStatusFromCalendar(booking.id, status);
@@ -55,7 +55,7 @@ function Details({ booking, room, onEdit, onChanged }: { booking: CalBooking; ro
 
   return (
     <>
-      <span className={cn("adm-pill", booking.status === "CONFIRMED" ? "adm-pill--ok" : "adm-pill--warn")}>{STATUS[booking.status].label}</span>
+      <span className={cn("adm-pill", booking.status === "CONFIRMED" ? "adm-pill--ok" : booking.status === "PAYMENT_PENDING" ? "adm-pill--pay" : booking.status === "PAYMENT_REVIEW" ? "adm-pill--rev" : "adm-pill--warn")}>{STATUS[booking.status].label}</span>
 
       <dl className="cc-dl">
         <dt>Chambre</dt>
@@ -97,10 +97,32 @@ function Details({ booking, room, onEdit, onChanged }: { booking: CalBooking; ro
       </div>
 
       <div className="cc-drawer-foot">
-        {booking.status !== "CONFIRMED" && (
-          <button type="button" disabled={pending} onClick={() => act("CONFIRMED")} className="adm-btn adm-btn--primary">
+        {booking.status === "REQUESTED" && (
+          <button type="button" disabled={pending} onClick={() => act("PAYMENT_PENDING")} className="adm-btn adm-btn--primary">
             {pending && <Loader2 className="adm-spin" aria-hidden="true" />}
-            Confirmer
+            → Paiement en attente
+          </button>
+        )}
+        {booking.status === "PAYMENT_PENDING" && (
+          <button type="button" disabled={pending} onClick={() => act("PAYMENT_REVIEW")} className="adm-btn adm-btn--primary">
+            {pending && <Loader2 className="adm-spin" aria-hidden="true" />}
+            → Paiement en vérification
+          </button>
+        )}
+        {booking.status === "PAYMENT_REVIEW" && (
+          <>
+            <button type="button" disabled={pending} onClick={() => act("PAYMENT_PENDING")} className="adm-btn">
+              ← Paiement en attente
+            </button>
+            <button type="button" disabled={pending} onClick={() => act("CONFIRMED")} className="adm-btn adm-btn--primary">
+              {pending && <Loader2 className="adm-spin" aria-hidden="true" />}
+              ✓ Confirmer le paiement
+            </button>
+          </>
+        )}
+        {(booking.status === "REQUESTED" || booking.status === "PAYMENT_PENDING") && (
+          <button type="button" disabled={pending} onClick={() => act("CONFIRMED")} className="adm-btn">
+            Confirmer directement
           </button>
         )}
         <button type="button" disabled={pending} onClick={onEdit} className="adm-btn">

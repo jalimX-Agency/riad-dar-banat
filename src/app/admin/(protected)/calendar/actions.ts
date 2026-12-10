@@ -84,7 +84,7 @@ export async function applyChanges(input: ApplyInput): Promise<ActionResult> {
     for (const room of rooms)
       for (const r of ranges) {
         const clash = await db.booking.findFirst({
-          where: { roomId: room.id, status: { in: ["REQUESTED", "CONFIRMED"] }, checkIn: { lt: r.end }, checkOut: { gt: r.start } },
+          where: { roomId: room.id, status: { in: ["REQUESTED", "PAYMENT_PENDING", "PAYMENT_REVIEW", "CONFIRMED"] }, checkIn: { lt: r.end }, checkOut: { gt: r.start } },
           select: { guestName: true, id: true },
         });
         if (clash) return { ok: false, error: `${nameOf(room)} a déjà une réservation (${clash.guestName}, réf ${clash.id.slice(-8).toUpperCase()}) sur ${frRange(r.start, r.end)}. Rien n’a été fermé.` };
@@ -199,7 +199,7 @@ export async function updateBookingDetails(input: BookingEdit): Promise<ActionRe
 
   const roomName = room.translations[0]?.name ?? room.slug;
   const clash = await db.booking.findFirst({
-    where: { id: { not: input.id }, roomId: room.id, status: { in: ["REQUESTED", "CONFIRMED"] }, checkIn: { lt: checkOut }, checkOut: { gt: checkIn } },
+    where: { id: { not: input.id }, roomId: room.id, status: { in: ["REQUESTED", "PAYMENT_PENDING", "PAYMENT_REVIEW", "CONFIRMED"] }, checkIn: { lt: checkOut }, checkOut: { gt: checkIn } },
     select: { guestName: true, id: true },
   });
   if (clash) return { ok: false, error: `${roomName} est déjà réservée sur ces nuits (${clash.guestName}, réf ${clash.id.slice(-8).toUpperCase()}). Rien n’a été modifié.` };
@@ -227,16 +227,19 @@ export async function updateBookingDetails(input: BookingEdit): Promise<ActionRe
   return { ok: true, message: `Réservation de ${guestName} mise à jour.${warn}` };
 }
 
-/** Confirm or cancel a booking from the calendar panel (the guest gets the usual email). */
-export async function setStatusFromCalendar(id: string, status: "CONFIRMED" | "CANCELLED"): Promise<ActionResult> {
+/** Advance, confirm or cancel a booking from the calendar panel (confirm / cancel email the guest). */
+export async function setStatusFromCalendar(id: string, status: "PAYMENT_PENDING" | "PAYMENT_REVIEW" | "CONFIRMED" | "CANCELLED"): Promise<ActionResult> {
   await requireUser();
-  if (status === "CONFIRMED") {
-    const b = await db.booking.findUnique({ where: { id }, select: { roomId: true, checkIn: true, checkOut: true } });
-    if (!b) return { ok: false, error: "Réservation introuvable." };
-    const clash = await db.booking.findFirst({ where: { id: { not: id }, roomId: b.roomId, status: "CONFIRMED", checkIn: { lt: b.checkOut }, checkOut: { gt: b.checkIn } }, select: { guestName: true } });
-    if (clash) return { ok: false, error: `Impossible : la chambre est déjà confirmée pour ${clash.guestName} sur ces nuits.` };
+  try {
+    await updateBookingStatus(id, status);
+  } catch (e) {
+    return { ok: false, error: e instanceof Error ? e.message : "Le statut n’a pas pu être changé." };
   }
-  await updateBookingStatus(id, status);
   revalidatePath("/admin", "layout");
-  return { ok: true, message: status === "CONFIRMED" ? "Réservation confirmée, le client est prévenu par e-mail." : "Réservation annulée, le client est prévenu par e-mail." };
+  const message =
+    status === "CONFIRMED" ? "Paiement confirmé, réservation confirmée : le client est prévenu par e-mail."
+    : status === "CANCELLED" ? "Réservation annulée, le client est prévenu par e-mail."
+    : status === "PAYMENT_PENDING" ? "Statut : paiement en attente. Les dates sont bloquées."
+    : "Statut : paiement en vérification. Les dates restent bloquées.";
+  return { ok: true, message };
 }

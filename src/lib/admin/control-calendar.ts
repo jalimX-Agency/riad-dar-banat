@@ -13,7 +13,7 @@ export type CalBooking = {
   checkIn: string;
   checkOut: string;
   nights: number;
-  status: "REQUESTED" | "CONFIRMED";
+  status: "REQUESTED" | "PAYMENT_PENDING" | "PAYMENT_REVIEW" | "CONFIRMED";
   guest: string;
   guests: number;
   phone: string;
@@ -44,7 +44,7 @@ export type CalendarData = {
 export async function loadCalendar(from: Date, to: Date): Promise<CalendarData> {
   const [roomRows, bookingRows, blockRows, overrides, ratesReady] = await Promise.all([
     db.room.findMany({ where: { active: true }, orderBy: { order: "asc" }, include: { translations: { select: { locale: true, name: true } } } }),
-    db.booking.findMany({ where: { status: { in: ["REQUESTED", "CONFIRMED"] }, checkIn: { lt: to }, checkOut: { gt: from } }, orderBy: { checkIn: "asc" } }),
+    db.booking.findMany({ where: { status: { in: ["REQUESTED", "PAYMENT_PENDING", "PAYMENT_REVIEW", "CONFIRMED"] }, checkIn: { lt: to }, checkOut: { gt: from } }, orderBy: { checkIn: "asc" } }),
     db.blockedDate.findMany({ where: { startDate: { lt: to }, endDate: { gt: from } } }),
     loadOverrides(from, to),
     db.rateOverride.count({ take: 1 }).then(() => true).catch(() => false),
@@ -81,7 +81,7 @@ export async function loadCalendar(from: Date, to: Date): Promise<CalendarData> 
       checkIn: toISO(b.checkIn),
       checkOut: toISO(b.checkOut),
       nights: Math.round((b.checkOut.getTime() - b.checkIn.getTime()) / 86_400_000),
-      status: b.status === "CONFIRMED" ? "CONFIRMED" : "REQUESTED",
+      status: b.status === "CONFIRMED" ? "CONFIRMED" : b.status === "PAYMENT_PENDING" ? "PAYMENT_PENDING" : b.status === "PAYMENT_REVIEW" ? "PAYMENT_REVIEW" : "REQUESTED",
       guest: b.guestName,
       guests: b.guests,
       phone: b.guestPhone,

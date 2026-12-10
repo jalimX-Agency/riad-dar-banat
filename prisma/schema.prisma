@@ -20,6 +20,8 @@ enum Locale {
 
 enum BookingStatus {
   REQUESTED
+  PAYMENT_PENDING
+  PAYMENT_REVIEW
   CONFIRMED
   CANCELLED
 }

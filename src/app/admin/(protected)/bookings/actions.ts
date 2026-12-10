@@ -12,8 +12,8 @@ const str = (form: FormData, key: string) => String(form.get(key) ?? "").trim();
 export async function setBookingStatus(form: FormData) {
   await requireUser();
   const status = str(form, "status");
-  if (status !== "CONFIRMED" && status !== "CANCELLED" && status !== "REQUESTED") redirect("/admin/bookings");
-  await updateBookingStatus(str(form, "id"), status);
+  if (!["CONFIRMED", "CANCELLED", "REQUESTED", "PAYMENT_PENDING", "PAYMENT_REVIEW"].includes(status)) redirect("/admin/bookings");
+  await updateBookingStatus(str(form, "id"), status as never);
   const back = str(form, "back");
   redirect(back.startsWith("/admin/") ? back : "/admin/bookings");
 }
@@ -32,7 +32,7 @@ export async function createManualBooking(form: FormData) {
   const guests = Math.max(1, Math.min(6, Number(str(form, "guests")) || 2));
   const guestName = str(form, "guestName");
   const source = isSource(str(form, "source")) ? str(form, "source") : "direct";
-  const status = str(form, "status") === "REQUESTED" ? "REQUESTED" : "CONFIRMED";
+  const status = ["REQUESTED", "PAYMENT_PENDING", "PAYMENT_REVIEW"].includes(str(form, "status")) ? str(form, "status") : "CONFIRMED";
   const fail = (e: string) => redirect(`/admin/bookings?new=1&err=${e}`);
   if (!roomId || !guestName) fail("missing");
   const avail = await getAvailability("fr", { checkIn, checkOut, guests });

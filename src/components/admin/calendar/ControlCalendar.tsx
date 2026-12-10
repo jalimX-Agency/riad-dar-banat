@@ -125,7 +125,7 @@ export function ControlCalendar({ data, today, view, openBooking }: { data: Cale
     const out = new Set<string>();
     type Item = { id: string; roomId: string; s: string; e: string; label: string; booking?: CalBooking };
     const items: Item[] = [
-      ...data.bookings.map((b) => ({ id: b.id, roomId: b.roomId, s: b.checkIn, e: b.checkOut, booking: b, label: `${b.guest} (${b.status === "CONFIRMED" ? "confirmée" : "demande"})` })),
+      ...data.bookings.map((b) => ({ id: b.id, roomId: b.roomId, s: b.checkIn, e: b.checkOut, booking: b, label: `${b.guest} (${STATUS[b.status].label.toLowerCase()})` })),
       ...data.rooms.flatMap((r) => blocksOf(r.id).map((k) => ({ id: k.id, roomId: r.id, s: k.start, e: k.end, label: k.roomId === null ? "maison fermée" : `fermeture${k.reason ? ` · ${k.reason}` : ""}` }))),
     ];
     const pairs: { room: string; a: Item; b: Item; from: string; to: string }[] = [];
@@ -133,8 +133,9 @@ export function ControlCalendar({ data, today, view, openBooking }: { data: Cale
       for (let j = i + 1; j < items.length; j++) {
         const x = items[i];
         const y = items[j];
-        // two requests on the same nights are normal (the owner confirms one): only flag confirmed vs anything
-        const conflict = x.booking?.status === "CONFIRMED" || y.booking?.status === "CONFIRMED" || (x.booking && !y.booking) || (!x.booking && y.booking);
+        // two "En attente" requests on the same nights are normal; payment-blocked and confirmed stays conflict with anything
+        const blocking = (s?: string) => s === "CONFIRMED" || s === "PAYMENT_PENDING" || s === "PAYMENT_REVIEW";
+        const conflict = blocking(x.booking?.status) || blocking(y.booking?.status) || (x.booking && !y.booking) || (!x.booking && y.booking);
         if (x.roomId === y.roomId && x.s < y.e && y.s < x.e && (x.booking || y.booking) && conflict) {
           out.add(x.id).add(y.id);
           pairs.push({ room: data.rooms.find((r) => r.id === x.roomId)?.name ?? "", a: x, b: y, from: x.s > y.s ? x.s : y.s, to: x.e < y.e ? x.e : y.e });
@@ -562,7 +563,13 @@ export function ControlCalendar({ data, today, view, openBooking }: { data: Cale
           <span className="cc-swatch is-conf" /> Confirmée (bloque le site)
         </li>
         <li>
-          <span className="cc-swatch is-req" /> Demande à confirmer
+          <span className="cc-swatch is-req" /> En attente
+        </li>
+        <li>
+          <span className="cc-swatch is-pay" /> Paiement en attente (bloque)
+        </li>
+        <li>
+          <span className="cc-swatch is-rev" /> Paiement en vérification (bloque)
         </li>
         <li>
           <span className="cc-swatch is-block" /> Fermée

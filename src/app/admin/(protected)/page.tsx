@@ -29,7 +29,7 @@ export default async function AdminHome() {
   const [rooms, active, blocks, requests, unread, recentMessages, monthConfirmed, lastMonthConfirmed] = await Promise.all([
     db.room.findMany({ where: { active: true }, orderBy: { order: "asc" }, include: { translations: { where: { locale: "fr" }, select: { name: true } } } }),
     db.booking.findMany({
-      where: { status: { in: ["REQUESTED", "CONFIRMED"] }, checkIn: { lt: horizon }, checkOut: { gt: today } },
+      where: { status: { in: ["REQUESTED", "PAYMENT_PENDING", "PAYMENT_REVIEW", "CONFIRMED"] }, checkIn: { lt: horizon }, checkOut: { gt: today } },
       orderBy: { checkIn: "asc" },
       include: { room: { include: { translations: { where: { locale: "fr" }, select: { name: true } } } } },
     }),
@@ -55,6 +55,7 @@ export default async function AdminHome() {
   const departures = confirmed.filter((b) => same(b.checkOut, today));
   const inHouse = confirmed.filter((b) => b.checkIn <= today && b.checkOut > today);
   const requestsCount = await db.booking.count({ where: { status: "REQUESTED" } });
+  const paymentReviewCount = await db.booking.count({ where: { status: "PAYMENT_REVIEW" } });
 
   // next 30 nights: confirmed room-nights per night
   const nights = eachNight(today, horizon);
@@ -83,7 +84,7 @@ export default async function AdminHome() {
   const week = nights.slice(0, 7);
   const cellOf = (roomId: string, d: Date) => {
     const b = active.find((x) => x.roomId === roomId && x.checkIn <= d && x.checkOut > d);
-    if (b) return { kind: b.status === "CONFIRMED" ? "conf" : "req", label: b.guestName, start: same(b.checkIn, d) };
+    if (b) return { kind: b.status === "CONFIRMED" ? "conf" : b.status === "PAYMENT_PENDING" ? "pay" : b.status === "PAYMENT_REVIEW" ? "rev" : "req", label: b.guestName, start: same(b.checkIn, d) };
     if (blocks.some((k) => (k.roomId === roomId || k.roomId === null) && k.startDate <= d && k.endDate > d)) return { kind: "block", label: "Fermée", start: false };
     return { kind: "free", label: "", start: false };
   };
@@ -103,16 +104,28 @@ export default async function AdminHome() {
       </header>
 
       {/* alerts: only when something waits for the owner */}
-      {(requestsCount > 0 || unread > 0) && (
+      {(requestsCount > 0 || paymentReviewCount > 0 || unread > 0) && (
         <div className="adm-alerts">
+          {paymentReviewCount > 0 && (
+            <Link href="/admin/bookings?status=PAYMENT_REVIEW" className="adm-alert adm-alert--warn">
+              <TriangleAlert aria-hidden="true" />
+              <span>
+                <strong>
+                  {paymentReviewCount} paiement{paymentReviewCount > 1 ? "s" : ""} à vérifier
+                </strong>{" "}
+                — confirmez le paiement pour confirmer la réservation.
+              </span>
+              <ArrowRight aria-hidden="true" className="adm-alert-go" />
+            </Link>
+          )}
           {requestsCount > 0 && (
             <Link href="/admin/bookings?status=REQUESTED" className="adm-alert adm-alert--warn">
               <TriangleAlert aria-hidden="true" />
               <span>
                 <strong>
-                  {requestsCount} demande{requestsCount > 1 ? "s" : ""} de réservation à confirmer
+                  {requestsCount} demande{requestsCount > 1 ? "s" : ""} en attente
                 </strong>{" "}
-                — les dates ne sont bloquées qu’après confirmation.
+                — les dates se bloquent dès « Paiement en attente ».
               </span>
               <ArrowRight aria-hidden="true" className="adm-alert-go" />
             </Link>
@@ -205,7 +218,13 @@ export default async function AdminHome() {
               <i className="is-conf" /> Confirmée
             </li>
             <li>
-              <i className="is-req" /> Demande
+              <i className="is-req" /> En attente
+            </li>
+            <li>
+              <i className="is-pay" /> Paiement en attente
+            </li>
+            <li>
+              <i className="is-rev" /> Paiement en vérification
             </li>
             <li>
               <i className="is-block" /> Fermée

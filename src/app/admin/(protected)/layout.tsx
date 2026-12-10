@@ -7,7 +7,7 @@ import { db } from "@/lib/db";
 export default async function ProtectedLayout({ children }: { children: React.ReactNode }) {
   await requireUser();
   const [pendingBookings, unreadMessages] = await Promise.all([
-    db.booking.count({ where: { status: "REQUESTED" } }).catch(() => 0),
+    db.booking.count({ where: { status: { in: ["REQUESTED", "PAYMENT_REVIEW"] } } }).catch(() => 0),
     db.message.count({ where: { readAt: null } }).catch(() => 0),
   ]);
   return (

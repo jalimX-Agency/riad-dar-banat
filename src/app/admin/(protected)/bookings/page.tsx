@@ -10,13 +10,17 @@ import { BOOKING_SOURCES, sourceLabel } from "@/lib/admin/booking-sources";
 const day = (d: Date) => new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(d).replace(/\./g, "");
 const money = (n: number, c: string) => `${new Intl.NumberFormat("fr-FR").format(n)} ${c === "EUR" ? "€" : c}`;
 const STATUS: Record<string, { label: string; cls: string }> = {
-  REQUESTED: { label: "À confirmer", cls: "db-adm-pill--req" },
+  REQUESTED: { label: "En attente", cls: "db-adm-pill--req" },
+  PAYMENT_PENDING: { label: "Paiement en attente", cls: "db-adm-pill--pay" },
+  PAYMENT_REVIEW: { label: "Paiement en vérification", cls: "db-adm-pill--rev" },
   CONFIRMED: { label: "Confirmée", cls: "db-adm-pill--conf" },
   CANCELLED: { label: "Annulée", cls: "db-adm-pill--can" },
 };
 const TABS = [
   { key: "", label: "Toutes" },
-  { key: "REQUESTED", label: "À confirmer" },
+  { key: "REQUESTED", label: "En attente" },
+  { key: "PAYMENT_PENDING", label: "Paiement en attente" },
+  { key: "PAYMENT_REVIEW", label: "Paiement en vérification" },
   { key: "CONFIRMED", label: "Confirmées" },
   { key: "CANCELLED", label: "Annulées" },
 ];
@@ -36,7 +40,7 @@ export default async function AdminBookings({ searchParams }: { searchParams: Pr
     const ref = b.id.slice(-8).toUpperCase();
     return [b.guestName, b.guestEmail, b.guestPhone ?? "", ref, roomName(b.room)].join(" ").toLowerCase().includes(needle);
   });
-  const counts: Record<string, number> = { "": all.length, REQUESTED: 0, CONFIRMED: 0, CANCELLED: 0 };
+  const counts: Record<string, number> = { "": all.length, REQUESTED: 0, PAYMENT_PENDING: 0, PAYMENT_REVIEW: 0, CONFIRMED: 0, CANCELLED: 0 };
   for (const b of all) counts[b.status] = (counts[b.status] ?? 0) + 1;
   const back = `/admin/bookings${status || q ? `?${new URLSearchParams({ ...(status && { status }), ...(q && { q }) })}` : ""}`;
 
@@ -84,7 +88,7 @@ export default async function AdminBookings({ searchParams }: { searchParams: Pr
             <label>Départ<input type="date" name="checkOut" required /></label>
             <label>Voyageurs<input type="number" name="guests" min="1" max="6" defaultValue="2" required /></label>
             <label>Statut
-              <select name="status" defaultValue="CONFIRMED"><option value="CONFIRMED">Confirmée</option><option value="REQUESTED">À confirmer</option></select>
+              <select name="status" defaultValue="CONFIRMED"><option value="CONFIRMED">Confirmée</option><option value="REQUESTED">En attente</option><option value="PAYMENT_PENDING">Paiement en attente</option><option value="PAYMENT_REVIEW">Paiement en vérification</option></select>
             </label>
             <label>Nom du client<input name="guestName" required /></label>
             <label>Téléphone / WhatsApp<input name="guestPhone" /></label>
@@ -175,10 +179,34 @@ export default async function AdminBookings({ searchParams }: { searchParams: Pr
                           {b.status === "REQUESTED" && (
                             <form action={setBookingStatus}>
                               <input type="hidden" name="id" value={b.id} />
+                              <input type="hidden" name="status" value="PAYMENT_PENDING" />
+                              <input type="hidden" name="back" value={back} />
+                              <button type="submit" className="db-adm-act db-adm-act--next">→ Paiement en attente</button>
+                            </form>
+                          )}
+                          {b.status === "PAYMENT_PENDING" && (
+                            <form action={setBookingStatus}>
+                              <input type="hidden" name="id" value={b.id} />
+                              <input type="hidden" name="status" value="PAYMENT_REVIEW" />
+                              <input type="hidden" name="back" value={back} />
+                              <button type="submit" className="db-adm-act db-adm-act--next">→ Paiement en vérification</button>
+                            </form>
+                          )}
+                          {b.status === "PAYMENT_REVIEW" && (
+                            <form action={setBookingStatus}>
+                              <input type="hidden" name="id" value={b.id} />
+                              <input type="hidden" name="status" value="PAYMENT_PENDING" />
+                              <input type="hidden" name="back" value={back} />
+                              <button type="submit" className="db-adm-act">← Paiement en attente</button>
+                            </form>
+                          )}
+                          {(b.status === "REQUESTED" || b.status === "PAYMENT_PENDING" || b.status === "PAYMENT_REVIEW") && (
+                            <form action={setBookingStatus}>
+                              <input type="hidden" name="id" value={b.id} />
                               <input type="hidden" name="status" value="CONFIRMED" />
                               <input type="hidden" name="back" value={back} />
                               <button type="submit" className="db-adm-act db-adm-act--ok">
-                                Confirmer
+                                {b.status === "PAYMENT_REVIEW" ? "✓ Confirmer le paiement" : "Confirmer directement"}
                               </button>
                             </form>
                           )}

@@ -78,7 +78,7 @@ type DbLike = Pick<typeof db, "booking" | "blockedDate">;
 
 async function roomIsFree(roomId: string, checkIn: Date, checkOut: Date, tx: DbLike = db): Promise<boolean> {
   const [booked, blocked] = await Promise.all([
-    tx.booking.count({ where: { roomId, status: "CONFIRMED", ...overlaps(checkIn, checkOut) } }),
+    tx.booking.count({ where: { roomId, status: { in: ["CONFIRMED", "PAYMENT_PENDING", "PAYMENT_REVIEW"] }, ...overlaps(checkIn, checkOut) } }),
     tx.blockedDate.count({
       where: {
         AND: [{ OR: [{ roomId }, { roomId: null }] }, { startDate: { lt: checkOut } }, { endDate: { gt: checkIn } }],
