@@ -169,6 +169,14 @@ model SiteSettings {
   houseRulesEn  String   @default("")
   houseRulesEs  String   @default("")
   services      Json     @default("[]")
+  bankName      String   @default("")
+  bankHolder    String   @default("")
+  bankIban      String   @default("")
+  bankSwift     String   @default("")
+  depositNoteFr String   @default("")
+  depositNoteEn String   @default("")
+  depositNoteEs String   @default("")
+  depositDeadlineHours Int @default(0) // 0 = no deadline stated in the deposit e-mail
   updatedAt     DateTime @updatedAt
 }
 

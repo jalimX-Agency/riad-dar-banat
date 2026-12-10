@@ -6,6 +6,7 @@ import { ConfirmSubmit } from "@/components/admin/ConfirmSubmit";
 import { todayMarrakech, toISO } from "@/lib/rates";
 import { createManualBooking, deleteBooking, setBookingStatus } from "./actions";
 import { BOOKING_SOURCES, sourceLabel } from "@/lib/admin/booking-sources";
+import { getSettings } from "@/lib/settings";
 
 const day = (d: Date) => new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(d).replace(/\./g, "");
 const money = (n: number, c: string) => `${new Intl.NumberFormat("fr-FR").format(n)} ${c === "EUR" ? "€" : c}`;
@@ -31,6 +32,8 @@ export default async function AdminBookings({ searchParams }: { searchParams: Pr
   const today = todayMarrakech();
   const all = await db.booking.findMany({ orderBy: [{ checkIn: "asc" }, { createdAt: "desc" }], include: { room: { include: { translations: true } } } });
   const rooms = await db.room.findMany({ where: { active: true }, orderBy: { order: "asc" }, include: { translations: true } });
+  const settings = await getSettings();
+  const nowMs = Date.now();
   const roomName = (r: { slug: string; translations: { locale: string; name: string }[] }) => r.translations.find((t) => t.locale === "fr")?.name ?? r.slug;
   const needle = q.trim().toLowerCase();
   const bookings = all.filter((b) => {
@@ -173,6 +176,21 @@ export default async function AdminBookings({ searchParams }: { searchParams: Pr
                         <span className={`db-adm-pill ${STATUS[b.status]?.cls ?? ""}`}>{STATUS[b.status]?.label ?? b.status}</span>
                         <br />
                         <span className="db-adm-src">{sourceLabel((b as { source?: string }).source ?? "direct")}</span>
+                        {b.status === "PAYMENT_PENDING" && (() => {
+                          const src = (b as { source?: string }).source ?? "direct";
+                          const ageH = Math.floor((nowMs - b.updatedAt.getTime()) / 3600000);
+                          const overdue = settings.depositDeadlineHours > 0 && ageH > settings.depositDeadlineHours;
+                          return (
+                            <>
+                              <br />
+                              <span className={overdue ? "db-adm-overdue" : "adm-muted"}>
+                                {overdue ? `Délai acompte dépassé (${settings.depositDeadlineHours} h) — relancez ou annulez` : `Acompte demandé il y a ${ageH < 24 ? `${ageH} h` : `${Math.floor(ageH / 24)} j`}`}
+                              </span>
+                              {src !== "direct" && <><br /><span className="adm-muted">Canal externe : acompte via le canal, pas d&apos;e-mail automatique</span></>}
+                              {src === "direct" && !settings.bankIban && <><br /><span className="db-adm-overdue">IBAN non renseigné : aucun e-mail acompte envoyé (Réglages → Paiement acompte)</span></>}
+                            </>
+                          );
+                        })()}
                       </td>
                       <td>
                         <div className="db-adm-actions">
@@ -190,6 +208,14 @@ export default async function AdminBookings({ searchParams }: { searchParams: Pr
                               <input type="hidden" name="status" value="PAYMENT_REVIEW" />
                               <input type="hidden" name="back" value={back} />
                               <button type="submit" className="db-adm-act db-adm-act--next">→ Paiement en vérification</button>
+                            </form>
+                          )}
+                          {b.status === "PAYMENT_PENDING" && ((b as { source?: string }).source ?? "direct") === "direct" && b.guestEmail && settings.bankIban && (
+                            <form action={setBookingStatus}>
+                              <input type="hidden" name="id" value={b.id} />
+                              <input type="hidden" name="status" value="PAYMENT_PENDING" />
+                              <input type="hidden" name="back" value={back} />
+                              <button type="submit" className="db-adm-act">Renvoyer l&apos;e-mail acompte</button>
                             </form>
                           )}
                           {b.status === "PAYMENT_REVIEW" && (

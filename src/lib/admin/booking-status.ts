@@ -1,6 +1,6 @@
 import "server-only";
 import { db } from "@/lib/db";
-import { bookingStatusEmail, sendMail } from "@/lib/mail";
+import { bookingStatusEmail, depositRequestEmail, sendMail } from "@/lib/mail";
 import { getSettings } from "@/lib/settings";
 
 export type AdminStatus = "REQUESTED" | "PAYMENT_PENDING" | "PAYMENT_REVIEW" | "CONFIRMED" | "CANCELLED";
@@ -29,10 +29,38 @@ export async function updateBookingStatus(id: string, status: AdminStatus) {
     if (clash) throw new Error(`Impossible : la chambre est déjà bloquée pour ${clash.guestName} sur ces nuits.`);
   }
   const booking = await db.booking.update({ where: { id }, data: { status }, include: { room: { include: { translations: true } } } });
-  if (status === "CONFIRMED" || status === "CANCELLED") {
+  if (status === "CONFIRMED" || status === "CANCELLED" || status === "PAYMENT_PENDING") {
     try {
       const settings = await getSettings();
       const roomName = booking.room.translations.find((t) => t.locale === booking.locale)?.name ?? booking.room.slug;
+      if (status === "PAYMENT_PENDING") {
+        // Deposit e-mail only for direct bookings: Booking.com/Airbnb guests pay through their platform.
+        const source = (booking as { source?: string }).source ?? "direct";
+        if (settings.bankIban && booking.guestEmail && source === "direct" && Number(booking.depositDue) > 0) {
+          const mail = depositRequestEmail(
+            {
+              reference: booking.id.slice(-8).toUpperCase(),
+              roomName,
+              guestName: booking.guestName,
+              guestEmail: booking.guestEmail,
+              guestPhone: booking.guestPhone ?? "",
+              checkIn: booking.checkIn.toISOString().slice(0, 10),
+              checkOut: booking.checkOut.toISOString().slice(0, 10),
+              nights: Math.round((booking.checkOut.getTime() - booking.checkIn.getTime()) / 86400000),
+              guests: booking.guests,
+              totalPrice: Number(booking.totalPrice),
+              depositDue: Number(booking.depositDue),
+              currency: booking.currency,
+              locale: booking.locale,
+              notes: booking.notes ?? "",
+              houseWhatsapp: settings.whatsapp ? `+${settings.whatsapp}` : settings.phone,
+            },
+            { bankName: settings.bankName, bankHolder: settings.bankHolder, bankIban: settings.bankIban, bankSwift: settings.bankSwift, noteFr: settings.depositNoteFr, noteEn: settings.depositNoteEn, noteEs: settings.depositNoteEs, deadlineHours: settings.depositDeadlineHours },
+          );
+          await sendMail(booking.guestEmail, mail.subject, mail.text, settings.notifyEmail || settings.email, booking.locale);
+        }
+        return booking;
+      }
       const mail = bookingStatusEmail(
         {
           reference: booking.id.slice(-8).toUpperCase(),

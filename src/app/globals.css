@@ -2021,4 +2021,5 @@ h1, h2, h3 {
 .db-adm-formbtns { grid-column: 1 / -1; display: flex; gap: 10px; }
 .db-adm-tabs--src { margin-top: 10px; }
 .db-adm-src { display: inline-block; margin-top: 5px; font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--gold-600, #b07d1e); }
+.db-adm-overdue { display: inline-block; margin-top: 4px; font-size: .78rem; font-weight: 700; color: #b3261e; }
 @media (max-width: 900px) { .db-adm-formgrid { grid-template-columns: 1fr; } .db-adm-wide { grid-column: span 1; } }

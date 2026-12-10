@@ -31,6 +31,14 @@ export type SiteSettingsData = {
   houseRulesEn: string;
   houseRulesEs: string;
   services: ServiceItem[];
+  bankName: string;
+  bankHolder: string;
+  bankIban: string;
+  bankSwift: string;
+  depositNoteFr: string;
+  depositNoteEn: string;
+  depositNoteEs: string;
+  depositDeadlineHours: number;
 };
 
 export const SETTINGS_TAG = "site-settings";
@@ -57,6 +65,14 @@ export const DEFAULT_SETTINGS: SiteSettingsData = {
   houseRulesEn: "",
   houseRulesEs: "",
   services: [],
+  bankName: "",
+  bankHolder: "",
+  bankIban: "",
+  bankSwift: "",
+  depositNoteFr: "",
+  depositNoteEn: "",
+  depositNoteEs: "",
+  depositDeadlineHours: 0,
 };
 
 function parseServices(value: unknown): ServiceItem[] {
@@ -98,6 +114,14 @@ async function loadSettings(): Promise<SiteSettingsData> {
       houseRulesEn: row.houseRulesEn,
       houseRulesEs: row.houseRulesEs,
       services: parseServices(row.services),
+      bankName: (row as { bankName?: string }).bankName ?? "",
+      bankHolder: (row as { bankHolder?: string }).bankHolder ?? "",
+      bankIban: (row as { bankIban?: string }).bankIban ?? "",
+      bankSwift: (row as { bankSwift?: string }).bankSwift ?? "",
+      depositNoteFr: (row as { depositNoteFr?: string }).depositNoteFr ?? "",
+      depositNoteEn: (row as { depositNoteEn?: string }).depositNoteEn ?? "",
+      depositNoteEs: (row as { depositNoteEs?: string }).depositNoteEs ?? "",
+      depositDeadlineHours: (row as { depositDeadlineHours?: number }).depositDeadlineHours ?? 0,
     };
   } catch {
     // Table may not exist yet on a brand-new database; defaults keep pages up.
@@ -105,7 +129,7 @@ async function loadSettings(): Promise<SiteSettingsData> {
   }
 }
 
-export const getSettings = unstable_cache(loadSettings, ["site-settings-v6"], { tags: [SETTINGS_TAG] });
+export const getSettings = unstable_cache(loadSettings, ["site-settings-v8"], { tags: [SETTINGS_TAG] });
 
 export function houseRules(settings: SiteSettingsData, locale: string): string[] {
   const raw = locale === "en" ? settings.houseRulesEn : locale === "es" ? settings.houseRulesEs || settings.houseRulesFr : settings.houseRulesFr;

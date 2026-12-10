@@ -233,13 +233,39 @@ export function bookingStatusEmail(d: BookingEmailData, status: "CONFIRMED" | "C
   const wa = waDigits ? `https://wa.me/${waDigits} (${d.houseWhatsapp})` : "";
   const dates = `${fmtDate(d.checkIn, d.locale)} → ${fmtDate(d.checkOut, d.locale)}`;
   if (status === "CONFIRMED") {
-    if (d.locale === "en") return { subject: `Your booking is confirmed — Dar Banat (ref. ${d.reference})`, text: [`Hello ${d.guestName},`, ``, `Good news: your booking is confirmed.`, ``, `Room: ${d.roomName}`, `Dates: ${dates} (${d.nights} night${d.nights > 1 ? "s" : ""})`, `Guests: ${d.guests}`, `Stay price: ${money(d.totalPrice, d.currency)}`, `20% deposit: ${money(d.depositDue, d.currency)}`, `Balance on arrival: ${money(d.totalPrice - d.depositDue, d.currency)}`, ``, `Check-in from 13:00, check-out by 12:00. Breakfast is included.`, wa ? `WhatsApp: ${wa}` : ``, ``, `We look forward to welcoming you.`, `Riad Dar Banat — 24 Derb Chorafa, Arset Loughzail, Marrakech Medina`].filter((l) => l !== "").join("\n") };
-    if (d.locale === "es") return { subject: `Su reserva está confirmada — Dar Banat (ref. ${d.reference})`, text: [`Hola ${d.guestName}:`, ``, `Buenas noticias: su reserva está confirmada.`, ``, `Habitación: ${d.roomName}`, `Fechas: ${dates} (${d.nights} noche${d.nights > 1 ? "s" : ""})`, `Huéspedes: ${d.guests}`, `Precio de la estancia: ${money(d.totalPrice, d.currency, "es")}`, `Depósito del 20%: ${money(d.depositDue, d.currency, "es")}`, `Resto a la llegada: ${money(d.totalPrice - d.depositDue, d.currency, "es")}`, ``, `Entrada desde las 13:00, salida hasta las 12:00. Desayuno incluido.`, wa ? `WhatsApp: ${wa}` : ``, ``, `Le esperamos con ilusión.`, `Riad Dar Banat — 24 Derb Chorafa, Arset Loughzail, Medina de Marrakech`].filter((l) => l !== "").join("\n") };
-    return { subject: `Votre réservation est confirmée — Dar Banat (réf. ${d.reference})`, text: [`Bonjour ${d.guestName},`, ``, `Bonne nouvelle : votre réservation est confirmée.`, ``, `Chambre : ${d.roomName}`, `Dates : ${dates} (${d.nights} nuit${d.nights > 1 ? "s" : ""})`, `Voyageurs : ${d.guests}`, `Prix du séjour : ${money(d.totalPrice, d.currency)}`, `Acompte de 20 % : ${money(d.depositDue, d.currency)}`, `Reste à l'arrivée : ${money(d.totalPrice - d.depositDue, d.currency)}`, ``, `Arrivée à partir de 13 h, départ avant 12 h. Petit déjeuner inclus.`, wa ? `WhatsApp : ${wa}` : ``, ``, `Au plaisir de vous accueillir.`, `Riad Dar Banat — 24 Derb Chorafa, Arset Loughzail, Médina, Marrakech`].filter((l) => l !== "").join("\n") };
+    if (d.locale === "en") return { subject: `Your booking is confirmed — Dar Banat (ref. ${d.reference})`, text: [`Hello ${d.guestName},`, ``, `Good news: your booking is confirmed.`, ``, `Room: ${d.roomName}`, `Dates: ${dates} (${d.nights} night${d.nights > 1 ? "s" : ""})`, `Guests: ${d.guests}`, `Stay price: ${money(d.totalPrice, d.currency)}`, `${depositPct(d)}% deposit: ${money(d.depositDue, d.currency)}`, `Balance on arrival: ${money(d.totalPrice - d.depositDue, d.currency)}`, ``, `Check-in from 13:00, check-out by 12:00. Breakfast is included.`, wa ? `WhatsApp: ${wa}` : ``, ``, `We look forward to welcoming you.`, `Riad Dar Banat — 24 Derb Chorafa, Arset Loughzail, Marrakech Medina`].filter((l) => l !== "").join("\n") };
+    if (d.locale === "es") return { subject: `Su reserva está confirmada — Dar Banat (ref. ${d.reference})`, text: [`Hola ${d.guestName}:`, ``, `Buenas noticias: su reserva está confirmada.`, ``, `Habitación: ${d.roomName}`, `Fechas: ${dates} (${d.nights} noche${d.nights > 1 ? "s" : ""})`, `Huéspedes: ${d.guests}`, `Precio de la estancia: ${money(d.totalPrice, d.currency, "es")}`, `Depósito del ${depositPct(d)}%: ${money(d.depositDue, d.currency, "es")}`, `Resto a la llegada: ${money(d.totalPrice - d.depositDue, d.currency, "es")}`, ``, `Entrada desde las 13:00, salida hasta las 12:00. Desayuno incluido.`, wa ? `WhatsApp: ${wa}` : ``, ``, `Le esperamos con ilusión.`, `Riad Dar Banat — 24 Derb Chorafa, Arset Loughzail, Medina de Marrakech`].filter((l) => l !== "").join("\n") };
+    return { subject: `Votre réservation est confirmée — Dar Banat (réf. ${d.reference})`, text: [`Bonjour ${d.guestName},`, ``, `Bonne nouvelle : votre réservation est confirmée.`, ``, `Chambre : ${d.roomName}`, `Dates : ${dates} (${d.nights} nuit${d.nights > 1 ? "s" : ""})`, `Voyageurs : ${d.guests}`, `Prix du séjour : ${money(d.totalPrice, d.currency)}`, `Acompte de ${depositPct(d)} % : ${money(d.depositDue, d.currency)}`, `Reste à l'arrivée : ${money(d.totalPrice - d.depositDue, d.currency)}`, ``, `Arrivée à partir de 13 h, départ avant 12 h. Petit déjeuner inclus.`, wa ? `WhatsApp : ${wa}` : ``, ``, `Au plaisir de vous accueillir.`, `Riad Dar Banat — 24 Derb Chorafa, Arset Loughzail, Médina, Marrakech`].filter((l) => l !== "").join("\n") };
   }
   if (d.locale === "en") return { subject: `Your booking request — Dar Banat (ref. ${d.reference})`, text: [`Hello ${d.guestName},`, ``, `We are sorry: we cannot confirm your booking request for ${dates} (${d.roomName}).`, ``, `Please contact us and we will gladly look for other dates.`, wa ? `WhatsApp: ${wa}` : ``, ``, `Riad Dar Banat — 24 Derb Chorafa, Arset Loughzail, Marrakech Medina`].filter((l) => l !== "").join("\n") };
   if (d.locale === "es") return { subject: `Su solicitud de reserva — Dar Banat (ref. ${d.reference})`, text: [`Hola ${d.guestName}:`, ``, `Lo sentimos: no podemos confirmar su solicitud para ${dates} (${d.roomName}).`, ``, `Escríbanos y buscaremos otras fechas con gusto.`, wa ? `WhatsApp: ${wa}` : ``, ``, `Riad Dar Banat — 24 Derb Chorafa, Arset Loughzail, Medina de Marrakech`].filter((l) => l !== "").join("\n") };
   return { subject: `Votre demande de réservation — Dar Banat (réf. ${d.reference})`, text: [`Bonjour ${d.guestName},`, ``, `Nous sommes désolés : nous ne pouvons pas confirmer votre demande pour ${dates} (${d.roomName}).`, ``, `Écrivez-nous et nous chercherons d'autres dates avec plaisir.`, wa ? `WhatsApp : ${wa}` : ``, ``, `Riad Dar Banat — 24 Derb Chorafa, Arset Loughzail, Médina, Marrakech`].filter((l) => l !== "").join("\n") };
+}
+
+export type BankDetails = { bankName: string; bankHolder: string; bankIban: string; bankSwift: string; noteFr: string; noteEn: string; noteEs: string; deadlineHours?: number };
+
+function depositPct(d: BookingEmailData): number {
+  return d.totalPrice > 0 ? Math.round((d.depositDue / d.totalPrice) * 100) : 20;
+}
+
+export function depositRequestEmail(d: BookingEmailData, bank: BankDetails) {
+  const waDigits = (d.houseWhatsapp ?? "").replace(/\D/g, "");
+  const wa = waDigits ? `https://wa.me/${waDigits} (${d.houseWhatsapp})` : "";
+  const dates = `${fmtDate(d.checkIn, d.locale)} → ${fmtDate(d.checkOut, d.locale)}`;
+  const bankLines = (labels: { bank: string; holder: string; ref: string }) => [
+    bank.bankName ? `${labels.bank} ${bank.bankName}` : "",
+    bank.bankHolder ? `${labels.holder} ${bank.bankHolder}` : "",
+    `IBAN : ${bank.bankIban}`,
+    bank.bankSwift ? `SWIFT/BIC : ${bank.bankSwift}` : "",
+    `${labels.ref} ${d.reference}`,
+  ].filter((l) => l !== "");
+  const pct = depositPct(d);
+  const deadlineEn = bank.deadlineHours ? `Please make the transfer within ${bank.deadlineHours} hours; after that, the room may be released.` : "";
+  const deadlineEs = bank.deadlineHours ? `Realice la transferencia en un plazo de ${bank.deadlineHours} horas; pasado ese plazo, la habitación podrá liberarse.` : "";
+  const deadlineFr = bank.deadlineHours ? `Merci d'effectuer le virement sous ${bank.deadlineHours} h ; passé ce délai, la chambre pourra être libérée.` : "";
+  if (d.locale === "en") return { subject: `Deposit for your booking — Dar Banat (ref. ${d.reference})`, text: [`Hello ${d.guestName},`, ``, `To hold your room (${d.roomName}, ${dates}), please transfer the ${pct}% deposit of ${money(d.depositDue, d.currency)}. The balance of ${money(d.totalPrice - d.depositDue, d.currency)} is paid on arrival.`, deadlineEn, ``, ...bankLines({ bank: "Bank:", holder: "Account holder:", ref: "Payment reference:" }), ``, bank.noteEn || `Once the transfer is sent, reply to this e-mail with the proof and we will confirm your booking.`, wa ? `WhatsApp: ${wa}` : ``, ``, `Riad Dar Banat — 24 Derb Chorafa, Arset Loughzail, Marrakech Medina`].filter((l) => l !== "").join("\n") };
+  if (d.locale === "es") return { subject: `Depósito de su reserva — Dar Banat (ref. ${d.reference})`, text: [`Hola ${d.guestName}:`, ``, `Para guardar su habitación (${d.roomName}, ${dates}), transfiera el depósito del ${pct}%: ${money(d.depositDue, d.currency, "es")}. El resto, ${money(d.totalPrice - d.depositDue, d.currency, "es")}, se paga a la llegada.`, deadlineEs, ``, ...bankLines({ bank: "Banco:", holder: "Titular:", ref: "Referencia del pago:" }), ``, bank.noteEs || `Una vez enviada la transferencia, responda a este e-mail con el justificante y confirmaremos su reserva.`, wa ? `WhatsApp: ${wa}` : ``, ``, `Riad Dar Banat — 24 Derb Chorafa, Arset Loughzail, Medina de Marrakech`].filter((l) => l !== "").join("\n") };
+  return { subject: `Acompte de votre réservation — Dar Banat (réf. ${d.reference})`, text: [`Bonjour ${d.guestName},`, ``, `Pour garder votre chambre (${d.roomName}, ${dates}), merci de virer l'acompte de ${pct} % : ${money(d.depositDue, d.currency)}. Le reste, ${money(d.totalPrice - d.depositDue, d.currency)}, se paie à l'arrivée.`, deadlineFr, ``, ...bankLines({ bank: "Banque :", holder: "Titulaire :", ref: "Motif du virement :" }), ``, bank.noteFr || `Une fois le virement envoyé, répondez à cet e-mail avec la preuve et nous confirmerons votre réservation.`, wa ? `WhatsApp : ${wa}` : ``, ``, `Riad Dar Banat — 24 Derb Chorafa, Arset Loughzail, Médina, Marrakech`].filter((l) => l !== "").join("\n") };
 }
 
 export function bookingGuestEmail(d: BookingEmailData) {
@@ -259,7 +285,7 @@ export function bookingGuestEmail(d: BookingEmailData) {
         `Départ : ${fmtDate(d.checkOut, "fr")} (${d.nights} nuit${d.nights > 1 ? "s" : ""})`,
         `Voyageurs : ${d.guests}`,
         `Prix du séjour : ${money(d.totalPrice, d.currency)}`,
-        `Acompte de 20 % pour confirmer : ${money(d.depositDue, d.currency)}`,
+        `Acompte de ${depositPct(d)} % pour confirmer : ${money(d.depositDue, d.currency)}`,
         `Reste à régler à l'arrivée : ${money(balance, d.currency)}`,
         ``,
         `Nous vous écrivons très vite avec les instructions pour l'acompte. Votre réservation est confirmée dès réception de celui-ci.`,
@@ -283,7 +309,7 @@ export function bookingGuestEmail(d: BookingEmailData) {
         `Salida: ${fmtDate(d.checkOut, "es")} (${d.nights} noche${d.nights > 1 ? "s" : ""})`,
         `Huéspedes: ${d.guests}`,
         `Precio de la estancia: ${money(d.totalPrice, d.currency, "es")}`,
-        `Anticipo del 20 % para confirmar: ${money(d.depositDue, d.currency, "es")}`,
+        `Anticipo del ${depositPct(d)} % para confirmar: ${money(d.depositDue, d.currency, "es")}`,
         `Resto a pagar a la llegada: ${money(balance, d.currency, "es")}`,
         ``,
         `Te escribiremos muy pronto con las instrucciones para el anticipo. Tu reserva quedará confirmada en cuanto lo recibamos.`,
@@ -306,7 +332,7 @@ export function bookingGuestEmail(d: BookingEmailData) {
       `Departure: ${fmtDate(d.checkOut, "en")} (${d.nights} night${d.nights > 1 ? "s" : ""})`,
       `Guests: ${d.guests}`,
       `Stay price: ${money(d.totalPrice, d.currency)}`,
-      `20% deposit to confirm: ${money(d.depositDue, d.currency)}`,
+      `${depositPct(d)}% deposit to confirm: ${money(d.depositDue, d.currency)}`,
       `Balance on arrival: ${money(balance, d.currency)}`,
       ``,
       `We will write back very soon with the deposit instructions. Your booking is confirmed once the deposit arrives.`,
@@ -327,7 +353,7 @@ export function bookingHouseEmail(d: BookingEmailData) {
       `Chambre : ${d.roomName}`,
       `Arrivée : ${fmtDate(d.checkIn, "fr")} · Départ : ${fmtDate(d.checkOut, "fr")} (${d.nights} nuits)`,
       `Voyageurs : ${d.guests}`,
-      `Total : ${money(d.totalPrice, d.currency)} · Acompte 20 % : ${money(d.depositDue, d.currency)}`,
+      `Total : ${money(d.totalPrice, d.currency)} · Acompte ${depositPct(d)} % : ${money(d.depositDue, d.currency)}`,
       ``,
       `Client : ${d.guestName} <${d.guestEmail}>${d.guestPhone ? ` · ${d.guestPhone}` : ""}`,
       d.guestPhone.replace(/\D/g, "").length >= 8 ? `WhatsApp client : https://wa.me/${d.guestPhone.replace(/\D/g, "")}` : ``,

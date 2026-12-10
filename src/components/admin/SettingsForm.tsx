@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { saveSettings, sendTestEmail } from "@/app/admin/(protected)/settings/actions";
 import type { ServiceItem, SiteSettingsData } from "@/lib/settings";
+import { isValidIban } from "@/lib/iban";
 
 const ICONS = [
   "pool", "jacuzzi", "breakfast", "restaurant", "reception", "room-service",
@@ -71,12 +72,15 @@ export function SettingsForm({ settings }: { settings: SiteSettingsData }) {
   const [services, setServices] = useState<ServiceItem[]>(
     settings.services.length ? settings.services : [{ icon: "pool", fr: "", en: "" }],
   );
+  const [iban, setIban] = useState(settings.bankIban);
+  const ibanState = !iban.trim() ? "empty" : isValidIban(iban) ? "valid" : "invalid";
 
   return (
     <form action={saveSettings} className="grid gap-5" style={{ maxWidth: 960 }}>
       <nav className="db-adm-tabs" style={{ marginTop: 0 }}>
         <a className="db-adm-tab" href="#reg-hero">Hero</a>
         <a className="db-adm-tab" href="#reg-resa">Réservation</a>
+        <a className="db-adm-tab" href="#reg-paiement">Paiement acompte</a>
         <a className="db-adm-tab" href="#reg-contact">Contact</a>
         <a className="db-adm-tab" href="#reg-services">Services</a>
         <a className="db-adm-tab" href="#reg-lieu">Emplacement</a>
@@ -118,6 +122,29 @@ export function SettingsForm({ settings }: { settings: SiteSettingsData }) {
             <input name="checkOutTime" defaultValue={settings.checkOutTime} />
           </label>
         </div>
+      </section>
+
+      <section id="reg-paiement" className="db-adm-panel grid gap-4">
+        <div className="db-adm-panelhead"><span className="db-adm-num">€</span><h2>Paiement de l&apos;acompte — coordonnées bancaires</h2></div>
+        <p className="text-sm opacity-75 max-w-[68ch]">Ces coordonnées sont envoyées par e-mail au client d&apos;une réservation <strong>directe</strong> quand elle passe en « Paiement en attente » (les clients Booking.com/Airbnb paient via leur plateforme : aucun e-mail ne leur est envoyé). La référence de la réservation est demandée comme motif du virement. Laissez l&apos;IBAN vide pour ne rien envoyer.</p>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <label className="db-field">Banque<input name="bankName" defaultValue={settings.bankName} placeholder="Attijariwafa Bank" /></label>
+          <label className="db-field">Titulaire du compte<input name="bankHolder" defaultValue={settings.bankHolder} placeholder="Riad Dar Banat" /></label>
+          <label className="db-field">IBAN
+            <input name="bankIban" value={iban} onChange={(e) => setIban(e.target.value)} placeholder="MA19 0077 8000 0000 0000 0000 0000" autoComplete="off" />
+            <span className="text-sm" role={ibanState === "invalid" ? "alert" : undefined} style={{ color: ibanState === "valid" ? "#1d7a3a" : ibanState === "invalid" ? "#b3261e" : undefined, opacity: ibanState === "empty" ? 0.7 : 1 }}>
+              {ibanState === "valid" ? "✓ IBAN valide" : ibanState === "invalid" ? "IBAN invalide — vérifiez les chiffres (un IBAN marocain compte 28 caractères : MA + 26 chiffres). L'enregistrement sera refusé." : "IBAN marocain : MA + 26 chiffres. Un RIB seul (24 chiffres) ne suffit pas pour un virement international — demandez l'IBAN à la banque."}
+            </span>
+          </label>
+          <label className="db-field">SWIFT / BIC<input name="bankSwift" defaultValue={settings.bankSwift} placeholder="BCMAMAMC" /></label>
+          <label className="db-field">Délai de paiement de l&apos;acompte (heures)
+            <input name="depositDeadlineHours" type="number" min={0} max={720} step="1" defaultValue={settings.depositDeadlineHours} />
+            <span className="text-sm opacity-70">0 = aucun délai annoncé dans l&apos;e-mail. Ex. 48 : l&apos;e-mail demande le virement sous 48 h, et le tableau de bord signale les acomptes en retard (aucune annulation automatique).</span>
+          </label>
+        </div>
+        <label className="db-field">Note acompte (français)<textarea name="depositNoteFr" rows={2} defaultValue={settings.depositNoteFr} placeholder="Merci d'envoyer la preuve du virement par WhatsApp ou e-mail." /></label>
+        <label className="db-field">Note acompte (anglais)<textarea name="depositNoteEn" rows={2} defaultValue={settings.depositNoteEn} placeholder="Please send the transfer proof by WhatsApp or e-mail." /></label>
+        <label className="db-field">Note acompte (espagnol)<textarea name="depositNoteEs" rows={2} defaultValue={settings.depositNoteEs} placeholder="Envíe el justificante de la transferencia por WhatsApp o e-mail." /></label>
       </section>
 
       <section id="reg-contact" className="db-adm-panel grid gap-4">

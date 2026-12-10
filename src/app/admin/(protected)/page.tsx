@@ -4,6 +4,7 @@ import { requireUser } from "@/lib/admin/guard";
 import { db } from "@/lib/db";
 import { addDays, eachNight, toISO, todayMarrakech } from "@/lib/rates";
 import { cn } from "@/lib/cn";
+import { getSettings } from "@/lib/settings";
 
 export const dynamic = "force-dynamic";
 
@@ -56,6 +57,10 @@ export default async function AdminHome() {
   const inHouse = confirmed.filter((b) => b.checkIn <= today && b.checkOut > today);
   const requestsCount = await db.booking.count({ where: { status: "REQUESTED" } });
   const paymentReviewCount = await db.booking.count({ where: { status: "PAYMENT_REVIEW" } });
+  const dashSettings = await getSettings();
+  const overdueDeposits = dashSettings.depositDeadlineHours > 0
+    ? await db.booking.count({ where: { status: "PAYMENT_PENDING", updatedAt: { lt: new Date(Date.now() - dashSettings.depositDeadlineHours * 3600000) } } })
+    : 0;
 
   // next 30 nights: confirmed room-nights per night
   const nights = eachNight(today, horizon);
@@ -104,7 +109,7 @@ export default async function AdminHome() {
       </header>
 
       {/* alerts: only when something waits for the owner */}
-      {(requestsCount > 0 || paymentReviewCount > 0 || unread > 0) && (
+      {(requestsCount > 0 || paymentReviewCount > 0 || overdueDeposits > 0 || unread > 0) && (
         <div className="adm-alerts">
           {paymentReviewCount > 0 && (
             <Link href="/admin/bookings?status=PAYMENT_REVIEW" className="adm-alert adm-alert--warn">
@@ -114,6 +119,18 @@ export default async function AdminHome() {
                   {paymentReviewCount} paiement{paymentReviewCount > 1 ? "s" : ""} à vérifier
                 </strong>{" "}
                 — confirmez le paiement pour confirmer la réservation.
+              </span>
+              <ArrowRight aria-hidden="true" className="adm-alert-go" />
+            </Link>
+          )}
+          {overdueDeposits > 0 && (
+            <Link href="/admin/bookings?status=PAYMENT_PENDING" className="adm-alert adm-alert--warn">
+              <TriangleAlert aria-hidden="true" />
+              <span>
+                <strong>
+                  {overdueDeposits} acompte{overdueDeposits > 1 ? "s" : ""} en retard
+                </strong>{" "}
+                — délai de {dashSettings.depositDeadlineHours} h dépassé, relancez le client ou annulez pour libérer les dates.
               </span>
               <ArrowRight aria-hidden="true" className="adm-alert-go" />
             </Link>

@@ -5,7 +5,9 @@ import { redirect } from "next/navigation";
 import { requireUser } from "@/lib/admin/guard";
 import { db } from "@/lib/db";
 import { SETTINGS_TAG, type ServiceItem } from "@/lib/settings";
-import { sendMailDetailed } from "@/lib/mail";
+import { depositRequestEmail, sendMailDetailed } from "@/lib/mail";
+import { formatIban, isValidIban } from "@/lib/iban";
+import { getSettings } from "@/lib/settings";
 
 const str = (form: FormData, key: string) => String(form.get(key) ?? "").trim();
 
@@ -28,6 +30,9 @@ function parseServices(form: FormData): ServiceItem[] {
 export async function saveSettings(form: FormData) {
   await requireUser();
   const depositPct = Number(form.get("depositPct"));
+  const rawIban = str(form, "bankIban");
+  if (rawIban && !isValidIban(rawIban)) redirect("/admin/settings?err=iban#reg-paiement");
+  const deadlineHours = Number(form.get("depositDeadlineHours"));
   const data = {
     depositRate: Number.isFinite(depositPct) ? Math.min(100, Math.max(0, depositPct)) / 100 : 0.2,
     checkInTime: str(form, "checkInTime") || "13:00",
@@ -50,6 +55,14 @@ export async function saveSettings(form: FormData) {
     houseRulesEn: str(form, "houseRulesEn"),
     houseRulesEs: str(form, "houseRulesEs"),
     services: parseServices(form),
+    bankName: str(form, "bankName"),
+    bankHolder: str(form, "bankHolder"),
+    bankIban: rawIban ? formatIban(rawIban) : "",
+    bankSwift: str(form, "bankSwift"),
+    depositNoteFr: str(form, "depositNoteFr"),
+    depositNoteEn: str(form, "depositNoteEn"),
+    depositNoteEs: str(form, "depositNoteEs"),
+    depositDeadlineHours: Number.isFinite(deadlineHours) ? Math.min(720, Math.max(0, Math.round(deadlineHours))) : 0,
   };
   await db.siteSettings.upsert({ where: { id: 1 }, update: data, create: { id: 1, ...data } });
   revalidateTag(SETTINGS_TAG);
@@ -66,4 +79,37 @@ export async function sendTestEmail(form: FormData) {
     "Ceci est un e-mail de test envoyé depuis l'administration du site Riad Dar Banat. Si vous le recevez, l'envoi d'e-mails fonctionne : les notifications de réservations et de messages arriveront à cette adresse.",
   );
   redirect(`/admin/settings?test=${result.ok ? "sent" : "failed"}&to=${encodeURIComponent(to)}&reason=${encodeURIComponent(result.reason)}`);
+}
+
+/** Send a sample deposit e-mail (saved bank details, fake booking) to a test address the admin types. */
+export async function sendDepositTestEmail(form: FormData) {
+  await requireUser();
+  const to = str(form, "depositTestEmail");
+  const settings = await getSettings();
+  if (!to) redirect("/admin/settings?dtest=missing#reg-paiement");
+  if (!settings.bankIban) redirect("/admin/settings?dtest=noiban#reg-paiement");
+  const checkIn = new Date(Date.now() + 30 * 86400000);
+  const checkOut = new Date(Date.now() + 32 * 86400000);
+  const mail = depositRequestEmail(
+    {
+      reference: "TEST1234",
+      roomName: "Kenza",
+      guestName: "Client Test",
+      guestEmail: to,
+      guestPhone: "",
+      checkIn: checkIn.toISOString().slice(0, 10),
+      checkOut: checkOut.toISOString().slice(0, 10),
+      nights: 2,
+      guests: 2,
+      totalPrice: 220,
+      depositDue: Math.round(220 * settings.depositRate * 100) / 100,
+      currency: "EUR",
+      locale: "fr",
+      notes: "",
+      houseWhatsapp: settings.whatsapp ? `+${settings.whatsapp}` : settings.phone,
+    },
+    { bankName: settings.bankName, bankHolder: settings.bankHolder, bankIban: settings.bankIban, bankSwift: settings.bankSwift, noteFr: settings.depositNoteFr, noteEn: settings.depositNoteEn, noteEs: settings.depositNoteEs, deadlineHours: settings.depositDeadlineHours },
+  );
+  const result = await sendMailDetailed(to, `[Test] ${mail.subject}`, mail.text);
+  redirect(`/admin/settings?dtest=${result.ok ? "sent" : "failed"}&to=${encodeURIComponent(to)}&reason=${encodeURIComponent(result.reason)}#reg-paiement`);
 }
