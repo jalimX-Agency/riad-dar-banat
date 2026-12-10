@@ -1,4 +1,7 @@
+import Link from "next/link";
+import { ArrowLeft, Mail, MessageCircle, Phone, Trash2 } from "lucide-react";
 import { ConfirmSubmit } from "@/components/admin/ConfirmSubmit";
+import { MarkOpened, PendingButton } from "@/components/admin/PendingButton";
 import { requireUser } from "@/lib/admin/guard";
 import { db } from "@/lib/db";
 import { getSettings, type SiteSettingsData } from "@/lib/settings";
@@ -6,46 +9,46 @@ import { deleteMessage, sendReply, setMessageRead } from "./actions";
 
 export const dynamic = "force-dynamic";
 
-const fmt = new Intl.DateTimeFormat("fr-FR", { dateStyle: "medium", timeStyle: "short", timeZone: "Africa/Casablanca" });
+const TZ = "Africa/Casablanca";
+const fmtFull = new Intl.DateTimeFormat("fr-FR", { dateStyle: "long", timeStyle: "short", timeZone: TZ });
+const fmtDay = new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "short", timeZone: TZ });
+const fmtTime = new Intl.DateTimeFormat("fr-FR", { hour: "2-digit", minute: "2-digit", timeZone: TZ });
+const LANG: Record<string, string> = { fr: "Français", en: "English", es: "Español" };
+const LANG_FR: Record<string, string> = { fr: "français", en: "anglais", es: "espagnol" };
 
-type Msg = { name: string; email: string; phone: string | null; body: string; locale: string };
+type Msg = { name: string; email: string; phone: string | null; locale: string };
+type Filter = "all" | "unread" | "replied";
 
-function firstName(name: string): string {
-  return name.trim().split(/\s+/)[0] ?? name;
+const firstName = (name: string) => name.trim().split(/\s+/)[0] ?? name;
+const initials = (name: string) =>
+  name
+    .trim()
+    .split(/\s+/)
+    .map((w) => w[0])
+    .slice(0, 2)
+    .join("")
+    .toUpperCase();
+
+function shortDate(d: Date) {
+  const day = (x: Date) => new Intl.DateTimeFormat("en-CA", { timeZone: TZ }).format(x);
+  return day(d) === day(new Date()) ? fmtTime.format(d) : fmtDay.format(d);
 }
 
 /** Prefilled reply (subject + greeting + signature) in the visitor's language. */
-function replyTemplate(m: Msg, settings: SiteSettingsData): { subject: string; body: string } {
+function mailtoHref(m: Msg, settings: SiteSettingsData) {
   const first = firstName(m.name);
-  const signature = ["Riad Dar Banat", "24 Derb Chorafa, Arset Loughzail, Médina, Marrakech", settings.phone, settings.email]
-    .filter(Boolean)
-    .join("\n");
-  if (m.locale === "en") {
-    return {
-      subject: "Re: Your message — Riad Dar Banat",
-      body: `Hello ${first},\n\nThank you for your message.\n\n\n\nWarm regards,\n${signature}`,
-    };
-  }
-  if (m.locale === "es") {
-    return {
-      subject: "Re: Su mensaje — Riad Dar Banat",
-      body: `Hola ${first}:\n\nGracias por su mensaje.\n\n\n\nUn cordial saludo,\n${signature}`,
-    };
-  }
-  return {
-    subject: "Re : Votre message — Riad Dar Banat",
-    body: `Bonjour ${first},\n\nMerci pour votre message.\n\n\n\nBien cordialement,\n${signature}`,
-  };
-}
-
-function mailtoHref(m: Msg, settings: SiteSettingsData): string {
-  const { subject, body } = replyTemplate(m, settings);
+  const signature = ["Riad Dar Banat", "24 Derb Chorafa, Arset Loughzail, Médina, Marrakech", settings.phone, settings.email].filter(Boolean).join("\n");
+  const [subject, body] =
+    m.locale === "en"
+      ? ["Re: Your message — Riad Dar Banat", `Hello ${first},\n\nThank you for your message.\n\n\n\nWarm regards,\n${signature}`]
+      : m.locale === "es"
+        ? ["Re: Su mensaje — Riad Dar Banat", `Hola ${first}:\n\nGracias por su mensaje.\n\n\n\nUn cordial saludo,\n${signature}`]
+        : ["Re : Votre message — Riad Dar Banat", `Bonjour ${first},\n\nMerci pour votre message.\n\n\n\nBien cordialement,\n${signature}`];
   return `mailto:${m.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
-function whatsappHref(m: Msg): string | null {
-  if (!m.phone) return null;
-  const digits = m.phone.replace(/\D/g, "");
+function whatsappHref(m: Msg) {
+  const digits = m.phone?.replace(/\D/g, "") ?? "";
   if (digits.length < 8) return null;
   const first = firstName(m.name);
   const text =
@@ -57,88 +60,190 @@ function whatsappHref(m: Msg): string | null {
   return `https://wa.me/${digits}?text=${encodeURIComponent(text)}`;
 }
 
-export default async function AdminMessagesPage({ searchParams }: { searchParams: Promise<{ reply?: string; to?: string; reason?: string }> }) {
-  const sp = await searchParams;
+type SP = { id?: string; f?: string; reply?: string; reason?: string; deleted?: string };
+
+export default async function AdminMessagesPage({ searchParams }: { searchParams: Promise<SP> }) {
   await requireUser();
-  const [messages, settings] = await Promise.all([
-    (db.message.findMany as (a: unknown) => Promise<Array<{ id: string; name: string; email: string; phone: string | null; body: string; locale: string; readAt: Date | null; createdAt: Date; replies: Array<{ id: string; body: string; sentAt: Date }> }>>)({ orderBy: { createdAt: "desc" }, include: { replies: { orderBy: { sentAt: "asc" } } } }),
+  const sp = await searchParams;
+  const filter: Filter = sp.f === "unread" || sp.f === "replied" ? sp.f : "all";
+  const [all, open, settings] = await Promise.all([
+    db.message.findMany({
+      orderBy: { createdAt: "desc" },
+      select: { id: true, name: true, email: true, body: true, readAt: true, createdAt: true, _count: { select: { replies: true } } },
+    }),
+    sp.id ? db.message.findUnique({ where: { id: sp.id }, include: { replies: { orderBy: { sentAt: "asc" } } } }) : null,
     getSettings(),
   ]);
-  const unread = messages.filter((m) => !m.readAt).length;
+
+  const unread = all.filter((m) => !m.readAt).length;
+  const replied = all.filter((m) => m._count.replies > 0).length;
+  const list = all.filter((m) => (filter === "unread" ? !m.readAt : filter === "replied" ? m._count.replies > 0 : true));
+  const href = (q: { id?: string; f?: Filter }) => {
+    const p = new URLSearchParams();
+    const f = q.f ?? filter;
+    if (f !== "all") p.set("f", f);
+    if (q.id) p.set("id", q.id);
+    const s = p.toString();
+    return `/admin/messages${s ? `?${s}` : ""}`;
+  };
+  const FILTERS: { id: Filter; label: string; n: number }[] = [
+    { id: "all", label: "Tous", n: all.length },
+    { id: "unread", label: "Non lus", n: unread },
+    { id: "replied", label: "Répondus", n: replied },
+  ];
+  const wa = open ? whatsappHref(open) : null;
+  const replyTo = settings.notifyEmail || settings.email;
+
   return (
     <>
-      <div className="db-adm-top">
+      <header className="adm-pagehead">
         <div>
-          <p className="db-adm-date">Formulaire de contact</p>
-          <h1 className="db-adm-h1">Messages{unread > 0 ? ` · ${unread} non lu${unread > 1 ? "s" : ""}` : ""}</h1>
+          <p className="adm-eyebrow">Formulaire de contact</p>
+          <h1 className="adm-h1">Messages</h1>
         </div>
-      </div>
-      {sp.reply === "sent" && <p className="db-adm-banner db-adm-banner--ok">Réponse envoyée à {sp.to} — elle arrive dans sa boîte e-mail, envoyée depuis le site (ses réponses reviennent vers l&apos;e-mail actif : {settings.notifyEmail || settings.email}).</p>}
-      {sp.reply === "failed" && <p className="db-adm-banner db-adm-banner--err">Envoi impossible pour le moment ({sp.reason}). Le domaine doit être vérifié dans Resend — en attendant, utilisez « Répondre par e-mail ».</p>}
-      {sp.reply === "empty" && <p className="db-adm-banner db-adm-banner--err">Écrivez d&apos;abord votre réponse.</p>}
-      {messages.length === 0 && (
-        <section className="db-adm-card"><p className="db-adm-mut">Aucun message pour le moment. Les messages du formulaire de contact arrivent ici.</p></section>
-      )}
-      <div className="db-adm-msglist">
-        {messages.map((m) => {
-          const wa = whatsappHref(m);
-          const initials = m.name.trim().split(/\s+/).map((w) => w[0]).slice(0, 2).join("").toUpperCase();
-          return (
-            <article key={m.id} className={m.readAt ? "db-adm-msg" : "db-adm-msg is-new"}>
-              <div className="db-adm-msg-head">
-                <span className="db-adm-av db-adm-av--lg">{initials}</span>
-                <span className="db-adm-msg-who">
-                  <strong>{m.name}</strong>
-                  <span className="db-adm-mut">{m.email}{m.phone ? ` · ${m.phone}` : ""}</span>
+        {unread > 0 && <span className="adm-pill adm-pill--warn">{unread} non lu{unread > 1 ? "s" : ""}</span>}
+      </header>
+      {sp.deleted && <p className="adm-alert adm-alert--ok ms-alert">Message supprimé.</p>}
+
+      <div className={open ? "ms has-open" : "ms"}>
+        <section className="adm-panel ms-list" aria-label="Liste des messages">
+          <nav className="ms-filters" aria-label="Filtrer les messages">
+            {FILTERS.map((f) => (
+              <Link key={f.id} href={href({ f: f.id, id: open?.id })} aria-current={filter === f.id ? "page" : undefined} className="ms-filter">
+                {f.label} <span>{f.n}</span>
+              </Link>
+            ))}
+          </nav>
+          {list.length === 0 ? (
+            <p className="adm-empty ms-empty">{all.length === 0 ? "Aucun message pour le moment. Les messages du formulaire de contact arrivent ici." : "Aucun message dans ce filtre."}</p>
+          ) : (
+            <ul className="ms-items">
+              {list.map((m) => (
+                <li key={m.id}>
+                  <Link href={href({ id: m.id })} aria-current={open?.id === m.id ? "true" : undefined} className={m.readAt ? "ms-item" : "ms-item is-new"}>
+                    <span className="ms-av" aria-hidden="true">
+                      {initials(m.name)}
+                    </span>
+                    <span className="ms-item-t">
+                      <span className="ms-item-top">
+                        <strong>{m.name}</strong>
+                        <time dateTime={m.createdAt.toISOString()}>{shortDate(m.createdAt)}</time>
+                      </span>
+                      <span className="ms-item-body">{m.body.replace(/\s+/g, " ").slice(0, 110)}</span>
+                      <span className="ms-item-tags">
+                        {!m.readAt && <span className="ms-dot">Nouveau</span>}
+                        {m._count.replies > 0 && <span className="ms-replied">Répondu{m._count.replies > 1 ? ` · ${m._count.replies}` : ""}</span>}
+                      </span>
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+
+        <section className="adm-panel ms-read" aria-label="Message">
+          {!open ? (
+            <div className="ms-none">
+              <Mail aria-hidden="true" />
+              <p>{sp.id ? "Ce message n’existe plus." : "Choisissez un message pour le lire et y répondre."}</p>
+            </div>
+          ) : (
+            <article className="ms-msg">
+              {!open.readAt && <MarkOpened id={open.id} />}
+              <Link href={href({})} className="ms-back">
+                <ArrowLeft aria-hidden="true" /> Tous les messages
+              </Link>
+              <header className="ms-head">
+                <span className="ms-av ms-av--lg" aria-hidden="true">
+                  {initials(open.name)}
                 </span>
-                <span className="db-adm-msg-meta">
-                  <span className="db-adm-mut">{fmt.format(m.createdAt)} · {m.locale.toUpperCase()}</span>
-                  {!m.readAt && <span className="db-adm-pill db-adm-pill--req">NOUVEAU</span>}
-                </span>
-              </div>
-              <p className="db-adm-msg-body">{m.body}</p>
-              {m.replies.length > 0 && (
-                <div className="db-adm-thread">
-                  {m.replies.map((r) => (
-                    <div key={r.id} className="db-adm-reply-sent">
-                      <span className="db-adm-mut">Réponse envoyée · {fmt.format(r.sentAt)}</span>
-                      <p>{r.body}</p>
-                    </div>
-                  ))}
+                <div className="ms-head-t">
+                  <h2>{open.name}</h2>
+                  <p className="ms-contact">
+                    <a href={`mailto:${open.email}`}>{open.email}</a>
+                    {open.phone && (
+                      <a href={`tel:${open.phone.replace(/[^\d+]/g, "")}`}>
+                        <Phone aria-hidden="true" /> {open.phone}
+                      </a>
+                    )}
+                  </p>
                 </div>
+                <p className="ms-meta">
+                  {fmtFull.format(open.createdAt)}
+                  <span className="adm-pill">{LANG[open.locale] ?? open.locale.toUpperCase()}</span>
+                </p>
+              </header>
+
+              {sp.reply === "sent" && (
+                <p className="adm-alert adm-alert--ok">
+                  Réponse envoyée à {open.email}. Ses réponses arriveront sur {replyTo}.
+                </p>
               )}
-              <details className="db-adm-reply">
-                <summary className="db-adm-act db-adm-act--mail">{m.replies.length > 0 ? "Répondre à nouveau" : "Répondre ici"}</summary>
-                <form action={sendReply} className="db-adm-reply-form">
-                  <input type="hidden" name="id" value={m.id} />
-                  <textarea name="reply" rows={6} placeholder={m.locale === "en" ? "Write your reply… (greeting and signature are added automatically)" : m.locale === "es" ? "Escriba su respuesta… (saludo y firma automáticos)" : "Écrivez votre réponse… (bonjour et signature ajoutés automatiquement)"} />
-                  <div className="db-adm-actions">
-                    <button type="submit" className="db-adm-act db-adm-act--mail">Envoyer la réponse</button>
-                    <a href={mailtoHref(m, settings)} className="db-adm-act db-adm-act--wa">Ouvrir dans mon e-mail à la place</a>
+              {sp.reply === "failed" && <p className="adm-alert adm-alert--danger">Envoi impossible ({sp.reason}). Utilisez « Ouvrir dans mon e-mail » en attendant.</p>}
+              {sp.reply === "empty" && <p className="adm-alert adm-alert--danger">Écrivez d’abord votre réponse.</p>}
+
+              <div className="ms-thread">
+                <div className="ms-bubble">
+                  <p>{open.body}</p>
+                </div>
+                {open.replies.map((r) => (
+                  <div key={r.id} className="ms-bubble ms-bubble--me">
+                    <span className="ms-bubble-h">Votre réponse · {fmtFull.format(r.sentAt)}</span>
+                    <p>{r.body}</p>
                   </div>
-                </form>
-              </details>
-              <div className="db-adm-actions">
-                {wa && (
-                  <a href={wa} target="_blank" rel="noreferrer" className="db-adm-act db-adm-act--ok">Répondre sur WhatsApp</a>
-                )}
+                ))}
+              </div>
+
+              <form action={sendReply} className="ms-reply">
+                <input type="hidden" name="id" value={open.id} />
+                <label className="adm-field">
+                  <span>{open.replies.length ? "Répondre à nouveau" : "Répondre"}</span>
+                  <textarea
+                    name="reply"
+                    rows={5}
+                    required
+                    lang={open.locale}
+                    placeholder={open.locale === "en" ? "Write your reply in English…" : open.locale === "es" ? "Escriba su respuesta en español…" : "Écrivez votre réponse…"}
+                  />
+                  <small>
+                    Envoyé par e-mail en {LANG_FR[open.locale] ?? "français"}, avec « {open.locale === "en" ? "Hello" : open.locale === "es" ? "Hola" : "Bonjour"} {firstName(open.name)} » au début et la signature du riad à la fin.
+                  </small>
+                </label>
+                <div className="ms-reply-bar">
+                  <PendingButton pendingLabel="Envoi…" className="adm-btn adm-btn--primary">
+                    Envoyer la réponse
+                  </PendingButton>
+                  <a href={mailtoHref(open, settings)} className="adm-btn">
+                    <Mail aria-hidden="true" /> Ouvrir dans mon e-mail
+                  </a>
+                  {wa && (
+                    <a href={wa} target="_blank" rel="noreferrer" className="adm-btn">
+                      <MessageCircle aria-hidden="true" /> WhatsApp
+                    </a>
+                  )}
+                </div>
+              </form>
+
+              <footer className="ms-foot">
                 <form action={setMessageRead}>
-                  <input type="hidden" name="id" value={m.id} />
-                  <input type="hidden" name="read" value={m.readAt ? "0" : "1"} />
-                  <button type="submit" className="db-adm-act db-adm-act--wa">{m.readAt ? "Marquer non lu" : "Marquer lu"}</button>
+                  <input type="hidden" name="id" value={open.id} />
+                  <input type="hidden" name="read" value="0" />
+                  <button type="submit" className="bk-link">
+                    Marquer comme non lu
+                  </button>
                 </form>
                 <form action={deleteMessage}>
-                  <input type="hidden" name="id" value={m.id} />
-                  <ConfirmSubmit message="Supprimer définitivement ce message ? Cette action est irréversible." className="db-adm-act db-adm-act--del">Supprimer</ConfirmSubmit>
+                  <input type="hidden" name="id" value={open.id} />
+                  <ConfirmSubmit message="Supprimer définitivement ce message et ses réponses ? Cette action est irréversible." className="adm-btn adm-btn--danger">
+                    <Trash2 aria-hidden="true" /> Supprimer
+                  </ConfirmSubmit>
                 </form>
-              </div>
+              </footer>
             </article>
-          );
-        })}
+          )}
+        </section>
       </div>
-      <p className="db-adm-mut mt-4">
-        « Répondre par e-mail » ouvre votre e-mail avec l&apos;objet, le bonjour et la signature déjà remplis, dans la langue du visiteur. « Répondre sur WhatsApp » ouvre la conversation avec un premier message prêt.
-      </p>
     </>
   );
 }
