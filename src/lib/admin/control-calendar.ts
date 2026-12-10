@@ -1,0 +1,98 @@
+import "server-only";
+import { db } from "@/lib/db";
+import { eachNight, loadOverrides, siteNight, toISO } from "@/lib/rates";
+
+// Everything the admin control calendar shows, in one serialisable object.
+// No channel manager yet: one price row (the site's), minimum stay, bookings and closures.
+
+export type CalRoom = { id: string; slug: string; name: string; basePrice: number; extraGuestPrice: number | null; currency: string; maxAdults: number };
+export type CalBooking = {
+  id: string;
+  ref: string;
+  roomId: string;
+  checkIn: string;
+  checkOut: string;
+  nights: number;
+  status: "REQUESTED" | "CONFIRMED";
+  guest: string;
+  guests: number;
+  phone: string;
+  email: string;
+  total: number;
+  deposit: number;
+  currency: string;
+  notes: string;
+};
+/** roomId null = the whole house is closed */
+export type CalBlock = { id: string; roomId: string | null; start: string; end: string; reason: string };
+export type CalNight = { date: string; price: number; custom: boolean; minNights: number };
+
+export type CalendarData = {
+  from: string;
+  /** exclusive */
+  to: string;
+  days: string[];
+  rooms: CalRoom[];
+  bookings: CalBooking[];
+  blocks: CalBlock[];
+  /** roomId → one entry per day */
+  nights: Record<string, CalNight[]>;
+  /** false until the RateOverride table exists (prisma db push not run yet) */
+  ratesReady: boolean;
+};
+
+export async function loadCalendar(from: Date, to: Date): Promise<CalendarData> {
+  const [roomRows, bookingRows, blockRows, overrides, ratesReady] = await Promise.all([
+    db.room.findMany({ where: { active: true }, orderBy: { order: "asc" }, include: { translations: { select: { locale: true, name: true } } } }),
+    db.booking.findMany({ where: { status: { in: ["REQUESTED", "CONFIRMED"] }, checkIn: { lt: to }, checkOut: { gt: from } }, orderBy: { checkIn: "asc" } }),
+    db.blockedDate.findMany({ where: { startDate: { lt: to }, endDate: { gt: from } } }),
+    loadOverrides(from, to),
+    db.rateOverride.count({ take: 1 }).then(() => true).catch(() => false),
+  ]);
+
+  const rooms: CalRoom[] = roomRows.map((r) => ({
+    id: r.id,
+    slug: r.slug,
+    name: r.translations.find((t) => t.locale === "fr")?.name ?? r.slug,
+    basePrice: Number(r.basePrice),
+    extraGuestPrice: r.extraGuestPrice == null ? null : Number(r.extraGuestPrice),
+    currency: r.currency,
+    maxAdults: r.maxAdults,
+  }));
+
+  const dayDates = eachNight(from, to);
+  const nights: Record<string, CalNight[]> = {};
+  for (const room of rooms) {
+    nights[room.id] = dayDates.map((d) => {
+      const s = siteNight(room, d, overrides);
+      return { date: toISO(d), price: s.price, custom: s.custom, minNights: s.minNights };
+    });
+  }
+
+  return {
+    from: toISO(from),
+    to: toISO(to),
+    days: dayDates.map(toISO),
+    rooms,
+    bookings: bookingRows.map((b) => ({
+      id: b.id,
+      ref: b.id.slice(-8).toUpperCase(),
+      roomId: b.roomId,
+      checkIn: toISO(b.checkIn),
+      checkOut: toISO(b.checkOut),
+      nights: Math.round((b.checkOut.getTime() - b.checkIn.getTime()) / 86_400_000),
+      status: b.status === "CONFIRMED" ? "CONFIRMED" : "REQUESTED",
+      guest: b.guestName,
+      guests: b.guests,
+      phone: b.guestPhone,
+      email: b.guestEmail,
+      total: Number(b.totalPrice),
+      deposit: Number(b.depositDue),
+      currency: b.currency,
+      notes: b.notes,
+    })),
+    blocks: blockRows.map((k) => ({ id: k.id, roomId: k.roomId, start: toISO(k.startDate), end: toISO(k.endDate), reason: k.reason })),
+    nights,
+    ratesReady,
+  };
+}

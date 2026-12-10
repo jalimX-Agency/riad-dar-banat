@@ -1,88 +1,345 @@
 import Link from "next/link";
+import { ArrowRight, CalendarDays, Inbox, LogIn, LogOut, Moon, TriangleAlert } from "lucide-react";
 import { requireUser } from "@/lib/admin/guard";
 import { db } from "@/lib/db";
+import { addDays, eachNight, toISO, todayMarrakech } from "@/lib/rates";
+import { cn } from "@/lib/cn";
 
-const fmt = (d: Date) => d.toISOString().slice(0, 10);
-const STATUS_FR: Record<string, { label: string; cls: string }> = {
-  REQUESTED: { label: "DEMANDE", cls: "db-adm-pill--req" },
-  CONFIRMED: { label: "CONFIRMÉE", cls: "db-adm-pill--conf" },
-  CANCELLED: { label: "ANNULÉE", cls: "db-adm-pill--can" },
-};
+export const dynamic = "force-dynamic";
 
+const nf = new Intl.NumberFormat("fr-FR");
+const money = (n: number, c: string) => `${nf.format(Math.round(n))} ${c === "EUR" ? "€" : c}`;
+const dayLabel = (d: Date) => new Intl.DateTimeFormat("fr-FR", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" }).format(d).replace(/\./g, "");
+const ref = (id: string) => id.slice(-8).toUpperCase();
+
+/**
+ * Operational dashboard (Stephen Few): one screen, what needs action first (top-left),
+ * every number with its context, alerts only when there is something to do, each block opens the detail.
+ */
 export default async function AdminHome() {
   await requireUser();
-  const [rooms, gallery, requested, confirmed, unreadMessages, recent, recentMessages] = await Promise.all([
-    db.room.count(),
-    db.galleryImage.count(),
-    db.booking.count({ where: { status: "REQUESTED" } }),
-    db.booking.count({ where: { status: "CONFIRMED" } }),
+  const today = todayMarrakech();
+  const tomorrow = addDays(today, 1);
+  const horizon = addDays(today, 30);
+  const monthStart = new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), 1));
+  const nextMonth = new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth() + 1, 1));
+  const lastMonthStart = new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth() - 1, 1));
+  const lastMonthSameDay = addDays(lastMonthStart, Math.min(today.getUTCDate(), 28));
+
+  const [rooms, active, blocks, requests, unread, recentMessages, monthConfirmed, lastMonthConfirmed] = await Promise.all([
+    db.room.findMany({ where: { active: true }, orderBy: { order: "asc" }, include: { translations: { where: { locale: "fr" }, select: { name: true } } } }),
+    db.booking.findMany({
+      where: { status: { in: ["REQUESTED", "CONFIRMED"] }, checkIn: { lt: horizon }, checkOut: { gt: today } },
+      orderBy: { checkIn: "asc" },
+      include: { room: { include: { translations: { where: { locale: "fr" }, select: { name: true } } } } },
+    }),
+    db.blockedDate.findMany({ where: { startDate: { lt: horizon }, endDate: { gt: today } } }),
+    db.booking.findMany({
+      where: { status: "REQUESTED" },
+      orderBy: { createdAt: "asc" },
+      take: 6,
+      include: { room: { include: { translations: { where: { locale: "fr" }, select: { name: true } } } } },
+    }),
     db.message.count({ where: { readAt: null } }),
-    db.booking.findMany({ orderBy: { createdAt: "desc" }, take: 5, include: { room: { include: { translations: true } } } }),
     db.message.findMany({ orderBy: { createdAt: "desc" }, take: 4 }),
+    db.booking.aggregate({ where: { status: "CONFIRMED", createdAt: { gte: monthStart, lt: nextMonth } }, _sum: { totalPrice: true }, _count: true }),
+    db.booking.aggregate({ where: { status: "CONFIRMED", createdAt: { gte: lastMonthStart, lt: lastMonthSameDay } }, _sum: { totalPrice: true }, _count: true }),
   ]);
-  const today = new Date().toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "Africa/Casablanca" });
-  const kpis = [
-    { n: requested, label: "Demandes en attente", sub: "à confirmer sous 24 h", href: "/admin/bookings" },
-    { n: unreadMessages, label: "Messages non lus", sub: "depuis le formulaire contact", href: "/admin/messages" },
-    { n: confirmed, label: "Réservations confirmées", sub: "dates bloquées pour les visiteurs", href: "/admin/calendar" },
-    { n: rooms, label: "Chambres", sub: `${gallery} photos en galerie`, href: "/admin/rooms" },
-  ];
+  const roomName = (r: { slug: string; translations: { name: string }[] }) => r.translations[0]?.name ?? r.slug;
+  const currency = rooms[0]?.currency ?? "EUR";
+  const confirmed = active.filter((b) => b.status === "CONFIRMED");
+  const same = (a: Date, b: Date) => a.getTime() === b.getTime();
+
+  // today
+  const arrivals = confirmed.filter((b) => same(b.checkIn, today));
+  const departures = confirmed.filter((b) => same(b.checkOut, today));
+  const inHouse = confirmed.filter((b) => b.checkIn <= today && b.checkOut > today);
+  const requestsCount = await db.booking.count({ where: { status: "REQUESTED" } });
+
+  // next 30 nights: confirmed room-nights per night
+  const nights = eachNight(today, horizon);
+  const perNight = nights.map((d) => ({
+    d,
+    conf: confirmed.filter((b) => b.checkIn <= d && b.checkOut > d).length,
+    req: active.filter((b) => b.status === "REQUESTED" && b.checkIn <= d && b.checkOut > d).length,
+    closed: rooms.filter((r) => blocks.some((k) => (k.roomId === r.id || k.roomId === null) && k.startDate <= d && k.endDate > d)).length,
+  }));
+  const capacity = Math.max(1, rooms.length);
+  const sellable = perNight.reduce((s, x) => s + Math.max(0, capacity - x.closed), 0);
+  const sold = perNight.reduce((s, x) => s + x.conf, 0);
+  const occ30 = sellable ? Math.round((sold / sellable) * 100) : 0;
+  const occ7 = (() => {
+    const w = perNight.slice(0, 7);
+    const sel = w.reduce((s, x) => s + Math.max(0, capacity - x.closed), 0);
+    return sel ? Math.round((w.reduce((s, x) => s + x.conf, 0) / sel) * 100) : 0;
+  })();
+  const onBooks = confirmed.reduce((s, b) => s + Number(b.totalPrice), 0);
+
+  const revenue = Number(monthConfirmed._sum.totalPrice ?? 0);
+  const revenueLast = Number(lastMonthConfirmed._sum.totalPrice ?? 0);
+  const delta = revenueLast ? Math.round(((revenue - revenueLast) / revenueLast) * 100) : null;
+
+  // next 7 days board
+  const week = nights.slice(0, 7);
+  const cellOf = (roomId: string, d: Date) => {
+    const b = active.find((x) => x.roomId === roomId && x.checkIn <= d && x.checkOut > d);
+    if (b) return { kind: b.status === "CONFIRMED" ? "conf" : "req", label: b.guestName, start: same(b.checkIn, d) };
+    if (blocks.some((k) => (k.roomId === roomId || k.roomId === null) && k.startDate <= d && k.endDate > d)) return { kind: "block", label: "Fermée", start: false };
+    return { kind: "free", label: "", start: false };
+  };
+  const upcoming = confirmed.filter((b) => b.checkIn >= tomorrow && b.checkIn < addDays(today, 8)).slice(0, 6);
+  const dateLine = new Intl.DateTimeFormat("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(today);
+
   return (
-    <>
-      <div className="db-adm-top">
+    <div className="adm-dash">
+      <header className="adm-pagehead">
         <div>
-          <p className="db-adm-date">{today}</p>
-          <h1 className="db-adm-h1">Bonsoir, Riad Dar Banat</h1>
+          <p className="adm-eyebrow">{dateLine}</p>
+          <h1 className="adm-h1">Tableau de bord</h1>
         </div>
-        <Link href="/admin/calendar" className="db-adm-cta">Voir le calendrier</Link>
-      </div>
-      <div className="db-adm-kpis">
-        {kpis.map((k) => (
-          <Link key={k.label} href={k.href} className="db-adm-kpi">
-            <span className="db-adm-kpi-n">{k.n}</span>
-            <span className="db-adm-kpi-l">{k.label}</span>
-            <span className="db-adm-kpi-s">{k.sub}</span>
-          </Link>
-        ))}
-      </div>
-      <div className="db-adm-grid">
-        <section className="db-adm-card">
-          <h2>Dernières réservations</h2>
-          {recent.length === 0 ? (
-            <p className="db-adm-mut">Aucune réservation pour le moment.</p>
-          ) : (
-            recent.map((b) => (
-              <div key={b.id} className="db-adm-row">
-                <span>
-                  <strong>{b.guestName}</strong>{" "}
-                  <span className="db-adm-mut">
-                    · {b.room.translations.find((t) => t.locale === "fr")?.name ?? b.room.slug} · {fmt(b.checkIn)} → {fmt(b.checkOut)} · {Number(b.totalPrice)} {b.currency}
-                  </span>
-                </span>
-                <span className={`db-adm-pill ${STATUS_FR[b.status]?.cls ?? ""}`}>{STATUS_FR[b.status]?.label ?? b.status}</span>
+        <Link href="/admin/calendar" className="adm-btn adm-btn--primary">
+          <CalendarDays aria-hidden="true" /> Ouvrir le calendrier
+        </Link>
+      </header>
+
+      {/* alerts: only when something waits for the owner */}
+      {(requestsCount > 0 || unread > 0) && (
+        <div className="adm-alerts">
+          {requestsCount > 0 && (
+            <Link href="/admin/bookings?status=REQUESTED" className="adm-alert adm-alert--warn">
+              <TriangleAlert aria-hidden="true" />
+              <span>
+                <strong>
+                  {requestsCount} demande{requestsCount > 1 ? "s" : ""} de réservation à confirmer
+                </strong>{" "}
+                — les dates ne sont bloquées qu’après confirmation.
+              </span>
+              <ArrowRight aria-hidden="true" className="adm-alert-go" />
+            </Link>
+          )}
+          {unread > 0 && (
+            <Link href="/admin/messages" className="adm-alert adm-alert--info">
+              <Inbox aria-hidden="true" />
+              <span>
+                <strong>
+                  {unread} message{unread > 1 ? "s" : ""} non lu{unread > 1 ? "s" : ""}
+                </strong>{" "}
+                depuis le formulaire de contact.
+              </span>
+              <ArrowRight aria-hidden="true" className="adm-alert-go" />
+            </Link>
+          )}
+        </div>
+      )}
+
+      {/* today first: what happens at the door */}
+      <section className="adm-today" aria-label="Aujourd’hui">
+        <div className="adm-stat">
+          <span className="adm-stat-l">
+            <LogIn aria-hidden="true" /> Arrivées aujourd’hui
+          </span>
+          <span className="adm-stat-n">{arrivals.length}</span>
+          <span className="adm-stat-s">{arrivals.length ? arrivals.map((b) => `${b.guestName} · ${roomName(b.room)}`).join(", ") : "Aucune arrivée"}</span>
+        </div>
+        <div className="adm-stat">
+          <span className="adm-stat-l">
+            <LogOut aria-hidden="true" /> Départs aujourd’hui
+          </span>
+          <span className="adm-stat-n">{departures.length}</span>
+          <span className="adm-stat-s">{departures.length ? departures.map((b) => `${b.guestName} · ${roomName(b.room)}`).join(", ") : "Aucun départ"}</span>
+        </div>
+        <div className="adm-stat">
+          <span className="adm-stat-l">
+            <Moon aria-hidden="true" /> Chambres occupées ce soir
+          </span>
+          <span className="adm-stat-n">
+            {inHouse.length}
+            <small>/{rooms.length}</small>
+          </span>
+          <span className="adm-bullet" aria-hidden="true">
+            <i style={{ width: `${(inHouse.length / capacity) * 100}%` }} />
+          </span>
+        </div>
+        <div className="adm-stat">
+          <span className="adm-stat-l">Occupation 7 prochains jours</span>
+          <span className="adm-stat-n">
+            {occ7}
+            <small>%</small>
+          </span>
+          <span className="adm-stat-s">30 jours : {occ30} % des nuits ouvertes</span>
+        </div>
+      </section>
+
+      <div className="adm-dash-grid">
+        {/* the week ahead, room by room */}
+        <section className="adm-panel adm-span2">
+          <div className="adm-panel-head">
+            <h2 className="adm-h2">Les 7 prochains jours</h2>
+            <Link href="/admin/calendar" className="adm-more">
+              Calendrier complet <ArrowRight aria-hidden="true" />
+            </Link>
+          </div>
+          <div className="adm-week" style={{ gridTemplateColumns: `minmax(110px, 150px) repeat(${week.length}, minmax(0, 1fr))` }}>
+            <span />
+            {week.map((d) => (
+              <span key={toISO(d)} className={cn("adm-week-day", same(d, today) && "is-today")}>
+                {dayLabel(d)}
+              </span>
+            ))}
+            {rooms.map((r) => (
+              <div key={r.id} className="contents">
+                <span className="adm-week-room">{roomName(r)}</span>
+                {week.map((d) => {
+                  const c = cellOf(r.id, d);
+                  return (
+                    <span key={toISO(d)} className={cn("adm-week-cell", `is-${c.kind}`)} title={c.label || "Libre"}>
+                      {c.start ? c.label.split(" ")[0] : ""}
+                    </span>
+                  );
+                })}
               </div>
-            ))
+            ))}
+          </div>
+          <ul className="adm-keys">
+            <li>
+              <i className="is-conf" /> Confirmée
+            </li>
+            <li>
+              <i className="is-req" /> Demande
+            </li>
+            <li>
+              <i className="is-block" /> Fermée
+            </li>
+            <li>
+              <i className="is-free" /> Libre
+            </li>
+          </ul>
+        </section>
+
+        {/* sales with context */}
+        <section className="adm-panel">
+          <h2 className="adm-h2">Ventes</h2>
+          <div className="adm-metric">
+            <span className="adm-metric-l">Réservations reçues ce mois-ci (confirmées)</span>
+            <span className="adm-metric-n">{money(revenue, currency)}</span>
+            <span className="adm-metric-s">
+              {monthConfirmed._count} réservation{monthConfirmed._count > 1 ? "s" : ""}
+              {delta !== null && (
+                <>
+                  {" · "}
+                  <b className={delta >= 0 ? "is-up" : "is-down"}>
+                    {delta >= 0 ? "+" : ""}
+                    {delta} %
+                  </b>{" "}
+                  vs même période du mois dernier
+                </>
+              )}
+            </span>
+          </div>
+          <div className="adm-metric">
+            <span className="adm-metric-l">Séjours confirmés à venir (30 j)</span>
+            <span className="adm-metric-n">{money(onBooks, currency)}</span>
+            <span className="adm-metric-s">
+              {sold} nuit{sold > 1 ? "s" : ""} vendue{sold > 1 ? "s" : ""} sur {sellable} ouvertes
+            </span>
+          </div>
+          <div className="adm-spark" aria-label="Chambres confirmées par nuit, 30 prochains jours">
+            {perNight.map((x) => (
+              <span key={toISO(x.d)} title={`${dayLabel(x.d)} : ${x.conf} confirmée(s), ${x.req} demande(s)`}>
+                <i className="is-conf" style={{ height: `${(x.conf / capacity) * 100}%` }} />
+                <i className="is-req" style={{ height: `${(x.req / capacity) * 100}%` }} />
+              </span>
+            ))}
+          </div>
+          <p className="adm-muted">Chambres par nuit sur 30 jours : confirmées (foncé) et demandes (clair).</p>
+        </section>
+
+        {/* requests to handle, oldest first */}
+        <section className="adm-panel">
+          <div className="adm-panel-head">
+            <h2 className="adm-h2">Demandes à traiter</h2>
+            <Link href="/admin/bookings?status=REQUESTED" className="adm-more">
+              Toutes <ArrowRight aria-hidden="true" />
+            </Link>
+          </div>
+          {requests.length === 0 ? (
+            <p className="adm-empty">Aucune demande en attente.</p>
+          ) : (
+            <ul className="adm-list">
+              {requests.map((b) => (
+                <li key={b.id}>
+                  <Link href={`/admin/bookings?q=${ref(b.id)}`}>
+                    <strong>{b.guestName}</strong>
+                    <span>
+                      {roomName(b.room)} · {dayLabel(b.checkIn)} → {dayLabel(b.checkOut)}
+                    </span>
+                  </Link>
+                  <span className="adm-num">{money(Number(b.totalPrice), b.currency)}</span>
+                </li>
+              ))}
+            </ul>
           )}
         </section>
-        <section className="db-adm-card">
-          <h2>Messages récents</h2>
+
+        <section className="adm-panel">
+          <div className="adm-panel-head">
+            <h2 className="adm-h2">Prochaines arrivées</h2>
+            <Link href="/admin/bookings" className="adm-more">
+              Réservations <ArrowRight aria-hidden="true" />
+            </Link>
+          </div>
+          {upcoming.length === 0 ? (
+            <p className="adm-empty">Aucune arrivée confirmée dans les 7 jours.</p>
+          ) : (
+            <ul className="adm-list">
+              {upcoming.map((b) => (
+                <li key={b.id}>
+                  <Link href={`/admin/bookings?q=${ref(b.id)}`}>
+                    <strong>{b.guestName}</strong>
+                    <span>
+                      {dayLabel(b.checkIn)} · {roomName(b.room)} · {b.guests} pers.
+                    </span>
+                  </Link>
+                  {b.guestPhone && (
+                    <a className="adm-more" href={`https://wa.me/${b.guestPhone.replace(/\D/g, "")}`} target="_blank" rel="noreferrer">
+                      WhatsApp
+                    </a>
+                  )}
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+
+        <section className="adm-panel">
+          <div className="adm-panel-head">
+            <h2 className="adm-h2">Messages récents</h2>
+            <Link href="/admin/messages" className="adm-more">
+              Boîte <ArrowRight aria-hidden="true" />
+            </Link>
+          </div>
           {recentMessages.length === 0 ? (
-            <p className="db-adm-mut">Aucun message pour le moment.</p>
+            <p className="adm-empty">Aucun message.</p>
           ) : (
-            recentMessages.map((m) => (
-              <div key={m.id} className="db-adm-arr">
-                <span className="db-adm-av">{m.name.slice(0, 1).toUpperCase()}</span>
-                <span>
-                  <strong>{m.name}</strong>
-                  <br />
-                  <span className="db-adm-mut">{m.body.slice(0, 70)}{m.body.length > 70 ? "…" : ""}</span>
-                </span>
-                {!m.readAt && <span className="db-adm-pill db-adm-pill--new">NOUVEAU</span>}
-              </div>
-            ))
+            <ul className="adm-list">
+              {recentMessages.map((m) => (
+                <li key={m.id}>
+                  <Link href="/admin/messages">
+                    <strong>
+                      {!m.readAt && <i className="adm-dot" aria-label="non lu" />}
+                      {m.name}
+                    </strong>
+                    <span>
+                      {m.body.slice(0, 80)}
+                      {m.body.length > 80 ? "…" : ""}
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
           )}
         </section>
       </div>
-    </>
+    </div>
   );
 }

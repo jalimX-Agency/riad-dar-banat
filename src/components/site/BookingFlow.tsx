@@ -247,7 +247,9 @@ export function BookingFlow({ houseWhatsapp = "" }: { houseWhatsapp?: string }) 
                     </button>
                   </>
                 ) : (
-                  <span className="font-semibold text-ink-muted">{t("unavailable")}</span>
+                  <span className="font-semibold text-ink-muted">
+                    {room.minNights > room.nights ? t("minStay", { count: room.minNights }) : t("unavailable")}
+                  </span>
                 )}
               </div>
             </article>

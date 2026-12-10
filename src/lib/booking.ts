@@ -2,6 +2,7 @@ import { db } from "@/lib/db";
 import { mediaUrl } from "@/lib/media";
 import { getSettings } from "@/lib/settings";
 import type { BookingEmailData } from "@/lib/mail";
+import { loadOverrides, stayPrice } from "@/lib/rates";
 
 /**
  * Booking logic, modelled on riadberbertowers.com/rooms:
@@ -39,6 +40,8 @@ export type RoomAvailability = {
   nights: number;
   totalPrice: number;
   depositDue: number;
+  /** minimum stay required by the calendar for this arrival night */
+  minNights: number;
   available: boolean;
 };
 
@@ -97,12 +100,14 @@ export async function getAvailability(locale: string, input: StayInput): Promise
       translations: { select: { locale: true, name: true } },
     },
   });
+  const overrides = await loadOverrides(stay.checkIn, stay.checkOut, rooms.map((r) => r.id));
   const results: RoomAvailability[] = [];
   for (const room of rooms) {
     const basePrice = Number(room.basePrice);
     const extraGuestPrice = room.extraGuestPrice === null ? null : Number(room.extraGuestPrice);
-    const nightly = nightlyPrice(basePrice, extraGuestPrice, input.guests);
-    const totalPrice = round2(nightly * stay.nights);
+    const price = stayPrice({ id: room.id, basePrice, extraGuestPrice }, stay.checkIn, stay.checkOut, input.guests, overrides);
+    const nightly = price.nightly;
+    const totalPrice = price.total;
     results.push({
       roomId: room.id,
       slug: room.slug,
@@ -116,7 +121,8 @@ export async function getAvailability(locale: string, input: StayInput): Promise
       nights: stay.nights,
       totalPrice,
       depositDue: round2(totalPrice * settings.depositRate),
-      available: await roomIsFree(room.id, stay.checkIn, stay.checkOut),
+      minNights: price.minNights,
+      available: stay.nights >= price.minNights && (await roomIsFree(room.id, stay.checkIn, stay.checkOut)),
     });
   }
   return { ok: true, nights: stay.nights, rooms: results };
@@ -143,13 +149,21 @@ export async function createBooking(input: BookingInput): Promise<{ ok: true; re
 
   try {
     const settings = await getSettings();
+    const overrides = await loadOverrides(stay.checkIn, stay.checkOut, [input.roomId]);
     const booking = await db.$transaction(async (tx) => {
       const room = await tx.room.findFirst({ where: { id: input.roomId, active: true } });
       if (!room || room.maxAdults < input.guests) return null;
       // Re-check inside the transaction: two guests must never book the same nights.
       if (!(await roomIsFree(room.id, stay.checkIn, stay.checkOut, tx))) return null;
-      const nightly = nightlyPrice(Number(room.basePrice), room.extraGuestPrice === null ? null : Number(room.extraGuestPrice), input.guests);
-      const totalPrice = round2(nightly * stay.nights);
+      const price = stayPrice(
+        { id: room.id, basePrice: Number(room.basePrice), extraGuestPrice: room.extraGuestPrice === null ? null : Number(room.extraGuestPrice) },
+        stay.checkIn,
+        stay.checkOut,
+        input.guests,
+        overrides,
+      );
+      if (stay.nights < price.minNights) return null;
+      const totalPrice = price.total;
       return tx.booking.create({
         data: {
           roomId: room.id,

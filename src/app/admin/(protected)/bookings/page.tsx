@@ -1,17 +1,21 @@
 import Link from "next/link";
+import { CalendarDays } from "lucide-react";
 import { requireUser } from "@/lib/admin/guard";
 import { db } from "@/lib/db";
-import { addBlockedDate, deleteBlockedDate, deleteBooking, setBookingStatus } from "./actions";
+import { ConfirmSubmit } from "@/components/admin/ConfirmSubmit";
+import { todayMarrakech, toISO } from "@/lib/rates";
+import { deleteBooking, setBookingStatus } from "./actions";
 
-const fmt = (d: Date) => d.toISOString().slice(0, 10);
+const day = (d: Date) => new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(d).replace(/\./g, "");
+const money = (n: number, c: string) => `${new Intl.NumberFormat("fr-FR").format(n)} ${c === "EUR" ? "€" : c}`;
 const STATUS: Record<string, { label: string; cls: string }> = {
-  REQUESTED: { label: "Demande", cls: "db-adm-pill--req" },
+  REQUESTED: { label: "À confirmer", cls: "db-adm-pill--req" },
   CONFIRMED: { label: "Confirmée", cls: "db-adm-pill--conf" },
   CANCELLED: { label: "Annulée", cls: "db-adm-pill--can" },
 };
 const TABS = [
   { key: "", label: "Toutes" },
-  { key: "REQUESTED", label: "En attente" },
+  { key: "REQUESTED", label: "À confirmer" },
   { key: "CONFIRMED", label: "Confirmées" },
   { key: "CANCELLED", label: "Annulées" },
 ];
@@ -19,13 +23,9 @@ const TABS = [
 export default async function AdminBookings({ searchParams }: { searchParams: Promise<{ status?: string; q?: string }> }) {
   await requireUser();
   const { status = "", q = "" } = await searchParams;
-  const [all, blocked, rooms] = await Promise.all([
-    db.booking.findMany({ orderBy: [{ checkIn: "asc" }, { createdAt: "desc" }], include: { room: { include: { translations: true } } } }),
-    db.blockedDate.findMany({ orderBy: { startDate: "asc" }, include: { room: { include: { translations: true } } } }),
-    db.room.findMany({ orderBy: { order: "asc" }, include: { translations: true } }),
-  ]);
-  const roomName = (r: { slug: string; translations: { locale: string; name: string }[] }) =>
-    r.translations.find((t) => t.locale === "fr")?.name ?? r.slug;
+  const today = todayMarrakech();
+  const all = await db.booking.findMany({ orderBy: [{ checkIn: "asc" }, { createdAt: "desc" }], include: { room: { include: { translations: true } } } });
+  const roomName = (r: { slug: string; translations: { locale: string; name: string }[] }) => r.translations.find((t) => t.locale === "fr")?.name ?? r.slug;
   const needle = q.trim().toLowerCase();
   const bookings = all.filter((b) => {
     if (status && b.status !== status) return false;
@@ -35,122 +35,146 @@ export default async function AdminBookings({ searchParams }: { searchParams: Pr
   });
   const counts: Record<string, number> = { "": all.length, REQUESTED: 0, CONFIRMED: 0, CANCELLED: 0 };
   for (const b of all) counts[b.status] = (counts[b.status] ?? 0) + 1;
+  const back = `/admin/bookings${status || q ? `?${new URLSearchParams({ ...(status && { status }), ...(q && { q }) })}` : ""}`;
 
   return (
     <>
-      <h1 className="db-adm-h1">Réservations</h1>
-      <div className="db-adm-tabs">
+      <header className="adm-pagehead">
+        <div>
+          <p className="adm-eyebrow">Toutes les demandes et séjours</p>
+          <h1 className="adm-h1">Réservations</h1>
+        </div>
+        <Link href="/admin/calendar" className="adm-btn">
+          <CalendarDays aria-hidden="true" /> Calendrier et fermetures
+        </Link>
+      </header>
+      <nav className="db-adm-tabs" aria-label="Filtrer par statut">
         {TABS.map((t) => (
-          <Link key={t.key} href={t.key ? `/admin/bookings?status=${t.key}` : "/admin/bookings"} className={status === t.key ? "db-adm-tab is-active" : "db-adm-tab"}>
+          <Link
+            key={t.key}
+            href={t.key ? `/admin/bookings?status=${t.key}` : "/admin/bookings"}
+            aria-current={status === t.key ? "page" : undefined}
+            className={status === t.key ? "db-adm-tab is-active" : "db-adm-tab"}
+          >
             {t.label} <span className="db-adm-tab-n">{counts[t.key] ?? 0}</span>
           </Link>
         ))}
-      </div>
-      <section className="db-adm-card">
-        <div className="db-adm-chead">
-          <h2>Liste des réservations</h2>
-          {q && <p className="db-adm-mut">Recherche : « {q} » — {bookings.length} résultat(s)</p>}
-        </div>
+      </nav>
+      <section className="adm-panel" aria-label="Liste des réservations">
+        {q && (
+          <p className="adm-muted mb-3">
+            Recherche « {q} » : {bookings.length} résultat{bookings.length > 1 ? "s" : ""} ·{" "}
+            <Link href={status ? `/admin/bookings?status=${status}` : "/admin/bookings"} className="adm-more">
+              effacer
+            </Link>
+          </p>
+        )}
         {bookings.length === 0 ? (
-          <p className="db-adm-mut">Aucune réservation dans cette vue.</p>
+          <p className="adm-empty">{q ? "Aucune réservation ne correspond à cette recherche." : "Aucune réservation dans cette vue."}</p>
         ) : (
           <div className="db-adm-tablewrap">
             <table className="db-adm-table">
               <thead>
                 <tr>
-                  <th>Référence</th><th>Client</th><th>Téléphone</th><th>Chambre</th><th>Dates</th><th>Total</th><th>Statut</th><th>Actions</th>
+                  <th scope="col">Client</th>
+                  <th scope="col">Chambre</th>
+                  <th scope="col">Séjour</th>
+                  <th scope="col">Montant</th>
+                  <th scope="col">Statut</th>
+                  <th scope="col">
+                    <span className="sr-only">Actions</span>
+                  </th>
                 </tr>
               </thead>
               <tbody>
-                {bookings.map((b) => (
-                  <tr key={b.id}>
-                    <td className="db-adm-ref">{b.id.slice(-8).toUpperCase()}</td>
-                    <td>
-                      <strong>{b.guestName}</strong>
-                      <br /><span className="db-adm-mut">{b.guestEmail} · {b.guests} voyageur(s){b.notes ? ` · « ${b.notes} »` : ""}</span>
-                    </td>
-                    <td>{b.guestPhone || "—"}</td>
-                    <td>{roomName(b.room)}</td>
-                    <td className="db-adm-nowrap">{fmt(b.checkIn)} → {fmt(b.checkOut)}</td>
-                    <td className="db-adm-nowrap">{Number(b.totalPrice)} {b.currency}<br /><span className="db-adm-mut">acompte {Number(b.depositDue)} {b.currency}</span></td>
-                    <td><span className={`db-adm-pill ${STATUS[b.status]?.cls ?? ""}`}>{STATUS[b.status]?.label ?? b.status}</span></td>
-                    <td>
-                      <div className="db-adm-actions">
-                        {b.status !== "CONFIRMED" && (
-                          <form action={setBookingStatus}>
-                            <input type="hidden" name="id" value={b.id} /><input type="hidden" name="status" value="CONFIRMED" />
-                            <button type="submit" className="db-adm-act db-adm-act--ok">Confirmer</button>
-                          </form>
-                        )}
-                        {b.status !== "CANCELLED" && (
-                          <form action={setBookingStatus}>
-                            <input type="hidden" name="id" value={b.id} /><input type="hidden" name="status" value="CANCELLED" />
-                            <button type="submit" className="db-adm-act db-adm-act--no">Annuler</button>
-                          </form>
-                        )}
-                        {b.guestPhone && (
-                          <a className="db-adm-act db-adm-act--wa" href={`https://wa.me/${b.guestPhone.replace(/[^0-9]/g, "")}`} target="_blank" rel="noreferrer">WhatsApp</a>
-                        )}
-                        <form action={deleteBooking}>
-                          <input type="hidden" name="id" value={b.id} />
-                          <button type="submit" className="db-adm-act db-adm-act--del">Supprimer</button>
-                        </form>
-                      </div>
-                    </td>
-                  </tr>
-                ))}
+                {bookings.map((b) => {
+                  const ref = b.id.slice(-8).toUpperCase();
+                  const nights = Math.round((b.checkOut.getTime() - b.checkIn.getTime()) / 86_400_000);
+                  const editable = b.status !== "CANCELLED" && b.checkOut > today;
+                  const calStart = toISO(b.checkIn > today ? b.checkIn : today);
+                  return (
+                    <tr key={b.id}>
+                      <td>
+                        <strong>{b.guestName}</strong>
+                        <br />
+                        <span className="adm-muted">
+                          réf {ref} · {b.guestPhone || b.guestEmail}
+                        </span>
+                        {b.notes && <span className="db-adm-note">« {b.notes} »</span>}
+                      </td>
+                      <td>
+                        {roomName(b.room)}
+                        <br />
+                        <span className="adm-muted">
+                          {b.guests} pers.
+                        </span>
+                      </td>
+                      <td className="db-adm-nowrap">
+                        {day(b.checkIn)} → {day(b.checkOut)}
+                        <br />
+                        <span className="adm-muted">
+                          {nights} nuit{nights > 1 ? "s" : ""}
+                        </span>
+                      </td>
+                      <td className="db-adm-nowrap adm-num">
+                        {money(Number(b.totalPrice), b.currency)}
+                        <br />
+                        <span className="adm-muted">acompte {money(Number(b.depositDue), b.currency)}</span>
+                      </td>
+                      <td>
+                        <span className={`db-adm-pill ${STATUS[b.status]?.cls ?? ""}`}>{STATUS[b.status]?.label ?? b.status}</span>
+                      </td>
+                      <td>
+                        <div className="db-adm-actions">
+                          {b.status === "REQUESTED" && (
+                            <form action={setBookingStatus}>
+                              <input type="hidden" name="id" value={b.id} />
+                              <input type="hidden" name="status" value="CONFIRMED" />
+                              <input type="hidden" name="back" value={back} />
+                              <button type="submit" className="db-adm-act db-adm-act--ok">
+                                Confirmer
+                              </button>
+                            </form>
+                          )}
+                          {editable && (
+                            <Link className="db-adm-act" href={`/admin/calendar?start=${calStart}&booking=${b.id}`}>
+                              Modifier
+                            </Link>
+                          )}
+                          {b.guestPhone && (
+                            <a className="db-adm-act" href={`https://wa.me/${b.guestPhone.replace(/[^0-9]/g, "")}`} target="_blank" rel="noreferrer">
+                              WhatsApp
+                            </a>
+                          )}
+                          {b.status !== "CANCELLED" && (
+                            <form action={setBookingStatus}>
+                              <input type="hidden" name="id" value={b.id} />
+                              <input type="hidden" name="status" value="CANCELLED" />
+                              <input type="hidden" name="back" value={back} />
+                              <ConfirmSubmit message={`Annuler la réservation de ${b.guestName} ? Le client reçoit un e-mail.`} className="db-adm-act db-adm-act--no">
+                                Annuler
+                              </ConfirmSubmit>
+                            </form>
+                          )}
+                          {b.status === "CANCELLED" && (
+                            <form action={deleteBooking}>
+                              <input type="hidden" name="id" value={b.id} />
+                              <ConfirmSubmit message={`Supprimer définitivement la réservation de ${b.guestName} ? Cette action est irréversible.`} className="db-adm-act db-adm-act--del">
+                                Supprimer
+                              </ConfirmSubmit>
+                            </form>
+                          )}
+                        </div>
+                      </td>
+                    </tr>
+                  );
+                })}
               </tbody>
             </table>
           </div>
         )}
       </section>
-      <h2 className="mt-16 text-display-m">Dates bloquées</h2>
-      <form action={addBlockedDate} className="mt-6 grid max-w-[860px] gap-4 border border-line p-5 sm:grid-cols-2">
-        <label className="db-field">
-          Chambre
-          <select name="roomId" defaultValue="house">
-            <option value="house">Toute la maison</option>
-            {rooms.map((r) => (
-              <option key={r.id} value={r.id}>
-                {roomName(r)}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label className="db-field">
-          Raison
-          <input name="reason" />
-        </label>
-        <label className="db-field">
-          Du
-          <input name="startDate" type="date" required />
-        </label>
-        <label className="db-field">
-          Au (jour de départ libre)
-          <input name="endDate" type="date" required />
-        </label>
-        <button type="submit" className="db-btn db-btn--main justify-self-start">
-          Bloquer ces dates
-        </button>
-      </form>
-      <div className="mt-8 grid gap-3">
-        {blocked.map((b) => (
-          <div key={b.id} className="flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-line pt-4">
-            <strong>{b.room ? roomName(b.room) : "Toute la maison"}</strong>
-            <span className="tabular-nums">
-              {fmt(b.startDate)} → {fmt(b.endDate)}
-            </span>
-            {b.reason && <span className="text-ink-muted">{b.reason}</span>}
-            <form action={deleteBlockedDate} className="ml-auto">
-              <input type="hidden" name="id" value={b.id} />
-              <button type="submit" className="db-btn db-btn--text">
-                Retirer
-              </button>
-            </form>
-          </div>
-        ))}
-        {blocked.length === 0 && <p className="text-ink-muted">Aucune date bloquée.</p>}
-      </div>
+      <p className="adm-muted mt-4">Pour fermer des dates ou modifier une réservation, utilisez le calendrier : glissez sur les nuits, ou cliquez sur une réservation.</p>
     </>
   );
 }

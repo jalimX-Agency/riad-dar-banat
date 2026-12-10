@@ -1,3 +1,4 @@
+import { Mail } from "lucide-react";
 import { SettingsForm } from "@/components/admin/SettingsForm";
 import { requireUser } from "@/lib/admin/guard";
 import { getSettings } from "@/lib/settings";
@@ -23,15 +24,15 @@ export default async function AdminSettingsPage({ searchParams }: { searchParams
           L&apos;envoi du test a échoué{reason === "not-configured" ? " : RESEND_API_KEY / MAIL_FROM ne sont pas définis sur Vercel (ou pas encore redéployé)." : reason ? ` : ${reason}` : "."}
         </p>
       )}
-      <section className="db-adm-panel" style={{ marginBottom: 18 }}>
+      <section className="db-adm-panel mb-[18px]">
         <div className="db-adm-panelhead">
-          <span className="db-adm-num">✉</span>
+          <span className="db-adm-num"><Mail aria-hidden="true" className="h-3.5 w-3.5" /></span>
           <h2>Tester l&apos;envoi d&apos;e-mails</h2>
           <span className={`db-adm-pill ${configured ? "db-adm-pill--conf" : "db-adm-pill--can"}`}>
             {configured ? "Resend configuré" : "Resend non configuré"}
           </span>
         </div>
-        <p className="db-adm-mut" style={{ fontSize: 13.5, maxWidth: "68ch" }}>
+        <p className="db-adm-mut max-w-[68ch]">
           {configured
             ? "Les clés Resend sont sur le serveur. Envoyez un test : s’il échoue, le message dira la raison exacte (domaine non vérifié, etc.)."
             : "RESEND_API_KEY / MAIL_FROM manquent sur Vercel (ou le site n’a pas été redéployé après leur ajout)."}

@@ -31,7 +31,7 @@ export default async function AdminRooms() {
               <div className="db-adm-roomphoto">
                 {cover ? (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src={cover} alt={fr?.name || room.slug} />
+                  <img src={cover} alt={fr?.name || room.slug} width={640} height={400} loading="lazy" />
                 ) : (
                   <span className="db-adm-roomnophoto">Pas de photo</span>
                 )}
