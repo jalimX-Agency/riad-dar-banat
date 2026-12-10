@@ -202,7 +202,23 @@
     "servicesKicker": "Services",
     "servicesTitle": "Tout est là, sans sortir",
     "directBenefitDeposit": "{pct} % d'acompte, le reste en espèces à l'arrivée",
-    "galleryCatVieDuRiad": "La vie du riad"
+    "galleryCatVieDuRiad": "La vie du riad",
+    "roomsHeading": "{count, plural, one {# chambre} other {# chambres}} autour de la cour",
+    "roomsIntro": "Chacune a sa salle de bain. Le petit-déjeuner est servi sur la terrasse, chaque matin.",
+    "roomsFrom": "dès {price}",
+    "roomsCompare": "Comparer les chambres",
+    "dayTitle": "Une journée à Dar Banat",
+    "houseTitle": "Dar Banat, la maison des filles",
+    "practicalTitle": "Infos pratiques",
+    "practicalAddress": "Adresse",
+    "practicalMap": "Voir sur la carte",
+    "practicalHours": "Arrivée et départ",
+    "practicalHoursLine": "Arrivée à partir de {in}, départ avant {out}.",
+    "practicalContact": "Nous joindre",
+    "practicalWhatsapp": "Écrire sur WhatsApp",
+    "directHeading": "Réservez en direct",
+    "directLine": "{pct} % d'acompte, le reste à l'arrivée. Petit-déjeuner inclus.",
+    "houseText": "On y entre par une porte dorée, on y reste pour le silence de la cour."
   },
   "nav": {
     "book": "Réserver",
@@ -296,7 +312,9 @@
     "pickDates": "Choisissez vos dates pour vérifier la disponibilité.",
     "checking": "Vérification des disponibilités…",
     "availableFor": "Disponible · {nights, plural, one {# nuit} other {# nuits}} · Total {total} · Acompte {deposit}",
-    "unavailable": "Ces dates ne sont pas disponibles pour cette chambre. Essayez d'autres dates."
+    "unavailable": "Ces dates ne sont pas disponibles pour cette chambre. Essayez d'autres dates.",
+    "stickyBook": "Réserver",
+    "seeAllPhotos": "Voir les {count} photos"
   },
   "rooms": {
     "breakfast": "Petit-déjeuner inclus",

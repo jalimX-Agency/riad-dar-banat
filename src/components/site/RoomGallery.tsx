@@ -7,42 +7,18 @@ import Image from "next/image";
 type Props = {
   images: string[];
   name: string;
-  photosLabel: string;
   closeLabel: string;
+  seeAllLabel: string;
 };
 
-/**
- * Room gallery: asymmetric mosaic (large arched photo + stacked column),
- * gold arrows and swipe on the main photo, "1 / N photos" badge, "+N" veil
- * on the last thumbnail opening the viewer at the first hidden photo, and a
- * fullscreen viewer with counter and prev/next. Tall photos show whole over
- * a blurred fill of themselves so the wide frame never cuts them.
- */
-export function RoomGallery({ images, name, photosLabel, closeLabel }: Props) {
+/** Room gallery: square-cornered mosaic, and a fullscreen viewer with counter and prev/next. */
+export function RoomGallery({ images, name, closeLabel, seeAllLabel }: Props) {
   const [viewer, setViewer] = useState<number | null>(null);
-  const [current, setCurrent] = useState(0);
-  const [touchX, setTouchX] = useState<number | null>(null);
-  // Natural width/height per photo, learned on load: tall photos (portrait,
-  // square, near-square) render whole over a blurred fill of themselves so
-  // they are never cut by the wide arch frame; wide photos keep filling it.
-  const [ratios, setRatios] = useState<Record<string, number>>({});
-  const ratio = ratios[images[current]];
-  const isTall = ratio !== undefined && ratio < 1.35;
-  const slide = useCallback(
-    (d: number) => setCurrent((c) => (c + d + images.length) % images.length),
-    [images.length],
-  );
   const step = useCallback(
     (d: number) => setViewer((v) => (v === null ? v : (v + d + images.length) % images.length)),
     [images.length],
   );
-  // Closing the viewer leaves the main photo on the photo last viewed.
-  const closeViewer = useCallback(() => {
-    setViewer((v) => {
-      if (v !== null) setCurrent(v);
-      return null;
-    });
-  }, []);
+  const closeViewer = useCallback(() => setViewer(null), []);
 
   useEffect(() => {
     if (viewer === null) return;
@@ -60,76 +36,34 @@ export function RoomGallery({ images, name, photosLabel, closeLabel }: Props) {
   }, [viewer, step, closeViewer]);
 
   if (images.length === 0) return null;
-  const side = images.slice(1, 4);
 
   return (
     <>
-      <div className="db-room-gallery">
-        <div
-          className="db-room-gallery-mainwrap"
-          onTouchStart={(e) => setTouchX(e.touches[0].clientX)}
-          onTouchEnd={(e) => {
-            if (touchX === null) return;
-            const dx = e.changedTouches[0].clientX - touchX;
-            if (dx < -40) slide(1);
-            if (dx > 40) slide(-1);
-            setTouchX(null);
-          }}
-        >
-          <button type="button" className="db-room-gallery-main" onClick={() => setViewer(current)} aria-label={`${name} — ${current + 1}`}>
-            {isTall && (
-              <Image key={`bg-${images[current]}`} src={images[current]} alt="" aria-hidden="true" fill sizes="(min-width: 900px) 62vw, 100vw" className="db-room-gallery-bg" />
-            )}
+      {/* Desktop: one large photo and two beside it. Phone: every photo in a
+          row that swipes natively (scroll snap), no arrows to aim at. */}
+      <div className="drm-gallery">
+        {images.map((src, i) => (
+          <button
+            key={src}
+            type="button"
+            className={`drm-gallery-item${i === 0 ? " is-main" : ""}${i > 2 ? " is-extra" : ""}`}
+            onClick={() => setViewer(i)}
+            aria-label={`${name} — ${i + 1} / ${images.length}`}
+          >
             <Image
-              key={images[current]}
-              src={images[current]}
-              alt={`${name} — ${current + 1}`}
+              src={src}
+              alt={`${name} — ${i + 1}`}
               fill
-              sizes="(min-width: 900px) 62vw, 100vw"
-              className={isTall ? "db-room-gallery-fg" : "object-cover"}
-              priority
-              onLoad={(e) => {
-                const { naturalWidth, naturalHeight } = e.currentTarget;
-                if (naturalHeight > 0) {
-                  const r = naturalWidth / naturalHeight;
-                  setRatios((prev) => (prev[images[current]] === r ? prev : { ...prev, [images[current]]: r }));
-                }
-              }}
+              sizes={i === 0 ? "(min-width: 900px) 56vw, 88vw" : "(min-width: 900px) 20vw, 88vw"}
+              priority={i === 0}
+              className="object-cover"
             />
-            <span className="db-room-gallery-badge">
-              {current + 1} / {images.length} {photosLabel}
-            </span>
           </button>
-          {images.length > 1 && (
-            <>
-              <button type="button" className="db-room-gallery-arrow is-prev" aria-label="‹" onClick={() => slide(-1)}>
-                ‹
-              </button>
-              <button type="button" className="db-room-gallery-arrow is-next" aria-label="›" onClick={() => slide(1)}>
-                ›
-              </button>
-            </>
-          )}
-        </div>
-        {side.length > 0 && (
-          <div className="db-room-gallery-side">
-            {side.map((src, i) => (
-              <button
-                key={src}
-                type="button"
-                className={`db-room-gallery-thumb ${current === i + 1 ? "is-active" : ""}`}
-                onClick={() => (i === side.length - 1 && images.length > 4 ? setViewer(4) : setCurrent(i + 1))}
-                aria-label={`${name} — ${i + 2}`}
-              >
-                <Image src={src} alt={`${name} — ${i + 2}`} fill sizes="(min-width: 900px) 24vw, 33vw" className="object-cover" />
-                {i === side.length - 1 && images.length > 4 && (
-                  <span className="db-room-gallery-more" aria-hidden="true">
-                    +{images.length - 4}
-                  </span>
-                )}
-              </button>
-            ))}
-          </div>
+        ))}
+        {images.length > 1 && (
+          <button type="button" className="drm-gallery-all" onClick={() => setViewer(0)}>
+            {seeAllLabel}
+          </button>
         )}
       </div>
 

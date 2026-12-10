@@ -5,15 +5,12 @@ import { Suspense } from "react";
 import { BookingBar } from "@/components/site/BookingBar";
 import { HomeHero } from "@/components/site/HomeHero";
 import { JsonLd } from "@/components/site/JsonLd";
-import { GallerySpaces, type Space } from "@/components/site/GallerySpaces";
-import { PhotoJourney } from "@/components/site/PhotoJourney";
-import { Reveal } from "@/components/site/Reveal";
-import { RoomCard } from "@/components/site/RoomCard";
-import { SectionHead } from "@/components/site/SectionHead";
+import { RoomIndex, type RoomIndexItem } from "@/components/site/RoomIndex";
 import { Link } from "@/i18n/navigation";
 import { getGallery } from "@/lib/gallery";
 import { mediaUrl } from "@/lib/media";
-import { localePath, routing } from "@/i18n/routing";
+import { localePath } from "@/i18n/routing";
+import { formatPrice } from "@/lib/format";
 import { getRooms } from "@/lib/rooms";
 import { pageMetadata } from "@/lib/seo";
 import { getSettings } from "@/lib/settings";
@@ -38,7 +35,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     getGallery(locale),
     getSettings(),
   ]);
-  const preview = rooms.slice(0, 3);
   const usedPhotos = new Set<string>();
   const byCategory = (cats: string[]) => {
     const found = cats.map((c) => gallery.find((g) => g.category === c && g.src && !usedPhotos.has(g.src))).find(Boolean);
@@ -48,34 +44,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const riadPhoto = byCategory(["patio", "house"]) ?? gallery[0];
   const photoItems = gallery.filter((g) => g.src).map((g) => ({ src: g.src as string, alt: g.alt }));
 
-  // "En images": one arch card per space, each opening its own gallery.
-  // No people photos here (owner request): vie-du-riad and the two
-  // people shots stay out of this section.
-  const PEOPLE_KEYS = ["gallery/patio-05.webp", "gallery/petit-dejeuner-03.webp"];
-  const SPACE_DEFS: { id: string; labelKey: string; cover: string }[] = [
-    { id: "terrasse", labelKey: "galleryCatTerrasse", cover: "gallery/terrasse-02.webp" },
-    { id: "hammam", labelKey: "galleryCatHammam", cover: "gallery/hammam-01.webp" },
-    { id: "salons", labelKey: "galleryCatSalons", cover: "gallery/salons-01.webp" },
-    { id: "cuisine", labelKey: "galleryCatCuisine", cover: "gallery/cuisine-02.webp" },
-    { id: "details", labelKey: "galleryCatDetails", cover: "gallery/details-02.webp" },
-    { id: "patio", labelKey: "galleryCatPatio", cover: "gallery/patio-01.webp" },
-    { id: "petit-dejeuner", labelKey: "galleryCatPetitDejeuner", cover: "gallery/petit-dejeuner-02.webp" },
-    { id: "entree", labelKey: "galleryCatEntree", cover: "gallery/entree-01.webp" },
-  ];
-  const spaces: Space[] = SPACE_DEFS.flatMap((def) => {
-    const photos = gallery
-      .filter((g) => g.category === def.id && g.src && !PEOPLE_KEYS.some((k) => g.src.endsWith(k)))
-      .map((g) => ({ src: g.src as string, alt: g.alt }));
-    if (photos.length === 0) return [];
-    const cover = photos.find((p) => p.src.endsWith(def.cover))?.src ?? photos[0].src;
-    return [{ id: def.id, label: t(def.labelKey), cover, photos }];
-  });
-  const journeyItems = gallery
-    .filter((g) => g.category === "strip" && g.src)
-    .map((g) => {
-      const [title, ...rest] = g.alt.split("|");
-      return { src: g.src as string, title: title.trim(), desc: rest.join("|").trim() };
-    });
   const byKey = (suffix: string) => {
     const found = gallery.find((g) => g.src.endsWith(suffix) && !usedPhotos.has(g.src));
     if (found) usedPhotos.add(found.src);
@@ -89,12 +57,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const heroPoster = mediaUrl(settings.heroPosterKey) || byCategory(["terrasse", "patio"])?.src || photoItems[0]?.src || null;
   const heroVideo = mediaUrl(settings.heroVideoKey) || null;
   const depositPct = Math.round(settings.depositRate * 100);
-  const stats = [
-    { value: String(rooms.length), label: t("statRooms") },
-    { value: `${depositPct} %`, label: t("statDeposit") },
-    { value: settings.checkInTime, label: t("statCheckin", { out: settings.checkOutTime }) },
-    { value: String(routing.locales.length), label: t("statLanguages") },
-  ];
   const prices = rooms.map((r) => r.basePrice);
   const lodging = {
     "@context": "https://schema.org",
@@ -123,159 +85,142 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     })),
   };
 
+  const address = locale === "en" ? settings.addressEn : locale === "es" ? settings.addressEs || settings.addressFr : settings.addressFr;
+  const mapHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`Riad Dar Banat, ${address}, Marrakech`)}`;
+  const waNumber = (settings.whatsapp || settings.phone).replace(/\D/g, "");
+  const tRooms = await getTranslations("rooms");
+  const roomItems: RoomIndexItem[] = rooms.map((r) => ({
+    slug: r.slug,
+    name: r.name,
+    meta: [tRooms("guests", { count: r.maxAdults }), r.sizeM2 ? tRooms("size", { size: r.sizeM2 }) : ""].filter(Boolean).join(" · "),
+    price: t("roomsFrom", { price: formatPrice(r.basePrice, r.currency, locale) }),
+    cover: r.cover ?? r.images[0] ?? "",
+  }));
+  const moments = t.raw("moments") as { title: string; text: string }[];
+  const serviceLabel = (s: (typeof settings.services)[number]) => (locale === "en" ? s.en || s.fr : locale === "es" ? s.es || s.fr : s.fr || s.en);
+
   return (
     <>
       <JsonLd data={lodging} />
-      <HomeHero
-        src={heroPoster ?? ""}
-        videoSrc={heroVideo}
-        alt={t("heroAlt")}
-        title={t("title")}
-        lead={t("lead")}
-        kicker={t("kicker")}
-        scrollCue={t("scrollCue")}
-      />
+      <HomeHero src={heroPoster ?? ""} videoSrc={heroVideo} alt={t("heroAlt")} title={t("title")} lead={t("lead")} place={t("kicker")} />
 
       <div className="wrap relative z-10 -mt-10">
-        <Suspense><BookingBar /></Suspense>
+        <Suspense>
+          <BookingBar />
+        </Suspense>
       </div>
 
-      <section className="wrap py-24">
-        <SectionHead kicker={t("roomsKicker")} title={t("roomsTitle")} lead={t("roomsLead")} />
-        <div className="mt-12 grid gap-8 md:grid-cols-3">
-          {preview.map((room, i) => (
-            <Reveal key={room.id} delay={i * 120}>
-              <RoomCard room={room} locale={locale} />
-            </Reveal>
-          ))}
-        </div>
-        <Reveal delay={150}>
+      {roomItems.length > 0 && (
+        <section className="wrap dh-section">
+          <div className="dh-head">
+            <h2 className="text-display-l">{t("roomsHeading", { count: rooms.length })}</h2>
+            <p className="dh-head-lead">{t("roomsIntro")}</p>
+          </div>
+          <RoomIndex rooms={roomItems} />
           <p className="mt-10">
             <Link href="/rooms" className="db-btn db-btn--line">
-              {t("seeAllRooms")}
+              {t("roomsCompare")}
             </Link>
           </p>
-        </Reveal>
-
-        <div className="db-stats mt-24">
-          {stats.map((stat, i) => (
-            <Reveal key={stat.label} delay={i * 80}>
-              <div className="db-stat">
-                <p className="db-stat-value">{stat.value}</p>
-                <p className="db-stat-label">{stat.label}</p>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-      </section>
-
-      <PhotoJourney items={journeyItems} label={t("galleryTitle")} />
-
-      <section className="wrap py-24">
-        <SectionHead kicker={t("momentsKicker")} title={t("momentsTitle")} />
-        <div className="mt-16 grid gap-20">
-          {(t.raw("moments") as { title: string; text: string }[]).map((moment, i) => (
-            <div key={moment.title} className={`db-moment ${i % 2 === 1 ? "db-moment--flip" : ""}`}>
-              <Reveal className="db-moment-media">
-                {momentPhotos[i] && (
-                  <Image src={momentPhotos[i]} alt={moment.title} width={828} height={787} sizes="(min-width: 860px) 50vw, 100vw" className="db-arch" />
-                )}
-              </Reveal>
-              <Reveal delay={140}>
-                <p className="db-moment-num">{String(i + 1).padStart(2, "0")}</p>
-                <h3 className="db-moment-title">{moment.title}</h3>
-                <p className="db-moment-text">{moment.text}</p>
-              </Reveal>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {settings.services.length > 0 && (
-        <section className="wrap py-24">
-          <SectionHead kicker={t("servicesKicker")} title={t("servicesTitle")} />
-          <div className="mt-12 grid grid-cols-2 gap-4 md:grid-cols-4">
-            {settings.services.map((service, i) => (
-              <Reveal key={`${service.icon}-${i}`} delay={(i % 4) * 80}>
-                <div className="db-service">
-                  <ServiceIcon name={service.icon} />
-                  <p>{locale === "en" ? service.en || service.fr : locale === "es" ? service.es || service.fr : service.fr || service.en}</p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
         </section>
       )}
 
-      <section data-theme="dark" className="py-24">
-        <div className="wrap grid items-center gap-12 md:grid-cols-2">
-          <Reveal>
-            <SectionHead kicker={t("riadKicker")} title={t("riadTitle")} lead={t("riadLead")} />
-            <p className="mt-8">
+      <section className="dh-section dh-day">
+        <h2 className="wrap text-display-l">{t("dayTitle")}</h2>
+        {momentPhotos[0] && (
+          <figure className="dh-day-wide">
+            <Image src={momentPhotos[0]} alt={moments[0]?.title ?? ""} width={1920} height={960} sizes="100vw" />
+          </figure>
+        )}
+        <div className="wrap dh-day-grid">
+          <div className="dh-day-lead">
+            <h3 className="text-display-s">{moments[0]?.title}</h3>
+            <p>{moments[0]?.text}</p>
+          </div>
+          {moments.slice(1, 3).map((m, i) =>
+            momentPhotos[i + 1] ? (
+              <figure key={m.title} className="dh-day-card">
+                <Image src={momentPhotos[i + 1] as string} alt={m.title} width={828} height={1035} sizes="(min-width: 900px) 33vw, 100vw" />
+                <figcaption>
+                  <h3 className="text-display-s">{m.title}</h3>
+                  <p>{m.text}</p>
+                </figcaption>
+              </figure>
+            ) : null,
+          )}
+        </div>
+        <p className="wrap mt-10">
+          <Link href="/gallery" className="db-btn db-btn--text">
+            {t("gallerySeeAll")}
+          </Link>
+        </p>
+      </section>
+
+      <section data-theme="dark" className="dh-section">
+        <div className="wrap dh-house">
+          <div>
+            <h2 className="text-display-l">{t("houseTitle")}</h2>
+            <p className="dh-head-lead">{t("houseText")}</p>
+            {settings.services.length > 0 && (
+              <ul className="dh-services">
+                {settings.services.map((service, i) => (
+                  <li key={`${service.icon}-${i}`}>
+                    <ServiceIcon name={service.icon} />
+                    <span>{serviceLabel(service)}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+            <p className="mt-10">
               <Link href="/riad" className="db-btn db-btn--main">
                 {t("riadLink")}
               </Link>
             </p>
-          </Reveal>
+          </div>
           {riadPhoto?.src && (
-            <Reveal delay={120}>
-              <Image src={riadPhoto.src} alt={riadPhoto.alt} width={828} height={787} sizes="(min-width: 768px) 50vw, 100vw" className="db-arch" />
-            </Reveal>
+            <Image src={riadPhoto.src} alt={riadPhoto.alt} width={828} height={1035} sizes="(min-width: 900px) 42vw, 100vw" className="db-arch dh-house-arch" />
           )}
         </div>
       </section>
 
-      <section className="wrap py-24">
-        <Reveal>
-          <p className="db-statement">{t("statement")}</p>
-        </Reveal>
-      </section>
-
-      <section data-theme="dark" className="py-24">
-        <div className="wrap grid gap-12 md:grid-cols-2">
-          <Reveal>
-            <SectionHead kicker={t("directKicker")} title={t("directTitle")} />
-            <p className="mt-8">
-              <Link href="/rooms" className="db-btn db-btn--main">
-                {t("directCta")}
-              </Link>
-            </p>
-          </Reveal>
-          <Reveal delay={120}>
-            <ul className="db-direct-benefits">
-              {[t("directBenefitDeposit", { pct: depositPct }), ...(t.raw("directBenefits") as string[]).slice(1)].map((benefit) => (
-                <li key={benefit}>
-                  <svg viewBox="0 0 40 40" aria-hidden="true">
-                    <g fill="none" stroke="currentColor" strokeWidth="1.6">
-                      {[0, 45, 90, 135, 180, 225, 270, 315].map((deg) => (
-                        <ellipse key={deg} cx="20" cy="11" rx="4.4" ry="8" transform={`rotate(${deg} 20 20)`} />
-                      ))}
-                      <circle cx="20" cy="20" r="3" />
-                    </g>
-                  </svg>
-                  <span>{benefit}</span>
-                </li>
-              ))}
-            </ul>
-          </Reveal>
+      <section className="wrap dh-section">
+        <h2 className="text-display-l">{t("practicalTitle")}</h2>
+        <dl className="dh-facts">
+          <div>
+            <dt>{t("practicalAddress")}</dt>
+            <dd>
+              {address}
+              <a href={mapHref} target="_blank" rel="noreferrer" className="db-btn db-btn--text">
+                {t("practicalMap")}
+              </a>
+            </dd>
+          </div>
+          <div>
+            <dt>{t("practicalHours")}</dt>
+            <dd>{t("practicalHoursLine", { in: settings.checkInTime, out: settings.checkOutTime })}</dd>
+          </div>
+          <div>
+            <dt>{t("practicalContact")}</dt>
+            <dd>
+              {settings.phone && <a href={`tel:${settings.phone.replace(/[^+\d]/g, "")}`}>{settings.phone}</a>}
+              {waNumber && (
+                <a href={`https://wa.me/${waNumber}`} target="_blank" rel="noreferrer" className="db-btn db-btn--text">
+                  {t("practicalWhatsapp")}
+                </a>
+              )}
+            </dd>
+          </div>
+        </dl>
+        <div className="dh-direct">
+          <div>
+            <h2 className="text-display-m">{t("directHeading")}</h2>
+            <p>{t("directLine", { pct: depositPct })}</p>
+          </div>
+          <Link href="/rooms" className="db-btn db-btn--main">
+            {t("directCta")}
+          </Link>
         </div>
       </section>
-
-      {spaces.length > 0 && (
-        <section className="wrap py-24">
-          <SectionHead kicker={t("galleryKicker")} title={t("galleryTitle")} />
-          <GallerySpaces
-            spaces={spaces}
-            labels={{
-              seeAll: t("gallerySeeAll"),
-              all: t("galleryAll"),
-              photos: t("galleryPhotos"),
-              close: t("galleryClose"),
-              back: t("galleryBack"),
-            }}
-          />
-        </section>
-      )}
     </>
   );
 }

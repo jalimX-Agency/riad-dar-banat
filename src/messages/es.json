@@ -215,7 +215,23 @@
     "statLanguages": "idiomas: francés, inglés y español",
     "statRooms": "habitaciones, cada una con baño privado",
     "statement": "Seis habitaciones. Un patio verde. Y la calma, tras la puerta.",
-    "title": "Tras la puerta"
+    "title": "Tras la puerta",
+    "roomsHeading": "{count, plural, one {# habitación} other {# habitaciones}} alrededor del patio",
+    "roomsIntro": "Cada una tiene su baño. El desayuno se sirve en la terraza cada mañana.",
+    "roomsFrom": "desde {price}",
+    "roomsCompare": "Comparar las habitaciones",
+    "dayTitle": "Un día en Dar Banat",
+    "houseTitle": "Dar Banat, la casa de las hijas",
+    "practicalTitle": "Información práctica",
+    "practicalAddress": "Dirección",
+    "practicalMap": "Ver en el mapa",
+    "practicalHours": "Llegada y salida",
+    "practicalHoursLine": "Llegada a partir de las {in}, salida antes de las {out}.",
+    "practicalContact": "Contacto",
+    "practicalWhatsapp": "Escribir por WhatsApp",
+    "directHeading": "Reserve directamente",
+    "directLine": "{pct} % de anticipo, el resto a la llegada. Desayuno incluido.",
+    "houseText": "Se entra por una puerta dorada y uno se queda por el silencio del patio."
   },
   "nav": {
     "book": "Reservar",
@@ -353,7 +369,9 @@
     "pickDates": "Elija sus fechas para comprobar la disponibilidad.",
     "checking": "Comprobando disponibilidad…",
     "availableFor": "Disponible · {nights, plural, one {# noche} other {# noches}} · Total {total} · Depósito {deposit}",
-    "unavailable": "Estas fechas no están disponibles para esta habitación. Pruebe otras fechas."
+    "unavailable": "Estas fechas no están disponibles para esta habitación. Pruebe otras fechas.",
+    "stickyBook": "Reservar",
+    "seeAllPhotos": "Ver las {count} fotos"
   },
   "rooms": {
     "breakfast": "Desayuno incluido",

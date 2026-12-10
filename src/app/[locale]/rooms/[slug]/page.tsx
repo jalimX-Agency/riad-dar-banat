@@ -4,7 +4,8 @@ import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { JsonLd } from "@/components/site/JsonLd";
-import { RoomCard } from "@/components/site/RoomCard";
+import Image from "next/image";
+import { RoomStickyBar } from "@/components/site/RoomStickyBar";
 import { RoomGallery } from "@/components/site/RoomGallery";
 import { RoomBookingWidget } from "@/components/site/RoomBookingWidget";
 import { formatPrice } from "@/lib/format";
@@ -45,15 +46,6 @@ export default async function RoomPage({ params }: Props) {
     getSettings(),
   ]);
   const rules = houseRules(settings, locale);
-  const meta = [
-    room.floor >= 0 ? t(`floor.${room.floor}`) : "",
-    room.view,
-    t("guests", { count: room.maxAdults }),
-    room.sizeM2 ? t("size", { size: room.sizeM2 }) : "",
-    room.breakfastIncluded ? t("breakfast") : "",
-  ]
-    .filter(Boolean)
-    .join(" · ");
   const gallery = room.images.length > 0 ? room.images : room.cover ? [room.cover] : [];
   const hotelRoom = {
     "@context": "https://schema.org",
@@ -73,7 +65,7 @@ export default async function RoomPage({ params }: Props) {
       url: `${base}${localePath(locale, "/book")}?room=${room.slug}`,
     },
   };
-  const others = (await getRooms(locale)).filter((r) => r.slug !== room.slug).slice(0, 3);
+  const others = (await getRooms(locale)).filter((r) => r.slug !== room.slug);
   const glance = [
     t("guests", { count: room.maxAdults }),
     room.sizeM2 ? t("size", { size: room.sizeM2 }) : "",
@@ -81,88 +73,90 @@ export default async function RoomPage({ params }: Props) {
     room.view,
     room.breakfastIncluded ? t("breakfast") : "",
   ].filter(Boolean);
+  const price = formatPrice(room.basePrice, room.currency, locale);
+  const checkInOut = tRoom("checkInOut", { in: settings.checkInTime, out: settings.checkOutTime });
   return (
     <article className="wrap pb-24 pt-32">
       <JsonLd data={hotelRoom} />
-      <Link href="/rooms" className="db-btn db-btn--text">
-        {tRoom("back")}
-      </Link>
-      <h1 className="mt-6 text-display-l">{room.name}</h1>
-      <p className="mt-3 font-semibold text-accent-text">{meta}</p>
-      {room.tagline && <p className="mt-6 max-w-[60ch] text-lead">{room.tagline}</p>}
+      <div className="drm-layout">
+        <div className="drm-main">
+          <Link href="/rooms" className="db-btn db-btn--text">
+            {tRoom("back")}
+          </Link>
+          <h1 className="mt-6 text-display-l">{room.name}</h1>
+          <p className="drm-facts">{glance.join(" · ")}</p>
+          {room.tagline && <p className="mt-4 max-w-[60ch] text-lead">{room.tagline}</p>}
 
-      <RoomGallery images={gallery} name={room.name} photosLabel={tRoom("photos")} closeLabel={tRoom("close")} />
+          <RoomGallery images={gallery} name={room.name} closeLabel={tRoom("close")} seeAllLabel={tRoom("seeAllPhotos", { count: gallery.length })} />
 
-      <div className="db-room-body">
-        <div className="db-room-main">
-          {glance.length > 0 && (
-            <div className="db-glance">
-              <h2 className="db-glance-title">{tRoom("atGlance")}</h2>
-              <ul className="db-glance-list">
-                {glance.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </div>
-          )}
-          {room.description && <p className="mt-10 max-w-[68ch]">{room.description}</p>}
-          {room.beds && <p className="mt-6 max-w-[68ch]">{room.beds}</p>}
+          {room.description && <p className="drm-text">{room.description}</p>}
+          {room.beds && <p className="drm-text">{room.beds}</p>}
+
           {room.amenities.length > 0 && (
-            <div className="mt-10">
+            <section className="drm-block">
               <h2 className="text-display-m">{tRoom("amenities")}</h2>
-              <ul className="mt-6 grid max-w-[68ch] gap-3 sm:grid-cols-2">
+              <ul className="drm-list drm-list--two">
                 {room.amenities.map((key) => (
-                  <li key={key} className="flex gap-3">
-                    <span aria-hidden className="mt-2 h-1.5 w-1.5 shrink-0 bg-gold-500" />
-                    <span>{tAmenities.has(key) ? tAmenities(key) : key}</span>
-                  </li>
+                  <li key={key}>{tAmenities.has(key) ? tAmenities(key) : key}</li>
                 ))}
               </ul>
-            </div>
+            </section>
           )}
-          <div className="mt-12 max-w-[68ch]">
+          <section className="drm-block">
             <h2 className="text-display-m">{tRoom("houseRules")}</h2>
-            <ul className="mt-6 grid gap-3">
-              <li className="flex gap-3">
-                <span aria-hidden className="mt-2 h-1.5 w-1.5 shrink-0 bg-gold-500" />
-                <span>{tRoom("checkInOut", { in: settings.checkInTime, out: settings.checkOutTime })}</span>
-              </li>
+            <ul className="drm-list">
+              <li>{checkInOut}</li>
               {rules.map((rule) => (
-                <li key={rule} className="flex gap-3">
-                  <span aria-hidden className="mt-2 h-1.5 w-1.5 shrink-0 bg-gold-500" />
-                  <span>{rule}</span>
-                </li>
+                <li key={rule}>{rule}</li>
               ))}
             </ul>
-          </div>
+          </section>
         </div>
 
-        <aside className="db-booking-card">
-          <p className="db-booking-price">
-            <strong>{formatPrice(room.basePrice, room.currency, locale)}</strong> {t("perNight")}
-          </p>
-          {room.extraGuestPrice ? (
-            <p className="db-booking-note">{t("priceForGuests", { price: formatPrice(room.basePrice + room.extraGuestPrice, room.currency, locale), count: room.maxAdults })}</p>
-          ) : null}
-          {room.breakfastIncluded && <p className="db-booking-note">{t("breakfast")}</p>}
-          <Suspense fallback={<RoomBookingWidget slug={room.slug} maxAdults={room.maxAdults} currency={room.currency} />}>
-            <RoomBookingWidget slug={room.slug} maxAdults={room.maxAdults} currency={room.currency} readDates />
-          </Suspense>
-          <p className="db-booking-note">{tRoom("deposit")}</p>
-          <p className="db-booking-note">{tRoom("checkInOut", { in: settings.checkInTime, out: settings.checkOutTime })}</p>
+        <aside className="drm-aside" id="reserver">
+          <div className="drm-card">
+            <p className="drm-card-price">
+              <strong>{price}</strong> {t("perNight")}
+            </p>
+            {(room.extraGuestPrice || room.breakfastIncluded) && (
+              <p className="drm-card-note">
+                {[room.extraGuestPrice ? t("priceForGuests", { price: formatPrice(room.basePrice + room.extraGuestPrice, room.currency, locale), count: room.maxAdults }) : "", room.breakfastIncluded ? t("breakfast") : ""]
+                  .filter(Boolean)
+                  .join(" · ")}
+              </p>
+            )}
+            <Suspense fallback={<RoomBookingWidget slug={room.slug} maxAdults={room.maxAdults} currency={room.currency} />}>
+              <RoomBookingWidget slug={room.slug} maxAdults={room.maxAdults} currency={room.currency} readDates />
+            </Suspense>
+            <p className="drm-card-note">{tRoom("deposit")}</p>
+            <p className="drm-card-note">{checkInOut}</p>
+          </div>
         </aside>
       </div>
 
       {others.length > 0 && (
-        <div className="mt-20">
+        <section className="drm-others">
           <h2 className="text-display-m">{tRoom("otherRooms")}</h2>
-          <div className="mt-8 grid gap-8 md:grid-cols-3">
+          <ul className="dh-rooms-list mt-8">
             {others.map((r) => (
-              <RoomCard key={r.id} room={r} locale={locale} />
+              <li key={r.id}>
+                <Link href={`/rooms/${r.slug}`} className="dh-room-row dh-room-row--thumb">
+                  {r.cover && (
+                    <span className="dh-room-thumb" aria-hidden="true">
+                      <Image src={r.cover} alt="" fill sizes="96px" />
+                    </span>
+                  )}
+                  <span className="dh-room-name">{r.name}</span>
+                  <span className="dh-room-meta">{[t("guests", { count: r.maxAdults }), r.sizeM2 ? t("size", { size: r.sizeM2 }) : ""].filter(Boolean).join(" · ")}</span>
+                  <span className="dh-room-price">{formatPrice(r.basePrice, r.currency, locale)}</span>
+                </Link>
+              </li>
             ))}
-          </div>
-        </div>
+          </ul>
+        </section>
       )}
+
+      <RoomStickyBar price={price} perNight={t("perNight")} label={tRoom("stickyBook")} target="reserver" />
     </article>
   );
 }

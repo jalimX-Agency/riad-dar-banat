@@ -1,68 +1,73 @@
+import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { formatPrice } from "@/lib/format";
 import type { RoomView } from "@/lib/rooms";
-import { RoomRowMedia } from "@/components/site/RoomRowMedia";
+import type { StayInfo } from "@/components/site/RoomsFilter";
 
 /**
- * Rooms list row (Berber Towers structure, Dar Banat design):
- * arched photo left, details + amenity pills center, price + CTA right.
+ * Rooms list row: a wide square-cornered photo, then the facts a guest
+ * compares (guests, size, floor, beds, price) as plain text on hairlines.
  */
-export function RoomRow({ room, locale, stay, booked = false }: { room: RoomView; locale: string; stay?: { checkIn: string; checkOut: string; guests: number; nights: number; available: Record<string, { available: boolean; totalPrice: number; depositDue: number }> }; booked?: boolean }) {
-  const stayQuery = stay ? `?checkIn=${stay.checkIn}&checkOut=${stay.checkOut}&guests=${stay.guests}` : "";
-  const stayInfo = stay?.available[room.slug];
+export function RoomRow({ room, locale, stay, booked = false, priority = false }: { room: RoomView; locale: string; stay?: StayInfo; booked?: boolean; priority?: boolean }) {
   const t = useTranslations("rooms");
   const tAmenities = useTranslations("amenities");
-  const meta = [room.view, t("guests", { count: room.maxAdults }), room.sizeM2 ? t("size", { size: room.sizeM2 }) : "", room.breakfastIncluded ? t("breakfast") : ""]
-    .filter(Boolean)
-    .join(" · ");
-  const pills = room.amenities.filter((a) => tAmenities.has(a)).slice(0, 6);
-  const extra = room.amenities.length - pills.length;
+  const stayInfo = stay?.available[room.slug];
+  const stayQuery = stay ? `?checkIn=${stay.checkIn}&checkOut=${stay.checkOut}&guests=${stay.guests}` : "";
+  const facts = [
+    t("guests", { count: room.maxAdults }),
+    room.sizeM2 ? t("size", { size: room.sizeM2 }) : "",
+    room.floor >= 0 ? t(`floor.${room.floor}`) : "",
+    room.view,
+  ].filter(Boolean);
+  const amenities = room.amenities.filter((a) => tAmenities.has(a)).slice(0, 4).map((a) => tAmenities(a));
+  const cover = room.cover ?? room.images[0];
   return (
-    <article className={booked ? "db-roomrow db-roomrow--booked" : "db-roomrow"}>
-      <RoomRowMedia slug={room.slug} name={room.name} images={room.images} />
-      <div className="db-roomrow-body">
-        {room.floor >= 0 && <p className="db-roomrow-kicker">{t(`floor.${room.floor}`)}</p>}
-        <h3 className="db-roomrow-name">
+    <article className={booked ? "dr-row is-booked" : "dr-row"}>
+      {cover && (
+        <Link href={`/rooms/${room.slug}${stayQuery}`} className="dr-row-photo" tabIndex={-1} aria-hidden="true">
+          <Image src={cover} alt="" fill sizes="(min-width: 900px) 58vw, 100vw" priority={priority} />
+        </Link>
+      )}
+      <div className="dr-row-body">
+        <h2 className="dr-row-name">
           <Link href={`/rooms/${room.slug}${stayQuery}`}>{room.name}</Link>
-        </h3>
-        <p className="db-roomrow-meta">{meta}</p>
-        {room.beds && <p className="db-roomrow-beds">{room.beds}</p>}
-        {pills.length > 0 && (
-          <ul className="db-roomrow-pills">
-            {pills.map((a) => (
-              <li key={a}>{tAmenities(a)}</li>
-            ))}
-            {extra > 0 && <li aria-hidden="true">+{extra}</li>}
-          </ul>
-        )}
-      </div>
-      <div className="db-roomrow-side">
-        <p className="db-roomrow-price">
-          <span className="db-roomrow-per">{t("perNight")}</span>
-          <strong>{formatPrice(room.basePrice, room.currency, locale)}</strong>
-          {room.extraGuestPrice ? (
-            <span className="db-roomrow-extra">{t("priceForGuests", { price: formatPrice(room.basePrice + room.extraGuestPrice, room.currency, locale), count: room.maxAdults })}</span>
+        </h2>
+        {room.tagline && <p className="dr-row-tagline">{room.tagline}</p>}
+        <p className="dr-row-facts">{facts.join(" · ")}</p>
+        {room.beds && <p className="dr-row-line">{room.beds}</p>}
+        {amenities.length > 0 && <p className="dr-row-line">{amenities.join(" · ")}</p>}
+        <div className="dr-row-price">
+          {stay && stayInfo && !booked ? (
+            <>
+              <strong>{t("stayTotal", { total: formatPrice(stayInfo.totalPrice, room.currency, locale), nights: stay.nights })}</strong>
+              <span>{room.breakfastIncluded ? t("breakfast") : ""}</span>
+            </>
+          ) : (
+            <>
+              <strong>
+                {formatPrice(room.basePrice, room.currency, locale)} <span>{t("perNight")}</span>
+              </strong>
+              <span>
+                {[room.extraGuestPrice ? t("priceForGuests", { price: formatPrice(room.basePrice + room.extraGuestPrice, room.currency, locale), count: room.maxAdults }) : "", room.breakfastIncluded ? t("breakfast") : ""]
+                  .filter(Boolean)
+                  .join(" · ")}
+              </span>
+            </>
+          )}
+        </div>
+        <div className="dr-row-actions">
+          {booked ? (
+            <p className="dr-row-booked">{t("bookedDates")}</p>
+          ) : stay ? (
+            <Link href={`/book?room=${room.slug}&checkIn=${stay.checkIn}&checkOut=${stay.checkOut}&guests=${stay.guests}`} className="db-btn db-btn--main">
+              {t("reserveNow")}
+            </Link>
           ) : null}
-          {room.breakfastIncluded && <span className="db-roomrow-extra">{t("breakfast")}</span>}
-          {stay && stayInfo && <span className="db-roomrow-total">{t("stayTotal", { total: formatPrice(stayInfo.totalPrice, room.currency, locale), nights: stay.nights })}</span>}
-        </p>
-        {booked ? (
-          <>
-            <p className="db-roomrow-booked">{t("bookedDates")}</p>
-            <a href="#db-rooms-bar" className="db-roomrow-cta db-roomrow-cta--ghost">
-              {t("changeDates")}
-            </a>
-          </>
-        ) : stay ? (
-          <Link href={`/book?room=${room.slug}&checkIn=${stay.checkIn}&checkOut=${stay.checkOut}&guests=${stay.guests}`} className="db-roomrow-cta">
-            {t("reserveNow")}
-          </Link>
-        ) : (
-          <Link href={`/rooms/${room.slug}`} className="db-roomrow-cta">
+          <Link href={`/rooms/${room.slug}${stayQuery}`} className={stay && !booked ? "db-btn db-btn--text" : "db-btn db-btn--line"}>
             {t("seeRoom")}
           </Link>
-        )}
+        </div>
       </div>
     </article>
   );
