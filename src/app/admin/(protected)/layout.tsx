@@ -1,7 +1,6 @@
 import { AdminNav } from "@/components/admin/AdminNav";
-import { AdminLang } from "@/components/admin/AdminLang";
-import { Suspense } from "react";
 import { KeepSession } from "@/components/admin/KeepSession";
+import { Toaster } from "@/components/admin/Toaster";
 import { requireUser } from "@/lib/admin/guard";
 import { db } from "@/lib/db";
 
@@ -13,15 +12,16 @@ export default async function ProtectedLayout({ children }: { children: React.Re
   ]);
   return (
     <div className="db-admin">
+      <a href="#adm-main" className="db-adm-skip">
+        Aller au contenu
+      </a>
       <KeepSession />
+      <Toaster />
       <AdminNav pendingBookings={pendingBookings} unreadMessages={unreadMessages} />
       <div className="db-adm-wrap">
-        <div className="db-adm-topbar">
-          <Suspense>
-            <AdminLang />
-          </Suspense>
-        </div>
-        <main className="db-adm-main">{children}</main>
+        <main id="adm-main" className="db-adm-main">
+          {children}
+        </main>
       </div>
     </div>
   );

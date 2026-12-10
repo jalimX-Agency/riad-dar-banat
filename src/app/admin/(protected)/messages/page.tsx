@@ -1,3 +1,4 @@
+import { ConfirmSubmit } from "@/components/admin/ConfirmSubmit";
 import { requireUser } from "@/lib/admin/guard";
 import { db } from "@/lib/db";
 import { getSettings, type SiteSettingsData } from "@/lib/settings";
@@ -124,18 +125,18 @@ export default async function AdminMessagesPage({ searchParams }: { searchParams
                 <form action={setMessageRead}>
                   <input type="hidden" name="id" value={m.id} />
                   <input type="hidden" name="read" value={m.readAt ? "0" : "1"} />
-                  <button className="db-adm-act db-adm-act--wa">{m.readAt ? "Marquer non lu" : "Marquer lu"}</button>
+                  <button type="submit" className="db-adm-act db-adm-act--wa">{m.readAt ? "Marquer non lu" : "Marquer lu"}</button>
                 </form>
                 <form action={deleteMessage}>
                   <input type="hidden" name="id" value={m.id} />
-                  <button className="db-adm-act db-adm-act--del">Supprimer</button>
+                  <ConfirmSubmit message="Supprimer définitivement ce message ? Cette action est irréversible." className="db-adm-act db-adm-act--del">Supprimer</ConfirmSubmit>
                 </form>
               </div>
             </article>
           );
         })}
       </div>
-      <p className="db-adm-mut" style={{ marginTop: 16 }}>
+      <p className="db-adm-mut mt-4">
         « Répondre par e-mail » ouvre votre e-mail avec l&apos;objet, le bonjour et la signature déjà remplis, dans la langue du visiteur. « Répondre sur WhatsApp » ouvre la conversation avec un premier message prêt.
       </p>
     </>

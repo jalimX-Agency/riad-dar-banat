@@ -46,7 +46,7 @@ export function GalleryUpload() {
       <div className="grid gap-4 sm:grid-cols-3">
         <label className="db-field">
           Catégorie
-          <select name="category" defaultValue="house">
+          <select name="category" aria-label="Catégorie" defaultValue="house">
             <option value="house">Maison</option>
             <option value="rooms">Chambres</option>
             <option value="terrace">Terrasse</option>

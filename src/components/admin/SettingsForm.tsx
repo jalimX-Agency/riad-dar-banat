@@ -175,6 +175,7 @@ export function SettingsForm({ settings }: { settings: SiteSettingsData }) {
             <label className="db-field">
               Icône
               <select
+                aria-label="Icône"
                 name="service-icon"
                 value={s.icon}
                 onChange={(e) => setServices(services.map((x, j) => (j === i ? { ...x, icon: e.target.value } : x)))}

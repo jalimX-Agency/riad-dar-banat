@@ -57,6 +57,7 @@
     "title": "Reservar",
     "total": "Total",
     "unavailable": "No disponible para estas fechas",
+    "minStay": "Estancia mínima: {count} noches en estas fechas",
     "yourDetails": "Tus datos",
     "forThree": "para 3 personas",
     "breakfastIncluded": "Desayuno incluido",

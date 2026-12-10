@@ -29,6 +29,7 @@
     "perNight": "par nuit",
     "available": "Disponible",
     "unavailable": "Indisponible pour ces dates",
+    "minStay": "Séjour minimum : {count} nuits à ces dates",
     "choose": "Choisir cette chambre",
     "changeDates": "Changer les dates",
     "yourDetails": "Vos coordonnées",

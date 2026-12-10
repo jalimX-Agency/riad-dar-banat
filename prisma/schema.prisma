@@ -44,6 +44,7 @@ model Room {
   translations      RoomTranslation[]
   bookings          Booking[]
   blockedDates      BlockedDate[]
+  rateOverrides     RateOverride[]
 }
 
 model RoomTranslation {
@@ -89,6 +90,21 @@ model BlockedDate {
   startDate DateTime @db.Date
   endDate   DateTime @db.Date
   reason    String   @default("")
+  createdAt DateTime @default(now())
+
+  @@index([roomId, startDate, endDate])
+}
+
+// Per-night site price and minimum stay set from the admin calendar.
+// Rows never overlap for one room (rewritten on every edit). roomId null = whole house (min stay only).
+model RateOverride {
+  id        String   @id @default(cuid())
+  roomId    String?
+  room      Room?    @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  startDate DateTime @db.Date
+  endDate   DateTime @db.Date // exclusive
+  price     Decimal? @db.Decimal(10, 2) // null = room base price
+  minNights Int      @default(1)
   createdAt DateTime @default(now())
 
   @@index([roomId, startDate, endDate])

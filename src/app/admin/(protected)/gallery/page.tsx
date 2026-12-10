@@ -65,7 +65,7 @@ export default async function AdminGallery({ searchParams }: { searchParams: Pro
                     </label>
                     <label className="db-field">
                       Catégorie
-                      <select name="category" defaultValue={g.category}>
+                      <select name="category" aria-label="Catégorie" defaultValue={g.category}>
                         {CATEGORIES.map((c) => (
                           <option key={c.value} value={c.value}>
                             {c.label}
