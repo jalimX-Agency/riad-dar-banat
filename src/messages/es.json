@@ -227,7 +227,8 @@
     "menu": "Menú",
     "riad": "El riad",
     "rooms": "Habitaciones",
-    "restaurant": "Restaurante"
+    "restaurant": "Restaurante",
+    "story": "Nuestra historia"
   },
   "notFound": {
     "back": "Volver al inicio",
@@ -526,5 +527,54 @@
         ]
       }
     ]
+  },
+  "story": {
+    "title": "Nuestra historia",
+    "description": "La historia de Riad Dar Banat, casa de huéspedes familiar en la medina de Marrakech: una casa, una familia, un umbral abierto a la medina.",
+    "kicker": "Riad Dar Banat",
+    "lead": "Tras una puerta discreta de Derb Chorafa, a pocos pasos de Jemaa el-Fnaa, una casa familiar ha reabierto sus puertas: para acoger al mundo como acogemos a los nuestros.",
+    "chapters": [
+      {
+        "label": "La casa",
+        "title": "Una casa de la medina",
+        "text": "Dar Banat es ante todo una casa familiar, en el corazón de la medina de Marrakech. Alrededor de su patio lleno de luz, las estancias guardan la memoria de las generaciones: zellige, madera de cedro, yeso tallado y ese silencio particular que solo la medina sabe ofrecer, a minutos del bullicio de Jemaa el-Fnaa."
+      },
+      {
+        "label": "La familia",
+        "title": "La hospitalidad como herencia",
+        "text": "Aquí, la hospitalidad no es un servicio, es una herencia. El té de menta al llegar, el desayuno servido como en casa, los consejos antes de un día en los zocos: cada gesto viene de la tradición familiar marroquí, transmitida de generación en generación."
+      },
+      {
+        "label": "La artesanía",
+        "title": "El trabajo de los artesanos",
+        "text": "Cada habitación habla de un artesano: el zellige colocado pieza a pieza, el tadelakt pulido con piedra, las lámparas y maderas de los talleres de la medina. Restauramos la casa con los artesanos del barrio, para que cada detalle siga siendo verdadero — y vivo."
+      },
+      {
+        "label": "Hoy",
+        "title": "Un umbral abierto",
+        "text": "«Le Seuil» — el Umbral — es el nombre de nuestro emblema, y nuestra promesa. Cruzar la puerta de Dar Banat es pasar del bullicio de la medina a la frescura del patio, del viaje al descanso. Seis habitaciones, una terraza frente al Atlas, un jacuzzi bajo las estrellas: la casa sigue escribiendo su historia, con usted."
+      }
+    ],
+    "numbers": [
+      {
+        "value": "6",
+        "label": "habitaciones"
+      },
+      {
+        "value": "5 min",
+        "label": "de Jemaa el-Fnaa"
+      },
+      {
+        "value": "160 m²",
+        "label": "de casa"
+      },
+      {
+        "value": "24/7",
+        "label": "acogida"
+      }
+    ],
+    "ctaTitle": "Escriba el siguiente capítulo con nosotros",
+    "ctaText": "Reserve directamente en nuestro sitio: la mejor tarifa, sin intermediarios.",
+    "cta": "Reservar su estancia"
   }
 }

@@ -214,7 +214,8 @@
     "close": "Close",
     "gallery": "Gallery",
     "mainLabel": "Main",
-    "restaurant": "Restaurant"
+    "restaurant": "Restaurant",
+    "story": "Our story"
   },
   "notFound": {
     "back": "Back to home",
@@ -526,5 +527,54 @@
         ]
       }
     ]
+  },
+  "story": {
+    "title": "Our story",
+    "description": "The story of Riad Dar Banat, a family guesthouse in the Marrakech medina: one house, one family, a threshold open to the medina.",
+    "kicker": "Riad Dar Banat",
+    "lead": "Behind a discreet door on Derb Chorafa, a few steps from Jemaa el-Fnaa, a family house has reopened its doors — to welcome the world the way we welcome our own.",
+    "chapters": [
+      {
+        "label": "The house",
+        "title": "A house of the medina",
+        "text": "Dar Banat is first of all a family house, in the heart of the Marrakech medina. Around its light-filled courtyard, the rooms keep the memory of generations: zellige tiles, cedar wood, carved plaster and that particular quiet only the medina can offer, minutes from the buzz of Jemaa el-Fnaa."
+      },
+      {
+        "label": "The family",
+        "title": "Hospitality as heritage",
+        "text": "Here, hospitality is not a service, it is a heritage. The mint tea offered on arrival, breakfast served as at home, the advice shared before a day in the souks: every gesture comes from Moroccan family tradition, passed down from generation to generation."
+      },
+      {
+        "label": "The craft",
+        "title": "The work of artisans",
+        "text": "Every room tells of an artisan: zellige laid piece by piece, tadelakt polished with stone, lanterns and woodwork from medina workshops. We restored the house with the craftsmen of the neighbourhood, so that every detail stays true — and alive."
+      },
+      {
+        "label": "Today",
+        "title": "An open threshold",
+        "text": "“Le Seuil” — the Threshold — is the name of our emblem, and our promise. Crossing Dar Banat's door means stepping from the medina's bustle into the courtyard's cool, from travel into rest. Six rooms, a terrace facing the Atlas, a jacuzzi under the stars: the house keeps writing its story, with you."
+      }
+    ],
+    "numbers": [
+      {
+        "value": "6",
+        "label": "rooms"
+      },
+      {
+        "value": "5 min",
+        "label": "from Jemaa el-Fnaa"
+      },
+      {
+        "value": "160 m²",
+        "label": "of house"
+      },
+      {
+        "value": "24/7",
+        "label": "welcome"
+      }
+    ],
+    "ctaTitle": "Write the next chapter with us",
+    "ctaText": "Book directly on our website: the best rate, no middleman.",
+    "cta": "Book your stay"
   }
 }

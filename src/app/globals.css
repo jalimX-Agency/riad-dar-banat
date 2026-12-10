@@ -2226,3 +2226,27 @@ button.db-adm-tab { border: 0; cursor: pointer; font: inherit; }
 
 .db-room-widget .db-date-value { font-size: .95rem; white-space: normal; }
 .db-room-widget .db-date-trigger { min-width: 0; }
+
+/* Our Story page */
+.db-story-kicker { text-transform: uppercase; letter-spacing: .16em; font-size: .8rem; font-weight: 700; color: var(--gold-600, #b07d1e); }
+.db-story-hero { border-radius: 28px; overflow: hidden; }
+.db-story-hero-img { width: 100%; height: min(62vh, 560px); object-fit: cover; }
+.db-story-numbers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.db-story-number { background: rgba(255,255,255,.6); border: 1px solid rgba(23,61,44,.15); border-radius: 20px; padding: 22px; text-align: center; }
+.db-story-number strong { display: block; font-family: var(--font-display); font-size: 2rem; color: var(--green-950); }
+.db-story-number span { color: rgba(23,61,44,.7); }
+.db-story-chapter { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; align-items: center; padding: 44px 0; border-top: 1px solid rgba(23,61,44,.12); }
+.db-story-chapter--flip .db-story-photo { order: 2; }
+.db-story-photo { border-radius: 24px; overflow: hidden; }
+.db-story-photo img { width: 100%; height: 420px; object-fit: cover; }
+.db-story-text h2 { font-family: var(--font-display); font-size: clamp(1.8rem, 3.5vw, 2.6rem); color: var(--green-950); margin: 10px 0 14px; }
+.db-story-text p { color: rgba(23,61,44,.82); font-size: 1.05rem; line-height: 1.75; }
+.db-story-cta { text-align: center; background: var(--green-950); color: #f6efe0; border-radius: 28px; padding: 56px 28px; margin-top: 40px; }
+.db-story-cta h2 { font-family: var(--font-display); font-size: clamp(1.8rem, 3.5vw, 2.6rem); }
+.db-story-cta p { margin: 14px auto 24px; max-width: 52ch; color: rgba(246,239,224,.85); }
+@media (max-width: 900px) {
+  .db-story-numbers { grid-template-columns: repeat(2, 1fr); }
+  .db-story-chapter { grid-template-columns: 1fr; gap: 22px; }
+  .db-story-chapter--flip .db-story-photo { order: 0; }
+  .db-story-photo img { height: 300px; }
+}
