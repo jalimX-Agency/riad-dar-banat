@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { signOut } from "next-auth/react";
-import { BedDouble, CalendarDays, ExternalLink, Images, Inbox, LayoutDashboard, LogOut, Menu, Settings, Ticket, Upload, X } from "lucide-react";
+import { BedDouble, CalendarDays, ExternalLink, Images, Inbox, LayoutDashboard, LogOut, Menu, Settings, Ticket, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { mediaUrl } from "@/lib/media";
 
@@ -42,7 +42,6 @@ export function AdminNav({ pendingBookings, unreadMessages }: Props) {
         { href: "/admin/rooms", label: "Chambres", icon: BedDouble, badge: 0 },
         { href: "/admin/gallery", label: "Galerie", icon: Images, badge: 0 },
         { href: "/admin/settings", label: "Réglages", icon: Settings, badge: 0 },
-        { href: "/admin/import", label: "Import données", icon: Upload, badge: 0 },
       ],
     },
   ];

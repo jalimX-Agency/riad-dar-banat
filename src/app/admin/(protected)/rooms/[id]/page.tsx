@@ -1,12 +1,17 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ChevronLeft } from "lucide-react";
 import { RoomForm, type RoomFormData } from "@/components/admin/RoomForm";
 import { requireUser } from "@/lib/admin/guard";
 import { db } from "@/lib/db";
 
-export default async function AdminRoomEdit({ params }: { params: Promise<{ id: string }> }) {
+export const dynamic = "force-dynamic";
+
+const TABS = ["infos", "photos", "equip", "textes"];
+
+export default async function AdminRoomEdit({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ saved?: string; err?: string; tab?: string }> }) {
   await requireUser();
-  const { id } = await params;
+  const [{ id }, sp] = await Promise.all([params, searchParams]);
   const room = await db.room.findUnique({ where: { id }, include: { translations: true } });
   if (!room) notFound();
   const tr = (locale: string) => {
@@ -34,15 +39,26 @@ export default async function AdminRoomEdit({ params }: { params: Promise<{ id: 
   };
   return (
     <>
-      <Link href="/admin/rooms" className="db-adm-back">← Toutes les chambres</Link>
-      <div className="db-adm-top" style={{ marginTop: 10 }}>
+      <Link href="/admin/rooms" className="rm-back">
+        <ChevronLeft aria-hidden="true" /> Toutes les chambres
+      </Link>
+      <header className="adm-pagehead">
         <div>
-          <p className="db-adm-date">{data.basePrice} {data.currency} / nuit{data.sizeM2 ? ` · ${data.sizeM2} m²` : ""} · {data.maxAdults} voyageur(s)</p>
-          <h1 className="db-adm-h1">{data.fr.name || room.slug}</h1>
+          <p className="adm-eyebrow">Chambre</p>
+          <h1 className="adm-h1">{data.fr.name || room.slug}</h1>
         </div>
-        <span className={`db-adm-pill ${data.active ? "db-adm-pill--conf" : "db-adm-pill--can"}`}>{data.active ? "En ligne" : "Hors ligne"}</span>
-      </div>
-      <RoomForm room={data} />
+      </header>
+      {sp.saved && (
+        <p className="adm-alert adm-alert--ok" role="status">
+          Chambre enregistrée. Le site est à jour.
+        </p>
+      )}
+      {sp.err === "slug" && (
+        <p className="adm-alert adm-alert--danger" role="alert">
+          Cette adresse de page est vide ou déjà prise par une autre chambre : rien n’a été enregistré. Choisissez-en une autre dans « Réglages avancés ».
+        </p>
+      )}
+      <RoomForm key={room.updatedAt.toISOString()} room={data} initialTab={TABS.includes(sp.tab ?? "") ? sp.tab : sp.err === "slug" ? "infos" : undefined} />
     </>
   );
 }

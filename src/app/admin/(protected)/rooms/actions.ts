@@ -41,38 +41,55 @@ export async function saveRoom(form: FormData) {
   const sizeRaw = str(form, "sizeM2");
   const extraRaw = str(form, "extraGuestPrice");
 
-  await db.room.update({
-    where: { id },
-    data: {
-      slug,
-      order: num(form, "order"),
-      basePrice: num(form, "basePrice"),
-      extraGuestPrice: extraRaw ? num(form, "extraGuestPrice") : null,
-      currency: str(form, "currency") || "EUR",
-      maxAdults: Math.max(1, num(form, "maxAdults", 2)),
-      floor: num(form, "floor"),
-      sizeM2: sizeRaw ? num(form, "sizeM2") : null,
-      breakfastIncluded: form.get("breakfastIncluded") === "on",
-      active: form.get("active") === "on",
-      amenities,
-      images,
-      coverImage: cover,
-    },
+  if (!slug) redirect(`/admin/rooms/${id}?err=slug`);
+  const taken = await db.room.findFirst({ where: { slug, id: { not: id } }, select: { id: true } });
+  if (taken) redirect(`/admin/rooms/${id}?err=slug`);
+  const translation = (locale: "fr" | "en" | "es") => ({
+    name: str(form, `${locale}-name`),
+    tagline: str(form, `${locale}-tagline`),
+    description: str(form, `${locale}-description`),
+    view: str(form, `${locale}-view`),
+    beds: str(form, `${locale}-beds`),
   });
-  for (const locale of ["fr", "en", "es"] as const) {
-    const data = {
-      name: str(form, `${locale}-name`),
-      tagline: str(form, `${locale}-tagline`),
-      description: str(form, `${locale}-description`),
-      view: str(form, `${locale}-view`),
-      beds: str(form, `${locale}-beds`),
-    };
-    await db.roomTranslation.upsert({
-      where: { roomId_locale: { roomId: id, locale } },
-      update: data,
-      create: { roomId: id, locale, ...data },
-    });
-  }
+
+  // one transaction: the room and its three languages are saved together, in one round trip
+  await db.$transaction([
+    db.room.update({
+      where: { id },
+      data: {
+        slug,
+        order: num(form, "order"),
+        basePrice: Math.max(0, num(form, "basePrice")),
+        extraGuestPrice: extraRaw ? Math.max(0, num(form, "extraGuestPrice")) : null,
+        currency: (str(form, "currency") || "EUR").toUpperCase().slice(0, 3),
+        maxAdults: Math.min(12, Math.max(1, num(form, "maxAdults", 2))),
+        floor: num(form, "floor", -1),
+        sizeM2: sizeRaw ? num(form, "sizeM2") : null,
+        breakfastIncluded: form.get("breakfastIncluded") === "on",
+        active: form.get("active") === "on",
+        amenities,
+        images,
+        coverImage: cover,
+      },
+    }),
+    ...(["fr", "en", "es"] as const).map((locale) =>
+      db.roomTranslation.upsert({
+        where: { roomId_locale: { roomId: id, locale } },
+        update: translation(locale),
+        create: { roomId: id, locale, ...translation(locale) },
+      }),
+    ),
+  ]);
+  revalidateTag(ROOMS_TAG);
+  redirect(`/admin/rooms/${id}?saved=1&tab=${encodeURIComponent(str(form, "tab") || "infos")}`);
+}
+
+/** Put a room online or take it offline from the list. */
+export async function toggleRoom(form: FormData) {
+  await requireUser();
+  const id = str(form, "id");
+  const room = await db.room.findUnique({ where: { id }, select: { active: true } });
+  if (room) await db.room.update({ where: { id }, data: { active: !room.active } });
   revalidateTag(ROOMS_TAG);
   redirect("/admin/rooms");
 }
