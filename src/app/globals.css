@@ -297,8 +297,8 @@ h1, h2, h3 {
     text-transform: uppercase;
     color: var(--accent-text);
   }
-  .db-kicker-rosette { width: 22px; height: 22px; }
-  .db-kicker-line { height: 1px; width: 56px; background: currentColor; opacity: 0.55; }
+  
+  
 
   /* Booking button: gold in both themes (owner request) */
   .db-btn--main { background: var(--gold-500); color: var(--green-950); }
@@ -583,28 +583,13 @@ h1, h2, h3 {
   @media (max-width: 700px) { .db-gallery-grid { grid-template-columns: repeat(2, 1fr); } }
   .db-viewer-count { font-weight: 700; color: var(--plaster); }
 
-  /* Riad page: good-to-know list */
-  .db-know { list-style: none; padding: 0; margin: 0; display: grid; gap: 0; max-width: 480px; }
-  .db-know li {
-    display: flex;
-    justify-content: space-between;
-    gap: 16px;
-    padding: 12px 2px;
-    border-bottom: 1px solid var(--line);
-    color: var(--ink);
-  }
-  .db-know li strong { font-family: var(--font-display); color: var(--accent-text); }
+  
+  
+  
 
-  .db-service {
-    display: grid;
-    gap: 10px;
-    padding: 22px;
-    border: 1px solid var(--line);
-    border-radius: 2px;
-    height: 100%;
-  }
-  .db-service svg { color: var(--gold-600); }
-  .db-service p { margin: 0; font-size: 1rem; }
+  
+  
+  
   
   
   
@@ -685,49 +670,11 @@ h1, h2, h3 {
   }
   .db-card label { display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 0.35rem; }
 
-  /* Motion 2 — the descent (riad page). Mobile first: plain stacked stages. */
-  .db-descent-panel { margin: 0 0 3rem; }
-  .db-descent-photo { position: relative; aspect-ratio: 4 / 3; overflow: hidden; }
-  .db-descent-caption {
-    background: var(--ground);
-    border: 1px solid var(--line);
-    padding: 1.25rem;
-    margin: -2.5rem 1rem 0;
-    position: relative;
-    z-index: 2;
-  }
-  .db-descent-dots { display: none; }
-  @media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
-    .db-descent { height: 320vh; --p: 0; }
-    .db-descent-sticky { position: sticky; top: 0; height: 100vh; overflow: hidden; }
-    .db-descent-panel { position: absolute; inset: 0; margin: 0; }
-    .db-descent-photo { position: absolute; inset: 0; aspect-ratio: auto; }
-    .db-descent-panel[data-stage="1"] { transform: translateY(calc((1 - clamp(0, calc(var(--p) * 2), 1)) * 100%)); }
-    .db-descent-panel[data-stage="2"] { transform: translateY(calc((1 - clamp(0, calc(var(--p) * 2 - 1), 1)) * 100%)); }
-    .db-descent-caption {
-      position: absolute;
-      left: clamp(1.5rem, 6vw, 5rem);
-      bottom: clamp(1.5rem, 8vh, 4rem);
-      margin: 0;
-      max-width: 26rem;
-      padding: 1.5rem;
-      box-shadow: 0 24px 48px -24px rgb(1 28 14 / 0.45);
-    }
-    .db-descent-panel[data-stage="0"] .db-descent-caption { opacity: calc(1 - clamp(0, calc(var(--p) * 2), 1)); }
-    .db-descent-panel[data-stage="1"] .db-descent-caption { opacity: calc(clamp(0, calc(var(--p) * 2), 1) * (1 - clamp(0, calc(var(--p) * 2 - 1), 1))); }
-    .db-descent-panel[data-stage="2"] .db-descent-caption { opacity: clamp(0, calc(var(--p) * 2 - 1), 1); }
-    .db-descent-dots {
-      display: flex; gap: 0.5rem;
-      position: absolute; right: clamp(1.5rem, 6vw, 5rem); bottom: clamp(1.5rem, 8vh, 4rem); z-index: 5;
-    }
-    .db-descent-dots span {
-      width: 0.55rem; height: 0.55rem; border-radius: 999px;
-      background: var(--ink); opacity: 0.35;
-    }
-    .db-descent-dots span[data-dot="0"] { opacity: calc(0.35 + (1 - clamp(0, calc(var(--p) * 2), 1)) * 0.65); }
-    .db-descent-dots span[data-dot="1"] { opacity: calc(0.35 + clamp(0, calc(var(--p) * 2), 1) * (1 - clamp(0, calc(var(--p) * 2 - 1), 1)) * 0.65); }
-    .db-descent-dots span[data-dot="2"] { opacity: calc(0.35 + clamp(0, calc(var(--p) * 2 - 1), 1) * 0.65); }
-  }
+  
+  
+  
+  
+  
 }
 
 /* ---------- Language menu + pill Book button (Jalim 2026-12-07) ---------- */
@@ -1640,3 +1587,54 @@ h1, h2, h3 {
 /* Guests box under the dates on the room card: same cell, joined to the dates */
 .ds-guests-box { grid-template-columns: 1fr; margin-top: -13px; border-top: 0; }
 .ds-guests-box .ds-guests { border: 0; grid-template-columns: 1fr auto; align-items: center; }
+
+/* Riad page — "A day at Dar Banat" (prefix dd-). The hours pinned under the
+   header; the ground goes from plaster to deep plaster to the green night. */
+.dd-clock { position: sticky; top: 73px; z-index: 30; background: color-mix(in srgb, var(--ground) 94%, transparent); backdrop-filter: blur(6px); border-block: 1px solid var(--line); }
+.dd-clock-in { position: relative; }
+.dd-clock ol { list-style: none; margin: 0; padding: 0; display: flex; justify-content: space-between; overflow-x: auto; scrollbar-width: none; }
+.dd-clock ol::-webkit-scrollbar { display: none; }
+.dd-clock li { flex: none; }
+.dd-clock a { display: flex; align-items: center; min-height: 52px; padding-inline: 10px; color: var(--ink-muted); text-decoration: none; font-variant-numeric: tabular-nums; font-size: 0.95rem; transition: color 600ms var(--ease-door); }
+.dd-clock li:first-child a { padding-left: 0; }
+.dd-clock li:last-child a { padding-right: 0; }
+.dd-clock li.is-past a { color: var(--ink); }
+.dd-clock li.is-now a { color: var(--accent-text); font-weight: 600; }
+.dd-clock a:hover { color: var(--ink); }
+.dd-clock a:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+.dd-clock-line { position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; pointer-events: none; }
+.dd-clock-line span { display: block; height: 100%; background: var(--gold-500); transform-origin: left; transition: transform 600ms var(--ease-door); }
+
+.dd-moment { background: var(--ground); color: var(--ink); scroll-margin-top: 126px; }
+.dd-moment--dusk { background: var(--plaster-deep); }
+.dd-moment-in { display: grid; gap: 32px; padding-block: 72px; }
+.dd-time { margin: 0; font-family: var(--font-display); font-size: clamp(3.5rem, 9vw, 7rem); line-height: 0.9; color: var(--accent-text); font-variant-numeric: tabular-nums; }
+.dd-title { margin-top: 20px; font-family: var(--font-display); font-weight: 400; font-size: var(--text-display-s); line-height: 1.1; }
+.dd-text { margin-top: 16px; max-width: 46ch; font-size: var(--text-lead); line-height: 1.55; color: var(--ink-muted); }
+.dd-services { list-style: none; margin: 28px 0 0; padding: 20px 0 0; border-top: 1px solid var(--line); display: grid; gap: 12px; max-width: 46ch; }
+.dd-services li { display: flex; align-items: center; gap: 12px; }
+.dd-services svg { width: 20px; height: 20px; stroke-width: 1.5; color: var(--accent-text); flex-shrink: 0; }
+.dd-link { margin-top: 24px; }
+.dd-photo { position: relative; margin: 0; aspect-ratio: 4 / 3; overflow: hidden; background: var(--plaster-deep); }
+.dd-photo img { object-fit: cover; }
+.dd-photo--arch { aspect-ratio: 4 / 5; background: none; overflow: visible; }
+.dd-moment--night .dd-photo { background: var(--green-900); }
+.dd-moment--night + .dd-moment--night .dd-moment-in { padding-top: 24px; }
+@media (min-width: 900px) {
+  .dd-moment-in { grid-template-columns: 5fr 7fr; gap: 72px; align-items: center; padding-block: 112px; }
+  .dd-moment-in.is-flipped { grid-template-columns: 7fr 5fr; }
+  .dd-moment-in.is-flipped .dd-moment-text { order: 2; }
+  .dd-photo { aspect-ratio: 5 / 4; }
+  .dd-photo--arch { aspect-ratio: 4 / 5; max-width: 480px; justify-self: center; width: 100%; }
+  .dd-moment--night + .dd-moment--night .dd-moment-in { padding-top: 32px; }
+}
+@media (max-width: 899px) {
+  .dd-clock ol { justify-content: flex-start; gap: 4px; }
+}
+.dd-facts { list-style: none; margin: 0; padding: 0; }
+.dd-facts li { padding-block: 12px; border-bottom: 1px solid var(--line); }
+.dd-hours { margin: 0; display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); }
+.dd-hours div { padding: 16px 0; border-bottom: 1px solid var(--line); }
+.dd-hours dt { font-size: 0.85rem; color: var(--ink-muted); }
+.dd-hours dd { margin: 4px 0 0; font-family: var(--font-display); font-size: 2rem; font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: reduce) { .dd-clock a, .dd-clock-line span { transition: none; } }

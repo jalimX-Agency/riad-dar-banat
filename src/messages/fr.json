@@ -249,63 +249,63 @@
   },
   "riad": {
     "title": "Le riad",
-    "description": "La terrasse, les chambres, la cour : descendez dans la maison, étage par étage.",
-    "lead": "La maison se descend : la terrasse d'abord, puis les chambres, puis la cour.",
-    "stages": [
-      {
-        "label": "La terrasse",
-        "title": "Le petit-déjeuner est sur la terrasse.",
-        "text": "Le matin, la lumière arrive tôt. Pain chaud, huile d'olive, confiture d'oranges — et le thé, toujours."
-      },
-      {
-        "label": "Les chambres",
-        "title": "Six chambres autour de la cour.",
-        "text": "Chaque chambre donne sur la cour ou la terrasse. Tadelakt, zellige, et des fenêtres qui ferment bien."
-      },
-      {
-        "label": "La cour",
-        "title": "La cour, au centre.",
-        "text": "L'eau de la fontaine, l'ombre à midi. C'est ici que la maison respire."
-      }
-    ],
+    "description": "Une journée au riad Dar Banat : petit-déjeuner sur la terrasse, hammam, thé dans la cour, coucher de soleil depuis le jacuzzi et dîner marocain.",
+    "lead": "De la terrasse du matin à la cour de la nuit : ce que vous trouverez dans la maison, heure par heure.",
     "closingTitle": "Venez voir.",
     "closingLead": "Choisissez vos dates : nous vous montrons les chambres libres et le prix du séjour.",
     "closingCta": "Réserver",
     "closingRooms": "Voir les chambres",
-    "spacesKicker": "Les espaces",
-    "spacesTitle": "La maison, pièce par pièce",
-    "spaces": [
-      {
-        "category": "hammam",
-        "title": "Le hammam",
-        "text": "Vapeur, gommage au savon noir, puis le thé. Le hammam est dans la maison, pas au bout de la médina."
-      },
-      {
-        "category": "salons",
-        "title": "Le salon marocain",
-        "text": "Banquettes basses, zellige, et la lumière qui tourne avec le jour. C'est là qu'on se pose après la médina."
-      },
-      {
-        "category": "cuisine",
-        "title": "La cuisine",
-        "text": "Le petit-déjeuner se prépare ici : pain chaud, huile d'olive, confiture d'oranges. Et le thé, toujours."
-      },
-      {
-        "category": "terrasse",
-        "title": "La terrasse et le jacuzzi",
-        "text": "Le jacuzzi regarde les toits de la médina. Le matin, c'est le petit-déjeuner ; le soir, la lumière sur l'Atlas."
-      }
-    ],
-    "servicesKicker": "Services",
-    "servicesTitle": "Tout est là, sans sortir",
-    "locationKicker": "Emplacement",
     "locationTitle": "Au cœur de la médina",
-    "knowKicker": "Bon à savoir",
     "knowTitle": "Avant d'arriver",
     "checkIn": "Arrivée",
     "checkOut": "Départ",
     "breakfastNote": "Petit-déjeuner inclus dans chaque chambre.",
-    "seeMap": "Voir sur la carte"
+    "seeMap": "Voir sur la carte",
+    "heading": "Une journée à Dar Banat",
+    "dayLabel": "Les heures de la journée",
+    "restaurantLink": "Voir la carte du restaurant",
+    "moments": [
+      {
+        "time": "08:00",
+        "title": "Le petit-déjeuner, sur la terrasse",
+        "text": "Pain maison, msemen, miel, olives, jus d'orange pressé et thé à la menthe. Il est servi chaque matin et compris dans chaque nuit."
+      },
+      {
+        "time": "10:00",
+        "title": "La médina, à pied",
+        "text": "On sort par la porte en bois et la médina commence dans la ruelle. La réception vous indique le chemin, réserve une excursion ou la navette pour l'aéroport, et garde vos bagages."
+      },
+      {
+        "time": "",
+        "title": "La chambre est prête",
+        "text": "Les chambres sont prêtes à partir de {time}. Si vous arrivez plus tôt, vos bagages vous attendent à la réception. Climatisation l'été, chauffage l'hiver."
+      },
+      {
+        "time": "15:00",
+        "title": "Le hammam",
+        "text": "Vapeur, savon noir, gommage, puis un massage si vous le souhaitez. Le hammam est dans la maison : inutile de traverser la médina."
+      },
+      {
+        "time": "17:00",
+        "title": "Le thé dans la cour",
+        "text": "Le thé est versé de haut, avec les pâtisseries de la maison. La piscine du patio est à côté, chaude ou froide selon la saison."
+      },
+      {
+        "time": "19:00",
+        "title": "Le soleil se couche sur la terrasse",
+        "text": "Le jacuzzi regarde les toits de la médina. Le salon marocain de la terrasse est là pour attendre que la lumière tombe."
+      },
+      {
+        "time": "20:30",
+        "title": "Le dîner au riad",
+        "text": "Tajines, couscous, pastilla, harira : la cuisine de la maison, servie dans la cour, au salon ou sur la terrasse."
+      },
+      {
+        "time": "23:00",
+        "title": "La nuit",
+        "text": "La médina se tait, la cour s'éclaire. La réception reste ouverte toute la nuit."
+      }
+    ]
   },
   "room": {
     "amenities": "Équipements",

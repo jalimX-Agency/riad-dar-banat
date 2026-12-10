@@ -312,57 +312,57 @@
     "closingLead": "Elige tus fechas: te mostramos las habitaciones libres y el precio de la estancia.",
     "closingRooms": "Ver las habitaciones",
     "closingTitle": "Ven a verlo.",
-    "description": "La terraza, las habitaciones, el patio: baja por la casa, planta a planta.",
-    "knowKicker": "Bueno saber",
+    "description": "Un día en el riad Dar Banat: desayuno en la terraza, hammam, té en el patio, atardecer desde el jacuzzi y cena marroquí.",
     "knowTitle": "Antes de llegar",
-    "lead": "La casa se baja: primero la terraza, luego las habitaciones, luego el patio.",
-    "locationKicker": "Ubicación",
+    "lead": "De la terraza por la mañana al patio por la noche: lo que encontrará en la casa, hora a hora.",
     "locationTitle": "En el corazón de la medina",
     "seeMap": "Ver en el mapa",
-    "servicesKicker": "Servicios",
-    "servicesTitle": "Todo está aquí, sin salir",
-    "spaces": [
+    "title": "El riad",
+    "heading": "Un día en Dar Banat",
+    "dayLabel": "Las horas del día",
+    "restaurantLink": "Ver la carta del restaurante",
+    "moments": [
       {
-        "category": "hammam",
-        "text": "Vapor, exfoliación con jabón negro, y luego el té. El hammam está en la casa, no al otro extremo de la medina.",
-        "title": "El hammam"
+        "time": "08:00",
+        "title": "El desayuno, en la terraza",
+        "text": "Pan casero, msemen, miel, aceitunas, zumo de naranja natural y té a la menta. Se sirve cada mañana y está incluido en cada noche."
       },
       {
-        "category": "salons",
-        "text": "Banquetas bajas, zellige, y la luz que gira con el día. Es donde uno se posa después de la medina.",
-        "title": "El salón marroquí"
+        "time": "10:00",
+        "title": "La medina, a pie",
+        "text": "Se sale por la puerta de madera y la medina empieza en el callejón. La recepción le indica el camino, reserva una excursión o el traslado al aeropuerto, y guarda su equipaje."
       },
       {
-        "category": "cuisine",
-        "text": "El desayuno se prepara aquí: pan caliente, aceite de oliva, mermelada de naranja. Y el té, siempre.",
-        "title": "La cocina"
+        "time": "",
+        "title": "Su habitación está lista",
+        "text": "Las habitaciones están listas a partir de las {time}. Si llega antes, su equipaje le espera en la recepción. Aire acondicionado en verano, calefacción en invierno."
       },
       {
-        "category": "terrasse",
-        "text": "El jacuzzi mira a los tejados de la medina. Por la mañana, el desayuno; al atardecer, la luz sobre el Atlas.",
-        "title": "La terraza y el jacuzzi"
+        "time": "15:00",
+        "title": "El hammam",
+        "text": "Vapor, jabón negro, exfoliación y, si lo desea, un masaje. El hammam está en la casa: no hace falta cruzar la medina."
+      },
+      {
+        "time": "17:00",
+        "title": "El té en el patio",
+        "text": "El té se sirve desde lo alto, con los pasteles de la casa. La piscina del patio está al lado, caliente o fría según la estación."
+      },
+      {
+        "time": "19:00",
+        "title": "El atardecer en la terraza",
+        "text": "El jacuzzi mira a los tejados de la medina. El salón marroquí de la terraza está ahí para esperar a que caiga la luz."
+      },
+      {
+        "time": "20:30",
+        "title": "La cena en el riad",
+        "text": "Tajines, cuscús, pastela, harira: la cocina de la casa, servida en el patio, en el salón o en la terraza."
+      },
+      {
+        "time": "23:00",
+        "title": "La noche",
+        "text": "La medina se calla, el patio se ilumina. La recepción permanece abierta toda la noche."
       }
-    ],
-    "spacesKicker": "Los espacios",
-    "spacesTitle": "La casa, pieza a pieza",
-    "stages": [
-      {
-        "label": "La terraza",
-        "text": "Por la mañana, la luz llega temprano. Pan caliente, aceite de oliva, mermelada de naranja — y el té, siempre.",
-        "title": "El desayuno es en la terraza."
-      },
-      {
-        "label": "Las habitaciones",
-        "text": "Cada habitación da al patio o a la terraza. Tadelakt, zellige, y ventanas que cierran bien.",
-        "title": "Seis habitaciones alrededor del patio."
-      },
-      {
-        "label": "El patio",
-        "text": "El agua de la fuente, la sombra al mediodía. Aquí es donde la casa respira.",
-        "title": "El patio, en el centro."
-      }
-    ],
-    "title": "El riad"
+    ]
   },
   "room": {
     "amenities": "Equipamiento",
