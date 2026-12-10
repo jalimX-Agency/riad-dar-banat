@@ -65,7 +65,40 @@
     "roomDirectLead": "Choisissez vos dates : le prix de votre séjour s'affiche, puis vous laissez vos coordonnées.",
     "checkRoom": "Voir le prix et réserver",
     "roomUnavailable": "{name} n'est pas disponible pour ces dates.",
-    "seeOtherRooms": "Voir les autres chambres"
+    "seeOtherRooms": "Voir les autres chambres",
+    "completeTitle": "Finalisez votre réservation",
+    "completeLead": "Dites-nous qui vient. Rien n'est payé sur ce site : dès réception de votre demande, nous vous envoyons les détails pour régler l'acompte de 20 % qui confirme votre séjour.",
+    "stepsLabel": "Étapes de réservation",
+    "stepDetails": "Vos coordonnées",
+    "stepArrival": "Votre arrivée",
+    "stepExtras": "Activités & services",
+    "stepReview": "Vérifier et confirmer",
+    "firstName": "Prénom",
+    "lastName": "Nom",
+    "emailHint": "Votre confirmation arrive ici.",
+    "phoneHint": "Avec l'indicatif du pays, pour vous joindre le jour J.",
+    "country": "Pays",
+    "detailsError": "Merci de compléter prénom, nom, un e-mail valide et un téléphone.",
+    "arrivalTime": "Heure d'arrivée prévue",
+    "arrivalTimeUnknown": "Je ne sais pas encore",
+    "requests": "Demandes particulières",
+    "requestsPlaceholder": "Lit bébé, étage calme, arrivée tardive…",
+    "extrasTitle": "Services souhaités",
+    "extrasLead": "Cochez ce qui vous intéresse — nous vous confirmerons les détails et les tarifs par e-mail.",
+    "extra_shuttle": "Navette aéroport",
+    "extra_massage": "Massage / hammam",
+    "extra_excursion": "Excursion",
+    "extra_dinner": "Dîner au riad",
+    "reviewLead": "Vérifiez vos informations, puis confirmez. Nous vous répondrons par e-mail avec les détails de l'acompte.",
+    "continue": "Continuer",
+    "backStep": "Retour",
+    "confirmBooking": "Confirmer la réservation",
+    "sending": "Envoi…",
+    "noPaymentNow": "Aucun paiement maintenant. Ce site ne vous débitera rien.",
+    "roomLabel": "Chambre",
+    "perNightLabel": "Prix par nuit",
+    "goodToKnow": "Bon à savoir",
+    "checkingRoom": "Vérification de la chambre…"
   },
   "contact": {
     "title": "Contact",
@@ -94,7 +127,7 @@
     "nearbyLabel": "À proximité",
     "callLabel": "Appeler",
     "bookingLabel": "Réservez aussi sur Booking.com",
-      "whatsappLabel": "WhatsApp",
+    "whatsappLabel": "WhatsApp",
     "outline": "Contact",
     "phonesTitle": "Appelez la maison",
     "writeTitle": "Ou écrivez-nous"
@@ -182,7 +215,8 @@
     "close": "Fermer",
     "gallery": "Galerie",
     "mainLabel": "Principal",
-    "restaurant": "Restaurant"
+    "restaurant": "Restaurant",
+    "story": "Notre histoire"
   },
   "notFound": {
     "back": "Retour à l'accueil",
@@ -258,7 +292,11 @@
     "photos": "photos",
     "deposit": "Acompte de 20 % à la réservation, solde en espèces à l’arrivée",
     "otherRooms": "Autres chambres",
-    "close": "Fermer"
+    "close": "Fermer",
+    "pickDates": "Choisissez vos dates pour vérifier la disponibilité.",
+    "checking": "Vérification des disponibilités…",
+    "availableFor": "Disponible · {nights, plural, one {# nuit} other {# nuits}} · Total {total} · Acompte {deposit}",
+    "unavailable": "Ces dates ne sont pas disponibles pour cette chambre. Essayez d'autres dates."
   },
   "rooms": {
     "breakfast": "Petit-déjeuner inclus",
@@ -282,7 +320,29 @@
     "title": "Chambres",
     "description": "Chambres et suites autour de la cour, petit-déjeuner inclus. Réservez en direct.",
     "priceForGuests": "{price} pour {count} personnes",
-    "descriptionRange": "{count} chambres et suites autour de la cour, de {min} à {max} la nuit, petit-déjeuner inclus. Réservez en direct."
+    "descriptionRange": "{count} chambres et suites autour de la cour, de {min} à {max} la nuit, petit-déjeuner inclus. Réservez en direct.",
+    "filters": "Filtres",
+    "filterAll": "Toutes",
+    "filterGuests": "Voyageurs",
+    "filterBudget": "Budget par nuit",
+    "filterSize": "Surface",
+    "filterSort": "Trier par",
+    "sortRecommended": "Recommandé",
+    "sortPriceAsc": "Prix croissant",
+    "sortPriceDesc": "Prix décroissant",
+    "sortSizeDesc": "Plus grandes d'abord",
+    "filterReset": "Réinitialiser",
+    "filterCount": "{count, plural, one {# chambre} other {# chambres}}",
+    "filterEmpty": "Aucune chambre ne correspond à ces filtres.",
+    "stayTitle": "Chambres disponibles",
+    "stayLine": "Du {checkIn} au {checkOut} · {nights, plural, one {# nuit} other {# nuits}} · {guests, plural, one {# voyageur} other {# voyageurs}}",
+    "stayClear": "Changer les dates",
+    "stayTotal": "{total} pour {nights, plural, one {# nuit} other {# nuits}}",
+    "stayNone": "Aucune chambre libre pour ces dates. Essayez d'autres dates ou écrivez-nous sur WhatsApp.",
+    "reserveNow": "Réserver",
+    "bookedDates": "Réservée pour ces dates",
+    "changeDates": "Changer les dates",
+    "availableCount": "{count, plural, one {# chambre disponible} other {# chambres disponibles}}"
   },
   "footer": {
     "tagline": "Une porte dorée, une cour verte, six chambres dans la médina.",
@@ -468,5 +528,54 @@
         ]
       }
     ]
+  },
+  "story": {
+    "title": "Notre histoire",
+    "description": "L'histoire de Riad Dar Banat, maison d'hôtes familiale dans la médina de Marrakech : une maison, une famille, un seuil ouvert sur la médina.",
+    "kicker": "Riad Dar Banat",
+    "lead": "Derrière une porte discrète de Derb Chorafa, à quelques pas de Jemaa el-Fnaa, une maison de famille a rouvert ses portes — pour accueillir le monde comme on accueille les siens.",
+    "chapters": [
+      {
+        "label": "La maison",
+        "title": "Une maison de la médina",
+        "text": "Dar Banat est d'abord une maison de famille, au cœur de la médina de Marrakech. Autour de son patio baigné de lumière, les pièces gardent la mémoire des générations : zellige, bois de cèdre, plâtre sculpté et ce silence particulier que seule la médina sait offrir, à quelques minutes de l'effervescence de Jemaa el-Fnaa."
+      },
+      {
+        "label": "La famille",
+        "title": "L'accueil comme héritage",
+        "text": "Ici, l'hospitalité n'est pas un service, c'est un héritage. Le thé à la menthe offert à l'arrivée, le petit-déjeuner servi comme à la maison, les conseils glissés avant une journée dans les souks : chaque geste vient de la tradition familiale marocaine, transmise de génération en génération."
+      },
+      {
+        "label": "L'artisanat",
+        "title": "Le travail des artisans",
+        "text": "Chaque chambre raconte un artisan : le zellige posé pièce par pièce, le tadelakt poli à la pierre, les lanternes et les bois travaillés dans les ateliers de la médina. Nous avons restauré la maison avec les artisans du quartier, pour que chaque détail reste vrai — et vivant."
+      },
+      {
+        "label": "Aujourd'hui",
+        "title": "Un seuil ouvert",
+        "text": "« Le Seuil », c'est le nom de notre emblème — et notre promesse. Franchir la porte de Dar Banat, c'est passer de l'agitation de la médina à la fraîcheur du patio, du voyage au repos. Six chambres, une terrasse face à l'Atlas, un jacuzzi sous les étoiles : la maison continue d'écrire son histoire, avec vous."
+      }
+    ],
+    "numbers": [
+      {
+        "value": "6",
+        "label": "chambres"
+      },
+      {
+        "value": "5 min",
+        "label": "de Jemaa el-Fnaa"
+      },
+      {
+        "value": "160 m²",
+        "label": "de maison"
+      },
+      {
+        "value": "24/7",
+        "label": "accueil"
+      }
+    ],
+    "ctaTitle": "Écrivez la suite avec nous",
+    "ctaText": "Réservez directement sur notre site : le meilleur tarif, sans intermédiaire.",
+    "cta": "Réserver votre séjour"
   }
 }

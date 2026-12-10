@@ -41,6 +41,8 @@ export default async function ContactPage({ params }: Props) {
           </p>
         )}
 
+        <div className="db-contact3-cols">
+        <div className="db-contact3-left">
         <div className="db-contact3-numbers">
           {phones.map((p, i) => (
             <div key={p} className="db-contact3-row">
@@ -58,7 +60,6 @@ export default async function ContactPage({ params }: Props) {
           </div>
         </div>
 
-        <div className="db-contact3-grid">
           <div className="db-contact3-info">
             <div>
               <h2 className="db-kicker">{t("addressLabel")}</h2>
@@ -76,6 +77,7 @@ export default async function ContactPage({ params }: Props) {
               </div>
             )}
           </div>
+        </div>
           <div className="db-contact3-form">
             <h2 className="db-contact3-writetitle">{t("writeTitle")}</h2>
             <ContactForm />

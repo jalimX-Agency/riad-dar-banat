@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { Suspense } from "react";
 import { BookingBar } from "@/components/site/BookingBar";
 import { Reveal } from "@/components/site/Reveal";
-import { RoomRow } from "@/components/site/RoomRow";
+import { RoomsFilter } from "@/components/site/RoomsFilter";
 import { formatPrice } from "@/lib/format";
 import { getRooms } from "@/lib/rooms";
+import { getAvailability } from "@/lib/booking";
 import { pageMetadata } from "@/lib/seo";
 
 type Props = { params: Promise<{ locale: string }> };
@@ -25,10 +27,24 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 // TODO: one large card and two small, never equal cards; booking bar with dates on top
-export default async function RoomsPage({ params }: Props) {
+export default async function RoomsPage({ params, searchParams }: Props & { searchParams: Promise<{ checkIn?: string; checkOut?: string; guests?: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const [t, rooms] = await Promise.all([getTranslations("rooms"), getRooms(locale)]);
+  const [t, rooms, sp] = await Promise.all([getTranslations("rooms"), getRooms(locale), searchParams]);
+  let stay = null;
+  if (sp.checkIn && sp.checkOut) {
+    const guests = Math.min(6, Math.max(1, Number(sp.guests) || 2));
+    const av = await getAvailability(locale, { checkIn: sp.checkIn, checkOut: sp.checkOut, guests });
+    if (av.ok) {
+      stay = {
+        checkIn: sp.checkIn,
+        checkOut: sp.checkOut,
+        guests,
+        nights: av.nights,
+        available: Object.fromEntries(av.rooms.map((r) => [r.slug, { available: r.available, totalPrice: r.totalPrice, depositDue: r.depositDue }])),
+      };
+    }
+  }
   const rules = t.raw("rules") as string[];
   return (
     <section className="wrap pb-24 pt-36">
@@ -37,18 +53,12 @@ export default async function RoomsPage({ params }: Props) {
         <p className="mt-6 max-w-[60ch] text-lead text-ink-muted">{t("lead")}</p>
       </Reveal>
       <Reveal delay={120}>
-        <div className="mt-10">
-          <BookingBar />
+        <div className="mt-10" id="db-rooms-bar">
+          <Suspense><BookingBar /></Suspense>
         </div>
       </Reveal>
       {rooms.length === 0 && <p className="mt-6 text-ink-muted">{t("empty")}</p>}
-      <div className="db-roomrows">
-        {rooms.map((room, i) => (
-          <Reveal key={room.id} delay={(i % 3) * 100}>
-            <RoomRow room={room} locale={locale} />
-          </Reveal>
-        ))}
-      </div>
+      <RoomsFilter rooms={rooms} locale={locale} stay={stay} />
       {rooms.length > 0 && (
         <div className="mt-20 max-w-[68ch]">
           <h2 className="text-display-m">{t("rulesTitle")}</h2>

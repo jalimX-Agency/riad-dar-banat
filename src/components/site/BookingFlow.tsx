@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { DateRangePicker } from "@/components/site/DateRangePicker";
+import { BookingWizard, type WizardValues } from "@/components/site/BookingWizard";
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
@@ -43,8 +44,16 @@ export function BookingFlow({ houseWhatsapp = "" }: { houseWhatsapp?: string }) 
   const search = useCallback(async () => {
     setBusy(true);
     setError(null);
-    const res = await checkAvailability(locale, { checkIn, checkOut, guests });
+    let res = await checkAvailability(locale, { checkIn, checkOut, guests }).catch(() => null);
+    if (!res) {
+      await new Promise((r) => setTimeout(r, 1500));
+      res = await checkAvailability(locale, { checkIn, checkOut, guests }).catch(() => null);
+    }
     setBusy(false);
+    if (!res) {
+      setError(t("errors.generic"));
+      return;
+    }
     if (!res.ok) {
       setError(t(`errors.${res.error}`));
       setStep("dates");
@@ -72,10 +81,11 @@ export function BookingFlow({ houseWhatsapp = "" }: { houseWhatsapp?: string }) 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  async function onSubmitBooking(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault();
+  const directEntry = Boolean(roomSlug && checkIn && checkOut);
+  const directLoading = directEntry && step !== "details" && step !== "done" && !roomUnavailable;
+
+  async function onSubmitBooking(values: WizardValues) {
     if (!chosen) return;
-    const form = new FormData(e.currentTarget);
     setBusy(true);
     setError(null);
     const res = await submitBooking({
@@ -83,10 +93,10 @@ export function BookingFlow({ houseWhatsapp = "" }: { houseWhatsapp?: string }) 
       checkIn,
       checkOut,
       guests,
-      guestName: String(form.get("guestName") ?? ""),
-      guestEmail: String(form.get("guestEmail") ?? ""),
-      guestPhone: String(form.get("guestPhone") ?? ""),
-      notes: String(form.get("notes") ?? ""),
+      guestName: values.guestName,
+      guestEmail: values.guestEmail,
+      guestPhone: values.guestPhone,
+      notes: values.notes,
       locale: locale === "en" || locale === "es" ? locale : "fr",
     });
     setBusy(false);
@@ -141,7 +151,17 @@ export function BookingFlow({ houseWhatsapp = "" }: { houseWhatsapp?: string }) 
 
   return (
     <div>
-      {roomInfo && step !== "details" && (
+      {step !== "details" && step !== "done" && (
+        <>
+          <h1 className="db-wizard-heading">{t("title")}</h1>
+          <p className="db-wizard-lead">{t("lead")}</p>
+          <div className="mt-10" />
+        </>
+      )}
+      {directLoading && (
+        <p className="db-wizard-lead" role="status">{t("checkingRoom")}</p>
+      )}
+      {roomInfo && step !== "details" && !directLoading && (
         <article className="mb-10 grid gap-6 border-t border-line pt-8 md:grid-cols-[280px_1fr]">
           {roomInfo.cover && <Image src={roomInfo.cover} alt={roomInfo.name} width={560} height={520} sizes="280px" className="db-arch" />}
           <div>
@@ -174,6 +194,7 @@ export function BookingFlow({ houseWhatsapp = "" }: { houseWhatsapp?: string }) 
           </button>
         </div>
       )}
+      {step !== "details" && !directLoading && (
       <form
         className="db-booking"
         onSubmit={(e) => {
@@ -205,6 +226,7 @@ export function BookingFlow({ houseWhatsapp = "" }: { houseWhatsapp?: string }) 
           {roomInfo ? t("checkRoom") : t("check")}
         </button>
       </form>
+      )}
 
       {error && (
         <p role="alert" className="mt-6 font-semibold text-error">
@@ -258,42 +280,21 @@ export function BookingFlow({ houseWhatsapp = "" }: { houseWhatsapp?: string }) 
       )}
 
       {step === "details" && chosen && (
-        <form onSubmit={onSubmitBooking} className="mt-12 grid max-w-[68ch] gap-6">
-          <div className="border-t border-line pt-8">
-            <h3 className="text-display-m">{t("summary")}</h3>
-            <p className="mt-3">
-              <strong>{chosen.name}</strong> · {t("nights", { count: nights })} · {t("adults", { count: guests })}
-            </p>
-            <p>
-              {t("total")} : <strong className="text-accent-text tabular-nums">{formatPrice(chosen.totalPrice, chosen.currency, locale)}</strong> ·{" "}
-              {t("deposit")} : {formatPrice(chosen.depositDue, chosen.currency, locale)} · {t("balance")} :{" "}
-              {formatPrice(chosen.totalPrice - chosen.depositDue, chosen.currency, locale)}
-            </p>
-            <button type="button" className="db-btn db-btn--text mt-3" onClick={() => setStep("results")}>
-              {t("changeDates")}
-            </button>
-          </div>
-          <h3 className="text-display-m">{t("yourDetails")}</h3>
-          <label className="db-field">
-            {t("name")}
-            <input name="guestName" required autoComplete="name" />
-          </label>
-          <label className="db-field">
-            {t("email")}
-            <input name="guestEmail" type="email" required autoComplete="email" />
-          </label>
-          <label className="db-field">
-            {t("phone")} <small>({t("optional")})</small>
-            <input name="guestPhone" type="tel" autoComplete="tel" />
-          </label>
-          <label className="db-field">
-            {t("notes")} <small>({t("optional")})</small>
-            <input name="notes" />
-          </label>
-          <button type="submit" className="db-btn db-btn--main" disabled={busy}>
-            {t("confirm")}
-          </button>
-        </form>
+        <div className="mt-4">
+          <h2 className="db-wizard-heading">{t("completeTitle")}</h2>
+          <p className="db-wizard-lead">{t("completeLead")}</p>
+          <BookingWizard
+            chosen={chosen}
+            cover={chosen.cover ?? roomInfo?.cover ?? null}
+            checkIn={checkIn}
+            checkOut={checkOut}
+            guests={guests}
+            nights={nights}
+            busy={busy}
+            onBack={() => setStep("results")}
+            onSubmit={(values) => void onSubmitBooking(values)}
+          />
+        </div>
       )}
     </div>
   );

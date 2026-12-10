@@ -32,7 +32,7 @@ export async function updateBookingStatus(id: string, status: AdminStatus) {
         },
         status,
       );
-      await sendMail(booking.guestEmail, mail.subject, mail.text, settings.notifyEmail || settings.email);
+      await sendMail(booking.guestEmail, mail.subject, mail.text, settings.notifyEmail || settings.email, booking.locale);
     } catch {
       // status already saved
     }

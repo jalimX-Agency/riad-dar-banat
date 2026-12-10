@@ -65,7 +65,40 @@
     "checkRoom": "Ver precio y reservar",
     "roomUnavailable": "{name} no está disponible para estas fechas.",
     "seeOtherRooms": "Ver las demás habitaciones",
-    "capacity": "hasta {count, plural, one {# adulto} other {# adultos}}"
+    "capacity": "hasta {count, plural, one {# adulto} other {# adultos}}",
+    "completeTitle": "Complete su reserva",
+    "completeLead": "Cuéntenos quién viene. No se paga nada en este sitio: al recibir su solicitud, le enviamos los datos para pagar el anticipo del 20 % que confirma su estancia.",
+    "stepsLabel": "Pasos de la reserva",
+    "stepDetails": "Sus datos",
+    "stepArrival": "Su llegada",
+    "stepExtras": "Actividades y servicios",
+    "stepReview": "Revisar y confirmar",
+    "firstName": "Nombre",
+    "lastName": "Apellido",
+    "emailHint": "Su confirmación llega aquí.",
+    "phoneHint": "Con el código del país, para contactarle el día de llegada.",
+    "country": "País",
+    "detailsError": "Complete nombre, apellido, un correo válido y un teléfono.",
+    "arrivalTime": "Hora de llegada prevista",
+    "arrivalTimeUnknown": "Aún no lo sé",
+    "requests": "Peticiones especiales",
+    "requestsPlaceholder": "Cuna, habitación tranquila, llegada tardía…",
+    "extrasTitle": "Servicios que desea",
+    "extrasLead": "Marque lo que le interese: le confirmaremos detalles y precios por correo.",
+    "extra_shuttle": "Traslado al aeropuerto",
+    "extra_massage": "Masaje / hammam",
+    "extra_excursion": "Excursión",
+    "extra_dinner": "Cena en el riad",
+    "reviewLead": "Revise sus datos y confirme. Le responderemos por correo con los datos del anticipo.",
+    "continue": "Continuar",
+    "backStep": "Volver",
+    "confirmBooking": "Confirmar la reserva",
+    "sending": "Enviando…",
+    "noPaymentNow": "Sin pago ahora. Este sitio no le cobrará nada.",
+    "roomLabel": "Habitación",
+    "perNightLabel": "Precio por noche",
+    "goodToKnow": "Bueno saber",
+    "checkingRoom": "Comprobando la habitación…"
   },
   "contact": {
     "address": "Medina, Marrakech, Marruecos",
@@ -94,7 +127,7 @@
     "title": "Contacto",
     "callLabel": "Llamar",
     "bookingLabel": "Reserva también en Booking.com",
-      "whatsappLabel": "WhatsApp",
+    "whatsappLabel": "WhatsApp",
     "outline": "Contacto",
     "phonesTitle": "Llama a la casa",
     "writeTitle": "O escríbenos"
@@ -195,7 +228,8 @@
     "menu": "Menú",
     "riad": "El riad",
     "rooms": "Habitaciones",
-    "restaurant": "Restaurante"
+    "restaurant": "Restaurante",
+    "story": "Nuestra historia"
   },
   "notFound": {
     "back": "Volver al inicio",
@@ -315,7 +349,11 @@
     "deposit": "Anticipo del 20% al reservar, resto en efectivo a la llegada",
     "houseRules": "Normas de la casa",
     "otherRooms": "Otras habitaciones",
-    "photos": "fotos"
+    "photos": "fotos",
+    "pickDates": "Elija sus fechas para comprobar la disponibilidad.",
+    "checking": "Comprobando disponibilidad…",
+    "availableFor": "Disponible · {nights, plural, one {# noche} other {# noches}} · Total {total} · Depósito {deposit}",
+    "unavailable": "Estas fechas no están disponibles para esta habitación. Pruebe otras fechas."
   },
   "rooms": {
     "breakfast": "Desayuno incluido",
@@ -339,7 +377,29 @@
     "rulesTitle": "Bueno saber",
     "seeRoom": "Ver la habitación",
     "size": "{size} m²",
-    "title": "Habitaciones"
+    "title": "Habitaciones",
+    "filters": "Filtros",
+    "filterAll": "Todas",
+    "filterGuests": "Huéspedes",
+    "filterBudget": "Presupuesto por noche",
+    "filterSize": "Superficie",
+    "filterSort": "Ordenar por",
+    "sortRecommended": "Recomendado",
+    "sortPriceAsc": "Precio: de menor a mayor",
+    "sortPriceDesc": "Precio: de mayor a menor",
+    "sortSizeDesc": "Más grandes primero",
+    "filterReset": "Restablecer",
+    "filterCount": "{count, plural, one {# habitación} other {# habitaciones}}",
+    "filterEmpty": "Ninguna habitación coincide con estos filtros.",
+    "stayTitle": "Habitaciones disponibles",
+    "stayLine": "Del {checkIn} al {checkOut} · {nights, plural, one {# noche} other {# noches}} · {guests, plural, one {# huésped} other {# huéspedes}}",
+    "stayClear": "Cambiar las fechas",
+    "stayTotal": "{total} por {nights, plural, one {# noche} other {# noches}}",
+    "stayNone": "Ninguna habitación libre para estas fechas. Pruebe otras fechas o escríbanos por WhatsApp.",
+    "reserveNow": "Reservar",
+    "bookedDates": "Reservada para estas fechas",
+    "changeDates": "Cambiar las fechas",
+    "availableCount": "{count, plural, one {# habitación disponible} other {# habitaciones disponibles}}"
   },
   "restaurant": {
     "title": "El restaurante",
@@ -468,5 +528,54 @@
         ]
       }
     ]
+  },
+  "story": {
+    "title": "Nuestra historia",
+    "description": "La historia de Riad Dar Banat, casa de huéspedes familiar en la medina de Marrakech: una casa, una familia, un umbral abierto a la medina.",
+    "kicker": "Riad Dar Banat",
+    "lead": "Tras una puerta discreta de Derb Chorafa, a pocos pasos de Jemaa el-Fnaa, una casa familiar ha reabierto sus puertas: para acoger al mundo como acogemos a los nuestros.",
+    "chapters": [
+      {
+        "label": "La casa",
+        "title": "Una casa de la medina",
+        "text": "Dar Banat es ante todo una casa familiar, en el corazón de la medina de Marrakech. Alrededor de su patio lleno de luz, las estancias guardan la memoria de las generaciones: zellige, madera de cedro, yeso tallado y ese silencio particular que solo la medina sabe ofrecer, a minutos del bullicio de Jemaa el-Fnaa."
+      },
+      {
+        "label": "La familia",
+        "title": "La hospitalidad como herencia",
+        "text": "Aquí, la hospitalidad no es un servicio, es una herencia. El té de menta al llegar, el desayuno servido como en casa, los consejos antes de un día en los zocos: cada gesto viene de la tradición familiar marroquí, transmitida de generación en generación."
+      },
+      {
+        "label": "La artesanía",
+        "title": "El trabajo de los artesanos",
+        "text": "Cada habitación habla de un artesano: el zellige colocado pieza a pieza, el tadelakt pulido con piedra, las lámparas y maderas de los talleres de la medina. Restauramos la casa con los artesanos del barrio, para que cada detalle siga siendo verdadero — y vivo."
+      },
+      {
+        "label": "Hoy",
+        "title": "Un umbral abierto",
+        "text": "«Le Seuil» — el Umbral — es el nombre de nuestro emblema, y nuestra promesa. Cruzar la puerta de Dar Banat es pasar del bullicio de la medina a la frescura del patio, del viaje al descanso. Seis habitaciones, una terraza frente al Atlas, un jacuzzi bajo las estrellas: la casa sigue escribiendo su historia, con usted."
+      }
+    ],
+    "numbers": [
+      {
+        "value": "6",
+        "label": "habitaciones"
+      },
+      {
+        "value": "5 min",
+        "label": "de Jemaa el-Fnaa"
+      },
+      {
+        "value": "160 m²",
+        "label": "de casa"
+      },
+      {
+        "value": "24/7",
+        "label": "acogida"
+      }
+    ],
+    "ctaTitle": "Escriba el siguiente capítulo con nosotros",
+    "ctaText": "Reserve directamente en nuestro sitio: la mejor tarifa, sin intermediarios.",
+    "cta": "Reservar su estancia"
   }
 }

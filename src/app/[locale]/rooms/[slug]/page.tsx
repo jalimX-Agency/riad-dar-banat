@@ -5,6 +5,7 @@ import { Link } from "@/i18n/navigation";
 import { JsonLd } from "@/components/site/JsonLd";
 import { RoomCard } from "@/components/site/RoomCard";
 import { RoomGallery } from "@/components/site/RoomGallery";
+import { RoomBookingWidget } from "@/components/site/RoomBookingWidget";
 import { formatPrice } from "@/lib/format";
 import { mediaUrl } from "@/lib/media";
 import { localePath } from "@/i18n/routing";
@@ -29,8 +30,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 // TODO: booking widget with dates and availability
-export default async function RoomPage({ params }: Props) {
+export default async function RoomPage({ params, searchParams }: Props & { searchParams: Promise<{ checkIn?: string; checkOut?: string; guests?: string }> }) {
   const { locale, slug } = await params;
+  const sp = await searchParams;
+  const stayQuery = sp.checkIn && sp.checkOut ? `&checkIn=${sp.checkIn}&checkOut=${sp.checkOut}&guests=${sp.guests ?? 2}` : "";
   setRequestLocale(locale);
   const room = await getRoom(locale, slug);
   if (!room) notFound();
@@ -141,9 +144,7 @@ export default async function RoomPage({ params }: Props) {
             <p className="db-booking-note">{t("priceForGuests", { price: formatPrice(room.basePrice + room.extraGuestPrice, room.currency, locale), count: room.maxAdults })}</p>
           ) : null}
           {room.breakfastIncluded && <p className="db-booking-note">{t("breakfast")}</p>}
-          <Link href={`/book?room=${room.slug}`} className="db-btn db-btn--main db-booking-cta">
-            {tRoom("book")}
-          </Link>
+          <RoomBookingWidget slug={room.slug} maxAdults={room.maxAdults} currency={room.currency} initialCheckIn={sp.checkIn ?? ""} initialCheckOut={sp.checkOut ?? ""} initialGuests={Number(sp.guests) || 2} />
           <p className="db-booking-note">{tRoom("deposit")}</p>
           <p className="db-booking-note">{tRoom("checkInOut", { in: settings.checkInTime, out: settings.checkOutTime })}</p>
         </aside>

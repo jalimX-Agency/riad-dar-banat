@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { Suspense } from "react";
 import { BookingBar } from "@/components/site/BookingBar";
 import { HomeHero } from "@/components/site/HomeHero";
 import { JsonLd } from "@/components/site/JsonLd";
@@ -136,7 +137,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       />
 
       <div className="wrap relative z-10 -mt-10">
-        <BookingBar />
+        <Suspense><BookingBar /></Suspense>
       </div>
 
       <section className="wrap py-24">

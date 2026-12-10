@@ -21,9 +21,7 @@ export default async function BookPage({ params }: Props) {
   const settings = await getSettings();
   return (
     <section className="wrap pb-24 pt-36">
-      <h1 className="text-display-l">{t("title")}</h1>
-      <p className="mt-6 max-w-[60ch] text-lead text-ink-muted">{t("lead")}</p>
-      <div className="mt-10">
+      <div>
         <Suspense>
           <BookingFlow houseWhatsapp={settings.whatsapp || settings.phone} />
         </Suspense>
