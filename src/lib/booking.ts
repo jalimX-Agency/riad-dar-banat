@@ -91,16 +91,33 @@ async function roomIsFree(roomId: string, checkIn: Date, checkOut: Date, tx: DbL
 export async function getAvailability(locale: string, input: StayInput): Promise<{ ok: true; nights: number; rooms: RoomAvailability[] } | { ok: false; error: StayError }> {
   const stay = validateStay(input);
   if (!stay.ok) return stay;
-  const settings = await getSettings();
-  const rooms = await db.room.findMany({
+  const [settings, rooms] = await Promise.all([
+    getSettings(),
+    db.room.findMany({
     where: { active: true, maxAdults: { gte: input.guests } },
     orderBy: { order: "asc" },
     select: {
       id: true, slug: true, basePrice: true, extraGuestPrice: true, currency: true, maxAdults: true, coverImage: true, images: true,
       translations: { select: { locale: true, name: true } },
     },
-  });
-  const overrides = await loadOverrides(stay.checkIn, stay.checkOut, rooms.map((r) => r.id));
+    }),
+  ]);
+  const ids = rooms.map((r) => r.id);
+  // One round trip for prices, bookings and closures of every room (was one per room).
+  const [overrides, booked, blocks] = await Promise.all([
+    loadOverrides(stay.checkIn, stay.checkOut, ids),
+    db.booking.findMany({
+      where: { roomId: { in: ids }, status: { in: ["CONFIRMED", "PAYMENT_PENDING", "PAYMENT_REVIEW"] }, ...overlaps(stay.checkIn, stay.checkOut) },
+      select: { roomId: true },
+      distinct: ["roomId"],
+    }),
+    db.blockedDate.findMany({
+      where: { AND: [{ OR: [{ roomId: { in: ids } }, { roomId: null }] }, { startDate: { lt: stay.checkOut } }, { endDate: { gt: stay.checkIn } }] },
+      select: { roomId: true },
+    }),
+  ]);
+  const taken = new Set<string | null>([...booked.map((b) => b.roomId), ...blocks.map((b) => b.roomId)]);
+  const houseClosed = taken.has(null);
   const results: RoomAvailability[] = [];
   for (const room of rooms) {
     const basePrice = Number(room.basePrice);
@@ -122,7 +139,7 @@ export async function getAvailability(locale: string, input: StayInput): Promise
       totalPrice,
       depositDue: round2(totalPrice * settings.depositRate),
       minNights: price.minNights,
-      available: stay.nights >= price.minNights && (await roomIsFree(room.id, stay.checkIn, stay.checkOut)),
+      available: stay.nights >= price.minNights && !houseClosed && !taken.has(room.id),
     });
   }
   return { ok: true, nights: stay.nights, rooms: results };

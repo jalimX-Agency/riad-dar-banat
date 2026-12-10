@@ -98,7 +98,16 @@
     "roomLabel": "Chambre",
     "perNightLabel": "Prix par nuit",
     "goodToKnow": "Bon à savoir",
-    "checkingRoom": "Vérification de la chambre…"
+    "checkingRoom": "Vérification de la chambre…",
+    "pickArrival": "Choisissez votre arrivée",
+    "pickDeparture": "Choisissez votre départ",
+    "clearDates": "Effacer",
+    "doneDates": "Valider",
+    "prevMonth": "Mois précédent",
+    "nextMonth": "Mois suivant",
+    "lessGuests": "Un voyageur de moins",
+    "moreGuests": "Un voyageur de plus",
+    "seeFreeRooms": "Voir les chambres libres"
   },
   "contact": {
     "title": "Contact",
@@ -360,7 +369,21 @@
     "reserveNow": "Réserver",
     "bookedDates": "Réservée pour ces dates",
     "changeDates": "Changer les dates",
-    "availableCount": "{count, plural, one {# chambre disponible} other {# chambres disponibles}}"
+    "availableCount": "{count, plural, one {# chambre disponible} other {# chambres disponibles}}",
+    "colRoom": "Type de chambre",
+    "colGuests": "Voyageurs",
+    "colPrice": "Prix par nuit",
+    "colPriceStay": "Prix pour {nights, plural, one {# nuit} other {# nuits}}",
+    "colConditions": "Conditions",
+    "colAction": "Réserver",
+    "condBreakfast": "Petit-déjeuner inclus",
+    "condDeposit": "{pct} % d'acompte, le reste à l'arrivée",
+    "condCheckin": "Arrivée à partir de {time}",
+    "perNightValue": "{price} par nuit",
+    "maxGuests": "Jusqu'à {count, plural, one {# voyageur} other {# voyageurs}}",
+    "chooseDates": "Choisir des dates",
+    "soldOut": "Complet à ces dates",
+    "moreAmenities": "+ {count} équipements"
   },
   "footer": {
     "tagline": "Une porte dorée, une cour verte, six chambres dans la médina.",

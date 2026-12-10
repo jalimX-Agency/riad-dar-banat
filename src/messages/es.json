@@ -98,7 +98,16 @@
     "roomLabel": "Habitación",
     "perNightLabel": "Precio por noche",
     "goodToKnow": "Bueno saber",
-    "checkingRoom": "Comprobando la habitación…"
+    "checkingRoom": "Comprobando la habitación…",
+    "pickArrival": "Elija su llegada",
+    "pickDeparture": "Elija su salida",
+    "clearDates": "Borrar",
+    "doneDates": "Aceptar",
+    "prevMonth": "Mes anterior",
+    "nextMonth": "Mes siguiente",
+    "lessGuests": "Un huésped menos",
+    "moreGuests": "Un huésped más",
+    "seeFreeRooms": "Ver habitaciones libres"
   },
   "contact": {
     "address": "Medina, Marrakech, Marruecos",
@@ -417,7 +426,21 @@
     "reserveNow": "Reservar",
     "bookedDates": "Reservada para estas fechas",
     "changeDates": "Cambiar las fechas",
-    "availableCount": "{count, plural, one {# habitación disponible} other {# habitaciones disponibles}}"
+    "availableCount": "{count, plural, one {# habitación disponible} other {# habitaciones disponibles}}",
+    "colRoom": "Tipo de habitación",
+    "colGuests": "Huéspedes",
+    "colPrice": "Precio por noche",
+    "colPriceStay": "Precio para {nights, plural, one {# noche} other {# noches}}",
+    "colConditions": "Condiciones",
+    "colAction": "Reservar",
+    "condBreakfast": "Desayuno incluido",
+    "condDeposit": "{pct} % de anticipo, el resto a la llegada",
+    "condCheckin": "Llegada a partir de las {time}",
+    "perNightValue": "{price} por noche",
+    "maxGuests": "Hasta {count, plural, one {# huésped} other {# huéspedes}}",
+    "chooseDates": "Elegir fechas",
+    "soldOut": "Completa en estas fechas",
+    "moreAmenities": "+ {count} servicios"
   },
   "restaurant": {
     "title": "El restaurante",

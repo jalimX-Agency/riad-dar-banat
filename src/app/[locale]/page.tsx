@@ -102,7 +102,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   return (
     <>
       <JsonLd data={lodging} />
-      <HomeHero src={heroPoster ?? ""} videoSrc={heroVideo} alt={t("heroAlt")} title={t("title")} lead={t("lead")} place={t("kicker")} />
+      <HomeHero src={heroPoster ?? ""} videoSrc={heroVideo} alt={t("heroAlt")} title={t("title")} lead={t("lead")} kicker={t("kicker")} scrollCue={t("scrollCue")} />
 
       <div className="wrap relative z-10 -mt-10">
         <Suspense>

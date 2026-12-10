@@ -14,6 +14,8 @@ export async function GET(req: NextRequest) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(checkIn) || !/^\d{4}-\d{2}-\d{2}$/.test(checkOut)) return NextResponse.json({ ok: false }, { status: 400 });
   const av = await getAvailability(locale, { checkIn, checkOut, guests });
   if (!av.ok) return NextResponse.json({ ok: false, error: av.error }, { status: 200, headers: { "Cache-Control": "no-store" } });
+  // The booking page needs the full room lines (id, name, cover, prices).
+  if (p.get("full") === "1") return NextResponse.json({ ok: true, nights: av.nights, rooms: av.rooms }, { headers: { "Cache-Control": "no-store" } });
   return NextResponse.json(
     {
       ok: true,

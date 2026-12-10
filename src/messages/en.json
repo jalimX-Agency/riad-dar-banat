@@ -98,7 +98,16 @@
     "roomLabel": "Room",
     "perNightLabel": "Price per night",
     "goodToKnow": "Good to know",
-    "checkingRoom": "Checking this room…"
+    "checkingRoom": "Checking this room…",
+    "pickArrival": "Choose your arrival",
+    "pickDeparture": "Choose your departure",
+    "clearDates": "Clear",
+    "doneDates": "Done",
+    "prevMonth": "Previous month",
+    "nextMonth": "Next month",
+    "lessGuests": "One guest fewer",
+    "moreGuests": "One more guest",
+    "seeFreeRooms": "See free rooms"
   },
   "contact": {
     "title": "Contact",
@@ -360,7 +369,21 @@
     "reserveNow": "Reserve",
     "bookedDates": "Booked for these dates",
     "changeDates": "Change dates",
-    "availableCount": "{count, plural, one {# room available} other {# rooms available}}"
+    "availableCount": "{count, plural, one {# room available} other {# rooms available}}",
+    "colRoom": "Room type",
+    "colGuests": "Guests",
+    "colPrice": "Price per night",
+    "colPriceStay": "Price for {nights, plural, one {# night} other {# nights}}",
+    "colConditions": "Conditions",
+    "colAction": "Book",
+    "condBreakfast": "Breakfast included",
+    "condDeposit": "{pct}% deposit, the rest on arrival",
+    "condCheckin": "Check-in from {time}",
+    "perNightValue": "{price} per night",
+    "maxGuests": "Up to {count, plural, one {# guest} other {# guests}}",
+    "chooseDates": "Choose dates",
+    "soldOut": "Sold out on these dates",
+    "moreAmenities": "+ {count} amenities"
   },
   "footer": {
     "tagline": "A gold door, a green courtyard, six rooms in the medina.",

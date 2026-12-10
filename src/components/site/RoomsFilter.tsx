@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { Link } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
-import { RoomRow } from "@/components/site/RoomRow";
+import { RoomRow, type RoomTerms } from "@/components/site/RoomRow";
 import type { RoomView } from "@/lib/rooms";
 
 export type StayInfo = {
@@ -16,11 +16,11 @@ export type StayInfo = {
 };
 
 /** With readDates, dates in the URL are checked live; the page around it stays cached. */
-export function RoomsFilter({ rooms, locale, readDates }: { rooms: RoomView[]; locale: string; readDates?: boolean }) {
-  return readDates ? <RoomsWithDates rooms={rooms} locale={locale} /> : <RoomsList rooms={rooms} locale={locale} />;
+export function RoomsFilter({ rooms, locale, terms, readDates }: { rooms: RoomView[]; locale: string; terms: RoomTerms; readDates?: boolean }) {
+  return readDates ? <RoomsWithDates rooms={rooms} locale={locale} terms={terms} /> : <RoomsList rooms={rooms} locale={locale} terms={terms} />;
 }
 
-function RoomsWithDates({ rooms, locale }: { rooms: RoomView[]; locale: string }) {
+function RoomsWithDates({ rooms, locale, terms }: { rooms: RoomView[]; locale: string; terms: RoomTerms }) {
   const sp = useSearchParams();
   const query = sp.get("checkIn") && sp.get("checkOut") ? `checkIn=${sp.get("checkIn")}&checkOut=${sp.get("checkOut")}&guests=${sp.get("guests") ?? 2}&locale=${locale}` : "";
   const [stay, setStay] = useState<StayInfo | null>(null);
@@ -38,10 +38,10 @@ function RoomsWithDates({ rooms, locale }: { rooms: RoomView[]; locale: string }
       live = false;
     };
   }, [query]);
-  return <RoomsList rooms={rooms} locale={locale} stay={stay} loading={loading} />;
+  return <RoomsList rooms={rooms} locale={locale} terms={terms} stay={stay} loading={loading} />;
 }
 
-function RoomsList({ rooms, locale, stay, loading }: { rooms: RoomView[]; locale: string; stay?: StayInfo | null; loading?: boolean }) {
+function RoomsList({ rooms, locale, terms, stay, loading }: { rooms: RoomView[]; locale: string; terms: RoomTerms; stay?: StayInfo | null; loading?: boolean }) {
   const t = useTranslations("rooms");
   const tRoom = useTranslations("room");
   // Six rooms need no filters: the booking bar above asks for dates and guests.
@@ -69,14 +69,27 @@ function RoomsList({ rooms, locale, stay, loading }: { rooms: RoomView[]; locale
         </div>
       )}
       {stay && free.length === 0 && <p className="dr-empty">{t("stayNone")}</p>}
-      <div className="dr-list">
-        {free.map((room, i) => (
-          <RoomRow key={room.id} room={room} locale={locale} stay={stay ?? undefined} priority={i === 0} />
-        ))}
-        {booked.map((room) => (
-          <RoomRow key={room.id} room={room} locale={locale} stay={stay ?? undefined} booked />
-        ))}
-      </div>
+      <table className={loading ? "dt-table is-loading" : "dt-table"} aria-busy={loading}>
+        <thead>
+          <tr>
+            <th scope="col">{t("colRoom")}</th>
+            <th scope="col">{t("colGuests")}</th>
+            <th scope="col">{stay ? t("colPriceStay", { nights: stay.nights }) : t("colPrice")}</th>
+            <th scope="col">{t("colConditions")}</th>
+            <th scope="col">
+              <span className="sr-only">{t("colAction")}</span>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {free.map((room, i) => (
+            <RoomRow key={room.id} room={room} locale={locale} terms={terms} stay={stay ?? undefined} priority={i === 0} />
+          ))}
+          {booked.map((room) => (
+            <RoomRow key={room.id} room={room} locale={locale} terms={terms} stay={stay ?? undefined} booked />
+          ))}
+        </tbody>
+      </table>
     </>
   );
 }

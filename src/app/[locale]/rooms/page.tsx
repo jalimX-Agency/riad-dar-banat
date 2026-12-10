@@ -5,6 +5,7 @@ import { BookingBar } from "@/components/site/BookingBar";
 import { RoomsFilter } from "@/components/site/RoomsFilter";
 import { formatPrice } from "@/lib/format";
 import { getRooms } from "@/lib/rooms";
+import { getSettings } from "@/lib/settings";
 import { pageMetadata } from "@/lib/seo";
 
 type Props = { params: Promise<{ locale: string }> };
@@ -30,7 +31,8 @@ export const revalidate = 86400;
 export default async function RoomsPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const [t, rooms] = await Promise.all([getTranslations("rooms"), getRooms(locale)]);
+  const [t, rooms, settings] = await Promise.all([getTranslations("rooms"), getRooms(locale), getSettings()]);
+  const terms = { depositPct: Math.round(settings.depositRate * 100), checkInTime: settings.checkInTime };
   const rules = t.raw("rules") as string[];
   return (
     <section className="wrap pb-24 pt-36">
@@ -42,8 +44,8 @@ export default async function RoomsPage({ params }: Props) {
         </Suspense>
       </div>
       {rooms.length === 0 && <p className="mt-6 text-ink-muted">{t("empty")}</p>}
-      <Suspense fallback={<RoomsFilter rooms={rooms} locale={locale} />}>
-        <RoomsFilter rooms={rooms} locale={locale} readDates />
+      <Suspense fallback={<RoomsFilter rooms={rooms} locale={locale} terms={terms} />}>
+        <RoomsFilter rooms={rooms} locale={locale} terms={terms} readDates />
       </Suspense>
       {rooms.length > 0 && (
         <div className="dr-rules">

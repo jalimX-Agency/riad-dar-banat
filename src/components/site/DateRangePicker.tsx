@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 
 type Props = {
   checkIn: string;
@@ -41,11 +43,13 @@ function monthGrid(year: number, month: number): (Date | null)[] {
 }
 
 /**
- * Custom range calendar (no native date input): pick arrival, then
- * departure. Gold discs for the two ends, soft band for the nights
- * between, past dates disabled. Two months on desktop, one on phones.
+ * Range calendar (no native date input). Two plain cells show the dates;
+ * the panel says which date to pick next, shows the nights as a band, and
+ * ends with a summary line, Clear and Done. Two months on desktop; on
+ * phones it is a sheet from the bottom with the months stacked.
  */
 export function DateRangePicker({ checkIn, checkOut, onChange, labels, locale }: Props) {
+  const t = useTranslations("book");
   const [open, setOpen] = useState(false);
   const [hover, setHover] = useState<string>("");
   const rootRef = useRef<HTMLDivElement>(null);
@@ -61,8 +65,7 @@ export function DateRangePicker({ checkIn, checkOut, onChange, labels, locale }:
 
   useEffect(() => {
     if (!open) return;
-    // Bring the calendar fully into view (on /book it can open below the fold)
-    calRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    if (window.matchMedia("(min-width: 761px)").matches) calRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
     const onDoc = (e: MouseEvent) => {
       if (rootRef.current && !rootRef.current.contains(e.target as Node)) setOpen(false);
     };
@@ -78,7 +81,8 @@ export function DateRangePicker({ checkIn, checkOut, onChange, labels, locale }:
   }, [open]);
 
   const intlLocale = locale === "en" ? "en-GB" : locale === "es" ? "es-ES" : "fr-FR";
-  const fmt = useMemo(() => new Intl.DateTimeFormat(intlLocale, { day: "numeric", month: "short", year: "numeric" }), [intlLocale]);
+  const fmt = useMemo(() => new Intl.DateTimeFormat(intlLocale, { weekday: "short", day: "numeric", month: "short" }), [intlLocale]);
+  const shortFmt = useMemo(() => new Intl.DateTimeFormat(intlLocale, { day: "numeric", month: "short" }), [intlLocale]);
   const monthFmt = useMemo(() => new Intl.DateTimeFormat(intlLocale, { month: "long", year: "numeric" }), [intlLocale]);
   const weekdayFmt = useMemo(() => new Intl.DateTimeFormat(intlLocale, { weekday: "narrow" }), [intlLocale]);
   const weekdays = useMemo(() => {
@@ -93,7 +97,6 @@ export function DateRangePicker({ checkIn, checkOut, onChange, labels, locale }:
       return;
     }
     onChange(checkIn, iso);
-    setOpen(false);
   };
 
   const shiftMonth = (n: number) => {
@@ -101,32 +104,28 @@ export function DateRangePicker({ checkIn, checkOut, onChange, labels, locale }:
     setViewYear(next.getFullYear());
     setViewMonth(next.getMonth());
   };
+  const atFirstMonth = viewYear === today.getFullYear() && viewMonth === today.getMonth();
 
-  const rangeEnd = co ? checkOut : hover;
+  const rangeEnd = co ? checkOut : checkIn && hover > checkIn ? hover : "";
   const inRange = (iso: string) => Boolean(checkIn && rangeEnd && iso > checkIn && iso < rangeEnd);
+  const nights = ci && co ? Math.round((co.getTime() - ci.getTime()) / 86400000) : 0;
 
   const renderMonth = (year: number, month: number) => (
-    <div className="db-cal-month" key={`${year}-${month}`}>
-      <p className="db-cal-title">{monthFmt.format(new Date(year, month, 1))}</p>
-      <div className="db-cal-weekdays" aria-hidden="true">
+    <div className="ds-month" key={`${year}-${month}`}>
+      <p className="ds-month-title">{monthFmt.format(new Date(year, month, 1))}</p>
+      <div className="ds-weekdays" aria-hidden="true">
         {weekdays.map((w, i) => (
           <span key={i}>{w}</span>
         ))}
       </div>
-      <div className="db-cal-grid">
+      <div className="ds-grid">
         {monthGrid(year, month).map((d, i) => {
-          if (!d) return <span key={i} className="db-cal-empty" />;
+          if (!d) return <span key={i} />;
           const iso = toISO(d);
           const disabled = iso < todayISO;
           const isStart = iso === checkIn;
-          const isEnd = iso === checkOut;
-          const cls = [
-            "db-cal-day",
-            disabled ? "is-disabled" : "",
-            isStart || isEnd ? "is-edge" : "",
-            inRange(iso) ? "is-inrange" : "",
-            iso === todayISO ? "is-today" : "",
-          ]
+          const isEnd = iso === checkOut || (!co && iso === rangeEnd);
+          const cls = ["ds-day", isStart ? "is-start" : "", isEnd ? "is-end" : "", inRange(iso) ? "is-in" : "", iso === todayISO ? "is-today" : ""]
             .filter(Boolean)
             .join(" ");
           return (
@@ -135,7 +134,8 @@ export function DateRangePicker({ checkIn, checkOut, onChange, labels, locale }:
               type="button"
               className={cls}
               disabled={disabled}
-              aria-pressed={isStart || isEnd}
+              aria-pressed={isStart || iso === checkOut}
+              aria-label={fmt.format(d)}
               onClick={() => pick(d)}
               onMouseEnter={() => setHover(iso)}
             >
@@ -150,32 +150,48 @@ export function DateRangePicker({ checkIn, checkOut, onChange, labels, locale }:
   const nextMonth = new Date(viewYear, viewMonth + 1, 1);
 
   return (
-    <div className="db-daterange" ref={rootRef}>
-      <button type="button" className="db-field db-field--2030 db-date-trigger" onClick={() => setOpen((o) => !o)} aria-haspopup="dialog" aria-expanded={open}>
-        <span className="db-field-label">{labels.arrival}</span>
-        <span className={`db-date-value ${ci ? "" : "is-empty"}`}>{ci ? fmt.format(ci) : labels.placeholder}</span>
+    <div className="ds-dates" ref={rootRef}>
+      <button type="button" className="ds-cell" onClick={() => setOpen((o) => !o)} aria-haspopup="dialog" aria-expanded={open}>
+        <span className="ds-label">{labels.arrival}</span>
+        <span className={ci ? "ds-value" : "ds-value is-empty"}>{ci ? fmt.format(ci) : labels.placeholder}</span>
       </button>
-      <span className="db-booking-arrow" aria-hidden="true">
-        →
-      </span>
-      <button type="button" className="db-field db-field--2030 db-date-trigger" onClick={() => setOpen((o) => !o)} aria-haspopup="dialog" aria-expanded={open}>
-        <span className="db-field-label">{labels.departure}</span>
-        <span className={`db-date-value ${co ? "" : "is-empty"}`}>{co ? fmt.format(co) : labels.placeholder}</span>
+      <button type="button" className="ds-cell" onClick={() => setOpen((o) => !o)} aria-haspopup="dialog" aria-expanded={open}>
+        <span className="ds-label">{labels.departure}</span>
+        <span className={co ? "ds-value" : "ds-value is-empty"}>{co ? fmt.format(co) : labels.placeholder}</span>
       </button>
 
       {open && (
-        <div className="db-cal" ref={calRef} role="dialog" aria-label={`${labels.arrival} / ${labels.departure}`}>
-          <div className="db-cal-nav">
-            <button type="button" aria-label="‹" onClick={() => shiftMonth(-1)}>
-              ‹
-            </button>
-            <button type="button" aria-label="›" onClick={() => shiftMonth(1)}>
-              ›
-            </button>
+        <div className="ds-cal" ref={calRef} role="dialog" aria-label={`${labels.arrival} / ${labels.departure}`}>
+          <div className="ds-cal-head">
+            <p className="ds-cal-hint" aria-live="polite">{!ci || co ? t("pickArrival") : t("pickDeparture")}</p>
+            <div className="ds-cal-nav">
+              <button type="button" aria-label={t("prevMonth")} onClick={() => shiftMonth(-1)} disabled={atFirstMonth}>
+                <ChevronLeft aria-hidden="true" />
+              </button>
+              <button type="button" aria-label={t("nextMonth")} onClick={() => shiftMonth(1)}>
+                <ChevronRight aria-hidden="true" />
+              </button>
+            </div>
           </div>
-          <div className="db-cal-months">
+          <div className="ds-months" onMouseLeave={() => setHover("")}>
             {renderMonth(viewYear, viewMonth)}
             {renderMonth(nextMonth.getFullYear(), nextMonth.getMonth())}
+          </div>
+          <div className="ds-cal-foot">
+            <p>
+              {ci ? shortFmt.format(ci) : "—"} → {co ? shortFmt.format(co) : "—"}
+              {nights > 0 && <strong> · {t("nights", { count: nights })}</strong>}
+            </p>
+            <div>
+              {ci && (
+                <button type="button" className="db-btn db-btn--text" onClick={() => onChange("", "")}>
+                  {t("clearDates")}
+                </button>
+              )}
+              <button type="button" className="db-btn db-btn--main" onClick={() => setOpen(false)} disabled={!co}>
+                {t("doneDates")}
+              </button>
+            </div>
           </div>
         </div>
       )}
