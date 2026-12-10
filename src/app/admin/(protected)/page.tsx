@@ -93,6 +93,7 @@ export default async function AdminHome() {
   const countOf = (st: string) => statusCounts.find((c) => c.status === st)?._count._all ?? 0;
   const requestsCount = countOf("REQUESTED");
   const paymentReviewCount = countOf("PAYMENT_REVIEW");
+  const todo = requestsCount + paymentReviewCount + overdueDeposits + conflicts.length;
 
   // next 30 nights: confirmed room-nights per night
   const nights = eachNight(today, horizon);
@@ -120,7 +121,9 @@ export default async function AdminHome() {
   // next 7 days board
   const week = nights.slice(0, 7);
   const cellOf = (roomId: string, d: Date) => {
-    const b = active.find((x) => x.roomId === roomId && x.checkIn <= d && x.checkOut > d);
+    const here = active.filter((x) => x.roomId === roomId && x.checkIn <= d && x.checkOut > d);
+    if (here.filter((x) => x.status !== "REQUESTED").length > 1) return { kind: "clash", label: `Chevauchement : ${here.map((x) => x.guestName).join(" et ")}`, start: true, short: "!" };
+    const b = here[0];
     if (b) return { kind: b.status === "CONFIRMED" ? "conf" : b.status === "PAYMENT_PENDING" ? "pay" : b.status === "PAYMENT_REVIEW" ? "rev" : "req", label: b.guestName, start: same(b.checkIn, d) };
     if (blocks.some((k) => (k.roomId === roomId || k.roomId === null) && k.startDate <= d && k.endDate > d)) return { kind: "block", label: "Fermée", start: false };
     return { kind: "free", label: "", start: false };
@@ -146,57 +149,59 @@ export default async function AdminHome() {
           {conflicts.map((c) => (
             <Link key={`${c.bookingId}-${toISO(c.from)}-${c.what}`} href={`/admin/calendar?start=${toISO(c.from)}&booking=${c.bookingId}`} className="adm-alert adm-alert--danger">
               <TriangleAlert aria-hidden="true" />
-              <span>
-                <strong>Chevauchement · {roomById.get(c.roomId) ?? "Chambre"}</strong> du {dayLabel(c.from)} au {dayLabel(c.to)} : {c.what} occupent les mêmes nuits. Déplacez ou annulez l’un des deux.
+              <span title="Deux séjours (ou un séjour et une fermeture) occupent les mêmes nuits. Déplacez ou annulez l’un des deux.">
+                <strong>Chevauchement · {roomById.get(c.roomId) ?? "Chambre"}</strong> · {dayLabel(c.from)} → {dayLabel(c.to)} · {c.what}
               </span>
+              <span className="adm-alert-act">Corriger</span>
               <ArrowRight aria-hidden="true" className="adm-alert-go" />
             </Link>
           ))}
           {paymentReviewCount > 0 && (
             <Link href="/admin/bookings?status=PAYMENT_REVIEW" className="adm-alert adm-alert--warn">
               <TriangleAlert aria-hidden="true" />
-              <span>
+              <span title="Le client dit avoir payé : vérifiez le virement puis confirmez la réservation.">
                 <strong>
                   {paymentReviewCount} paiement{paymentReviewCount > 1 ? "s" : ""} à vérifier
-                </strong>{" "}
-                — confirmez le paiement pour confirmer la réservation.
+                </strong>
               </span>
+              <span className="adm-alert-act">Vérifier</span>
               <ArrowRight aria-hidden="true" className="adm-alert-go" />
             </Link>
           )}
           {overdueDeposits > 0 && (
             <Link href="/admin/bookings?status=PAYMENT_PENDING" className="adm-alert adm-alert--warn">
               <TriangleAlert aria-hidden="true" />
-              <span>
+              <span title={`Délai de ${dashSettings.depositDeadlineHours} h dépassé : relancez le client ou annulez pour libérer les dates.`}>
                 <strong>
                   {overdueDeposits} acompte{overdueDeposits > 1 ? "s" : ""} en retard
                 </strong>{" "}
-                — délai de {dashSettings.depositDeadlineHours} h dépassé, relancez le client ou annulez pour libérer les dates.
+                · plus de {dashSettings.depositDeadlineHours} h
               </span>
+              <span className="adm-alert-act">Relancer</span>
               <ArrowRight aria-hidden="true" className="adm-alert-go" />
             </Link>
           )}
           {requestsCount > 0 && (
             <Link href="/admin/bookings?status=REQUESTED" className="adm-alert adm-alert--warn">
               <TriangleAlert aria-hidden="true" />
-              <span>
+              <span title="Les dates ne sont bloquées qu’à partir de « Paiement en attente ».">
                 <strong>
                   {requestsCount} demande{requestsCount > 1 ? "s" : ""} en attente
-                </strong>{" "}
-                — les dates se bloquent dès « Paiement en attente ».
+                </strong>
               </span>
+              <span className="adm-alert-act">Répondre</span>
               <ArrowRight aria-hidden="true" className="adm-alert-go" />
             </Link>
           )}
           {unread > 0 && (
             <Link href="/admin/messages" className="adm-alert adm-alert--info">
               <Inbox aria-hidden="true" />
-              <span>
+              <span title="Formulaire de contact du site">
                 <strong>
                   {unread} message{unread > 1 ? "s" : ""} non lu{unread > 1 ? "s" : ""}
-                </strong>{" "}
-                depuis le formulaire de contact.
+                </strong>
               </span>
+              <span className="adm-alert-act">Lire</span>
               <ArrowRight aria-hidden="true" className="adm-alert-go" />
             </Link>
           )}
@@ -204,41 +209,56 @@ export default async function AdminHome() {
       )}
 
       {/* today first: what happens at the door */}
-      <section className="adm-today" aria-label="Aujourd’hui">
-        <div className="adm-stat">
+      {/* KPI row: one number each, one baseline, explanations in tooltips; arrivals and departures live in the door block */}
+      <section className="adm-today" aria-label="Indicateurs">
+        <div className="adm-stat" title="Chambres avec un séjour confirmé cette nuit">
           <span className="adm-stat-l">
-            <LogIn aria-hidden="true" /> Arrivées aujourd’hui
-          </span>
-          <span className="adm-stat-n">{arrivals.length}</span>
-          <span className="adm-stat-s">{arrivals.length ? arrivals.map((b) => `${b.guestName} · ${roomName(b.room)}`).join(", ") : "Aucune arrivée"}</span>
-        </div>
-        <div className="adm-stat">
-          <span className="adm-stat-l">
-            <LogOut aria-hidden="true" /> Départs aujourd’hui
-          </span>
-          <span className="adm-stat-n">{departures.length}</span>
-          <span className="adm-stat-s">{departures.length ? departures.map((b) => `${b.guestName} · ${roomName(b.room)}`).join(", ") : "Aucun départ"}</span>
-        </div>
-        <div className="adm-stat">
-          <span className="adm-stat-l">
-            <Moon aria-hidden="true" /> Chambres occupées ce soir
+            <Moon aria-hidden="true" /> Ce soir
           </span>
           <span className="adm-stat-n">
             {inHouse.length}
-            <small>/{rooms.length}</small>
+            <small>/{rooms.length} ch.</small>
           </span>
           <span className="adm-bullet" aria-hidden="true">
             <i style={{ width: `${(inHouse.length / capacity) * 100}%` }} />
           </span>
         </div>
-        <div className="adm-stat">
-          <span className="adm-stat-l">Occupation 7 prochains jours</span>
+        <div className="adm-stat" title="Nuits confirmées ÷ nuits ouvertes à la vente (chambres fermées exclues)">
+          <span className="adm-stat-l">
+            <CalendarDays aria-hidden="true" /> Occupation 7 j
+          </span>
           <span className="adm-stat-n">
             {occ7}
             <small>%</small>
           </span>
-          <span className="adm-stat-s">30 jours : {occ30} % des nuits ouvertes</span>
+          <span className="adm-stat-s">30 j · {occ30} %</span>
         </div>
+        <div className="adm-stat" title="Total des réservations confirmées créées ce mois-ci, comparé à la même période du mois dernier">
+          <span className="adm-stat-l">Ventes du mois</span>
+          <span className="adm-stat-n">{money(revenue, currency)}</span>
+          <span className="adm-stat-s">
+            {lastMonthConfirmed._count < 5 ? (
+              <>était {money(revenueLast, currency)} · mois dernier</>
+            ) : delta !== null ? (
+              <>
+                <b className={delta >= 0 ? "is-up" : "is-down"}>
+                  {delta >= 0 ? "+" : ""}
+                  {delta} %
+                </b>{" "}
+                vs mois dernier
+              </>
+            ) : (
+              "—"
+            )}
+          </span>
+        </div>
+        <Link href="/admin/bookings" className={cn("adm-stat adm-stat--link", todo > 0 && "is-todo")} title="Demandes, paiements à vérifier, acomptes en retard et chevauchements">
+          <span className="adm-stat-l">
+            <TriangleAlert aria-hidden="true" /> À traiter
+          </span>
+          <span className="adm-stat-n">{todo}</span>
+          <span className="adm-stat-s">{todo ? "voir la liste" : "rien en attente"}</span>
+        </Link>
       </section>
 
       <div className="adm-dash-grid">
@@ -264,7 +284,7 @@ export default async function AdminHome() {
                   const c = cellOf(r.id, d);
                   return (
                     <span key={toISO(d)} className={cn("adm-week-cell", `is-${c.kind}`)} title={c.label || "Libre"}>
-                      {c.start ? c.label.split(" ")[0] : ""}
+                      {"short" in c ? c.short : c.start ? c.label.split(" ")[0] : ""}
                     </span>
                   );
                 })}
@@ -295,29 +315,12 @@ export default async function AdminHome() {
 
         {/* sales with context */}
         <section className="adm-panel">
-          <h2 className="adm-h2">Ventes</h2>
+          <h2 className="adm-h2">Carnet 30 jours</h2>
           <div className="adm-metric">
-            <span className="adm-metric-l">Réservations reçues ce mois-ci (confirmées)</span>
-            <span className="adm-metric-n">{money(revenue, currency)}</span>
-            <span className="adm-metric-s">
-              {monthConfirmed._count} réservation{monthConfirmed._count > 1 ? "s" : ""}
-              {delta !== null && (
-                <>
-                  {" · "}
-                  <b className={delta >= 0 ? "is-up" : "is-down"}>
-                    {delta >= 0 ? "+" : ""}
-                    {delta} %
-                  </b>{" "}
-                  vs même période du mois dernier
-                </>
-              )}
-            </span>
-          </div>
-          <div className="adm-metric">
-            <span className="adm-metric-l">Séjours confirmés à venir (30 j)</span>
+            <span className="adm-metric-l" title="Montant des séjours confirmés sur les 30 prochaines nuits">Séjours confirmés</span>
             <span className="adm-metric-n">{money(onBooks, currency)}</span>
             <span className="adm-metric-s">
-              {sold} nuit{sold > 1 ? "s" : ""} vendue{sold > 1 ? "s" : ""} sur {sellable} ouvertes
+              {sold} / {sellable} nuits
             </span>
           </div>
           <div className="adm-spark" aria-label="Chambres confirmées par nuit, 30 prochains jours">
@@ -328,7 +331,14 @@ export default async function AdminHome() {
               </span>
             ))}
           </div>
-          <p className="adm-muted">Chambres par nuit sur 30 jours : confirmées (foncé) et demandes (clair).</p>
+          <ul className="adm-keys">
+            <li>
+              <i className="is-conf" /> Confirmées
+            </li>
+            <li>
+              <i className="is-req" /> Demandes
+            </li>
+          </ul>
         </section>
 
         {/* requests to handle, oldest first */}

@@ -947,3 +947,16 @@ button.db-adm-tab { cursor: pointer; font: inherit; font-size: 13px; }
 .adm-door-next { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--adm-line-soft); font-size: 13.5px; color: var(--adm-muted); }
 .adm-door-next a { color: var(--accent-text); text-underline-offset: 3px; }
 @media (max-width: 900px) { .adm-door-cols { grid-template-columns: 1fr; } }
+
+/* dashboard-design pass: action verb on alerts, "À traiter" tile warms only when something waits */
+.adm-alert-act { margin-left: auto; font-size: 13px; font-weight: 700; white-space: nowrap; }
+.adm-alert-act + .adm-alert-go { margin-left: 4px; }
+.adm-stat--link { color: inherit; text-decoration: none; }
+.adm-stat--link:hover { background: var(--adm-ground); }
+.adm-stat--link:focus-visible { outline: 2px solid var(--gold-500); outline-offset: -2px; }
+.adm-stat--link.is-todo { background: var(--adm-req-soft); }
+.adm-stat--link.is-todo .adm-stat-l, .adm-stat--link.is-todo .adm-stat-s { color: #7a5208; }
+.adm-stat-s .is-up { color: #1e5b3f; }
+.adm-stat-s .is-down { color: var(--adm-danger); }
+@media (max-width: 760px) { .adm-today { grid-template-columns: repeat(2, minmax(0, 1fr)); } .adm-today .adm-stat:nth-child(3) { border-left: 0; } .adm-today .adm-stat:nth-child(n+3) { border-top: 1px solid var(--adm-line-soft); } }
+.adm-week-cell.is-clash { background: var(--adm-danger); color: #fff; font-weight: 800; text-align: center; }
