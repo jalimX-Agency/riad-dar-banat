@@ -83,7 +83,7 @@ function RoomsList({ rooms, locale, terms, stay, loading }: { rooms: RoomView[];
         </thead>
         <tbody>
           {free.map((room, i) => (
-            <RoomRow key={room.id} room={room} locale={locale} terms={terms} stay={stay ?? undefined} priority={i === 0} />
+            <RoomRow key={room.id} room={room} locale={locale} terms={terms} stay={stay ?? undefined} priority={i === 0} loading={loading} />
           ))}
           {booked.map((room) => (
             <RoomRow key={room.id} room={room} locale={locale} terms={terms} stay={stay ?? undefined} booked />

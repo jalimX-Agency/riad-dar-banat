@@ -19,6 +19,7 @@ export function RoomRow({
   terms,
   booked = false,
   priority = false,
+  loading = false,
 }: {
   room: RoomView;
   locale: string;
@@ -26,6 +27,7 @@ export function RoomRow({
   terms: RoomTerms;
   booked?: boolean;
   priority?: boolean;
+  loading?: boolean;
 }) {
   const t = useTranslations("rooms");
   const tAmenities = useTranslations("amenities");
@@ -167,17 +169,19 @@ export function RoomRow({
         </ul>
       </td>
       <td className="dt-action">
-        {booked ? (
+        {loading ? (
+          <span className="sk-btn dt-sk-btn" aria-hidden="true" />
+        ) : booked ? (
           <p className="dt-soldout">{t("soldOut")}</p>
         ) : stay ? (
           <Link
             href={`/book?room=${room.slug}&checkIn=${stay.checkIn}&checkOut=${stay.checkOut}&guests=${stay.guests}`}
-            className="dt-btn"
+            className="db-btn db-btn--main"
           >
             {t("reserveNow")}
           </Link>
         ) : (
-          <a href="#db-rooms-bar" className="dt-btn dt-btn--line">
+          <a href="#db-rooms-bar" className="db-btn db-btn--line">
             {t("chooseDates")}
           </a>
         )}

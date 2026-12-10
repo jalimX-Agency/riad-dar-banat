@@ -6,7 +6,7 @@ import Image from "next/image";
 /**
  * Hero 2030 — "Le Seuil" as a door of light: a gold seam draws itself down
  * the arch, the arch opens to full bleed, the headline rises word by word.
- * Layers: photo (slow zoom + scroll/mouse parallax), giant outlined
+ * The arch holds the film when there is one. Layers: photo around the door, giant outlined
  * DAR BANAT, gold dust, cursor light. Reduced motion: still, opened.
  */
 
@@ -92,18 +92,6 @@ export function HomeHero({
     <section ref={ref} className="db-hero" data-theme="dark">
       <div className="db-hero-photo" aria-hidden="true">
         <Image src={src} alt="" fill priority sizes="100vw" className="db-hero-photo-img" />
-        {videoSrc && (
-          <video
-            className="db-hero-video"
-            src={videoSrc}
-            poster={src}
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="metadata"
-          />
-        )}
       </div>
       <div className="db-hero-shade" aria-hidden="true" />
 
@@ -111,8 +99,15 @@ export function HomeHero({
         DAR&nbsp;BANAT
       </p>
 
-      <div className="db-hero-arch" aria-hidden="true">
-        <Image src={src} alt={alt} fill priority sizes="100vw" className="db-hero-arch-img" />
+      {/* The door opens onto the film: one video, inside the arch, which stays
+          open full-bleed once the opening ends. Without a video, the photo. */}
+      <div className={videoSrc ? "db-hero-arch db-hero-arch--video" : "db-hero-arch"} aria-hidden="true">
+        {videoSrc ? (
+          <video className="db-hero-arch-img db-hero-video" src={videoSrc} poster={src} autoPlay muted loop playsInline preload="auto" />
+        ) : (
+          <Image src={src} alt={alt} fill priority sizes="100vw" className="db-hero-arch-img" />
+        )}
+        <span className="db-hero-arch-shade" />
         <span className="db-hero-seam" />
       </div>
 
@@ -155,7 +150,6 @@ export function HomeHero({
       </div>
 
       <div className="db-hero-meta wrap" aria-hidden="true">
-        <span>31.6295° N — 7.9811° W</span>
         <span className="db-hero-scroll">
           {scrollCue}
           <span className="db-hero-scroll-line" />

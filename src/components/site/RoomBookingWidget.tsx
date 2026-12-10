@@ -6,7 +6,12 @@ import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { DateRangePicker } from "@/components/site/DateRangePicker";
 import { formatPrice } from "@/lib/format";
-import { checkAvailability } from "@/app/[locale]/book/actions";
+import { Minus, Plus } from "lucide-react";
+import type { RoomAvailability, StayError } from "@/lib/booking";
+
+type Availability =
+  | { ok: true; nights: number; rooms: RoomAvailability[] }
+  | { ok: false; error: StayError };
 
 type Props = {
   slug: string;
@@ -25,17 +30,35 @@ export function RoomBookingWidget(props: Props) {
 
 function WidgetFromUrl(props: Props) {
   const sp = useSearchParams();
-  return <Widget {...props} initialCheckIn={sp.get("checkIn") ?? ""} initialCheckOut={sp.get("checkOut") ?? ""} initialGuests={Number(sp.get("guests")) || 2} />;
+  return (
+    <Widget
+      {...props}
+      initialCheckIn={sp.get("checkIn") ?? ""}
+      initialCheckOut={sp.get("checkOut") ?? ""}
+      initialGuests={Number(sp.get("guests")) || 2}
+    />
+  );
 }
 
-function Widget({ slug, maxAdults, currency, initialCheckIn = "", initialCheckOut = "", initialGuests = 2 }: Props) {
+function Widget({
+  slug,
+  maxAdults,
+  currency,
+  initialCheckIn = "",
+  initialCheckOut = "",
+  initialGuests = 2,
+}: Props) {
   const locale = useLocale();
   const t = useTranslations("book");
   const tRoom = useTranslations("room");
   const [checkIn, setCheckIn] = useState(initialCheckIn);
   const [checkOut, setCheckOut] = useState(initialCheckOut);
-  const [guests, setGuests] = useState(Math.min(maxAdults, Math.max(1, initialGuests)));
-  const [state, setState] = useState<"idle" | "checking" | "available" | "unavailable" | "error">("idle");
+  const [guests, setGuests] = useState(
+    Math.min(maxAdults, Math.max(1, initialGuests)),
+  );
+  const [state, setState] = useState<
+    "idle" | "checking" | "available" | "unavailable" | "error"
+  >("idle");
   const [total, setTotal] = useState(0);
   const [deposit, setDeposit] = useState(0);
   const [nights, setNights] = useState(0);
@@ -47,12 +70,22 @@ function Widget({ slug, maxAdults, currency, initialCheckIn = "", initialCheckOu
     }
     let cancelled = false;
     setState("checking");
-    const attempt = async (tries: number): Promise<Awaited<ReturnType<typeof checkAvailability>>> => {
+    const q = new URLSearchParams({
+      checkIn,
+      checkOut,
+      guests: String(guests),
+      locale,
+      full: "1",
+    });
+    const attempt = async (tries: number): Promise<Availability> => {
       try {
-        return await checkAvailability(locale, { checkIn, checkOut, guests });
+        const r = await fetch(`/api/availability?${q}`, { cache: "no-store" });
+        if (r.status === 400) return { ok: false, error: "dates" };
+        if (!r.ok) throw new Error(String(r.status));
+        return (await r.json()) as Availability;
       } catch (e) {
         if (tries < 2) {
-          await new Promise((r) => setTimeout(r, 1500));
+          await new Promise((r) => setTimeout(r, 800));
           return attempt(tries + 1);
         }
         throw e;
@@ -92,36 +125,79 @@ function Widget({ slug, maxAdults, currency, initialCheckIn = "", initialCheckOu
           setCheckIn(ci);
           setCheckOut(co);
         }}
-        labels={{ arrival: t("arrival"), departure: t("departure"), placeholder: t("selectDates") }}
+        labels={{
+          arrival: t("arrival"),
+          departure: t("departure"),
+          placeholder: t("selectDates"),
+        }}
         locale={locale}
       />
-      <label className="db-room-widget-guests">
-        <span>{t("guests")}</span>
-        <select value={guests} onChange={(e) => setGuests(Number(e.target.value))}>
-          {Array.from({ length: maxAdults }, (_, i) => i + 1).map((n) => (
-            <option key={n} value={n}>
-              {t("adults", { count: n })}
-            </option>
-          ))}
-        </select>
-      </label>
+      <div
+        className="ds-dates ds-guests-box"
+        role="group"
+        aria-label={t("guests")}
+      >
+        <div className="ds-cell ds-guests">
+          <span className="ds-label">{t("guests")}</span>
+          <span className="ds-stepper">
+            <button
+              type="button"
+              onClick={() => setGuests((g) => Math.max(1, g - 1))}
+              disabled={guests <= 1}
+              aria-label={t("lessGuests")}
+            >
+              <Minus aria-hidden="true" />
+            </button>
+            <span className="ds-value" aria-live="polite">
+              {t("adults", { count: guests })}
+            </span>
+            <button
+              type="button"
+              onClick={() => setGuests((g) => Math.min(maxAdults, g + 1))}
+              disabled={guests >= maxAdults}
+              aria-label={t("moreGuests")}
+            >
+              <Plus aria-hidden="true" />
+            </button>
+          </span>
+        </div>
+      </div>
 
-      {state === "idle" && <p className="db-room-widget-hint">{tRoom("pickDates")}</p>}
-      {state === "checking" && <p className="db-room-widget-hint">{tRoom("checking")}</p>}
+      {state === "idle" && (
+        <p className="db-room-widget-hint">{tRoom("pickDates")}</p>
+      )}
+      {state === "checking" && (
+        <p className="db-room-widget-hint">{tRoom("checking")}</p>
+      )}
       {state === "available" && (
         <p className="db-room-widget-ok">
-          {tRoom("availableFor", { nights, total: formatPrice(total, currency, locale), deposit: formatPrice(deposit, currency, locale) })}
+          {tRoom("availableFor", {
+            nights,
+            total: formatPrice(total, currency, locale),
+            deposit: formatPrice(deposit, currency, locale),
+          })}
         </p>
       )}
-      {state === "unavailable" && <p className="db-room-widget-no">{tRoom("unavailable")}</p>}
-      {state === "error" && <p className="db-room-widget-no">{tRoom("unavailable")}</p>}
+      {state === "unavailable" && (
+        <p className="db-room-widget-no">{tRoom("unavailable")}</p>
+      )}
+      {state === "error" && (
+        <p className="db-room-widget-no">{tRoom("unavailable")}</p>
+      )}
 
       {state === "available" ? (
-        <Link href={`/book?room=${slug}&checkIn=${checkIn}&checkOut=${checkOut}&guests=${guests}`} className="db-btn db-btn--main db-booking-cta">
+        <Link
+          href={`/book?room=${slug}&checkIn=${checkIn}&checkOut=${checkOut}&guests=${guests}`}
+          className="db-btn db-btn--main db-booking-cta"
+        >
           {tRoom("book")}
         </Link>
       ) : (
-        <button type="button" className="db-btn db-btn--main db-booking-cta" disabled>
+        <button
+          type="button"
+          className="db-btn db-btn--main db-booking-cta"
+          disabled
+        >
           {tRoom("book")}
         </button>
       )}
