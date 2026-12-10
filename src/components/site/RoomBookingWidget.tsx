@@ -1,5 +1,6 @@
 "use client";
 
+import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
@@ -14,9 +15,20 @@ type Props = {
   initialCheckIn?: string;
   initialCheckOut?: string;
   initialGuests?: number;
+  /** Take the dates from the URL (?checkIn=&checkOut=&guests=), so the page can stay cached. */
+  readDates?: boolean;
 };
 
-export function RoomBookingWidget({ slug, maxAdults, currency, initialCheckIn = "", initialCheckOut = "", initialGuests = 2 }: Props) {
+export function RoomBookingWidget(props: Props) {
+  return props.readDates ? <WidgetFromUrl {...props} /> : <Widget {...props} />;
+}
+
+function WidgetFromUrl(props: Props) {
+  const sp = useSearchParams();
+  return <Widget {...props} initialCheckIn={sp.get("checkIn") ?? ""} initialCheckOut={sp.get("checkOut") ?? ""} initialGuests={Number(sp.get("guests")) || 2} />;
+}
+
+function Widget({ slug, maxAdults, currency, initialCheckIn = "", initialCheckOut = "", initialGuests = 2 }: Props) {
   const locale = useLocale();
   const t = useTranslations("book");
   const tRoom = useTranslations("room");

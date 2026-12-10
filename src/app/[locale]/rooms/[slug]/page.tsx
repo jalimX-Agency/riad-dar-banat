@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -29,11 +30,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return pageMetadata({ locale, path: `/rooms/${slug}`, title: room.name, description, imageKey: room.images[0] });
 }
 
-// TODO: booking widget with dates and availability
-export default async function RoomPage({ params, searchParams }: Props & { searchParams: Promise<{ checkIn?: string; checkOut?: string; guests?: string }> }) {
+// Cached page (ISR): dates in the URL are read by the booking widget in the browser
+export const revalidate = 86400;
+
+export default async function RoomPage({ params }: Props) {
   const { locale, slug } = await params;
-  const sp = await searchParams;
-  const stayQuery = sp.checkIn && sp.checkOut ? `&checkIn=${sp.checkIn}&checkOut=${sp.checkOut}&guests=${sp.guests ?? 2}` : "";
   setRequestLocale(locale);
   const room = await getRoom(locale, slug);
   if (!room) notFound();
@@ -144,7 +145,9 @@ export default async function RoomPage({ params, searchParams }: Props & { searc
             <p className="db-booking-note">{t("priceForGuests", { price: formatPrice(room.basePrice + room.extraGuestPrice, room.currency, locale), count: room.maxAdults })}</p>
           ) : null}
           {room.breakfastIncluded && <p className="db-booking-note">{t("breakfast")}</p>}
-          <RoomBookingWidget slug={room.slug} maxAdults={room.maxAdults} currency={room.currency} initialCheckIn={sp.checkIn ?? ""} initialCheckOut={sp.checkOut ?? ""} initialGuests={Number(sp.guests) || 2} />
+          <Suspense fallback={<RoomBookingWidget slug={room.slug} maxAdults={room.maxAdults} currency={room.currency} />}>
+            <RoomBookingWidget slug={room.slug} maxAdults={room.maxAdults} currency={room.currency} readDates />
+          </Suspense>
           <p className="db-booking-note">{tRoom("deposit")}</p>
           <p className="db-booking-note">{tRoom("checkInOut", { in: settings.checkInTime, out: settings.checkOutTime })}</p>
         </aside>

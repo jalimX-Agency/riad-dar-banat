@@ -6,7 +6,6 @@ import { Reveal } from "@/components/site/Reveal";
 import { RoomsFilter } from "@/components/site/RoomsFilter";
 import { formatPrice } from "@/lib/format";
 import { getRooms } from "@/lib/rooms";
-import { getAvailability } from "@/lib/booking";
 import { pageMetadata } from "@/lib/seo";
 
 type Props = { params: Promise<{ locale: string }> };
@@ -26,25 +25,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return pageMetadata({ locale, path: "/rooms", title: t("title"), description });
 }
 
-// TODO: one large card and two small, never equal cards; booking bar with dates on top
-export default async function RoomsPage({ params, searchParams }: Props & { searchParams: Promise<{ checkIn?: string; checkOut?: string; guests?: string }> }) {
+// Cached page (ISR): dates in the URL are read in the browser and checked through /api/availability
+export const revalidate = 86400;
+
+export default async function RoomsPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const [t, rooms, sp] = await Promise.all([getTranslations("rooms"), getRooms(locale), searchParams]);
-  let stay = null;
-  if (sp.checkIn && sp.checkOut) {
-    const guests = Math.min(6, Math.max(1, Number(sp.guests) || 2));
-    const av = await getAvailability(locale, { checkIn: sp.checkIn, checkOut: sp.checkOut, guests });
-    if (av.ok) {
-      stay = {
-        checkIn: sp.checkIn,
-        checkOut: sp.checkOut,
-        guests,
-        nights: av.nights,
-        available: Object.fromEntries(av.rooms.map((r) => [r.slug, { available: r.available, totalPrice: r.totalPrice, depositDue: r.depositDue }])),
-      };
-    }
-  }
+  const [t, rooms] = await Promise.all([getTranslations("rooms"), getRooms(locale)]);
   const rules = t.raw("rules") as string[];
   return (
     <section className="wrap pb-24 pt-36">
@@ -58,7 +45,9 @@ export default async function RoomsPage({ params, searchParams }: Props & { sear
         </div>
       </Reveal>
       {rooms.length === 0 && <p className="mt-6 text-ink-muted">{t("empty")}</p>}
-      <RoomsFilter rooms={rooms} locale={locale} stay={stay} />
+      <Suspense fallback={<RoomsFilter rooms={rooms} locale={locale} />}>
+        <RoomsFilter rooms={rooms} locale={locale} readDates />
+      </Suspense>
       {rooms.length > 0 && (
         <div className="mt-20 max-w-[68ch]">
           <h2 className="text-display-m">{t("rulesTitle")}</h2>

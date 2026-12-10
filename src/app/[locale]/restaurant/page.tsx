@@ -133,8 +133,7 @@ export default async function RestaurantPage({ params }: Props) {
                   <span className="db-rest-menu2-ghost" aria-hidden="true">{cat.title}</span>
                   {photo && (
                     <figure className="db-rest-frame db-rest-menu2-photo">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={photo.src} alt={photo.alt} loading="lazy" />
+                      <Image src={photo.src} alt={photo.alt} width={640} height={800} sizes="(min-width: 768px) 320px, 90vw" />
                     </figure>
                   )}
                   <div className="db-rest-menu2-items">
@@ -152,7 +151,7 @@ export default async function RestaurantPage({ params }: Props) {
                 </section>
               );
             })}
-          </div>          <p className="mt-12 max-w-[60ch] text-lead" style={{ color: "rgba(243,234,216,.85)" }}>{t("note")}</p>
+          </div>          <p className="mt-12 max-w-[60ch] text-lead text-[rgba(243,234,216,.85)]">{t("note")}</p>
           <div className="mt-8 flex flex-wrap gap-4">
             <Link href="/rooms" className="db-btn db-btn--main">{t("cta")}</Link>
             <Link href="/contact" className="db-btn db-btn--text">{t("ctaContact")}</Link>

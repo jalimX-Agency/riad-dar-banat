@@ -1,3 +1,4 @@
+import { Sparkle } from "lucide-react";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ContactForm } from "@/components/site/ContactForm";
@@ -30,7 +31,9 @@ export default async function ContactPage({ params }: Props) {
             <defs><path id="db-badge-circle" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0" /></defs>
             <text><textPath href="#db-badge-circle">RIAD DAR BANAT · MARRAKECH · MÉDINA · </textPath></text>
           </svg>
-          <span className="db-contact3-badge-star">✦</span>
+          <span className="db-contact3-badge-star" aria-hidden="true">
+            <Sparkle />
+          </span>
         </div>
         <p className="db-kicker">{t("phonesTitle")}</p>
         <h1 className="db-contact3-title">{t("title")}</h1>

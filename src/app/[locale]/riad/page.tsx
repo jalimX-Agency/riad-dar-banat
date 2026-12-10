@@ -61,7 +61,7 @@ export default async function RiadPage({ params }: Props) {
           {spaces.map((s, i) => (
             <Reveal key={s.category} delay={(i % 2) * 100}>
               {s.src && <Image src={s.src} alt={s.alt} width={828} height={620} sizes="(min-width: 640px) 50vw, 100vw" className="db-arch" />}
-              <h3 className="mt-5 text-display-s">{s.title}</h3>
+              <h2 className="mt-5 text-display-s">{s.title}</h2>
               <p className="mt-2 max-w-md text-ink/75">{s.text}</p>
             </Reveal>
           ))}

@@ -36,10 +36,10 @@ export async function Footer() {
 
           <nav aria-label={t("exploreTitle")}>
             <h2 className="text-small font-semibold uppercase tracking-[0.2em] text-accent-text">{t("exploreTitle")}</h2>
-            <ul className="mt-5 grid gap-3">
+            <ul className="mt-5 grid gap-0 md:gap-3">
               {explore.map((item) => (
                 <li key={item.href}>
-                  <Link href={item.href} className="hover:text-accent-text">
+                  <Link href={item.href} className="inline-flex min-h-11 items-center hover:text-accent-text md:min-h-0">
                     {item.label}
                   </Link>
                 </li>
@@ -49,16 +49,16 @@ export async function Footer() {
 
           <div>
             <h2 className="text-small font-semibold uppercase tracking-[0.2em] text-accent-text">{t("contactTitle")}</h2>
-            <ul className="mt-5 grid gap-3">
+            <ul className="mt-5 grid gap-0 md:gap-3">
               <li>{address}</li>
               <li>
-                <a href={`mailto:${settings.email}`} className="hover:text-accent-text">
+                <a href={`mailto:${settings.email}`} className="inline-flex min-h-11 items-center hover:text-accent-text md:min-h-0">
                   {settings.email}
                 </a>
               </li>
               {[settings.phone, settings.phone2].filter(Boolean).map((p) => (
                 <li key={p}>
-                  <a href={`tel:${p.replace(/[^+\d]/g, "")}`} className="hover:text-accent-text">
+                  <a href={`tel:${p.replace(/[^+\d]/g, "")}`} className="inline-flex min-h-11 items-center hover:text-accent-text md:min-h-0">
                     {p}
                   </a>
                 </li>
@@ -69,7 +69,7 @@ export async function Footer() {
                     href={`https://wa.me/${(settings.whatsapp || settings.phone).replace(/\D/g, "")}`}
                     target="_blank"
                     rel="noreferrer"
-                    className="hover:text-accent-text"
+                    className="inline-flex min-h-11 items-center hover:text-accent-text md:min-h-0"
                   >
                     {contact("whatsappLabel")}
                   </a>
@@ -77,7 +77,7 @@ export async function Footer() {
               )}
               {settings.bookingUrl && (
                 <li>
-                  <a href={settings.bookingUrl} target="_blank" rel="noreferrer" className="hover:text-accent-text">
+                  <a href={settings.bookingUrl} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center hover:text-accent-text md:min-h-0">
                     {contact("bookingLabel")}
                   </a>
                 </li>
@@ -87,7 +87,7 @@ export async function Footer() {
                   href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`}
                   target="_blank"
                   rel="noreferrer"
-                  className="hover:text-accent-text"
+                  className="inline-flex min-h-11 items-center hover:text-accent-text md:min-h-0"
                 >
                   {contact("mapLink")}
                 </a>
@@ -97,9 +97,9 @@ export async function Footer() {
 
           <div>
             <h2 className="text-small font-semibold uppercase tracking-[0.2em] text-accent-text">{t("legalTitle")}</h2>
-            <ul className="mt-5 grid gap-3">
+            <ul className="mt-5 grid gap-0 md:gap-3">
               <li>
-                <Link href="/privacy" className="hover:text-accent-text">
+                <Link href="/privacy" className="inline-flex min-h-11 items-center hover:text-accent-text md:min-h-0">
                   {t("privacy")}
                 </Link>
               </li>
