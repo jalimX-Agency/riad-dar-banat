@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, CalendarDays, Inbox, LogIn, LogOut, Moon, TriangleAlert } from "lucide-react";
+import { ArrowRight, CalendarDays, Inbox, LogIn, LogOut, MessageCircle, Moon, TriangleAlert } from "lucide-react";
 import { requireUser } from "@/lib/admin/guard";
 import { db } from "@/lib/db";
 import { addDays, eachNight, toISO, todayMarrakech } from "@/lib/rates";
@@ -11,7 +11,31 @@ export const dynamic = "force-dynamic";
 const nf = new Intl.NumberFormat("fr-FR");
 const money = (n: number, c: string) => `${nf.format(Math.round(n))} ${c === "EUR" ? "€" : c}`;
 const dayLabel = (d: Date) => new Intl.DateTimeFormat("fr-FR", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" }).format(d).replace(/\./g, "");
-const ref = (id: string) => id.slice(-8).toUpperCase();
+const open = (id: string) => `/admin/bookings?booking=${id}`;
+const OTA: Record<string, string> = { booking: "Booking.com", airbnb: "Airbnb" };
+const wa = (phone: string) => {
+  const d = phone.replace(/\D/g, "");
+  return d.length >= 8 ? `https://wa.me/${d}` : null;
+};
+/** Rooms whose dates are held twice: two stays, or a stay inside a closure. */
+function findConflicts<B extends { id: string; roomId: string; checkIn: Date; checkOut: Date; guestName: string }>(
+  held: B[],
+  blocks: { roomId: string | null; startDate: Date; endDate: Date }[],
+) {
+  const out: { roomId: string; from: Date; to: Date; what: string; bookingId: string }[] = [];
+  for (let i = 0; i < held.length; i++) {
+    const a = held[i];
+    for (let j = i + 1; j < held.length; j++) {
+      const b = held[j];
+      if (a.roomId === b.roomId && a.checkIn < b.checkOut && b.checkIn < a.checkOut)
+        out.push({ roomId: a.roomId, from: a.checkIn > b.checkIn ? a.checkIn : b.checkIn, to: a.checkOut < b.checkOut ? a.checkOut : b.checkOut, what: `${a.guestName} et ${b.guestName}`, bookingId: a.id });
+    }
+    for (const k of blocks)
+      if ((k.roomId === a.roomId || k.roomId === null) && a.checkIn < k.endDate && k.startDate < a.checkOut)
+        out.push({ roomId: a.roomId, from: a.checkIn > k.startDate ? a.checkIn : k.startDate, to: a.checkOut < k.endDate ? a.checkOut : k.endDate, what: `${a.guestName} et une fermeture`, bookingId: a.id });
+  }
+  return out;
+}
 
 /**
  * Operational dashboard (Stephen Few): one screen, what needs action first (top-left),
@@ -60,6 +84,12 @@ export default async function AdminHome() {
   const arrivals = confirmed.filter((b) => same(b.checkIn, today));
   const departures = confirmed.filter((b) => same(b.checkOut, today));
   const inHouse = confirmed.filter((b) => b.checkIn <= today && b.checkOut > today);
+  const held = active.filter((b) => b.status !== "REQUESTED");
+  const conflicts = findConflicts(held, blocks);
+  const roomById = new Map(rooms.map((r) => [r.id, roomName(r)]));
+  const nextArrival = confirmed.find((b) => b.checkIn > today);
+  const balance = (b: (typeof confirmed)[number]) =>
+    OTA[b.source] ? `Via ${OTA[b.source]}` : `Solde sur place ${money(Math.max(0, Number(b.totalPrice) - Number(b.depositDue)), b.currency)}`;
   const countOf = (st: string) => statusCounts.find((c) => c.status === st)?._count._all ?? 0;
   const requestsCount = countOf("REQUESTED");
   const paymentReviewCount = countOf("PAYMENT_REVIEW");
@@ -111,8 +141,17 @@ export default async function AdminHome() {
       </header>
 
       {/* alerts: only when something waits for the owner */}
-      {(requestsCount > 0 || paymentReviewCount > 0 || overdueDeposits > 0 || unread > 0) && (
+      {(conflicts.length > 0 || requestsCount > 0 || paymentReviewCount > 0 || overdueDeposits > 0 || unread > 0) && (
         <div className="adm-alerts">
+          {conflicts.map((c) => (
+            <Link key={`${c.bookingId}-${toISO(c.from)}-${c.what}`} href={`/admin/calendar?start=${toISO(c.from)}&booking=${c.bookingId}`} className="adm-alert adm-alert--danger">
+              <TriangleAlert aria-hidden="true" />
+              <span>
+                <strong>Chevauchement · {roomById.get(c.roomId) ?? "Chambre"}</strong> du {dayLabel(c.from)} au {dayLabel(c.to)} : {c.what} occupent les mêmes nuits. Déplacez ou annulez l’un des deux.
+              </span>
+              <ArrowRight aria-hidden="true" className="adm-alert-go" />
+            </Link>
+          ))}
           {paymentReviewCount > 0 && (
             <Link href="/admin/bookings?status=PAYMENT_REVIEW" className="adm-alert adm-alert--warn">
               <TriangleAlert aria-hidden="true" />
@@ -306,7 +345,7 @@ export default async function AdminHome() {
             <ul className="adm-list">
               {requests.map((b) => (
                 <li key={b.id}>
-                  <Link href={`/admin/bookings?q=${ref(b.id)}`}>
+                  <Link href={open(b.id)}>
                     <strong>{b.guestName}</strong>
                     <span>
                       {roomName(b.room)} · {dayLabel(b.checkIn)} → {dayLabel(b.checkOut)}
@@ -319,33 +358,65 @@ export default async function AdminHome() {
           )}
         </section>
 
-        <section className="adm-panel">
+        <section className="adm-panel adm-span2 adm-door" aria-labelledby="adm-door-h">
           <div className="adm-panel-head">
-            <h2 className="adm-h2">Prochaines arrivées</h2>
-            <Link href="/admin/bookings" className="adm-more">
-              Réservations <ArrowRight aria-hidden="true" />
+            <h2 id="adm-door-h" className="adm-h2">
+              À la porte aujourd’hui
+            </h2>
+            <Link href="/admin/bookings?status=CONFIRMED" className="adm-more">
+              Réservations confirmées <ArrowRight aria-hidden="true" />
             </Link>
           </div>
-          {upcoming.length === 0 ? (
-            <p className="adm-empty">Aucune arrivée confirmée dans les 7 jours.</p>
-          ) : (
-            <ul className="adm-list">
-              {upcoming.map((b) => (
-                <li key={b.id}>
-                  <Link href={`/admin/bookings?q=${ref(b.id)}`}>
-                    <strong>{b.guestName}</strong>
-                    <span>
-                      {dayLabel(b.checkIn)} · {roomName(b.room)} · {b.guests} pers.
-                    </span>
+          <div className="adm-door-cols">
+            {[
+              { title: "Arrivées", icon: LogIn, list: arrivals, empty: nextArrival ? `Aucune arrivée. Prochaine : ${nextArrival.guestName}, ${dayLabel(nextArrival.checkIn)}.` : "Aucune arrivée prévue." },
+              { title: "Départs", icon: LogOut, list: departures, empty: "Aucun départ aujourd’hui." },
+              { title: "En séjour ce soir", icon: Moon, list: inHouse.filter((b) => !same(b.checkIn, today)), empty: "Personne d’autre en séjour." },
+            ].map((col) => (
+              <div key={col.title} className="adm-door-col">
+                <h3>
+                  <col.icon aria-hidden="true" /> {col.title} <span>{col.list.length}</span>
+                </h3>
+                {col.list.length === 0 ? (
+                  <p className="adm-empty">{col.empty}</p>
+                ) : (
+                  <ul>
+                    {col.list.map((b) => {
+                      const w = b.guestPhone ? wa(b.guestPhone) : null;
+                      return (
+                        <li key={b.id}>
+                          <Link href={open(b.id)} className="adm-door-who">
+                            <strong>{b.guestName}</strong>
+                            <span>
+                              {roomName(b.room)} · {b.guests} pers. · jusqu’au {dayLabel(b.checkOut)}
+                            </span>
+                            {col.title === "Arrivées" && <span className="adm-door-pay">{balance(b)}</span>}
+                          </Link>
+                          {w && (
+                            <a href={w} target="_blank" rel="noreferrer" className="adm-iconbtn" aria-label={`WhatsApp ${b.guestName}`}>
+                              <MessageCircle aria-hidden="true" />
+                            </a>
+                          )}
+                        </li>
+                      );
+                    })}
+                  </ul>
+                )}
+              </div>
+            ))}
+          </div>
+          {upcoming.length > 0 && (
+            <p className="adm-door-next">
+              Cette semaine :{" "}
+              {upcoming.map((b, i) => (
+                <span key={b.id}>
+                  {i > 0 && ", "}
+                  <Link href={open(b.id)}>
+                    {b.guestName} ({dayLabel(b.checkIn)})
                   </Link>
-                  {b.guestPhone && (
-                    <a className="adm-more" href={`https://wa.me/${b.guestPhone.replace(/\D/g, "")}`} target="_blank" rel="noreferrer">
-                      WhatsApp
-                    </a>
-                  )}
-                </li>
+                </span>
               ))}
-            </ul>
+            </p>
           )}
         </section>
 

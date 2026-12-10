@@ -920,3 +920,30 @@ button.db-adm-tab { cursor: pointer; font: inherit; font-size: 13px; }
   .ms-msg { padding: 16px; }
   .ms-reply-bar .adm-btn { flex: 1 1 auto; justify-content: center; }
 }
+
+/* ── Global search (sidebar, Ctrl/⌘ K) ── */
+.adm-search { position: relative; display: flex; align-items: center; margin: 4px 0 14px; }
+.adm-search svg { position: absolute; left: 10px; width: 16px; height: 16px; color: rgba(255, 255, 255, .6); pointer-events: none; }
+.adm-search input { width: 100%; min-height: 40px; padding: 8px 54px 8px 34px; border: 1px solid rgba(255, 255, 255, .18); border-radius: 8px; background: rgba(255, 255, 255, .06); color: #fff; font: inherit; font-size: 13.5px; }
+.adm-search input::placeholder { color: rgba(255, 255, 255, .55); }
+.adm-search input:focus-visible { outline: 2px solid var(--gold-500); outline-offset: 1px; }
+.adm-search kbd { position: absolute; right: 8px; padding: 1px 6px; border: 1px solid rgba(255, 255, 255, .2); border-radius: 5px; color: rgba(255, 255, 255, .6); font: inherit; font-size: 11px; }
+
+/* ── Dashboard: who is at the door today ── */
+.adm-alerts .adm-alert--danger { display: flex; margin-bottom: 0; }
+.adm-door { grid-column: 1 / -1; order: -1; }
+.adm-door-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.adm-door-col h3 { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--adm-muted); }
+.adm-door-col h3 svg { width: 15px; height: 15px; }
+.adm-door-col h3 span { margin-left: auto; color: var(--ink); font-variant-numeric: tabular-nums; }
+.adm-door-col ul { display: grid; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.adm-door-col li { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border: 1px solid var(--adm-line); border-radius: 10px; }
+.adm-door-who { display: grid; gap: 2px; flex: 1; min-width: 0; color: var(--ink); text-decoration: none; }
+.adm-door-who strong { font-size: 14.5px; overflow-wrap: anywhere; }
+.adm-door-who span { font-size: 12.5px; color: var(--adm-muted); }
+.adm-door-who:hover strong { text-decoration: underline; text-underline-offset: 3px; }
+.adm-door-who .adm-door-pay { color: #1e5b3f; font-weight: 600; font-variant-numeric: tabular-nums; }
+.adm-door-col .adm-iconbtn { flex: none; width: 40px; height: 40px; color: #1e6b45; }
+.adm-door-next { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--adm-line-soft); font-size: 13.5px; color: var(--adm-muted); }
+.adm-door-next a { color: var(--accent-text); text-underline-offset: 3px; }
+@media (max-width: 900px) { .adm-door-cols { grid-template-columns: 1fr; } }

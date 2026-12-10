@@ -1,11 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { signOut } from "next-auth/react";
-import { BedDouble, CalendarDays, ExternalLink, Images, Inbox, LayoutDashboard, LogOut, Menu, Settings, Ticket, X } from "lucide-react";
+import { BedDouble, CalendarDays, ExternalLink, Images, Inbox, LayoutDashboard, LogOut, Menu, Search, Settings, Ticket, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { mediaUrl } from "@/lib/media";
 
@@ -18,6 +18,20 @@ export function AdminNav({ pendingBookings, unreadMessages }: Props) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
+  const search = useRef<HTMLInputElement>(null);
+
+  // Ctrl/⌘ + K: jump to the search from anywhere in the admin
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setOpen(true);
+        setTimeout(() => search.current?.focus(), 0);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -71,6 +85,11 @@ export function AdminNav({ pendingBookings, unreadMessages }: Props) {
           <Image src={LOGO} alt="Dar Banat" width={149} height={56} unoptimized priority className="db-adm-logo-img" />
           <span className="db-adm-logo-tag">Administration</span>
         </Link>
+        <form action="/admin/bookings" role="search" className="adm-search" onSubmit={close}>
+          <Search aria-hidden="true" />
+          <input ref={search} name="q" type="search" placeholder="Rechercher…" title="Client, téléphone, e-mail ou référence" aria-label="Rechercher une réservation" autoComplete="off" />
+          <kbd aria-hidden="true">Ctrl K</kbd>
+        </form>
         <nav className="db-adm-nav" aria-label="Administration">
           {groups.map((g) => (
             <div key={g.title} className="db-adm-navgroup">

@@ -51,7 +51,10 @@ export default async function AdminBookings({ searchParams }: { searchParams: Pr
     if (source && b.source !== source) return false;
     if (!needle) return true;
     const ref = b.id.slice(-8).toUpperCase();
-    return [b.guestName, b.guestEmail, b.guestPhone ?? "", ref, roomById.get(b.roomId) ?? ""].join(" ").toLowerCase().includes(needle);
+    if ([b.guestName, b.guestEmail, b.guestPhone ?? "", ref, roomById.get(b.roomId) ?? ""].join(" ").toLowerCase().includes(needle)) return true;
+    // phone typed any way: 06 12…, +212 6 12…, 00212…
+    const digits = needle.replace(/\D/g, "").replace(/^(00)?212/, "").replace(/^0/, "");
+    return digits.length >= 6 && (b.guestPhone ?? "").replace(/\D/g, "").includes(digits);
   });
   const counts: Record<string, number> = { "": all.length, REQUESTED: 0, PAYMENT_PENDING: 0, PAYMENT_REVIEW: 0, CONFIRMED: 0, CANCELLED: 0 };
   for (const b of all) counts[b.status] = (counts[b.status] ?? 0) + 1;
