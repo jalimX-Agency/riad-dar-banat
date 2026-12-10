@@ -2007,3 +2007,18 @@ h1, h2, h3 {
   .db-story2-chapter { grid-template-columns: 1fr; gap: 14px; padding: 40px 0; }
   .db-story2-index { font-size: 3.4rem; }
 }
+
+/* Manual bookings + channel */
+.db-adm-headbtns { display: flex; gap: 10px; flex-wrap: wrap; }
+.adm-btn--gold { background: var(--gold-600, #b07d1e) !important; color: #fff !important; border-color: transparent !important; }
+.db-adm-ok { background: #e7f3e4; border: 1px solid #9cc48f; color: #274d1d; border-radius: 12px; padding: 12px 16px; margin: 14px 0; }
+.db-adm-err { background: #fbe9e7; border: 1px solid #e5a09a; color: #7a241c; border-radius: 12px; padding: 12px 16px; margin: 12px 0; }
+.db-adm-newform-h { font-family: var(--font-display); font-size: 1.4rem; color: var(--green-950); margin-bottom: 6px; }
+.db-adm-formgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 16px; }
+.db-adm-formgrid label { display: flex; flex-direction: column; gap: 6px; font-size: .85rem; font-weight: 600; color: var(--green-950); }
+.db-adm-formgrid input, .db-adm-formgrid select { padding: 10px 12px; border: 1px solid rgba(23,61,44,.3); border-radius: 10px; font: inherit; background: #fff; }
+.db-adm-wide { grid-column: span 2; }
+.db-adm-formbtns { grid-column: 1 / -1; display: flex; gap: 10px; }
+.db-adm-tabs--src { margin-top: 10px; }
+.db-adm-src { display: inline-block; margin-top: 5px; font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--gold-600, #b07d1e); }
+@media (max-width: 900px) { .db-adm-formgrid { grid-template-columns: 1fr; } .db-adm-wide { grid-column: span 1; } }

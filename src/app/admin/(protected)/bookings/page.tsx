@@ -4,7 +4,8 @@ import { requireUser } from "@/lib/admin/guard";
 import { db } from "@/lib/db";
 import { ConfirmSubmit } from "@/components/admin/ConfirmSubmit";
 import { todayMarrakech, toISO } from "@/lib/rates";
-import { deleteBooking, setBookingStatus } from "./actions";
+import { createManualBooking, deleteBooking, setBookingStatus } from "./actions";
+import { BOOKING_SOURCES, sourceLabel } from "@/lib/admin/booking-sources";
 
 const day = (d: Date) => new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(d).replace(/\./g, "");
 const money = (n: number, c: string) => `${new Intl.NumberFormat("fr-FR").format(n)} ${c === "EUR" ? "€" : c}`;
@@ -20,15 +21,17 @@ const TABS = [
   { key: "CANCELLED", label: "Annulées" },
 ];
 
-export default async function AdminBookings({ searchParams }: { searchParams: Promise<{ status?: string; q?: string }> }) {
+export default async function AdminBookings({ searchParams }: { searchParams: Promise<{ status?: string; q?: string; source?: string; new?: string; err?: string; added?: string }> }) {
   await requireUser();
-  const { status = "", q = "" } = await searchParams;
+  const { status = "", q = "", source = "", new: isNew = "", err = "", added = "" } = await searchParams;
   const today = todayMarrakech();
   const all = await db.booking.findMany({ orderBy: [{ checkIn: "asc" }, { createdAt: "desc" }], include: { room: { include: { translations: true } } } });
+  const rooms = await db.room.findMany({ where: { active: true }, orderBy: { order: "asc" }, include: { translations: true } });
   const roomName = (r: { slug: string; translations: { locale: string; name: string }[] }) => r.translations.find((t) => t.locale === "fr")?.name ?? r.slug;
   const needle = q.trim().toLowerCase();
   const bookings = all.filter((b) => {
     if (status && b.status !== status) return false;
+    if (source && (b as { source?: string }).source !== source) return false;
     if (!needle) return true;
     const ref = b.id.slice(-8).toUpperCase();
     return [b.guestName, b.guestEmail, b.guestPhone ?? "", ref, roomName(b.room)].join(" ").toLowerCase().includes(needle);
@@ -37,6 +40,7 @@ export default async function AdminBookings({ searchParams }: { searchParams: Pr
   for (const b of all) counts[b.status] = (counts[b.status] ?? 0) + 1;
   const back = `/admin/bookings${status || q ? `?${new URLSearchParams({ ...(status && { status }), ...(q && { q }) })}` : ""}`;
 
+  const ERR: Record<string, string> = { missing: "Chambre et nom du client requis.", room: "Chambre introuvable.", taken: "Cette chambre est déjà réservée ou fermée sur ces dates.", dates: "Dates invalides.", past: "La date d'arrivée est passée.", nights: "Séjour trop court ou trop long.", guests: "Nombre de voyageurs invalide." };
   return (
     <>
       <header className="adm-pagehead">
@@ -44,9 +48,12 @@ export default async function AdminBookings({ searchParams }: { searchParams: Pr
           <p className="adm-eyebrow">Toutes les demandes et séjours</p>
           <h1 className="adm-h1">Réservations</h1>
         </div>
-        <Link href="/admin/calendar" className="adm-btn">
-          <CalendarDays aria-hidden="true" /> Calendrier et fermetures
-        </Link>
+        <div className="db-adm-headbtns">
+          <Link href="/admin/bookings?new=1" className="adm-btn adm-btn--gold">+ Nouvelle réservation</Link>
+          <Link href="/admin/calendar" className="adm-btn">
+            <CalendarDays aria-hidden="true" /> Calendrier et fermetures
+          </Link>
+        </div>
       </header>
       <nav className="db-adm-tabs" aria-label="Filtrer par statut">
         {TABS.map((t) => (
@@ -58,6 +65,43 @@ export default async function AdminBookings({ searchParams }: { searchParams: Pr
           >
             {t.label} <span className="db-adm-tab-n">{counts[t.key] ?? 0}</span>
           </Link>
+        ))}
+      </nav>
+      {added && <p className="db-adm-ok">Réservation ajoutée. Elle bloque les dates de la chambre comme une réservation du site.</p>}
+      {isNew && (
+        <section className="adm-panel db-adm-newform" aria-label="Nouvelle réservation manuelle">
+          <h2 className="db-adm-newform-h">Nouvelle réservation (autre canal)</h2>
+          <p className="adm-muted">Pour une réservation reçue par Booking.com, Airbnb, WhatsApp, téléphone ou sur place. Le prix est calculé automatiquement si vous laissez le montant vide.</p>
+          {err && <p className="db-adm-err">{ERR[err] ?? "Vérifiez les informations."}</p>}
+          <form action={createManualBooking} className="db-adm-formgrid">
+            <label>Chambre
+              <select name="roomId" required>{rooms.map((r) => <option key={r.id} value={r.id}>{roomName(r)}</option>)}</select>
+            </label>
+            <label>Canal
+              <select name="source" defaultValue="booking">{BOOKING_SOURCES.map((x) => <option key={x.key} value={x.key}>{x.label}</option>)}</select>
+            </label>
+            <label>Arrivée<input type="date" name="checkIn" required /></label>
+            <label>Départ<input type="date" name="checkOut" required /></label>
+            <label>Voyageurs<input type="number" name="guests" min="1" max="6" defaultValue="2" required /></label>
+            <label>Statut
+              <select name="status" defaultValue="CONFIRMED"><option value="CONFIRMED">Confirmée</option><option value="REQUESTED">À confirmer</option></select>
+            </label>
+            <label>Nom du client<input name="guestName" required /></label>
+            <label>Téléphone / WhatsApp<input name="guestPhone" /></label>
+            <label>E-mail (optionnel)<input type="email" name="guestEmail" /></label>
+            <label>Montant total € (optionnel)<input name="totalPrice" inputMode="decimal" placeholder="auto" /></label>
+            <label className="db-adm-wide">Notes<input name="notes" placeholder="Référence Booking/Airbnb, demandes…" /></label>
+            <div className="db-adm-formbtns">
+              <button type="submit" className="adm-btn adm-btn--gold">Ajouter la réservation</button>
+              <Link href="/admin/bookings" className="adm-btn">Annuler</Link>
+            </div>
+          </form>
+        </section>
+      )}
+      <nav className="db-adm-tabs db-adm-tabs--src" aria-label="Filtrer par canal">
+        <Link href="/admin/bookings" className={!source ? "db-adm-tab is-active" : "db-adm-tab"}>Tous les canaux</Link>
+        {BOOKING_SOURCES.map((x) => (
+          <Link key={x.key} href={`/admin/bookings?source=${x.key}`} className={source === x.key ? "db-adm-tab is-active" : "db-adm-tab"}>{x.label}</Link>
         ))}
       </nav>
       <section className="adm-panel" aria-label="Liste des réservations">
@@ -123,6 +167,8 @@ export default async function AdminBookings({ searchParams }: { searchParams: Pr
                       </td>
                       <td>
                         <span className={`db-adm-pill ${STATUS[b.status]?.cls ?? ""}`}>{STATUS[b.status]?.label ?? b.status}</span>
+                        <br />
+                        <span className="db-adm-src">{sourceLabel((b as { source?: string }).source ?? "direct")}</span>
                       </td>
                       <td>
                         <div className="db-adm-actions">
