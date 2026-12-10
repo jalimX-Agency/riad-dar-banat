@@ -9,7 +9,7 @@ import { applyChanges, reopenBlock } from "@/app/admin/(protected)/calendar/acti
 import { cn } from "@/lib/cn";
 import { toast } from "@/components/admin/Toaster";
 import { ActionDrawer } from "./ActionDrawer";
-import { BookingPanel } from "./BookingPanel";
+import { BookingDialog } from "@/components/admin/booking/BookingDialog";
 import { MobileAgenda } from "./MobileAgenda";
 import { MIN_LIMITS, PRICE_LIMITS, STATUS, idx, isWeekend, money, nf, shortDay, weekday, type Selection } from "./shared";
 
@@ -627,14 +627,14 @@ export function ControlCalendar({ data, today, view, openBooking }: { data: Cale
         />
       )}
       {panelBooking && (
-        <BookingPanel
+        <BookingDialog
+          mode="view"
           booking={panelBooking}
           rooms={data.rooms}
+          depositRate={data.depositRate}
+          today={today}
           onClose={() => setPanel(null)}
-          onChanged={() => {
-            setPanel(null);
-            router.refresh();
-          }}
+          onChanged={() => router.refresh()}
         />
       )}
       {blockMenu && (

@@ -1,6 +1,7 @@
 import "server-only";
 import { db } from "@/lib/db";
 import { eachNight, loadOverrides, siteNight, toISO } from "@/lib/rates";
+import { getSettings } from "@/lib/settings";
 
 // Everything the admin control calendar shows, in one serialisable object.
 // No channel manager yet: one price row (the site's), minimum stay, bookings and closures.
@@ -22,6 +23,8 @@ export type CalBooking = {
   deposit: number;
   currency: string;
   notes: string;
+  /** direct | booking | airbnb | whatsapp | phone | walkin | other */
+  source: string;
 };
 /** roomId null = the whole house is closed */
 export type CalBlock = { id: string; roomId: string | null; start: string; end: string; reason: string };
@@ -39,15 +42,20 @@ export type CalendarData = {
   nights: Record<string, CalNight[]>;
   /** false until the RateOverride table exists (prisma db push not run yet) */
   ratesReady: boolean;
+  /** share of the total asked as deposit (0.2 = 20 %) */
+  depositRate: number;
 };
 
 export async function loadCalendar(from: Date, to: Date): Promise<CalendarData> {
-  const [roomRows, bookingRows, blockRows, overrides, ratesReady] = await Promise.all([
+  const [roomRows, bookingRows, blockRows, overrides, ratesReady, settings] = await Promise.all([
     db.room.findMany({ where: { active: true }, orderBy: { order: "asc" }, include: { translations: { select: { locale: true, name: true } } } }),
-    db.booking.findMany({ where: { status: { in: ["REQUESTED", "PAYMENT_PENDING", "PAYMENT_REVIEW", "CONFIRMED"] }, checkIn: { lt: to }, checkOut: { gt: from } }, orderBy: { checkIn: "asc" } }),
+    db.booking.findMany({ where: { status: { in: ["REQUESTED", "PAYMENT_PENDING", "PAYMENT_REVIEW", "CONFIRMED"] }, checkIn: { lt: to }, checkOut: { gt: from } }, orderBy: { checkIn: "asc" },
+      select: { id: true, roomId: true, checkIn: true, checkOut: true, status: true, guestName: true, guests: true, guestPhone: true, guestEmail: true, totalPrice: true, depositDue: true, currency: true, notes: true, source: true },
+    }),
     db.blockedDate.findMany({ where: { startDate: { lt: to }, endDate: { gt: from } } }),
     loadOverrides(from, to),
     db.rateOverride.count({ take: 1 }).then(() => true).catch(() => false),
+    getSettings(),
   ]);
 
   const rooms: CalRoom[] = roomRows.map((r) => ({
@@ -90,9 +98,11 @@ export async function loadCalendar(from: Date, to: Date): Promise<CalendarData> 
       deposit: Number(b.depositDue),
       currency: b.currency,
       notes: b.notes,
+      source: b.source,
     })),
     blocks: blockRows.map((k) => ({ id: k.id, roomId: k.roomId, start: toISO(k.startDate), end: toISO(k.endDate), reason: k.reason })),
     nights,
     ratesReady,
+    depositRate: settings.depositRate,
   };
 }

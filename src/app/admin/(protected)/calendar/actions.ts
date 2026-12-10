@@ -5,6 +5,7 @@ import { requireUser } from "@/lib/admin/guard";
 import { db } from "@/lib/db";
 import { updateBookingStatus } from "@/lib/admin/booking-status";
 import { getSettings } from "@/lib/settings";
+import { isSource } from "@/lib/admin/booking-sources";
 import { addDays, eachNight, loadOverrides, nightsBetween, parseDay, setSiteNights, stayPrice, toISO, todayMarrakech } from "@/lib/rates";
 
 export type ActionResult = { ok: true; message: string } | { ok: false; error: string };
@@ -173,42 +174,49 @@ export async function quoteStay(roomId: string, checkIn: string, checkOut: strin
   return { ok: true, total: p.total, nights: nightsBetween(from, to) };
 }
 
-/**
- * Edit a booking from the calendar: room, dates, guests, contact, amount, note.
- * Refused when the new nights overlap another active booking or a closure. No email is sent.
- */
-export async function updateBookingDetails(input: BookingEdit): Promise<ActionResult> {
-  await requireUser();
-  const current = await db.booking.findUnique({ where: { id: input.id }, select: { id: true, status: true } });
-  if (!current) return { ok: false, error: "Réservation introuvable." };
-  if (current.status === "CANCELLED") return { ok: false, error: "Une réservation annulée ne se modifie plus." };
+const ACTIVE = ["REQUESTED", "PAYMENT_PENDING", "PAYMENT_REVIEW", "CONFIRMED"] as const;
+
+type StayFields = Omit<BookingEdit, "id" | "total"> & { total: number | null };
+
+/** Shared checks for creating and editing a booking: one round trip for the room, clashes, closures and settings. */
+async function checkStay(input: StayFields, excludeId?: string) {
   const checkIn = parseDay(input.checkIn);
   const checkOut = parseDay(input.checkOut);
-  if (!checkIn || !checkOut || checkOut <= checkIn) return { ok: false, error: "Le départ doit être après l’arrivée." };
-  if (nightsBetween(checkIn, checkOut) > 60) return { ok: false, error: "60 nuits au maximum." };
-  const room = await db.room.findUnique({ where: { id: input.roomId }, select: { id: true, maxAdults: true, translations: { where: { locale: "fr" }, select: { name: true } }, slug: true } });
-  if (!room) return { ok: false, error: "Chambre inconnue." };
+  if (!checkIn || !checkOut || checkOut <= checkIn) return { ok: false as const, error: "Le départ doit être après l’arrivée." };
+  if (nightsBetween(checkIn, checkOut) > 60) return { ok: false as const, error: "60 nuits au maximum." };
   const guests = Math.trunc(Number(input.guests));
-  if (!Number.isFinite(guests) || guests < 1 || guests > 12) return { ok: false, error: "Nombre de personnes invalide." };
+  if (!Number.isFinite(guests) || guests < 1 || guests > 12) return { ok: false as const, error: "Nombre de personnes invalide." };
   const guestName = String(input.guestName ?? "").trim().slice(0, 120);
   const guestEmail = String(input.guestEmail ?? "").trim().toLowerCase().slice(0, 160);
-  if (!guestName) return { ok: false, error: "Indiquez le nom du client." };
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(guestEmail)) return { ok: false, error: "Adresse e-mail invalide." };
-  const total = Math.round(Number(input.total) * 100) / 100;
-  if (!Number.isFinite(total) || total < 0 || total > 100_000) return { ok: false, error: "Montant invalide." };
+  if (guestName.length < 2) return { ok: false as const, error: "Indiquez le nom du client." };
+  if (guestEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(guestEmail)) return { ok: false as const, error: "Adresse e-mail invalide." };
+  if (input.total != null && (!Number.isFinite(input.total) || input.total < 0 || input.total > 100_000)) return { ok: false as const, error: "Montant invalide." };
 
+  const [room, clash, block, settings] = await Promise.all([
+    db.room.findUnique({ where: { id: input.roomId }, select: { id: true, slug: true, maxAdults: true, currency: true, basePrice: true, extraGuestPrice: true, translations: { where: { locale: "fr" }, select: { name: true } } } }),
+    db.booking.findFirst({
+      where: { ...(excludeId && { id: { not: excludeId } }), roomId: input.roomId, status: { in: [...ACTIVE] }, checkIn: { lt: checkOut }, checkOut: { gt: checkIn } },
+      select: { guestName: true, id: true },
+    }),
+    db.blockedDate.findFirst({ where: { OR: [{ roomId: input.roomId }, { roomId: null }], startDate: { lt: checkOut }, endDate: { gt: checkIn } } }),
+    getSettings(),
+  ]);
+  if (!room) return { ok: false as const, error: "Chambre inconnue." };
   const roomName = room.translations[0]?.name ?? room.slug;
-  const clash = await db.booking.findFirst({
-    where: { id: { not: input.id }, roomId: room.id, status: { in: ["REQUESTED", "PAYMENT_PENDING", "PAYMENT_REVIEW", "CONFIRMED"] }, checkIn: { lt: checkOut }, checkOut: { gt: checkIn } },
-    select: { guestName: true, id: true },
-  });
-  if (clash) return { ok: false, error: `${roomName} est déjà réservée sur ces nuits (${clash.guestName}, réf ${clash.id.slice(-8).toUpperCase()}). Rien n’a été modifié.` };
-  const block = await db.blockedDate.findFirst({ where: { OR: [{ roomId: room.id }, { roomId: null }], startDate: { lt: checkOut }, endDate: { gt: checkIn } } });
-  if (block) return { ok: false, error: `${roomName} est fermée du ${frRange(block.startDate, block.endDate)}. Rouvrez ces nuits d’abord.` };
+  if (clash) return { ok: false as const, error: `${roomName} est déjà réservée sur ces nuits (${clash.guestName}, réf ${clash.id.slice(-8).toUpperCase()}). Rien n’a été enregistré.` };
+  if (block) return { ok: false as const, error: `${roomName} est fermée du ${frRange(block.startDate, block.endDate)}. Rouvrez ces nuits d’abord.` };
 
-  const settings = await getSettings();
-  await db.booking.update({
-    where: { id: input.id },
+  let total = input.total;
+  if (total == null) {
+    const overrides = await loadOverrides(checkIn, checkOut, [room.id]);
+    total = stayPrice({ id: room.id, basePrice: Number(room.basePrice), extraGuestPrice: room.extraGuestPrice == null ? null : Number(room.extraGuestPrice) }, checkIn, checkOut, guests, overrides).total;
+  }
+  total = Math.round(total * 100) / 100;
+  const warn = guests > room.maxAdults ? ` Attention : ${roomName} accueille ${room.maxAdults} personnes au maximum.` : "";
+  return {
+    ok: true as const,
+    warn,
+    room,
     data: {
       roomId: room.id,
       checkIn,
@@ -221,10 +229,47 @@ export async function updateBookingDetails(input: BookingEdit): Promise<ActionRe
       depositDue: Math.round(total * settings.depositRate * 100) / 100,
       notes: String(input.notes ?? "").trim().slice(0, 2000),
     },
-  });
+  };
+}
+
+/**
+ * Edit a booking: room, dates, guests, contact, amount, note.
+ * Refused when the new nights overlap another active booking or a closure. No email is sent.
+ */
+export async function updateBookingDetails(input: BookingEdit): Promise<ActionResult> {
+  await requireUser();
+  const [current, checked] = await Promise.all([db.booking.findUnique({ where: { id: input.id }, select: { status: true } }), checkStay(input, input.id)]);
+  if (!current) return { ok: false, error: "Réservation introuvable." };
+  if (current.status === "CANCELLED") return { ok: false, error: "Une réservation annulée ne se modifie plus." };
+  if (!checked.ok) return checked;
+  await db.booking.update({ where: { id: input.id }, data: checked.data });
   revalidatePath("/admin", "layout");
-  const warn = guests > room.maxAdults ? ` Attention : ${roomName} accueille ${room.maxAdults} personnes au maximum.` : "";
-  return { ok: true, message: `Réservation de ${guestName} mise à jour.${warn}` };
+  return { ok: true, message: `Réservation de ${checked.data.guestName} mise à jour.${checked.warn}` };
+}
+
+export type BookingCreate = Omit<BookingEdit, "id" | "total"> & { total: number | null; source: string; status: string };
+
+/** A booking received elsewhere (Booking.com, Airbnb, WhatsApp, phone, walk-in): blocks the nights like a site booking. No email. */
+export async function createBooking(input: BookingCreate): Promise<ActionResult & { id?: string }> {
+  await requireUser();
+  const checkIn = parseDay(input.checkIn);
+  if (checkIn && checkIn < todayMarrakech()) return { ok: false, error: "La date d’arrivée est passée." };
+  const checked = await checkStay(input);
+  if (!checked.ok) return checked;
+  const status = (ACTIVE as readonly string[]).includes(input.status) ? (input.status as (typeof ACTIVE)[number]) : "CONFIRMED";
+  const source = isSource(input.source) ? input.source : "other";
+  const created = await db.booking.create({ data: { ...checked.data, currency: checked.room.currency, status, source, locale: "fr" }, select: { id: true } });
+  revalidatePath("/admin", "layout");
+  return { ok: true, id: created.id, message: `Réservation de ${checked.data.guestName} ajoutée : les nuits sont bloquées.${checked.warn}` };
+}
+
+/** Remove a cancelled booking for good. */
+export async function deleteCancelledBooking(id: string): Promise<ActionResult> {
+  await requireUser();
+  const r = await db.booking.deleteMany({ where: { id, status: "CANCELLED" } });
+  if (!r.count) return { ok: false, error: "Seule une réservation annulée peut être supprimée." };
+  revalidatePath("/admin", "layout");
+  return { ok: true, message: "Réservation supprimée." };
 }
 
 /** Advance, confirm or cancel a booking from the calendar panel (confirm / cancel email the guest). */

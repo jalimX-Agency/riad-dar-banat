@@ -2,11 +2,14 @@ import Link from "next/link";
 import { CalendarDays } from "lucide-react";
 import { requireUser } from "@/lib/admin/guard";
 import { db } from "@/lib/db";
-import { ConfirmSubmit } from "@/components/admin/ConfirmSubmit";
 import { todayMarrakech, toISO } from "@/lib/rates";
-import { createManualBooking, deleteBooking, setBookingStatus } from "./actions";
+import { setBookingStatus } from "./actions";
 import { BOOKING_SOURCES, sourceLabel } from "@/lib/admin/booking-sources";
 import { getSettings } from "@/lib/settings";
+import { BookingWindowHost, NewBookingButton, OpenBooking } from "@/components/admin/booking/BookingWindowHost";
+import type { AdminBooking } from "@/components/admin/booking/BookingDialog";
+
+export const dynamic = "force-dynamic";
 
 const day = (d: Date) => new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(d).replace(/\./g, "");
 const money = (n: number, c: string) => `${new Intl.NumberFormat("fr-FR").format(n)} ${c === "EUR" ? "€" : c}`;
@@ -26,37 +29,63 @@ const TABS = [
   { key: "CANCELLED", label: "Annulées" },
 ];
 
-export default async function AdminBookings({ searchParams }: { searchParams: Promise<{ status?: string; q?: string; source?: string; new?: string; err?: string; added?: string }> }) {
+export default async function AdminBookings({ searchParams }: { searchParams: Promise<{ status?: string; q?: string; source?: string; new?: string; booking?: string }> }) {
   await requireUser();
-  const { status = "", q = "", source = "", new: isNew = "", err = "", added = "" } = await searchParams;
+  const { status = "", q = "", source = "", new: isNew = "", booking: openId = "" } = await searchParams;
   const today = todayMarrakech();
-  const all = await db.booking.findMany({ orderBy: [{ checkIn: "asc" }, { createdAt: "desc" }], include: { room: { include: { translations: true } } } });
-  const rooms = await db.room.findMany({ where: { active: true }, orderBy: { order: "asc" }, include: { translations: true } });
-  const settings = await getSettings();
+  // one round trip: bookings, rooms and (cached) settings together
+  const [all, rooms, settings] = await Promise.all([
+    db.booking.findMany({
+      orderBy: [{ checkIn: "asc" }, { createdAt: "desc" }],
+      select: { id: true, roomId: true, checkIn: true, checkOut: true, status: true, guestName: true, guests: true, guestPhone: true, guestEmail: true, totalPrice: true, depositDue: true, currency: true, notes: true, source: true, updatedAt: true },
+    }),
+    db.room.findMany({ orderBy: { order: "asc" }, select: { id: true, slug: true, active: true, maxAdults: true, currency: true, translations: { where: { locale: "fr" }, select: { locale: true, name: true } } } }),
+    getSettings(),
+  ]);
   const nowMs = Date.now();
   const roomName = (r: { slug: string; translations: { locale: string; name: string }[] }) => r.translations.find((t) => t.locale === "fr")?.name ?? r.slug;
+  const roomById = new Map(rooms.map((r) => [r.id, roomName(r)]));
   const needle = q.trim().toLowerCase();
   const bookings = all.filter((b) => {
     if (status && b.status !== status) return false;
-    if (source && (b as { source?: string }).source !== source) return false;
+    if (source && b.source !== source) return false;
     if (!needle) return true;
     const ref = b.id.slice(-8).toUpperCase();
-    return [b.guestName, b.guestEmail, b.guestPhone ?? "", ref, roomName(b.room)].join(" ").toLowerCase().includes(needle);
+    return [b.guestName, b.guestEmail, b.guestPhone ?? "", ref, roomById.get(b.roomId) ?? ""].join(" ").toLowerCase().includes(needle);
   });
   const counts: Record<string, number> = { "": all.length, REQUESTED: 0, PAYMENT_PENDING: 0, PAYMENT_REVIEW: 0, CONFIRMED: 0, CANCELLED: 0 };
   for (const b of all) counts[b.status] = (counts[b.status] ?? 0) + 1;
   const back = `/admin/bookings${status || q ? `?${new URLSearchParams({ ...(status && { status }), ...(q && { q }) })}` : ""}`;
 
-  const ERR: Record<string, string> = { missing: "Chambre et nom du client requis.", room: "Chambre introuvable.", taken: "Cette chambre est déjà réservée ou fermée sur ces dates.", dates: "Dates invalides.", past: "La date d'arrivée est passée.", nights: "Séjour trop court ou trop long.", guests: "Nombre de voyageurs invalide." };
+  const windowData: AdminBooking[] = bookings.map((b) => ({
+    id: b.id,
+    ref: b.id.slice(-8).toUpperCase(),
+    roomId: b.roomId,
+    checkIn: toISO(b.checkIn),
+    checkOut: toISO(b.checkOut),
+    nights: Math.round((b.checkOut.getTime() - b.checkIn.getTime()) / 86_400_000),
+    status: b.status,
+    guest: b.guestName,
+    guests: b.guests,
+    phone: b.guestPhone,
+    email: b.guestEmail,
+    total: Number(b.totalPrice),
+    deposit: Number(b.depositDue),
+    currency: b.currency,
+    notes: b.notes,
+    source: b.source,
+  }));
+  const dialogRooms = rooms.filter((r) => r.active).map((r) => ({ id: r.id, name: roomName(r), maxAdults: r.maxAdults, currency: r.currency }));
+
   return (
-    <>
+    <BookingWindowHost bookings={windowData} rooms={dialogRooms} depositRate={settings.depositRate} today={toISO(today)} initial={isNew ? "new" : openId || undefined}>
       <header className="adm-pagehead">
         <div>
           <p className="adm-eyebrow">Toutes les demandes et séjours</p>
           <h1 className="adm-h1">Réservations</h1>
         </div>
         <div className="db-adm-headbtns">
-          <Link href="/admin/bookings?new=1" className="adm-btn adm-btn--gold">+ Nouvelle réservation</Link>
+          <NewBookingButton />
           <Link href="/admin/calendar" className="adm-btn">
             <CalendarDays aria-hidden="true" /> Calendrier et fermetures
           </Link>
@@ -74,37 +103,6 @@ export default async function AdminBookings({ searchParams }: { searchParams: Pr
           </Link>
         ))}
       </nav>
-      {added && <p className="db-adm-ok">Réservation ajoutée. Elle bloque les dates de la chambre comme une réservation du site.</p>}
-      {isNew && (
-        <section className="adm-panel db-adm-newform" aria-label="Nouvelle réservation manuelle">
-          <h2 className="db-adm-newform-h">Nouvelle réservation (autre canal)</h2>
-          <p className="adm-muted">Pour une réservation reçue par Booking.com, Airbnb, WhatsApp, téléphone ou sur place. Le prix est calculé automatiquement si vous laissez le montant vide.</p>
-          {err && <p className="db-adm-err">{ERR[err] ?? "Vérifiez les informations."}</p>}
-          <form action={createManualBooking} className="db-adm-formgrid">
-            <label>Chambre
-              <select name="roomId" required>{rooms.map((r) => <option key={r.id} value={r.id}>{roomName(r)}</option>)}</select>
-            </label>
-            <label>Canal
-              <select name="source" defaultValue="booking">{BOOKING_SOURCES.map((x) => <option key={x.key} value={x.key}>{x.label}</option>)}</select>
-            </label>
-            <label>Arrivée<input type="date" name="checkIn" required /></label>
-            <label>Départ<input type="date" name="checkOut" required /></label>
-            <label>Voyageurs<input type="number" name="guests" min="1" max="6" defaultValue="2" required /></label>
-            <label>Statut
-              <select name="status" defaultValue="CONFIRMED"><option value="CONFIRMED">Confirmée</option><option value="REQUESTED">En attente</option><option value="PAYMENT_PENDING">Paiement en attente</option><option value="PAYMENT_REVIEW">Paiement en vérification</option></select>
-            </label>
-            <label>Nom du client<input name="guestName" required /></label>
-            <label>Téléphone / WhatsApp<input name="guestPhone" /></label>
-            <label>E-mail (optionnel)<input type="email" name="guestEmail" /></label>
-            <label>Montant total € (optionnel)<input name="totalPrice" inputMode="decimal" placeholder="auto" /></label>
-            <label className="db-adm-wide">Notes<input name="notes" placeholder="Référence Booking/Airbnb, demandes…" /></label>
-            <div className="db-adm-formbtns">
-              <button type="submit" className="adm-btn adm-btn--gold">Ajouter la réservation</button>
-              <Link href="/admin/bookings" className="adm-btn">Annuler</Link>
-            </div>
-          </form>
-        </section>
-      )}
       <nav className="db-adm-tabs db-adm-tabs--src" aria-label="Filtrer par canal">
         <Link href="/admin/bookings" className={!source ? "db-adm-tab is-active" : "db-adm-tab"}>Tous les canaux</Link>
         {BOOKING_SOURCES.map((x) => (
@@ -141,24 +139,29 @@ export default async function AdminBookings({ searchParams }: { searchParams: Pr
                 {bookings.map((b) => {
                   const ref = b.id.slice(-8).toUpperCase();
                   const nights = Math.round((b.checkOut.getTime() - b.checkIn.getTime()) / 86_400_000);
-                  const editable = b.status !== "CANCELLED" && b.checkOut > today;
-                  const calStart = toISO(b.checkIn > today ? b.checkIn : today);
+                  const next =
+                    b.status === "REQUESTED" ? { status: "PAYMENT_PENDING", label: "Demander l’acompte" }
+                    : b.status === "PAYMENT_PENDING" ? { status: "PAYMENT_REVIEW", label: "Paiement reçu" }
+                    : b.status === "PAYMENT_REVIEW" ? { status: "CONFIRMED", label: "✓ Confirmer" }
+                    : null;
+                  const ageH = Math.floor((nowMs - b.updatedAt.getTime()) / 3600000);
+                  const overdue = b.status === "PAYMENT_PENDING" && settings.depositDeadlineHours > 0 && ageH > settings.depositDeadlineHours;
                   return (
                     <tr key={b.id}>
                       <td>
-                        <strong>{b.guestName}</strong>
+                        <OpenBooking id={b.id} className="db-adm-rowlink" label={`Ouvrir la réservation de ${b.guestName}`}>
+                          {b.guestName}
+                        </OpenBooking>
                         <br />
                         <span className="adm-muted">
-                          réf {ref} · {b.guestPhone || b.guestEmail}
+                          réf {ref}
+                          {b.guestPhone || b.guestEmail ? ` · ${b.guestPhone || b.guestEmail}` : ""}
                         </span>
-                        {b.notes && <span className="db-adm-note">« {b.notes} »</span>}
                       </td>
                       <td>
-                        {roomName(b.room)}
+                        {roomById.get(b.roomId) ?? "—"}
                         <br />
-                        <span className="adm-muted">
-                          {b.guests} pers.
-                        </span>
+                        <span className="adm-muted">{b.guests} pers.</span>
                       </td>
                       <td className="db-adm-nowrap">
                         {day(b.checkIn)} → {day(b.checkOut)}
@@ -175,95 +178,37 @@ export default async function AdminBookings({ searchParams }: { searchParams: Pr
                       <td>
                         <span className={`db-adm-pill ${STATUS[b.status]?.cls ?? ""}`}>{STATUS[b.status]?.label ?? b.status}</span>
                         <br />
-                        <span className="db-adm-src">{sourceLabel((b as { source?: string }).source ?? "direct")}</span>
-                        {b.status === "PAYMENT_PENDING" && (() => {
-                          const src = (b as { source?: string }).source ?? "direct";
-                          const ageH = Math.floor((nowMs - b.updatedAt.getTime()) / 3600000);
-                          const overdue = settings.depositDeadlineHours > 0 && ageH > settings.depositDeadlineHours;
-                          return (
-                            <>
-                              <br />
-                              <span className={overdue ? "db-adm-overdue" : "adm-muted"}>
-                                {overdue ? `Délai acompte dépassé (${settings.depositDeadlineHours} h) — relancez ou annulez` : `Acompte demandé il y a ${ageH < 24 ? `${ageH} h` : `${Math.floor(ageH / 24)} j`}`}
-                              </span>
-                              {src !== "direct" && <><br /><span className="adm-muted">Canal externe : acompte via le canal, pas d&apos;e-mail automatique</span></>}
-                              {src === "direct" && !settings.bankIban && <><br /><span className="db-adm-overdue">IBAN non renseigné : aucun e-mail acompte envoyé (Réglages → Paiement acompte)</span></>}
-                            </>
-                          );
-                        })()}
+                        <span className="db-adm-src">{sourceLabel(b.source)}</span>
+                        {b.status === "PAYMENT_PENDING" && (
+                          <>
+                            <br />
+                            <span className={overdue ? "db-adm-overdue" : "adm-muted"}>
+                              {overdue ? `Délai acompte dépassé (${settings.depositDeadlineHours} h)` : `Acompte demandé il y a ${ageH < 24 ? `${ageH} h` : `${Math.floor(ageH / 24)} j`}`}
+                            </span>
+                            {b.source === "direct" && !settings.bankIban && (
+                              <>
+                                <br />
+                                <span className="db-adm-overdue">IBAN non renseigné : aucun e-mail acompte (Réglages)</span>
+                              </>
+                            )}
+                          </>
+                        )}
                       </td>
                       <td>
                         <div className="db-adm-actions">
-                          {b.status === "REQUESTED" && (
+                          {next && (
                             <form action={setBookingStatus}>
                               <input type="hidden" name="id" value={b.id} />
-                              <input type="hidden" name="status" value="PAYMENT_PENDING" />
+                              <input type="hidden" name="status" value={next.status} />
                               <input type="hidden" name="back" value={back} />
-                              <button type="submit" className="db-adm-act db-adm-act--next">→ Paiement en attente</button>
-                            </form>
-                          )}
-                          {b.status === "PAYMENT_PENDING" && (
-                            <form action={setBookingStatus}>
-                              <input type="hidden" name="id" value={b.id} />
-                              <input type="hidden" name="status" value="PAYMENT_REVIEW" />
-                              <input type="hidden" name="back" value={back} />
-                              <button type="submit" className="db-adm-act db-adm-act--next">→ Paiement en vérification</button>
-                            </form>
-                          )}
-                          {b.status === "PAYMENT_PENDING" && ((b as { source?: string }).source ?? "direct") === "direct" && b.guestEmail && settings.bankIban && (
-                            <form action={setBookingStatus}>
-                              <input type="hidden" name="id" value={b.id} />
-                              <input type="hidden" name="status" value="PAYMENT_PENDING" />
-                              <input type="hidden" name="back" value={back} />
-                              <button type="submit" className="db-adm-act">Renvoyer l&apos;e-mail acompte</button>
-                            </form>
-                          )}
-                          {b.status === "PAYMENT_REVIEW" && (
-                            <form action={setBookingStatus}>
-                              <input type="hidden" name="id" value={b.id} />
-                              <input type="hidden" name="status" value="PAYMENT_PENDING" />
-                              <input type="hidden" name="back" value={back} />
-                              <button type="submit" className="db-adm-act">← Paiement en attente</button>
-                            </form>
-                          )}
-                          {(b.status === "REQUESTED" || b.status === "PAYMENT_PENDING" || b.status === "PAYMENT_REVIEW") && (
-                            <form action={setBookingStatus}>
-                              <input type="hidden" name="id" value={b.id} />
-                              <input type="hidden" name="status" value="CONFIRMED" />
-                              <input type="hidden" name="back" value={back} />
-                              <button type="submit" className="db-adm-act db-adm-act--ok">
-                                {b.status === "PAYMENT_REVIEW" ? "✓ Confirmer le paiement" : "Confirmer directement"}
+                              <button type="submit" className={next.status === "CONFIRMED" ? "db-adm-act db-adm-act--ok" : "db-adm-act db-adm-act--next"}>
+                                {next.label}
                               </button>
                             </form>
                           )}
-                          {editable && (
-                            <Link className="db-adm-act" href={`/admin/calendar?start=${calStart}&booking=${b.id}`}>
-                              Modifier
-                            </Link>
-                          )}
-                          {b.guestPhone && (
-                            <a className="db-adm-act" href={`https://wa.me/${b.guestPhone.replace(/[^0-9]/g, "")}`} target="_blank" rel="noreferrer">
-                              WhatsApp
-                            </a>
-                          )}
-                          {b.status !== "CANCELLED" && (
-                            <form action={setBookingStatus}>
-                              <input type="hidden" name="id" value={b.id} />
-                              <input type="hidden" name="status" value="CANCELLED" />
-                              <input type="hidden" name="back" value={back} />
-                              <ConfirmSubmit message={`Annuler la réservation de ${b.guestName} ? Le client reçoit un e-mail.`} className="db-adm-act db-adm-act--no">
-                                Annuler
-                              </ConfirmSubmit>
-                            </form>
-                          )}
-                          {b.status === "CANCELLED" && (
-                            <form action={deleteBooking}>
-                              <input type="hidden" name="id" value={b.id} />
-                              <ConfirmSubmit message={`Supprimer définitivement la réservation de ${b.guestName} ? Cette action est irréversible.`} className="db-adm-act db-adm-act--del">
-                                Supprimer
-                              </ConfirmSubmit>
-                            </form>
-                          )}
+                          <OpenBooking id={b.id} className="db-adm-act">
+                            Détails
+                          </OpenBooking>
                         </div>
                       </td>
                     </tr>
@@ -274,7 +219,7 @@ export default async function AdminBookings({ searchParams }: { searchParams: Pr
           </div>
         )}
       </section>
-      <p className="adm-muted mt-4">Pour fermer des dates ou modifier une réservation, utilisez le calendrier : glissez sur les nuits, ou cliquez sur une réservation.</p>
-    </>
+      <p className="adm-muted mt-4">Cliquez sur un client pour voir, modifier ou annuler sa réservation. Pour fermer des dates, utilisez le calendrier.</p>
+    </BookingWindowHost>
   );
 }

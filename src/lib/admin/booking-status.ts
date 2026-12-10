@@ -1,3 +1,4 @@
+import { after } from "next/server";
 import "server-only";
 import { db } from "@/lib/db";
 import { bookingStatusEmail, depositRequestEmail, sendMail } from "@/lib/mail";
@@ -29,7 +30,8 @@ export async function updateBookingStatus(id: string, status: AdminStatus) {
     if (clash) throw new Error(`Impossible : la chambre est déjà bloquée pour ${clash.guestName} sur ces nuits.`);
   }
   const booking = await db.booking.update({ where: { id }, data: { status }, include: { room: { include: { translations: true } } } });
-  if (status === "CONFIRMED" || status === "CANCELLED" || status === "PAYMENT_PENDING") {
+  // E-mails go out after the response: a slow mail server never holds the admin action open.
+  if (status === "CONFIRMED" || status === "CANCELLED" || status === "PAYMENT_PENDING") after(async () => {
     try {
       const settings = await getSettings();
       const roomName = booking.room.translations.find((t) => t.locale === booking.locale)?.name ?? booking.room.slug;
@@ -59,8 +61,9 @@ export async function updateBookingStatus(id: string, status: AdminStatus) {
           );
           await sendMail(booking.guestEmail, mail.subject, mail.text, settings.notifyEmail || settings.email, booking.locale);
         }
-        return booking;
+        return;
       }
+      if (!booking.guestEmail) return;
       const mail = bookingStatusEmail(
         {
           reference: booking.id.slice(-8).toUpperCase(),
@@ -85,6 +88,6 @@ export async function updateBookingStatus(id: string, status: AdminStatus) {
     } catch {
       // status already saved
     }
-  }
+  });
   return booking;
 }

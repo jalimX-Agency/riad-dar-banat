@@ -27,7 +27,10 @@ export default async function AdminHome() {
   const lastMonthStart = new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth() - 1, 1));
   const lastMonthSameDay = addDays(lastMonthStart, Math.min(today.getUTCDate(), 28));
 
-  const [rooms, active, blocks, requests, unread, recentMessages, monthConfirmed, lastMonthConfirmed] = await Promise.all([
+  const dashSettings = await getSettings(); // cached, no database hit
+  const depositCutoff = new Date(Date.now() - dashSettings.depositDeadlineHours * 3600000);
+  // every query in one parallel batch: each round trip to the database costs time
+  const [rooms, active, blocks, requests, unread, recentMessages, monthConfirmed, lastMonthConfirmed, statusCounts, overdueDeposits] = await Promise.all([
     db.room.findMany({ where: { active: true }, orderBy: { order: "asc" }, include: { translations: { where: { locale: "fr" }, select: { name: true } } } }),
     db.booking.findMany({
       where: { status: { in: ["REQUESTED", "PAYMENT_PENDING", "PAYMENT_REVIEW", "CONFIRMED"] }, checkIn: { lt: horizon }, checkOut: { gt: today } },
@@ -45,6 +48,8 @@ export default async function AdminHome() {
     db.message.findMany({ orderBy: { createdAt: "desc" }, take: 4 }),
     db.booking.aggregate({ where: { status: "CONFIRMED", createdAt: { gte: monthStart, lt: nextMonth } }, _sum: { totalPrice: true }, _count: true }),
     db.booking.aggregate({ where: { status: "CONFIRMED", createdAt: { gte: lastMonthStart, lt: lastMonthSameDay } }, _sum: { totalPrice: true }, _count: true }),
+    db.booking.groupBy({ by: ["status"], where: { status: { in: ["REQUESTED", "PAYMENT_REVIEW"] } }, _count: { _all: true } }),
+    dashSettings.depositDeadlineHours > 0 ? db.booking.count({ where: { status: "PAYMENT_PENDING", updatedAt: { lt: depositCutoff } } }) : Promise.resolve(0),
   ]);
   const roomName = (r: { slug: string; translations: { name: string }[] }) => r.translations[0]?.name ?? r.slug;
   const currency = rooms[0]?.currency ?? "EUR";
@@ -55,12 +60,9 @@ export default async function AdminHome() {
   const arrivals = confirmed.filter((b) => same(b.checkIn, today));
   const departures = confirmed.filter((b) => same(b.checkOut, today));
   const inHouse = confirmed.filter((b) => b.checkIn <= today && b.checkOut > today);
-  const requestsCount = await db.booking.count({ where: { status: "REQUESTED" } });
-  const paymentReviewCount = await db.booking.count({ where: { status: "PAYMENT_REVIEW" } });
-  const dashSettings = await getSettings();
-  const overdueDeposits = dashSettings.depositDeadlineHours > 0
-    ? await db.booking.count({ where: { status: "PAYMENT_PENDING", updatedAt: { lt: new Date(Date.now() - dashSettings.depositDeadlineHours * 3600000) } } })
-    : 0;
+  const countOf = (st: string) => statusCounts.find((c) => c.status === st)?._count._all ?? 0;
+  const requestsCount = countOf("REQUESTED");
+  const paymentReviewCount = countOf("PAYMENT_REVIEW");
 
   // next 30 nights: confirmed room-nights per night
   const nights = eachNight(today, horizon);
