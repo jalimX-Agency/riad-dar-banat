@@ -44,6 +44,7 @@ async function handle(req: Request) {
     await houseNotifyEmail(),
     `Réponse du client — ${msg.name}`,
       `${msg.name} (${from}) a répondu :\n\n${text.slice(0, 1000)}\n\nLire et répondre : https://riaddarbanat.com/admin/messages`,
+      from,
     );
   } catch {
     // Notification failure must not lose the guest reply.

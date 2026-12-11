@@ -17,7 +17,7 @@ export async function submitBooking(input: BookingInput) {
     after(async () => {
       await sendBookingEmails(email);
     });
-    return { ok: true as const, reference: result.reference };
+    return { ok: true as const, reference: result.reference, path: result.path };
   }
   return result;
 }

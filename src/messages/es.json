@@ -110,7 +110,8 @@
     "nextMonth": "Mes siguiente",
     "lessGuests": "Un huésped menos",
     "moreGuests": "Un huésped más",
-    "seeFreeRooms": "Ver habitaciones libres"
+    "seeFreeRooms": "Ver habitaciones libres",
+    "viewBooking": "Ver mi reserva"
   },
   "contact": {
     "address": "Medina, Marrakech, Marruecos",
@@ -621,5 +622,58 @@
     "ctaTitle": "Escriba el siguiente capítulo con nosotros",
     "ctaText": "Reserve directamente en nuestro sitio: la mejor tarifa, sin intermediarios.",
     "cta": "Reservar su estancia"
+  },
+  "reservation": {
+    "title": "Su reserva",
+    "heading": "Su estancia, {name}",
+    "ref": "Reserva n.º {ref}",
+    "progress": "Estado de la reserva",
+    "step": {
+      "REQUESTED": "Solicitud recibida",
+      "PAYMENT_PENDING": "Depósito pendiente",
+      "PAYMENT_REVIEW": "Pago en verificación",
+      "CONFIRMED": "Confirmada"
+    },
+    "now": {
+      "REQUESTED": "Estamos comprobando sus fechas. Pronto recibirá un e-mail con las instrucciones del depósito.",
+      "PAYMENT_PENDING": "Sus fechas están reservadas. Realice el depósito y envíenos el justificante aquí abajo.",
+      "PAYMENT_REVIEW": "Gracias, hemos recibido su justificante. Comprobamos la transferencia y confirmamos su reserva en 24 h.",
+      "CONFIRMED": "Su reserva está confirmada. Le esperamos con ilusión."
+    },
+    "viaOta": "Reserva hecha en {channel}: el pago se gestiona con {channel}.",
+    "cancelled": "Esta reserva está cancelada. Escríbanos si desea otras fechas.",
+    "arrival": "Llegada",
+    "departure": "Salida",
+    "stay": "Estancia",
+    "total": "Precio de la estancia",
+    "deposit": "Depósito",
+    "balance": "Resto a la llegada",
+    "nights": "{count, plural, one {# noche} other {# noches}}",
+    "adults": "{count, plural, one {# adulto} other {# adultos}}",
+    "bankTitle": "Transferencia del depósito: {amount}",
+    "bank": "Banco",
+    "holder": "Titular",
+    "transferRef": "Concepto",
+    "proofTitle": "Justificante de pago",
+    "proofHint": "Basta una foto o captura de la transferencia (JPG, PNG o PDF, 8 MB máximo).",
+    "proofReplace": "Puede enviar otro archivo: sustituirá al anterior.",
+    "proofPick": "Elegir un archivo",
+    "proofSend": "Enviar el justificante",
+    "proofSending": "Enviando…",
+    "proofSent": "Justificante enviado: {name}",
+    "proofThanks": "Gracias, hemos recibido su justificante. Comprobamos la transferencia.",
+    "err": {
+      "size": "El archivo supera 8 MB. Envíe una captura más ligera.",
+      "type": "Formato no aceptado. Envíe una imagen (JPG, PNG) o un PDF.",
+      "file": "Elija un archivo.",
+      "closed": "Esta reserva ya no espera un pago. Actualice la página.",
+      "storage": "El envío ha fallado. Inténtelo de nuevo o escríbanos por WhatsApp.",
+      "network": "Sin conexión. Compruebe su red e inténtelo de nuevo.",
+      "generic": "El envío ha fallado. Inténtelo de nuevo o escríbanos por WhatsApp."
+    },
+    "confirmedTitle": "Su llegada",
+    "confirmedText": "Entrada desde las {checkIn}, salida hasta las {checkOut}. Desayuno incluido.",
+    "whatsapp": "¿Una pregunta? WhatsApp",
+    "waText": "Hola, sobre mi reserva {ref}"
   }
 }

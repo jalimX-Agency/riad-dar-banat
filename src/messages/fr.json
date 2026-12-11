@@ -110,7 +110,8 @@
     "nextMonth": "Mois suivant",
     "lessGuests": "Un voyageur de moins",
     "moreGuests": "Un voyageur de plus",
-    "seeFreeRooms": "Voir les chambres libres"
+    "seeFreeRooms": "Voir les chambres libres",
+    "viewBooking": "Voir ma réservation"
   },
   "contact": {
     "title": "Contact",
@@ -621,5 +622,58 @@
     "ctaTitle": "Écrivez la suite avec nous",
     "ctaText": "Réservez directement sur notre site : le meilleur tarif, sans intermédiaire.",
     "cta": "Réserver votre séjour"
+  },
+  "reservation": {
+    "title": "Votre réservation",
+    "heading": "Votre séjour, {name}",
+    "ref": "Réservation n° {ref}",
+    "progress": "Avancement de la réservation",
+    "step": {
+      "REQUESTED": "Demande reçue",
+      "PAYMENT_PENDING": "Acompte à verser",
+      "PAYMENT_REVIEW": "Paiement en vérification",
+      "CONFIRMED": "Confirmée"
+    },
+    "now": {
+      "REQUESTED": "Nous vérifions vos dates. Vous recevrez très vite un e-mail avec les instructions pour l’acompte.",
+      "PAYMENT_PENDING": "Vos dates sont réservées pour vous. Versez l’acompte, puis envoyez-nous la preuve ci-dessous.",
+      "PAYMENT_REVIEW": "Merci, nous avons reçu votre preuve de paiement. Nous vérifions le virement et confirmons votre réservation sous 24 h.",
+      "CONFIRMED": "Votre réservation est confirmée. Nous avons hâte de vous accueillir."
+    },
+    "viaOta": "Réservation faite sur {channel} : le paiement se règle avec {channel}.",
+    "cancelled": "Cette réservation est annulée. Écrivez-nous si vous souhaitez d’autres dates.",
+    "arrival": "Arrivée",
+    "departure": "Départ",
+    "stay": "Séjour",
+    "total": "Prix du séjour",
+    "deposit": "Acompte",
+    "balance": "Reste à l’arrivée",
+    "nights": "{count, plural, one {# nuit} other {# nuits}}",
+    "adults": "{count, plural, one {# adulte} other {# adultes}}",
+    "bankTitle": "Virement de l’acompte : {amount}",
+    "bank": "Banque",
+    "holder": "Titulaire",
+    "transferRef": "Motif du virement",
+    "proofTitle": "Preuve de paiement",
+    "proofHint": "Une photo ou une capture du virement suffit (JPG, PNG ou PDF, 8 Mo maximum).",
+    "proofReplace": "Vous pouvez envoyer un autre fichier : il remplacera le précédent.",
+    "proofPick": "Choisir un fichier",
+    "proofSend": "Envoyer la preuve",
+    "proofSending": "Envoi en cours…",
+    "proofSent": "Preuve envoyée : {name}",
+    "proofThanks": "Merci, votre preuve est bien reçue. Nous vérifions le virement.",
+    "err": {
+      "size": "Ce fichier dépasse 8 Mo. Envoyez une capture plus légère.",
+      "type": "Ce format n’est pas accepté. Envoyez une image (JPG, PNG) ou un PDF.",
+      "file": "Choisissez un fichier.",
+      "closed": "Cette réservation n’attend plus de paiement. Actualisez la page.",
+      "storage": "L’envoi n’a pas abouti. Réessayez dans un instant ou écrivez-nous sur WhatsApp.",
+      "network": "Pas de connexion. Vérifiez votre réseau et réessayez.",
+      "generic": "L’envoi n’a pas abouti. Réessayez ou écrivez-nous sur WhatsApp."
+    },
+    "confirmedTitle": "Votre arrivée",
+    "confirmedText": "Arrivée à partir de {checkIn}, départ avant {checkOut}. Le petit-déjeuner est inclus.",
+    "whatsapp": "Une question ? WhatsApp",
+    "waText": "Bonjour, à propos de ma réservation {ref}"
   }
 }

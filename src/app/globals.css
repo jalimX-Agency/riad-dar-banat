@@ -1668,3 +1668,57 @@ h1, h2, h3 {
 .dd-hours dt { font-size: 0.85rem; color: var(--ink-muted); }
 .dd-hours dd { margin: 4px 0 0; font-family: var(--font-display); font-size: 2rem; font-variant-numeric: tabular-nums; }
 @media (prefers-reduced-motion: reduce) { .dd-clock a, .dd-clock-line span { transition: none; } }
+
+/* ---- Guest booking page (/reservation/<id>/<token>) ---- */
+.rv-head { display: grid; gap: 12px; }
+.rv-head .text-lead { color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+.rv-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 48px; padding: 0; list-style: none; counter-reset: none; }
+.rv-steps li { position: relative; display: grid; justify-items: start; gap: 12px; padding-top: 0; color: var(--ink-muted); font-size: .95rem; }
+.rv-steps li::before { content: ""; position: absolute; top: 17px; left: 36px; right: 0; height: 1px; background: var(--line-strong); }
+.rv-steps li:last-child::before { display: none; }
+.rv-steps li.is-done::before { background: var(--gold-500); }
+.rv-dot { position: relative; z-index: 1; display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid var(--line-strong); border-radius: 50%; background: var(--plaster); font-variant-numeric: tabular-nums; }
+.rv-dot svg { width: 18px; height: 18px; stroke-width: 1.5; }
+.rv-steps li.is-done { color: var(--ink); }
+.rv-steps li.is-done .rv-dot { border-color: var(--gold-500); background: var(--gold-500); color: var(--green-950); }
+.rv-steps li.is-now { color: var(--ink); font-weight: 600; }
+.rv-steps li.is-now .rv-dot { border-color: var(--green-950); background: var(--green-950); color: var(--plaster); }
+.rv-now { max-width: 62ch; margin-top: 32px; padding: 20px 24px; border-left: 2px solid var(--gold-500); background: var(--ground-raised, #fff); font-size: var(--text-lead); line-height: 1.5; }
+.rv-cancelled { max-width: 62ch; margin-top: 40px; padding: 20px 24px; border-left: 2px solid var(--line-strong); color: var(--ink-muted); font-size: var(--text-lead); }
+.rv-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 56px; margin-top: 56px; align-items: start; }
+.rv-photo { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.rv-stay h2 { margin-top: 24px; }
+.rv-dl { display: grid; margin-top: 20px; border-top: 1px solid var(--line); }
+.rv-dl > div { display: flex; justify-content: space-between; gap: 24px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.rv-dl dt { color: var(--ink-muted); }
+.rv-dl dd { text-align: right; font-variant-numeric: tabular-nums; }
+.rv-dl dd:first-letter { text-transform: uppercase; }
+.rv-mono { font-variant-numeric: tabular-nums; letter-spacing: .02em; overflow-wrap: anywhere; }
+.rv-side { display: grid; gap: 40px; }
+.rv-block { padding-top: 24px; border-top: 1px solid var(--line-strong); }
+.rv-h { font-family: var(--font-display); font-weight: 400; font-size: 1.5rem; line-height: 1.2; }
+.rv-block .rv-dl { margin-top: 16px; }
+.rv-note { margin-top: 16px; color: var(--ink-muted); line-height: 1.55; }
+.rv-proof { display: grid; gap: 16px; margin-top: 16px; }
+.rv-hint { color: var(--ink-muted); line-height: 1.5; }
+.rv-drop { display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 16px 20px; border: 1px dashed var(--line-strong); cursor: pointer; overflow-wrap: anywhere; }
+.rv-drop:hover { border-color: var(--gold-500); }
+.rv-drop:focus-within { outline: 2px solid var(--focus); outline-offset: 2px; }
+.rv-drop svg { flex: none; color: var(--gold-500); }
+.rv-send { justify-self: start; }
+.rv-send[disabled] { opacity: .45; cursor: not-allowed; }
+.rv-sent { display: flex; align-items: center; gap: 10px; color: var(--ink); overflow-wrap: anywhere; }
+.rv-sent svg { flex: none; color: var(--gold-500); }
+.rv-error { color: #9b2c1f; }
+.rv-wa { justify-self: start; display: inline-flex; align-items: center; gap: 10px; }
+@media (max-width: 900px) {
+  .rv-grid { grid-template-columns: 1fr; gap: 40px; }
+}
+@media (max-width: 640px) {
+  .rv-steps { grid-template-columns: 1fr; gap: 18px; margin-top: 36px; }
+  .rv-steps li { grid-template-columns: 36px 1fr; align-items: center; justify-items: stretch; }
+  .rv-steps li::before { top: 36px; bottom: -18px; left: 17.5px; right: auto; width: 1px; height: auto; }
+  .rv-send, .rv-wa { justify-self: stretch; justify-content: center; }
+  .rv-dl--bank > div { flex-direction: column; gap: 4px; }
+  .rv-dl--bank dd { text-align: left; }
+}

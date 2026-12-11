@@ -3,6 +3,7 @@ import "server-only";
 import { db } from "@/lib/db";
 import { bookingStatusEmail, depositRequestEmail, sendMail } from "@/lib/mail";
 import { getSettings } from "@/lib/settings";
+import { bookingUrl } from "@/lib/booking-access";
 
 export type AdminStatus = "REQUESTED" | "PAYMENT_PENDING" | "PAYMENT_REVIEW" | "CONFIRMED" | "CANCELLED";
 
@@ -55,6 +56,7 @@ export async function updateBookingStatus(id: string, status: AdminStatus) {
               currency: booking.currency,
               locale: booking.locale,
               notes: booking.notes ?? "",
+              link: bookingUrl(booking.id, booking.locale),
               houseWhatsapp: settings.whatsapp ? `+${settings.whatsapp}` : settings.phone,
             },
             { bankName: settings.bankName, bankHolder: settings.bankHolder, bankIban: settings.bankIban, bankSwift: settings.bankSwift, noteFr: settings.depositNoteFr, noteEn: settings.depositNoteEn, noteEs: settings.depositNoteEs, deadlineHours: settings.depositDeadlineHours },
@@ -80,6 +82,7 @@ export async function updateBookingStatus(id: string, status: AdminStatus) {
           currency: booking.currency,
           locale: booking.locale,
           notes: booking.notes ?? "",
+          link: bookingUrl(booking.id, booking.locale),
           houseWhatsapp: settings.whatsapp ? `+${settings.whatsapp}` : settings.phone,
         },
         status,

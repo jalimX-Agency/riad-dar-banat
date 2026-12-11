@@ -7,9 +7,9 @@ import {
   type WizardValues,
 } from "@/components/site/BookingWizard";
 import Image from "next/image";
-import { Minus, Plus } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
 import { getRoomForBooking, submitBooking } from "@/app/[locale]/book/actions";
 import type { RoomAvailability, StayError } from "@/lib/booking";
 
@@ -64,6 +64,7 @@ export function BookingFlow({
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [reference, setReference] = useState("");
+  const [bookingPath, setBookingPath] = useState("");
   const roomSlug = params.get("room");
   const [roomInfo, setRoomInfo] =
     useState<Awaited<ReturnType<typeof getRoomForBooking>>>(null);
@@ -160,6 +161,7 @@ export function BookingFlow({
       return;
     }
     setReference(res.reference);
+    setBookingPath(res.path);
     setStep("done");
   }
 
@@ -194,11 +196,16 @@ export function BookingFlow({
             {t("reference")} : <strong>{reference}</strong>
           </p>
         </div>
+        {bookingPath && (
+          <Link className="db-btn db-btn--main mt-8 inline-flex" href={bookingPath}>
+            {t("viewBooking")}
+          </Link>
+        )}
         {houseWhatsapp.replace(/\D/g, "") && (
           <div className="mt-8">
             <p className="max-w-[52ch] text-ink-muted">{t("whatsappLead")}</p>
             <a
-              className="db-btn db-btn--main mt-4 inline-flex"
+              className="db-btn db-btn--line mt-4 inline-flex"
               href={`https://wa.me/${houseWhatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(
                 t("whatsappMsg", { reference, room: chosen.name, checkIn }),
               )}`}

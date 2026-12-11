@@ -110,7 +110,8 @@
     "nextMonth": "Next month",
     "lessGuests": "One guest fewer",
     "moreGuests": "One more guest",
-    "seeFreeRooms": "See free rooms"
+    "seeFreeRooms": "See free rooms",
+    "viewBooking": "View my booking"
   },
   "contact": {
     "title": "Contact",
@@ -621,5 +622,58 @@
     "ctaTitle": "Write the next chapter with us",
     "ctaText": "Book directly on our website: the best rate, no middleman.",
     "cta": "Book your stay"
+  },
+  "reservation": {
+    "title": "Your booking",
+    "heading": "Your stay, {name}",
+    "ref": "Booking no. {ref}",
+    "progress": "Booking progress",
+    "step": {
+      "REQUESTED": "Request received",
+      "PAYMENT_PENDING": "Deposit due",
+      "PAYMENT_REVIEW": "Payment under review",
+      "CONFIRMED": "Confirmed"
+    },
+    "now": {
+      "REQUESTED": "We are checking your dates. You will soon get an e-mail with the deposit instructions.",
+      "PAYMENT_PENDING": "Your dates are held for you. Pay the deposit, then send us the proof below.",
+      "PAYMENT_REVIEW": "Thank you, we have your proof of payment. We are checking the transfer and will confirm your booking within 24 hours.",
+      "CONFIRMED": "Your booking is confirmed. We look forward to welcoming you."
+    },
+    "viaOta": "Booked on {channel}: payment is handled by {channel}.",
+    "cancelled": "This booking is cancelled. Write to us if you would like other dates.",
+    "arrival": "Arrival",
+    "departure": "Departure",
+    "stay": "Stay",
+    "total": "Stay price",
+    "deposit": "Deposit",
+    "balance": "Balance on arrival",
+    "nights": "{count, plural, one {# night} other {# nights}}",
+    "adults": "{count, plural, one {# adult} other {# adults}}",
+    "bankTitle": "Deposit transfer: {amount}",
+    "bank": "Bank",
+    "holder": "Account holder",
+    "transferRef": "Payment reference",
+    "proofTitle": "Proof of payment",
+    "proofHint": "A photo or screenshot of the transfer is enough (JPG, PNG or PDF, 8 MB max).",
+    "proofReplace": "You can send another file: it will replace the previous one.",
+    "proofPick": "Choose a file",
+    "proofSend": "Send the proof",
+    "proofSending": "Sending…",
+    "proofSent": "Proof sent: {name}",
+    "proofThanks": "Thank you, we have your proof. We are checking the transfer.",
+    "err": {
+      "size": "This file is over 8 MB. Send a lighter screenshot.",
+      "type": "This format is not accepted. Send an image (JPG, PNG) or a PDF.",
+      "file": "Choose a file.",
+      "closed": "This booking no longer awaits a payment. Refresh the page.",
+      "storage": "The upload failed. Try again in a moment or message us on WhatsApp.",
+      "network": "No connection. Check your network and try again.",
+      "generic": "The upload failed. Try again or message us on WhatsApp."
+    },
+    "confirmedTitle": "Your arrival",
+    "confirmedText": "Check-in from {checkIn}, check-out by {checkOut}. Breakfast is included.",
+    "whatsapp": "A question? WhatsApp",
+    "waText": "Hello, about my booking {ref}"
   }
 }

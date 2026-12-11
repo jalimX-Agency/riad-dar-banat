@@ -267,6 +267,7 @@ export async function createBooking(input: BookingCreate): Promise<ActionResult 
 export async function deleteCancelledBooking(id: string): Promise<ActionResult> {
   await requireUser();
   const r = await db.booking.deleteMany({ where: { id, status: "CANCELLED" } });
+  if (r.count) await (await import("@/lib/proofs")).deleteProof(id);
   if (!r.count) return { ok: false, error: "Seule une réservation annulée peut être supprimée." };
   revalidatePath("/admin", "layout");
   return { ok: true, message: "Réservation supprimée." };

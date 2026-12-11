@@ -1,3 +1,4 @@
+import { bookingPath, bookingUrl } from "@/lib/booking-access";
 import { db } from "@/lib/db";
 import { mediaUrl } from "@/lib/media";
 import { getSettings } from "@/lib/settings";
@@ -156,7 +157,7 @@ export type BookingInput = StayInput & {
 
 export type BookingError = StayError | "name" | "email" | "taken" | "generic";
 
-export async function createBooking(input: BookingInput): Promise<{ ok: true; reference: string; email: BookingEmailData } | { ok: false; error: BookingError }> {
+export async function createBooking(input: BookingInput): Promise<{ ok: true; reference: string; path: string; email: BookingEmailData } | { ok: false; error: BookingError }> {
   const stay = validateStay(input);
   if (!stay.ok) return stay;
   const guestName = input.guestName.trim();
@@ -217,8 +218,9 @@ export async function createBooking(input: BookingInput): Promise<{ ok: true; re
       currency: booking.currency,
       locale: input.locale,
       notes: input.notes.trim(),
+      link: bookingUrl(booking.id, input.locale),
     };
-    return { ok: true, reference, email };
+    return { ok: true, reference, path: bookingPath(booking.id), email };
   } catch {
     return { ok: false, error: "generic" };
   }

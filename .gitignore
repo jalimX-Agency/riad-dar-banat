@@ -10,3 +10,4 @@ next-env.d.ts
 .claude/settings.local.json
 # every media file (photos, video, brand logos) lives in R2, never in the repo
 public/media/
+.local-proofs/

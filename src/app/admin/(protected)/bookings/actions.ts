@@ -14,3 +14,12 @@ export async function setBookingStatus(form: FormData) {
   const back = str(form, "back");
   redirect(back.startsWith("/admin/") ? back : "/admin/bookings");
 }
+
+/** The guest's private page link, for the owner to send by WhatsApp. Signed-in admins only. */
+export async function guestBookingLink(id: string): Promise<string> {
+  await requireUser();
+  const { db } = await import("@/lib/db");
+  const { bookingUrl } = await import("@/lib/booking-access");
+  const b = await db.booking.findUnique({ where: { id }, select: { id: true, locale: true } });
+  return b ? bookingUrl(b.id, b.locale) : "";
+}

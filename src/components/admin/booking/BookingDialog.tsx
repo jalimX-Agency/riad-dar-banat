@@ -1,13 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState, useTransition } from "react";
-import { Calculator, Check, Loader2, Mail, MessageCircle, Minus, Pencil, Phone, Plus, Trash2, X } from "lucide-react";
+import { Calculator, Check, FileText, Link2, Loader2, Mail, MessageCircle, Minus, Pencil, Phone, Plus, Trash2, X } from "lucide-react";
 import type { CalBooking, CalRoom } from "@/lib/admin/control-calendar";
 import { createBooking, deleteCancelledBooking, quoteStay, setStatusFromCalendar, updateBookingDetails } from "@/app/admin/(protected)/calendar/actions";
 import { BOOKING_SOURCES, sourceLabel } from "@/lib/admin/booking-sources";
 import { toast } from "@/components/admin/Toaster";
 import { cn } from "@/lib/cn";
 import { ChannelLogo } from "@/components/admin/ChannelLogo";
+import { guestBookingLink } from "@/app/admin/(protected)/bookings/actions";
 
 export type AdminBooking = Omit<CalBooking, "status"> & { status: CalBooking["status"] | "CANCELLED" };
 export type DialogRoom = Pick<CalRoom, "id" | "name" | "maxAdults" | "currency">;
@@ -229,6 +230,27 @@ function Details({ booking: b, rooms, onEdit, onChanged, onGone, today }: { book
             {b.status === "PAYMENT_PENDING" && b.source === "direct" && b.email && (
               <button type="button" disabled={pending} onClick={() => act("PAYMENT_PENDING")} className="bk-link">
                 Renvoyer l’e-mail d’acompte
+              </button>
+            )}
+            {b.source === "direct" && (b.status === "PAYMENT_REVIEW" || b.status === "CONFIRMED") && (
+              <a className="bk-link" href={`/api/admin/bookings/${b.id}/proof`} target="_blank" rel="noreferrer">
+                <FileText aria-hidden="true" size={15} strokeWidth={1.5} /> Voir la preuve de paiement
+              </a>
+            )}
+            {b.source === "direct" && (
+              <button
+                type="button"
+                className="bk-link"
+                onClick={async () => {
+                  const url = await guestBookingLink(b.id);
+                  if (!url) return toast("error", "Lien introuvable.");
+                  await navigator.clipboard.writeText(url).then(
+                    () => toast("success", "Lien client copié : collez-le dans WhatsApp."),
+                    () => window.prompt("Lien de la page client :", url),
+                  );
+                }}
+              >
+                <Link2 aria-hidden="true" size={15} strokeWidth={1.5} /> Copier le lien de la page client
               </button>
             )}
             {b.status === "PAYMENT_PENDING" && b.source !== "direct" && <p className="bk-hint">Canal externe : l’acompte passe par {sourceLabel(b.source)}, aucun e-mail automatique.</p>}
