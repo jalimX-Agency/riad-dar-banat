@@ -675,5 +675,11 @@
     "confirmedText": "Arrivée à partir de {checkIn}, départ avant {checkOut}. Le petit-déjeuner est inclus.",
     "whatsapp": "Une question ? WhatsApp",
     "waText": "Bonjour, à propos de ma réservation {ref}"
+  },
+  "reviews": {
+    "title": "Ce que disent nos hôtes",
+    "score": "{score}/10",
+    "countOn": "{count, plural, one {# avis} other {# avis}} sur Booking.com",
+    "on": "sur Booking.com"
   }
 }

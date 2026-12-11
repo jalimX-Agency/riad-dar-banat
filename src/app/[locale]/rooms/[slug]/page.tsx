@@ -14,6 +14,7 @@ import { localePath } from "@/i18n/routing";
 import { getRoom, getRooms } from "@/lib/rooms";
 import { pageMetadata } from "@/lib/seo";
 import { getSettings, houseRules } from "@/lib/settings";
+import { GuestReviews, ReviewScore } from "@/components/site/GuestReviews";
 
 const base = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 
@@ -111,6 +112,7 @@ export default async function RoomPage({ params }: Props) {
               ))}
             </ul>
           </section>
+          <GuestReviews settings={settings} locale={locale} className="drm-block" />
         </div>
 
         <aside className="drm-aside" id="reserver">
@@ -118,6 +120,7 @@ export default async function RoomPage({ params }: Props) {
             <p className="drm-card-price">
               <strong>{price}</strong> {t("perNight")}
             </p>
+            <ReviewScore settings={settings} locale={locale} className="mt-2" />
             {(room.extraGuestPrice || room.breakfastIncluded) && (
               <p className="drm-card-note">
                 {[room.extraGuestPrice ? t("priceForGuests", { price: formatPrice(room.basePrice + room.extraGuestPrice, room.currency, locale), count: room.maxAdults }) : "", room.breakfastIncluded ? t("breakfast") : ""]

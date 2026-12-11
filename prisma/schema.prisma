@@ -177,6 +177,9 @@ model SiteSettings {
   depositNoteEn String   @default("")
   depositNoteEs String   @default("")
   depositDeadlineHours Int @default(0) // 0 = no deadline stated in the deposit e-mail
+  reviewScore   String   @default("") // Booking.com score as shown there, for example "9,2"; empty hides it
+  reviewCount   Int      @default(0)
+  reviews       Json     @default("[]") // [{ name, origin, text }] real guest reviews, typed by the owner
   updatedAt     DateTime @updatedAt
 }
 

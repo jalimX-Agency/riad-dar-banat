@@ -1600,3 +1600,23 @@ h1, h2, h3 {
   .ct-head { padding-bottom: 24px; }
   .db-wide { aspect-ratio: 4 / 3; }
 }
+
+/* ---- Guest reviews (real ones only, typed in the admin) ---- */
+.gr-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px 32px; }
+.gr-list { list-style: none; margin: 40px 0 0; padding: 0; display: grid; gap: 0; border-top: 1px solid var(--line); }
+.gr-list li { padding-block: 28px; border-bottom: 1px solid var(--line); }
+.gr-list blockquote { margin: 0; }
+.gr-text { max-width: 52ch; font-size: var(--text-lead); line-height: 1.55; }
+.gr-who { margin-top: 12px; font-weight: 600; }
+.gr-who span { font-weight: 400; color: var(--ink-muted); }
+.gr-score { margin: 0; font-variant-numeric: tabular-nums; }
+.gr-score a, .gr-score { color: inherit; }
+.gr-score a { text-decoration: underline; text-decoration-color: var(--gold-500); text-underline-offset: 6px; }
+.gr-score strong { font-weight: 600; font-size: 1.25rem; margin-right: 8px; }
+.gr-score span { color: var(--ink-muted); }
+@media (min-width: 900px) {
+  .gr-list { grid-template-columns: repeat(3, 1fr); column-gap: 48px; border-top: 0; }
+  .gr-list li { border-top: 1px solid var(--line); border-bottom: 0; }
+  .drm-block .gr-list { grid-template-columns: 1fr; border-top: 1px solid var(--line); }
+  .drm-block .gr-list li { border-top: 0; border-bottom: 1px solid var(--line); }
+}

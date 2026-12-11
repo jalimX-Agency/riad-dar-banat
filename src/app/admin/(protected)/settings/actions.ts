@@ -4,7 +4,7 @@ import { revalidateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireUser } from "@/lib/admin/guard";
 import { db } from "@/lib/db";
-import { SETTINGS_TAG, type ServiceItem } from "@/lib/settings";
+import { SETTINGS_TAG, type ReviewItem, type ServiceItem } from "@/lib/settings";
 import { depositRequestEmail, sendMailDetailed } from "@/lib/mail";
 import { formatIban, isValidIban } from "@/lib/iban";
 import { getSettings } from "@/lib/settings";
@@ -25,6 +25,21 @@ function parseServices(form: FormData): ServiceItem[] {
     items.push({ icon: (icons[i] ?? "sparkles").trim() || "sparkles", fr, en, es });
   }
   return items;
+}
+
+function parseReviews(form: FormData): ReviewItem[] {
+  const names = form.getAll("review-name").map(String);
+  const origins = form.getAll("review-origin").map(String);
+  const texts = form.getAll("review-text").map(String);
+  const items: ReviewItem[] = [];
+  for (let i = 0; i < texts.length; i++) {
+    const name = (names[i] ?? "").trim().slice(0, 60);
+    const origin = (origins[i] ?? "").trim().slice(0, 60);
+    const text = (texts[i] ?? "").trim().slice(0, 600);
+    if (!name || !text) continue;
+    items.push({ name, origin, text });
+  }
+  return items.slice(0, 6);
 }
 
 export async function saveSettings(form: FormData) {
@@ -63,6 +78,9 @@ export async function saveSettings(form: FormData) {
     depositNoteEn: str(form, "depositNoteEn"),
     depositNoteEs: str(form, "depositNoteEs"),
     depositDeadlineHours: Number.isFinite(deadlineHours) ? Math.min(720, Math.max(0, Math.round(deadlineHours))) : 0,
+    reviewScore: str(form, "reviewScore").replace(".", ",").slice(0, 5),
+    reviewCount: Math.max(0, Math.round(Number(form.get("reviewCount")) || 0)),
+    reviews: parseReviews(form),
   };
   await db.siteSettings.upsert({ where: { id: 1 }, update: data, create: { id: 1, ...data } });
   revalidateTag(SETTINGS_TAG);

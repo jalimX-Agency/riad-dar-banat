@@ -4,6 +4,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { BookingFlow } from "@/components/site/BookingFlow";
 import { pageMetadata } from "@/lib/seo";
 import { getSettings } from "@/lib/settings";
+import { GuestReviews } from "@/components/site/GuestReviews";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -25,6 +26,7 @@ export default async function BookPage({ params }: Props) {
           <BookingFlow houseWhatsapp={settings.whatsapp || settings.phone} />
         </Suspense>
       </div>
+      <GuestReviews settings={settings} locale={locale} className="mt-24" />
     </section>
   );
 }

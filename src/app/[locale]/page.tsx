@@ -14,6 +14,7 @@ import { formatPrice } from "@/lib/format";
 import { getRooms } from "@/lib/rooms";
 import { pageMetadata } from "@/lib/seo";
 import { getSettings } from "@/lib/settings";
+import { GuestReviews, ReviewScore } from "@/components/site/GuestReviews";
 import { ServiceIcon } from "@/components/site/ServiceIcon";
 
 const base = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
@@ -183,6 +184,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         </div>
       </section>
 
+      <GuestReviews settings={settings} locale={locale} className="wrap dh-section" />
+
       <section className="wrap dh-section">
         <h2 className="text-display-l">{t("practicalTitle")}</h2>
         <dl className="dh-facts">
@@ -215,6 +218,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           <div>
             <h2 className="text-display-m">{t("directHeading")}</h2>
             <p>{t("directLine", { pct: depositPct })}</p>
+            <ReviewScore settings={settings} locale={locale} />
           </div>
           <Link href="/rooms" className="db-btn db-btn--main">
             {t("directCta")}

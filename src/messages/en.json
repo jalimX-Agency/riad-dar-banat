@@ -675,5 +675,11 @@
     "confirmedText": "Check-in from {checkIn}, check-out by {checkOut}. Breakfast is included.",
     "whatsapp": "A question? WhatsApp",
     "waText": "Hello, about my booking {ref}"
+  },
+  "reviews": {
+    "title": "What our guests say",
+    "score": "{score}/10",
+    "countOn": "{count, plural, one {# review} other {# reviews}} on Booking.com",
+    "on": "on Booking.com"
   }
 }

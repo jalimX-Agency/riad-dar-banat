@@ -9,6 +9,9 @@ import { db } from "@/lib/db";
 
 export type ServiceItem = { icon: string; fr: string; en: string; es?: string };
 
+/** A real guest review, copied by the owner (name as the guest signed, origin such as "France"). */
+export type ReviewItem = { name: string; origin: string; text: string };
+
 export type SiteSettingsData = {
   depositRate: number;
   checkInTime: string;
@@ -39,6 +42,9 @@ export type SiteSettingsData = {
   depositNoteEn: string;
   depositNoteEs: string;
   depositDeadlineHours: number;
+  reviewScore: string;
+  reviewCount: number;
+  reviews: ReviewItem[];
 };
 
 export const SETTINGS_TAG = "site-settings";
@@ -73,6 +79,9 @@ export const DEFAULT_SETTINGS: SiteSettingsData = {
   depositNoteEn: "",
   depositNoteEs: "",
   depositDeadlineHours: 0,
+  reviewScore: "",
+  reviewCount: 0,
+  reviews: [],
 };
 
 function parseServices(value: unknown): ServiceItem[] {
@@ -86,6 +95,18 @@ function parseServices(value: unknown): ServiceItem[] {
       es: typeof v.es === "string" ? v.es : "",
     }))
     .filter((s) => s.fr || s.en);
+}
+
+function parseReviews(value: unknown): ReviewItem[] {
+  if (!Array.isArray(value)) return [];
+  return value
+    .filter((v): v is Record<string, unknown> => typeof v === "object" && v !== null)
+    .map((v) => ({
+      name: typeof v.name === "string" ? v.name : "",
+      origin: typeof v.origin === "string" ? v.origin : "",
+      text: typeof v.text === "string" ? v.text : "",
+    }))
+    .filter((r) => r.text && r.name);
 }
 
 async function loadSettings(): Promise<SiteSettingsData> {
@@ -122,6 +143,9 @@ async function loadSettings(): Promise<SiteSettingsData> {
       depositNoteEn: (row as { depositNoteEn?: string }).depositNoteEn ?? "",
       depositNoteEs: (row as { depositNoteEs?: string }).depositNoteEs ?? "",
       depositDeadlineHours: (row as { depositDeadlineHours?: number }).depositDeadlineHours ?? 0,
+      reviewScore: row.reviewScore ?? "",
+      reviewCount: row.reviewCount ?? 0,
+      reviews: parseReviews(row.reviews),
     };
   } catch {
     // Table may not exist yet on a brand-new database; defaults keep pages up.
@@ -129,7 +153,7 @@ async function loadSettings(): Promise<SiteSettingsData> {
   }
 }
 
-export const getSettings = unstable_cache(loadSettings, ["site-settings-v8"], { tags: [SETTINGS_TAG] });
+export const getSettings = unstable_cache(loadSettings, ["site-settings-v9"], { tags: [SETTINGS_TAG] });
 
 export function houseRules(settings: SiteSettingsData, locale: string): string[] {
   const raw = locale === "en" ? settings.houseRulesEn : locale === "es" ? settings.houseRulesEs || settings.houseRulesFr : settings.houseRulesFr;

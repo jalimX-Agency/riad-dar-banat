@@ -5,7 +5,7 @@ import { useFormStatus } from "react-dom";
 import Image from "next/image";
 import { Check, Film, ImageIcon, Loader2, Plus, Trash2, Upload } from "lucide-react";
 import { saveSettings, sendTestEmail } from "@/app/admin/(protected)/settings/actions";
-import type { ServiceItem, SiteSettingsData } from "@/lib/settings";
+import type { ReviewItem, ServiceItem, SiteSettingsData } from "@/lib/settings";
 import { isValidIban } from "@/lib/iban";
 import { mediaUrl } from "@/lib/media";
 import { AdminTabs, TabPanel, revealInvalid } from "./AdminTabs";
@@ -35,6 +35,7 @@ export const SETTINGS_TABS = [
   { id: "reservation", label: "Réservation et acompte", hint: "Horaires, acompte, banque" },
   { id: "contact", label: "Contact", hint: "E-mails, téléphones, adresse" },
   { id: "infos", label: "Lieu et règles", hint: "À proximité, règles de la maison" },
+  { id: "avis", label: "Avis clients", hint: "Note Booking.com, avis" },
   { id: "emails", label: "Tester les e-mails", hint: "Envoi de test, e-mail d’acompte" },
 ] as const;
 
@@ -123,6 +124,8 @@ export function SettingsForm({ settings, initialTab, emailsPanel }: { settings: 
   const [tab, setTab] = useState(initialTab && SETTINGS_TABS.some((t) => t.id === initialTab) ? initialTab : "accueil");
   const [services, setServices] = useState<ServiceItem[]>(settings.services.length ? settings.services : [{ icon: "pool", fr: "", en: "", es: "" }]);
   const [iban, setIban] = useState(settings.bankIban);
+  const [reviews, setReviews] = useState<ReviewItem[]>(settings.reviews.length ? settings.reviews : [{ name: "", origin: "", text: "" }]);
+  const editReview = (i: number, patch: Partial<ReviewItem>) => setReviews((list) => list.map((x, j) => (j === i ? { ...x, ...patch } : x)));
   const ibanState = !iban.trim() ? "empty" : isValidIban(iban) ? "valid" : "invalid";
   const editService = (i: number, patch: Partial<ServiceItem>) => setServices((list) => list.map((x, j) => (j === i ? { ...x, ...patch } : x)));
 
@@ -361,6 +364,51 @@ export function SettingsForm({ settings, initialTab, emailsPanel }: { settings: 
                   <textarea name="houseRulesEs" lang="es" rows={8} defaultValue={settings.houseRulesEs} />
                 </label>
               </div>
+            </Section>
+          </TabPanel>
+
+          <TabPanel id="avis" active={tab === "avis"} className="adm-panel st-panel">
+            <Section title="Note Booking.com" hint="Recopiez la note et le nombre d’avis affichés sur votre page Booking.com. Laissez la note vide pour la cacher sur le site.">
+              <div className="st-grid3">
+                <label className="adm-field">
+                  <span>Note sur 10</span>
+                  <input name="reviewScore" inputMode="decimal" placeholder="9,2" pattern="^(10|[0-9]([,.][0-9])?)$" defaultValue={settings.reviewScore} />
+                </label>
+                <label className="adm-field">
+                  <span>Nombre d’avis</span>
+                  <input name="reviewCount" type="number" min={0} step={1} defaultValue={settings.reviewCount || ""} />
+                </label>
+              </div>
+            </Section>
+            <Section title="Avis de vos clients" hint="Recopiez de vrais avis (Booking.com, Google…), dans la langue du client. Trois avis suffisent, six au plus. Ils s’affichent à côté des boutons de réservation.">
+              <ol className="st-reviews">
+                {reviews.map((r, i) => (
+                  <li key={i}>
+                    <div className="st-grid3">
+                      <label className="adm-field">
+                        <span>Prénom du client</span>
+                        <input name="review-name" value={r.name} maxLength={60} onChange={(e) => editReview(i, { name: e.target.value })} />
+                      </label>
+                      <label className="adm-field">
+                        <span>Pays</span>
+                        <input name="review-origin" value={r.origin} maxLength={60} placeholder="France" onChange={(e) => editReview(i, { origin: e.target.value })} />
+                      </label>
+                    </div>
+                    <label className="adm-field">
+                      <span>Avis</span>
+                      <textarea name="review-text" rows={3} maxLength={600} value={r.text} onChange={(e) => editReview(i, { text: e.target.value })} />
+                    </label>
+                    <button type="button" className="adm-btn" onClick={() => setReviews(reviews.filter((_, j) => j !== i))}>
+                      <Trash2 aria-hidden="true" /> Retirer cet avis
+                    </button>
+                  </li>
+                ))}
+              </ol>
+              {reviews.length < 6 && (
+                <button type="button" className="adm-btn st-add" onClick={() => setReviews([...reviews, { name: "", origin: "", text: "" }])}>
+                  <Plus aria-hidden="true" /> Ajouter un avis
+                </button>
+              )}
             </Section>
           </TabPanel>
 
