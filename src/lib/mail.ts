@@ -65,7 +65,13 @@ export function brandedHtml(subject: string, text: string, locale = "fr"): strin
     return out.replace(/\u0001(\d+)\u0001/g, (_m, i: string) => anchors[Number(i)]);
   };
 
-  const waDigits = text.match(/wa\.me\/(\d+)/)?.[1];
+  // "Label : https://…/reservation/<id>/<token>" becomes the gold button,
+  // in place; the e-mail then carries no WhatsApp button.
+  const BOOKING_LINK = /^(.{2,60}?)\s?:\s(https?:\/\/\S+\/reservation\/\S+)$/;
+  const hasBookingLink = text.split("\n").some((line) => BOOKING_LINK.test(line.trim()));
+  const button = (href: string, label: string) =>
+    `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:6px 0 18px;"><tr><td style="background:#d9a03a;border-radius:999px;"><a href="${href}" style="display:inline-block;padding:11px 22px;font-family:Arial,sans-serif;font-size:14px;font-weight:bold;color:#173d2c;text-decoration:none;">${esc(label)}</a></td></tr></table>`;
+  const waDigits = hasBookingLink ? undefined : text.match(/wa\.me\/(\d+)/)?.[1];
 
   const blocks = text
     .split(/\n{2,}/)
@@ -109,6 +115,13 @@ export function brandedHtml(subject: string, text: string, locale = "fr"): strin
       run = [];
     };
     for (const line of block.split("\n")) {
+      const link = line.trim().match(BOOKING_LINK);
+      if (link) {
+        flushRun();
+        flushProse();
+        out.push(button(link[2], link[1]));
+        continue;
+      }
       const row = detailRow(line);
       if (row) run.push({ line, row });
       else {
@@ -122,9 +135,7 @@ export function brandedHtml(subject: string, text: string, locale = "fr"): strin
   };
 
   const paras = blocks.map(renderBlock).join("");
-  const cta = waDigits
-    ? `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:6px 0 18px;"><tr><td style="background:#d9a03a;border-radius:999px;"><a href="https://wa.me/${waDigits}" style="display:inline-block;padding:11px 22px;font-family:Arial,sans-serif;font-size:14px;font-weight:bold;color:#173d2c;text-decoration:none;">${strings.whatsappCta}</a></td></tr></table>`
-    : "";
+  const cta = waDigits ? button(`https://wa.me/${waDigits}`, strings.whatsappCta) : "";
 
   return `<!doctype html><html lang="${locale}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>
   @media only screen and (max-width:480px){
@@ -264,9 +275,9 @@ export function bookingStatusEmail(d: BookingEmailData, status: "CONFIRMED" | "C
 function linkLine(d: BookingEmailData, kind: "follow" | "proof" = "follow"): string {
   if (!d.link) return "";
   const L = {
-    fr: { follow: "Votre réservation en ligne", proof: "Envoyez la preuve du virement depuis votre page de réservation" },
-    en: { follow: "Your booking online", proof: "Send the proof of transfer from your booking page" },
-    es: { follow: "Su reserva en línea", proof: "Envíe el justificante desde su página de reserva" },
+    fr: { follow: "Voir ma réservation", proof: "Envoyer la preuve du virement" },
+    en: { follow: "View my booking", proof: "Send the proof of transfer" },
+    es: { follow: "Ver mi reserva", proof: "Enviar el justificante" },
   }[d.locale === "en" || d.locale === "es" ? d.locale : "fr"];
   return `${L[kind]}${d.locale === "fr" ? " :" : ":"} ${d.link}`;
 }
@@ -321,7 +332,6 @@ export function bookingGuestEmail(d: BookingEmailData) {
         ...(waDigits ? [``, waLine("Une question ? Écrivez-nous sur WhatsApp")] : []),
         ``,
         ...(d.link ? [linkLine(d), ``] : []),
-        ...(d.link ? [linkLine(d), ``] : []),
       `Référence : ${d.reference}`,
         `Dar Banat — ${siteUrl()}`,
       ].join("\n"),
@@ -346,7 +356,6 @@ export function bookingGuestEmail(d: BookingEmailData) {
         `Te escribiremos muy pronto con las instrucciones para el anticipo. Tu reserva quedará confirmada en cuanto lo recibamos.`,
         ...(waDigits ? [``, waLine("¿Una pregunta? Escríbenos por WhatsApp", ": ")] : []),
         ``,
-        ...(d.link ? [linkLine(d), ``] : []),
         ...(d.link ? [linkLine(d), ``] : []),
       `Referencia: ${d.reference}`,
         `Dar Banat — ${siteUrl()}`,
