@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { DateRangePicker } from "@/components/site/DateRangePicker";
+import { StayBar } from "@/components/site/StayBar";
 import {
   BookingWizard,
   type WizardValues,
@@ -269,63 +269,20 @@ export function BookingFlow({
         </div>
       )}
       {step !== "details" && !directLoading && (
-        <form
-          className="ds-bar"
-          onSubmit={(e) => {
-            e.preventDefault();
-            void search();
+        <StayBar
+          checkIn={checkIn}
+          checkOut={checkOut}
+          onDates={(ci, co) => {
+            setCheckIn(ci);
+            setCheckOut(co);
           }}
-        >
-          <DateRangePicker
-            checkIn={checkIn}
-            checkOut={checkOut}
-            onChange={(ci, co) => {
-              setCheckIn(ci);
-              setCheckOut(co);
-            }}
-            labels={{
-              arrival: t("arrival"),
-              departure: t("departure"),
-              placeholder: t("selectDates"),
-            }}
-            locale={locale}
-          />
-          <div
-            className="ds-cell ds-guests"
-            role="group"
-            aria-label={t("guests")}
-          >
-            <span className="ds-label">{t("guests")}</span>
-            <span className="ds-stepper">
-              <button
-                type="button"
-                onClick={() => setGuests((g) => Math.max(1, g - 1))}
-                disabled={guests <= 1}
-                aria-label={t("lessGuests")}
-              >
-                <Minus aria-hidden="true" />
-              </button>
-              <span className="ds-value" aria-live="polite">
-                {t("adults", { count: guests })}
-              </span>
-              <button
-                type="button"
-                onClick={() => setGuests((g) => Math.min(maxGuests, g + 1))}
-                disabled={guests >= maxGuests}
-                aria-label={t("moreGuests")}
-              >
-                <Plus aria-hidden="true" />
-              </button>
-            </span>
-          </div>
-          <button
-            type="submit"
-            className="ds-submit"
-            disabled={busy || !checkIn || !checkOut}
-          >
-            {roomInfo ? t("checkRoom") : t("check")}
-          </button>
-        </form>
+          guests={guests}
+          onGuests={setGuests}
+          maxGuests={maxGuests}
+          submitLabel={roomInfo ? t("checkRoom") : t("check")}
+          disabled={busy || !checkIn || !checkOut}
+          onSubmit={() => void search()}
+        />
       )}
 
       {error && (

@@ -10,6 +10,8 @@ type Props = {
   onChange: (checkIn: string, checkOut: string) => void;
   labels: { arrival: string; departure: string; placeholder: string };
   locale: string;
+  /** Sentence mode (the site's booking bar): "Du 23 déc. au 26 déc." instead of labelled boxes. */
+  words?: { from: string; to: string };
 };
 
 function toISO(d: Date): string {
@@ -48,7 +50,7 @@ function monthGrid(year: number, month: number): (Date | null)[] {
  * ends with a summary line, Clear and Done. Two months on desktop; on
  * phones it is a sheet from the bottom with the months stacked.
  */
-export function DateRangePicker({ checkIn, checkOut, onChange, labels, locale }: Props) {
+export function DateRangePicker({ checkIn, checkOut, onChange, labels, locale, words }: Props) {
   const t = useTranslations("book");
   const [open, setOpen] = useState(false);
   const [hover, setHover] = useState<string>("");
@@ -97,6 +99,8 @@ export function DateRangePicker({ checkIn, checkOut, onChange, labels, locale }:
       return;
     }
     onChange(checkIn, iso);
+    // The range is complete: close, so the guest sees the sentence and the action.
+    setOpen(false);
   };
 
   const shiftMonth = (n: number) => {
@@ -149,16 +153,35 @@ export function DateRangePicker({ checkIn, checkOut, onChange, labels, locale }:
 
   const nextMonth = new Date(viewYear, viewMonth + 1, 1);
 
+  // The field being chosen right now: departure once an arrival is set and no departure yet.
+  const picking = open ? (!ci || co ? "arrival" : "departure") : null;
+
   return (
     <div className="ds-dates" ref={rootRef}>
-      <button type="button" className="ds-cell" onClick={() => setOpen((o) => !o)} aria-haspopup="dialog" aria-expanded={open}>
+      {words ? (
+        <>
+          <button type="button" className={picking === "arrival" ? "ds-cell ds-cell--word is-picking" : "ds-cell ds-cell--word"} onClick={() => setOpen((o) => !o)} aria-haspopup="dialog" aria-expanded={open} aria-label={`${labels.arrival}: ${ci ? fmt.format(ci) : labels.placeholder}`}>
+            {ci && <span className="ds-word" aria-hidden="true">{words.from}</span>}
+            <span className={ci ? "ds-value" : "ds-value is-empty"} aria-hidden="true">{ci ? shortFmt.format(ci) : labels.arrival}</span>
+          </button>
+          <button type="button" className={picking === "departure" ? "ds-cell ds-cell--word is-picking" : "ds-cell ds-cell--word"} onClick={() => setOpen((o) => !o)} aria-haspopup="dialog" aria-expanded={open} aria-label={`${labels.departure}: ${co ? fmt.format(co) : labels.placeholder}`}>
+            {co && <span className="ds-word" aria-hidden="true">{words.to}</span>}
+            <span className={co ? "ds-value" : "ds-value is-empty"} aria-hidden="true">{co ? shortFmt.format(co) : labels.departure}</span>
+          </button>
+        </>
+      ) : (
+        <>
+          <button type="button" className={picking === "arrival" ? "ds-cell is-picking" : "ds-cell"} onClick={() => setOpen((o) => !o)} aria-haspopup="dialog" aria-expanded={open}>
         <span className="ds-label">{labels.arrival}</span>
         <span className={ci ? "ds-value" : "ds-value is-empty"}>{ci ? fmt.format(ci) : labels.placeholder}</span>
       </button>
-      <button type="button" className="ds-cell" onClick={() => setOpen((o) => !o)} aria-haspopup="dialog" aria-expanded={open}>
+          <button type="button" className={picking === "departure" ? "ds-cell is-picking" : "ds-cell"} onClick={() => setOpen((o) => !o)} aria-haspopup="dialog" aria-expanded={open}>
         <span className="ds-label">{labels.departure}</span>
         <span className={co ? "ds-value" : "ds-value is-empty"}>{co ? fmt.format(co) : labels.placeholder}</span>
       </button>
+
+        </>
+      )}
 
       {open && (
         <div className="ds-cal" ref={calRef} role="dialog" aria-label={`${labels.arrival} / ${labels.departure}`}>

@@ -59,6 +59,9 @@
       "generic": "Quelque chose n'a pas fonctionné. Réessayez, ou écrivez-nous."
     },
     "description": "Choisissez vos dates : les chambres libres et le prix du séjour. Acompte de 20 % pour confirmer, le reste à l'arrivée.",
+    "dateFrom": "du",
+    "dateTo": "au",
+    "forGuests": "pour",
     "selectDates": "Choisir une date",
     "forThree": "pour 3 personnes",
     "breakfastIncluded": "Petit-déjeuner inclus",

@@ -7,6 +7,7 @@ import { ChevronLeft, ChevronRight, Eye, EyeOff, Loader2, TriangleAlert } from "
 import type { CalBlock, CalBooking, CalendarData, CalRoom } from "@/lib/admin/control-calendar";
 import { applyChanges, reopenBlock } from "@/app/admin/(protected)/calendar/actions";
 import { cn } from "@/lib/cn";
+import { ChannelLogo } from "@/components/admin/ChannelLogo";
 import { toast } from "@/components/admin/Toaster";
 import { ActionDrawer } from "./ActionDrawer";
 import { BookingDialog } from "@/components/admin/booking/BookingDialog";
@@ -433,7 +434,10 @@ export function ControlCalendar({ data, today, view, openBooking }: { data: Cale
                           setPanel(b.id);
                         }}
                       >
-                        <span className="cc-bar-name">{b.guest}</span>
+                        <span className="cc-bar-name">
+                          {b.source !== "direct" && <ChannelLogo source={b.source} size={12} />}
+                          {b.guest}
+                        </span>
                         <span className="cc-bar-meta">
                           {b.nights} n. · {b.guests} pers. · → {shortDay(b.checkOut)}
                         </span>
@@ -590,6 +594,7 @@ export function ControlCalendar({ data, today, view, openBooking }: { data: Cale
           }}
         >
           <strong>{card.b.guest}</strong>
+          <ChannelLogo source={card.b.source} size={14} withLabel />
           <span className="adm-muted">
             {STATUS[card.b.status].label} · réf {card.b.ref}
           </span>

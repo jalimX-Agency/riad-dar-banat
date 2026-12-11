@@ -77,7 +77,7 @@ model Booking {
   depositDue Decimal       @db.Decimal(10, 2) // 20% of totalPrice, confirms the booking
   currency   String
   status     BookingStatus @default(REQUESTED)
-  source     String        @default("direct") // direct | booking | airbnb | whatsapp | phone | walkin | other
+  source     String        @default("direct") // direct | booking | airbnb | expedia | whatsapp | phone | walkin | other
   locale     Locale
   notes      String        @default("")
   createdAt  DateTime      @default(now())

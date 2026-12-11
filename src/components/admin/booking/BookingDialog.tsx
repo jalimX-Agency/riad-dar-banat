@@ -7,6 +7,7 @@ import { createBooking, deleteCancelledBooking, quoteStay, setStatusFromCalendar
 import { BOOKING_SOURCES, sourceLabel } from "@/lib/admin/booking-sources";
 import { toast } from "@/components/admin/Toaster";
 import { cn } from "@/lib/cn";
+import { ChannelLogo } from "@/components/admin/ChannelLogo";
 
 export type AdminBooking = Omit<CalBooking, "status"> & { status: CalBooking["status"] | "CANCELLED" };
 export type DialogRoom = Pick<CalRoom, "id" | "name" | "maxAdults" | "currency">;
@@ -87,7 +88,7 @@ export function BookingDialog(props: Props) {
             <p className="adm-eyebrow">
               {b ? (
                 <>
-                  Réservation · réf {b.ref} · {sourceLabel(b.source)}
+                  Réservation · réf {b.ref} · <ChannelLogo source={b.source} size={13} withLabel />
                 </>
               ) : (
                 "Booking.com, Airbnb, WhatsApp, téléphone, sur place"
@@ -446,7 +447,7 @@ function StayForm({
                 {BOOKING_SOURCES.filter((s) => s.key !== "direct").map((s) => (
                   <label key={s.key} className={cn("bk-chip", f.source === s.key && "is-on")}>
                     <input type="radio" name="source" value={s.key} checked={f.source === s.key} onChange={() => set("source", s.key)} />
-                    {s.label}
+                    <ChannelLogo source={s.key} size={15} withLabel />
                   </label>
                 ))}
               </div>

@@ -5,6 +5,8 @@ import { db } from "@/lib/db";
 import { addDays, eachNight, toISO, todayMarrakech } from "@/lib/rates";
 import { cn } from "@/lib/cn";
 import { getSettings } from "@/lib/settings";
+import { OTA_SOURCES as OTA } from "@/lib/admin/booking-sources";
+import { ChannelLogo } from "@/components/admin/ChannelLogo";
 
 export const dynamic = "force-dynamic";
 
@@ -12,7 +14,6 @@ const nf = new Intl.NumberFormat("fr-FR");
 const money = (n: number, c: string) => `${nf.format(Math.round(n))} ${c === "EUR" ? "€" : c}`;
 const dayLabel = (d: Date) => new Intl.DateTimeFormat("fr-FR", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" }).format(d).replace(/\./g, "");
 const open = (id: string) => `/admin/bookings?booking=${id}`;
-const OTA: Record<string, string> = { booking: "Booking.com", airbnb: "Airbnb" };
 const wa = (phone: string) => {
   const d = phone.replace(/\D/g, "");
   return d.length >= 8 ? `https://wa.me/${d}` : null;
@@ -396,7 +397,9 @@ export default async function AdminHome() {
                       return (
                         <li key={b.id}>
                           <Link href={open(b.id)} className="adm-door-who">
-                            <strong>{b.guestName}</strong>
+                            <strong>
+                              {b.source !== "direct" && <ChannelLogo source={b.source} size={13} />} {b.guestName}
+                            </strong>
                             <span>
                               {roomName(b.room)} · {b.guests} pers. · jusqu’au {dayLabel(b.checkOut)}
                             </span>

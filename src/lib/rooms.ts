@@ -34,7 +34,7 @@ const loadRooms = unstable_cache(
       basePrice: Number(r.basePrice),
       extraGuestPrice: r.extraGuestPrice === null ? null : Number(r.extraGuestPrice),
     })),
-  ["site-rooms"],
+  ["site-rooms-v2"],
   { tags: [ROOMS_TAG], revalidate: 86_400 },
 );
 

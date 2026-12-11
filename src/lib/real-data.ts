@@ -70,11 +70,11 @@ const largeEn = (name: string) => ({
 });
 
 export const REAL_ROOMS: RealRoom[] = [
-  { slug: "razane", order: 1, basePrice: 85, extraGuestPrice: null, maxAdults: 2, sizeM2: 20, amenities: AMENITIES, photoKeys: roomPhotos("razane", 9), fr: smallFr("Razane"), en: smallEn("Razane"), es: smallEs("Razane") },
+  { slug: "razane", order: 1, basePrice: 85, extraGuestPrice: null, maxAdults: 2, sizeM2: 20, amenities: AMENITIES, photoKeys: roomPhotos("razane", 9), fr: smallFr("Razan"), en: smallEn("Razan"), es: smallEs("Razan") },
   { slug: "sara", order: 2, basePrice: 110, extraGuestPrice: 20, maxAdults: 3, sizeM2: 30, amenities: AMENITIES, photoKeys: roomPhotos("sara", 7), fr: largeFr("Sara"), en: largeEn("Sara"), es: largeEs("Sara") },
   { slug: "kenza", order: 3, basePrice: 110, extraGuestPrice: 20, maxAdults: 3, sizeM2: 30, amenities: AMENITIES, photoKeys: roomPhotos("kenza", 6), fr: largeFr("Kenza"), en: largeEn("Kenza"), es: largeEs("Kenza") },
   { slug: "ghita", order: 4, basePrice: 110, extraGuestPrice: 20, maxAdults: 3, sizeM2: 30, amenities: AMENITIES, photoKeys: roomPhotos("ghita", 6), fr: largeFr("Ghita"), en: largeEn("Ghita"), es: largeEs("Ghita") },
-  { slug: "chahrazad", order: 5, basePrice: 85, extraGuestPrice: null, maxAdults: 2, sizeM2: 20, amenities: AMENITIES, photoKeys: roomPhotos("chahrazad", 9), fr: smallFr("Chahrazad"), en: smallEn("Chahrazad"), es: smallEs("Chahrazad") },
+  { slug: "chahrazad", order: 5, basePrice: 85, extraGuestPrice: null, maxAdults: 2, sizeM2: 20, amenities: AMENITIES, photoKeys: roomPhotos("chahrazad", 9), fr: smallFr("Sheherazade"), en: smallEn("Sheherazade"), es: smallEs("Sheherazade") },
   { slug: "amira", order: 6, basePrice: 110, extraGuestPrice: 20, maxAdults: 3, sizeM2: 30, amenities: AMENITIES, photoKeys: roomPhotos("amira", 9), fr: largeFr("Amira"), en: largeEn("Amira"), es: largeEs("Amira") },
 ];
 

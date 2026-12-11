@@ -4,7 +4,8 @@ import { requireUser } from "@/lib/admin/guard";
 import { db } from "@/lib/db";
 import { todayMarrakech, toISO } from "@/lib/rates";
 import { setBookingStatus } from "./actions";
-import { BOOKING_SOURCES, sourceLabel } from "@/lib/admin/booking-sources";
+import { BOOKING_SOURCES } from "@/lib/admin/booking-sources";
+import { ChannelLogo } from "@/components/admin/ChannelLogo";
 import { getSettings } from "@/lib/settings";
 import { BookingWindowHost, NewBookingButton, OpenBooking } from "@/components/admin/booking/BookingWindowHost";
 import type { AdminBooking } from "@/components/admin/booking/BookingDialog";
@@ -109,7 +110,9 @@ export default async function AdminBookings({ searchParams }: { searchParams: Pr
       <nav className="db-adm-tabs db-adm-tabs--src" aria-label="Filtrer par canal">
         <Link href="/admin/bookings" className={!source ? "db-adm-tab is-active" : "db-adm-tab"}>Tous les canaux</Link>
         {BOOKING_SOURCES.map((x) => (
-          <Link key={x.key} href={`/admin/bookings?source=${x.key}`} className={source === x.key ? "db-adm-tab is-active" : "db-adm-tab"}>{x.label}</Link>
+          <Link key={x.key} href={`/admin/bookings?source=${x.key}`} className={source === x.key ? "db-adm-tab is-active" : "db-adm-tab"}>
+            <ChannelLogo source={x.key} size={14} withLabel />
+          </Link>
         ))}
       </nav>
       <section className="adm-panel" aria-label="Liste des réservations">
@@ -181,7 +184,7 @@ export default async function AdminBookings({ searchParams }: { searchParams: Pr
                       <td>
                         <span className={`db-adm-pill ${STATUS[b.status]?.cls ?? ""}`}>{STATUS[b.status]?.label ?? b.status}</span>
                         <br />
-                        <span className="db-adm-src">{sourceLabel(b.source)}</span>
+                        <ChannelLogo source={b.source} size={14} withLabel className="db-adm-src" />
                         {b.status === "PAYMENT_PENDING" && (
                           <>
                             <br />

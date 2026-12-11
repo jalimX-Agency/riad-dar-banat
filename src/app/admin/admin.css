@@ -960,3 +960,10 @@ button.db-adm-tab { cursor: pointer; font: inherit; font-size: 13px; }
 .adm-stat-s .is-down { color: var(--adm-danger); }
 @media (max-width: 760px) { .adm-today { grid-template-columns: repeat(2, minmax(0, 1fr)); } .adm-today .adm-stat:nth-child(3) { border-left: 0; } .adm-today .adm-stat:nth-child(n+3) { border-top: 1px solid var(--adm-line-soft); } }
 .adm-week-cell.is-clash { background: var(--adm-danger); color: #fff; font-weight: 800; text-align: center; }
+
+/* Channel logo: brand mark of the platform a booking came from, or a line icon for house channels */
+.adm-channel { display: inline-flex; align-items: center; gap: 6px; vertical-align: -2px; }
+.adm-channel svg { flex: none; }
+.db-adm-tab .adm-channel { vertical-align: -3px; }
+.cc-bar-name .adm-channel { margin-inline-end: 4px; vertical-align: -1px; }
+.cc-bar-name .adm-channel svg { background: #fff; border-radius: 2px; padding: 1px; box-sizing: content-box; }
