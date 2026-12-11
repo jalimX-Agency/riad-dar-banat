@@ -1297,6 +1297,12 @@ h1, h2, h3 {
 .ds-cal-nav button:hover:not(:disabled) { border-color: var(--ink); }
 .ds-cal-nav button:disabled { opacity: .3; cursor: default; }
 .ds-cal-nav svg { width: 18px; height: 18px; stroke-width: 1.5; }
+.ds-cal-month { height: 44px; padding: 0 10px; border: 1px solid var(--line); background: none; color: var(--ink); font: inherit; font-size: .92rem; text-transform: capitalize; cursor: pointer; max-width: 168px; }
+.ds-cal-month:focus-visible { outline: 2px solid var(--gold-500); outline-offset: 1px; }
+@media (max-width: 639px) { .ds-cal-head { flex-wrap: wrap; gap: 10px; } .ds-cal-nav { width: 100%; } .ds-cal-month { flex: 1; max-width: none; } }
+/* The WhatsApp button never sits on a field the guest is typing in. */
+body:has(.db-wizard.is-typing) .db-wa-float { visibility: hidden; }
+@media (max-width: 899px) { .db-wizard-main { padding-bottom: 84px; } }
 .ds-months { display: flex; gap: 32px; }
 .ds-month { width: 294px; }
 .ds-month-title { margin: 0 0 10px; font-family: var(--font-display); font-size: 1.15rem; }

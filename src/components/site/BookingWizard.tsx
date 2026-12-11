@@ -55,6 +55,7 @@ export function BookingWizard({ chosen, cover, checkIn, checkOut, guests, nights
   const [requests, setRequests] = useState("");
   const [extras, setExtras] = useState<string[]>([]);
   const [showErrors, setShowErrors] = useState(false);
+  const [typing, setTyping] = useState(false);
   const mainRef = useRef<HTMLDivElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const fieldRefs = useRef<Partial<Record<Field, HTMLInputElement | null>>>({});
@@ -139,7 +140,11 @@ export function BookingWizard({ chosen, cover, checkIn, checkOut, guests, nights
   };
 
   return (
-    <div className="db-wizard">
+    <div
+      className={typing ? "db-wizard is-typing" : "db-wizard"}
+      onFocus={(e) => setTyping(/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))}
+      onBlur={() => setTyping(false)}
+    >
       <div className="db-wizard-main" ref={mainRef}>
         {/* Phone: the stay in one line, so the first field sits on the first screen. */}
         <p className="db-wizard-mini">

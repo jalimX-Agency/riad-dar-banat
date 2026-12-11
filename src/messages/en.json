@@ -114,7 +114,8 @@
     "errLastName": "Add your last name.",
     "errEmail": "Check the email: it needs an @ and a domain, for example name@gmail.com.",
     "errPhone": "Add a number with the country code, for example +44 7700 900123.",
-    "editDetails": "Edit my details"
+    "editDetails": "Edit my details",
+    "jumpMonth": "Go to month"
   },
   "contact": {
     "title": "Contact",

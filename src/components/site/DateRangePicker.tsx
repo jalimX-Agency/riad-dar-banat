@@ -188,6 +188,26 @@ export function DateRangePicker({ checkIn, checkOut, onChange, labels, locale, w
           <div className="ds-cal-head">
             <p className="ds-cal-hint" aria-live="polite">{!ci || co ? t("pickArrival") : t("pickDeparture")}</p>
             <div className="ds-cal-nav">
+              {/* Jump straight to a month: a stay next autumn is one tap, not eleven. */}
+              <select
+                className="ds-cal-month"
+                aria-label={t("jumpMonth")}
+                value={`${viewYear}-${viewMonth}`}
+                onChange={(e) => {
+                  const [yy, mm] = e.target.value.split("-").map(Number);
+                  setViewYear(yy);
+                  setViewMonth(mm);
+                }}
+              >
+                {Array.from({ length: 24 }, (_, i) => {
+                  const d = new Date(today.getFullYear(), today.getMonth() + i, 1);
+                  return (
+                    <option key={i} value={`${d.getFullYear()}-${d.getMonth()}`}>
+                      {monthFmt.format(d)}
+                    </option>
+                  );
+                })}
+              </select>
               <button type="button" aria-label={t("prevMonth")} onClick={() => shiftMonth(-1)} disabled={atFirstMonth}>
                 <ChevronLeft aria-hidden="true" />
               </button>

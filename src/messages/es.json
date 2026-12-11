@@ -114,7 +114,8 @@
     "errLastName": "Añada su apellido.",
     "errEmail": "Revise el correo: necesita una @ y un dominio, por ejemplo nombre@gmail.com.",
     "errPhone": "Añada un número con el prefijo del país, por ejemplo +34 612 34 56 78.",
-    "editDetails": "Modificar mis datos"
+    "editDetails": "Modificar mis datos",
+    "jumpMonth": "Ir al mes"
   },
   "contact": {
     "address": "Medina, Marrakech, Marruecos",
