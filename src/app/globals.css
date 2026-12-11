@@ -98,56 +98,51 @@ h1, h2, h3 {
   
   
   
+  /* Menu toggle: two hairlines in the text colour, no frame. Gold stays for the one action. */
   .db-nav-burger {
     display: inline-flex;
     flex-direction: column;
     justify-content: center;
+    align-items: flex-end;
     gap: 7px;
     width: 44px;
     height: 44px;
-    padding: 0 11px;
-    border: 1px solid currentColor;
+    margin-right: -10px;
+    padding: 0 10px;
+    border: 0;
     background: transparent;
     color: inherit;
     cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
   }
   @media (min-width: 860px) { .db-nav-burger { display: none; } }
   .db-nav-burger span {
     display: block;
+    width: 24px;
     height: 1.5px;
     background: currentColor;
-    transition: transform 300ms ease;
+    transition: transform 300ms ease, width 300ms ease;
   }
-  .db-nav-burger.is-open span:first-child { transform: translateY(8.5px) rotate(45deg); }
-  .db-nav-burger.is-open span:nth-child(2) { opacity: 0; }
-  .db-nav-burger.is-open span:last-child { transform: translateY(-8.5px) rotate(-45deg); }
-  
-  /* Phone header: emblem, gold book button, hamburger (FR/EN inside menu) */
+  .db-nav-burger span:last-child { width: 16px; }
+  .db-nav-burger:hover span:last-child { width: 24px; }
+  .db-nav-burger:focus-visible { outline: 2px solid var(--gold-500); outline-offset: 2px; }
+  /* Over the hero photo the lines need a little shade to read on a bright frame. */
+  .db-nav-bar.is-top .db-nav-burger span { box-shadow: 0 0 8px rgb(1 28 14 / 0.55); }
+  .db-nav-burger.is-open span { box-shadow: none; }
+  .db-nav-burger.is-open span:first-child { transform: translateY(4.25px) rotate(45deg); }
+  .db-nav-burger.is-open span:last-child { width: 24px; transform: translateY(-4.25px) rotate(-45deg); }
+
+  /* Phone header: emblem, gold book button, menu lines (FR/EN inside menu) */
   @media (max-width: 859px) {
     .db-nav-inner { gap: 10px; }
     .db-nav-logo { min-width: 44px; }
     .db-nav-logo .logo-gold, .db-nav-logo .logo-green { display: none; }
     .db-nav-logo .logo-emblem { display: block; height: 40px; width: auto; aspect-ratio: 1; object-fit: contain; }
-    .db-nav-actions { gap: 12px; }
-    
-    .db-nav-actions .db-btn { padding: 9px 14px; font-size: 0.82rem; white-space: nowrap; }
-    /* Hamburger button: gold disc with dark lines (visible on iOS over the hero video), becomes an X when open */
-    .db-nav-burger {
-      width: 44px;
-      height: 44px;
-      padding: 0 12px;
-      border: none;
-      border-radius: 999px;
-      background: var(--gold-500);
-      color: var(--green-950);
-      box-shadow: 0 2px 10px rgb(1 28 14 / 0.35);
-      -webkit-appearance: none;
-      appearance: none;
-      touch-action: manipulation;
-      -webkit-tap-highlight-color: transparent;
-    }
-    .db-nav-burger span { height: 2px; border-radius: 2px; }
-    .db-nav-bar.is-solid .db-nav-burger { color: var(--green-950); }
+    .db-nav-actions { gap: 14px; }
+    .db-nav-actions .db-btn { min-height: 40px; padding: 0 18px; font-size: 0.86rem; white-space: nowrap; box-shadow: none; }
   }
   .db-nav-menu {
     position: fixed;
@@ -713,7 +708,6 @@ h1, h2, h3 {
 /* Phone bar keeps the language switch inside the opened menu only */
 @media (max-width: 859px) {
   .db-nav-actions .db-lang { display: none; }
-  .db-nav-actions .db-btn--main { padding-inline: 18px; }
 }
 
 .db-wa-float { position: fixed; right: 20px; bottom: 20px; z-index: 60; width: 58px; height: 58px; border-radius: 50%; background: #25d366; color: #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 12px 28px rgba(7,48,26,.35); }
