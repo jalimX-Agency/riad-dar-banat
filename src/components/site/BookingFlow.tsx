@@ -1,9 +1,10 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { StayBar } from "@/components/site/StayBar";
 import {
   BookingWizard,
+  stayDate,
   type WizardValues,
 } from "@/components/site/BookingWizard";
 import Image from "next/image";
@@ -69,6 +70,17 @@ export function BookingFlow({
   const [roomInfo, setRoomInfo] =
     useState<Awaited<ReturnType<typeof getRoomForBooking>>>(null);
   const [roomUnavailable, setRoomUnavailable] = useState(false);
+  const doneRef = useRef<HTMLHeadingElement>(null);
+  const lastStep = useRef<Step>(step);
+
+  // A new screen (the form, the thank-you) opens at the top, heading focused:
+  // without this the guest stays at the scroll position of the old screen.
+  useEffect(() => {
+    if (lastStep.current === step) return;
+    lastStep.current = step;
+    if (step === "details" || step === "done") window.scrollTo({ top: 0 });
+    if (step === "done") doneRef.current?.focus({ preventScroll: true });
+  }, [step]);
 
   // Direct "book this room" entry: load the room card so the guest lands
   // on one form (room + dates + details), same booking system.
@@ -166,9 +178,12 @@ export function BookingFlow({
   }
 
   if (step === "done" && chosen) {
+    const colon = locale === "fr" ? " : " : ": ";
     return (
       <div className="max-w-[68ch]">
-        <h2 className="text-display-m">{t("doneTitle")}</h2>
+        <h1 className="text-display-m" ref={doneRef} tabIndex={-1}>
+          {t("doneTitle")}
+        </h1>
         <p className="mt-6 text-lead">{t("doneLead")}</p>
         <div className="mt-10 grid gap-2 border-t border-line pt-6">
           <p>
@@ -176,16 +191,17 @@ export function BookingFlow({
             {t("adults", { count: guests })}
           </p>
           <p>
-            {t("arrival")} : {checkIn} · {t("departure")} : {checkOut}
+            {t("arrival")}{colon}{stayDate(checkIn, locale, "long")} · {t("departure")}{colon}
+            {stayDate(checkOut, locale, "long")}
           </p>
           <p>
-            {t("total")} :{" "}
+            {t("total")}{colon}
             <strong>
               {formatPrice(chosen.totalPrice, chosen.currency, locale)}
             </strong>{" "}
-            · {t("deposit")} :{" "}
+            · {t("deposit")}{colon}
             {formatPrice(chosen.depositDue, chosen.currency, locale)} ·{" "}
-            {t("balance")} :{" "}
+            {t("balance")}{colon}
             {formatPrice(
               chosen.totalPrice - chosen.depositDue,
               chosen.currency,
@@ -193,7 +209,7 @@ export function BookingFlow({
             )}
           </p>
           <p>
-            {t("reference")} : <strong>{reference}</strong>
+            {t("reference")}{colon}<strong>{reference}</strong>
           </p>
         </div>
         {bookingPath && (
@@ -292,7 +308,7 @@ export function BookingFlow({
         />
       )}
 
-      {error && (
+      {error && step !== "details" && (
         <p role="alert" className="mt-6 font-semibold text-error">
           {error}
         </p>
@@ -373,7 +389,7 @@ export function BookingFlow({
 
       {step === "details" && chosen && (
         <div className="mt-4">
-          <h2 className="db-wizard-heading">{t("completeTitle")}</h2>
+          <h1 className="db-wizard-heading">{t("completeTitle")}</h1>
           <p className="db-wizard-lead">{t("completeLead")}</p>
           <BookingWizard
             chosen={chosen}
@@ -383,6 +399,7 @@ export function BookingFlow({
             guests={guests}
             nights={nights}
             busy={busy}
+            error={error}
             onBack={() => setStep("results")}
             onSubmit={(values) => void onSubmitBooking(values)}
           />

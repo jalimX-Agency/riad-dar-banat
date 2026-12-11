@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import type { RoomAvailability } from "@/lib/booking";
@@ -21,13 +21,27 @@ type Props = {
   guests: number;
   nights: number;
   busy: boolean;
+  /** A submit error, shown beside the confirm button. */
+  error?: string | null;
   onBack: () => void;
   onSubmit: (values: WizardValues) => void;
 };
 
 const EXTRAS = ["shuttle", "massage", "excursion", "dinner"] as const;
+const LAST = 3;
 
-export function BookingWizard({ chosen, cover, checkIn, checkOut, guests, nights, busy, onBack, onSubmit }: Props) {
+type Field = "firstName" | "lastName" | "email" | "phone";
+
+export function stayDate(iso: string, locale: string, weekday: "short" | "long" = "short") {
+  return new Intl.DateTimeFormat(locale === "fr" ? "fr-FR" : locale === "es" ? "es-ES" : "en-GB", {
+    weekday,
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  }).format(new Date(`${iso}T12:00:00`));
+}
+
+export function BookingWizard({ chosen, cover, checkIn, checkOut, guests, nights, busy, error, onBack, onSubmit }: Props) {
   const t = useTranslations("book");
   const tRoom = useTranslations("room");
   const locale = useLocale();
@@ -40,25 +54,37 @@ export function BookingWizard({ chosen, cover, checkIn, checkOut, guests, nights
   const [arrivalTime, setArrivalTime] = useState("");
   const [requests, setRequests] = useState("");
   const [extras, setExtras] = useState<string[]>([]);
-  const [showError, setShowError] = useState(false);
+  const [showErrors, setShowErrors] = useState(false);
+  const mainRef = useRef<HTMLDivElement>(null);
+  const titleRef = useRef<HTMLHeadingElement>(null);
+  const fieldRefs = useRef<Partial<Record<Field, HTMLInputElement | null>>>({});
+  const shownStep = useRef(step);
 
-  const fmtDate = (iso: string) =>
-    new Intl.DateTimeFormat(locale === "fr" ? "fr-FR" : locale === "es" ? "es-ES" : "en-GB", {
-      weekday: "short",
-      day: "numeric",
-      month: "long",
-      year: "numeric",
-    }).format(new Date(`${iso}T12:00:00`));
+  // Every step opens at its own title: the guest never lands mid-form.
+  useEffect(() => {
+    if (shownStep.current === step) return;
+    shownStep.current = step;
+    mainRef.current?.scrollIntoView({ block: "start" });
+    titleRef.current?.focus({ preventScroll: true });
+  }, [step]);
 
-  const detailsValid = firstName.trim().length >= 1 && lastName.trim().length >= 1 && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.trim()) && phone.trim().length >= 6;
+  const fieldErrors: Partial<Record<Field, string>> = {};
+  if (!firstName.trim()) fieldErrors.firstName = t("errFirstName");
+  if (!lastName.trim()) fieldErrors.lastName = t("errLastName");
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.trim())) fieldErrors.email = t("errEmail");
+  if (phone.replace(/\D/g, "").length < 6) fieldErrors.phone = t("errPhone");
+  const shown = showErrors ? fieldErrors : {};
 
   function next() {
-    if (step === 1 && !detailsValid) {
-      setShowError(true);
-      return;
+    if (step === 1) {
+      const first = (["firstName", "lastName", "email", "phone"] as Field[]).find((f) => fieldErrors[f]);
+      if (first) {
+        setShowErrors(true);
+        fieldRefs.current[first]?.focus();
+        return;
+      }
     }
-    setShowError(false);
-    setStep((s) => Math.min(4, s + 1));
+    setStep((s) => Math.min(LAST, s + 1));
   }
 
   function confirm() {
@@ -75,14 +101,64 @@ export function BookingWizard({ chosen, cover, checkIn, checkOut, guests, nights
     });
   }
 
-  const steps = [t("stepDetails"), t("stepArrival"), t("stepExtras"), t("stepReview")];
+  const steps = [t("stepDetails"), t("stepArrival"), t("stepReview")];
+  const total = formatPrice(chosen.totalPrice, chosen.currency, locale);
+
+  const input = (
+    field: Field,
+    label: string,
+    value: string,
+    set: (v: string) => void,
+    extra: React.InputHTMLAttributes<HTMLInputElement>,
+    hint?: string,
+  ) => {
+    const err = shown[field];
+    const hintId = `bw-${field}-hint`;
+    return (
+      <label className="db-wizard-field">
+        <span>{label} *</span>
+        <input
+          ref={(el) => {
+            fieldRefs.current[field] = el;
+          }}
+          value={value}
+          onChange={(e) => set(e.target.value)}
+          required
+          aria-invalid={err ? true : undefined}
+          aria-describedby={err || hint ? hintId : undefined}
+          enterKeyHint="next"
+          {...extra}
+        />
+        {err ? (
+          <small id={hintId} className="db-wizard-field-error">{err}</small>
+        ) : (
+          hint && <small id={hintId}>{hint}</small>
+        )}
+      </label>
+    );
+  };
 
   return (
     <div className="db-wizard">
-      <div className="db-wizard-main">
+      <div className="db-wizard-main" ref={mainRef}>
+        {/* Phone: the stay in one line, so the first field sits on the first screen. */}
+        <p className="db-wizard-mini">
+          <strong>{chosen.name}</strong>
+          <span>
+            {stayDate(checkIn, locale)} → {stayDate(checkOut, locale)}
+          </span>
+          <span>
+            {t("nights", { count: nights })} · {t("adults", { count: guests })} · <strong>{total}</strong>
+          </span>
+        </p>
+
         <ol className="db-wizard-steps" aria-label={t("stepsLabel")}>
           {steps.map((label, i) => (
-            <li key={label} className={step === i + 1 ? "is-active" : step > i + 1 ? "is-done" : ""}>
+            <li
+              key={label}
+              className={step === i + 1 ? "is-active" : step > i + 1 ? "is-done" : ""}
+              aria-current={step === i + 1 ? "step" : undefined}
+            >
               <span className="db-wizard-step-num">{i + 1}</span>
               <span>{label}</span>
             </li>
@@ -91,79 +167,61 @@ export function BookingWizard({ chosen, cover, checkIn, checkOut, guests, nights
 
         {step === 1 && (
           <div className="db-wizard-panel">
-            <h3 className="db-wizard-title">{t("stepDetails")}</h3>
+            <h2 className="db-wizard-title" ref={titleRef} tabIndex={-1}>{t("stepDetails")}</h2>
             <div className="db-wizard-grid">
-              <label className="db-wizard-field">
-                <span>{t("firstName")} *</span>
-                <input value={firstName} onChange={(e) => setFirstName(e.target.value)} autoComplete="given-name" required />
-              </label>
-              <label className="db-wizard-field">
-                <span>{t("lastName")} *</span>
-                <input value={lastName} onChange={(e) => setLastName(e.target.value)} autoComplete="family-name" required />
-              </label>
-              <label className="db-wizard-field">
-                <span>{t("email")} *</span>
-                <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" required />
-                <small>{t("emailHint")}</small>
-              </label>
-              <label className="db-wizard-field">
-                <span>{t("phone")} *</span>
-                <input type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="+212 6 00 00 00 00" autoComplete="tel" required />
-                <small>{t("phoneHint")}</small>
-              </label>
+              {input("firstName", t("firstName"), firstName, setFirstName, { autoComplete: "given-name", autoCapitalize: "words" })}
+              {input("lastName", t("lastName"), lastName, setLastName, { autoComplete: "family-name", autoCapitalize: "words" })}
+              {input("email", t("email"), email, setEmail, { type: "email", autoComplete: "email", autoCapitalize: "none", spellCheck: false }, t("emailHint"))}
+              {input("phone", t("phone"), phone, setPhone, { type: "tel", autoComplete: "tel", placeholder: "+212 6 00 00 00 00" }, t("phoneHint"))}
               <label className="db-wizard-field db-wizard-field--wide">
                 <span>{t("country")}</span>
-                <input value={country} onChange={(e) => setCountry(e.target.value)} autoComplete="country-name" />
+                <input value={country} onChange={(e) => setCountry(e.target.value)} autoComplete="country-name" enterKeyHint="next" />
               </label>
             </div>
-            {showError && <p role="alert" className="db-wizard-error">{t("detailsError")}</p>}
           </div>
         )}
 
         {step === 2 && (
           <div className="db-wizard-panel">
-            <h3 className="db-wizard-title">{t("stepArrival")}</h3>
+            <h2 className="db-wizard-title" ref={titleRef} tabIndex={-1}>{t("stepArrival")}</h2>
             <div className="db-wizard-grid">
-              <label className="db-wizard-field">
+              <label className="db-wizard-field db-wizard-field--wide">
                 <span>{t("arrivalTime")}</span>
-                <select value={arrivalTime} onChange={(e) => setArrivalTime(e.target.value)}>
+                <select aria-label={t("arrivalTime")} value={arrivalTime} onChange={(e) => setArrivalTime(e.target.value)}>
                   <option value="">{t("arrivalTimeUnknown")}</option>
                   {["13:00", "14:00", "15:00", "16:00", "17:00", "18:00", "19:00", "20:00", "21:00", "22:00", "23:00"].map((h) => (
                     <option key={h} value={h}>{h}</option>
                   ))}
                 </select>
-              </label>
-              <label className="db-wizard-field db-wizard-field--wide">
-                <span>{t("requests")}</span>
-                <textarea value={requests} onChange={(e) => setRequests(e.target.value)} rows={4} placeholder={t("requestsPlaceholder")} />
+                <small>{tRoom("checkInOut", { in: "13:00", out: "12:00" })}</small>
               </label>
             </div>
-            <p className="db-wizard-note">{tRoom("checkInOut", { in: "13:00", out: "12:00" })}</p>
+            <fieldset className="db-wizard-extras-set">
+              <legend>{t("extrasTitle")}</legend>
+              <p className="db-wizard-note">{t("extrasLead")}</p>
+              <div className="db-wizard-extras">
+                {EXTRAS.map((x) => (
+                  <label key={x} className={extras.includes(x) ? "db-wizard-extra is-on" : "db-wizard-extra"}>
+                    <input
+                      type="checkbox"
+                      checked={extras.includes(x)}
+                      onChange={(e) => setExtras((prev) => (e.target.checked ? [...prev, x] : prev.filter((v) => v !== x)))}
+                    />
+                    <span>{t(`extra_${x}`)}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+            <label className="db-wizard-field db-wizard-field--wide db-wizard-requests">
+              <span>{t("requests")}</span>
+              <textarea value={requests} onChange={(e) => setRequests(e.target.value)} rows={3} placeholder={t("requestsPlaceholder")} />
+            </label>
           </div>
         )}
 
-        {step === 3 && (
+        {step === LAST && (
           <div className="db-wizard-panel">
-            <h3 className="db-wizard-title">{t("stepExtras")}</h3>
-            <p className="db-wizard-note">{t("extrasLead")}</p>
-            <div className="db-wizard-extras">
-              {EXTRAS.map((x) => (
-                <label key={x} className={extras.includes(x) ? "db-wizard-extra is-on" : "db-wizard-extra"}>
-                  <input
-                    type="checkbox"
-                    checked={extras.includes(x)}
-                    onChange={(e) => setExtras((prev) => (e.target.checked ? [...prev, x] : prev.filter((v) => v !== x)))}
-                  />
-                  <span>{t(`extra_${x}`)}</span>
-                </label>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {step === 4 && (
-          <div className="db-wizard-panel">
-            <h3 className="db-wizard-title">{t("stepReview")}</h3>
+            <h2 className="db-wizard-title" ref={titleRef} tabIndex={-1}>{t("stepReview")}</h2>
             <dl className="db-wizard-review">
               <div><dt>{t("name")}</dt><dd>{firstName} {lastName}</dd></div>
               <div><dt>{t("email")}</dt><dd>{email}</dd></div>
@@ -173,20 +231,23 @@ export function BookingWizard({ chosen, cover, checkIn, checkOut, guests, nights
               {extras.length > 0 && <div><dt>{t("extrasTitle")}</dt><dd>{extras.map((x) => t(`extra_${x}`)).join(", ")}</dd></div>}
               {requests && <div><dt>{t("requests")}</dt><dd>{requests}</dd></div>}
             </dl>
+            <button type="button" className="db-wizard-edit" onClick={() => setStep(1)}>{t("editDetails")}</button>
             <p className="db-wizard-note">{t("reviewLead")}</p>
           </div>
         )}
 
+        {error && step === LAST && (
+          <p role="alert" className="db-wizard-error">{error}</p>
+        )}
+
         <div className="db-wizard-actions">
-          {step > 1 ? (
-            <button type="button" className="db-wizard-back" onClick={() => setStep((s) => s - 1)}>{t("backStep")}</button>
+          <button type="button" className="db-wizard-back" onClick={step > 1 ? () => setStep((s) => s - 1) : onBack}>
+            {t("backStep")}
+          </button>
+          {step < LAST ? (
+            <button type="button" className="db-btn db-btn--main db-wizard-next" onClick={next}>{t("continue")}</button>
           ) : (
-            <button type="button" className="db-wizard-back" onClick={onBack}>{t("backStep")}</button>
-          )}
-          {step < 4 ? (
-            <button type="button" className="db-btn db-btn--main db-wizard-next" onClick={next}>{t("continue")} →</button>
-          ) : (
-            <button type="button" className="db-btn db-btn--main db-wizard-next" onClick={confirm} disabled={busy}>
+            <button type="button" className="db-btn db-btn--main db-wizard-next" onClick={confirm} disabled={busy} aria-busy={busy || undefined}>
               {busy ? t("sending") : t("confirmBooking")}
             </button>
           )}
@@ -194,25 +255,24 @@ export function BookingWizard({ chosen, cover, checkIn, checkOut, guests, nights
         <p className="db-wizard-note db-wizard-nopay">{t("noPaymentNow")}</p>
       </div>
 
-      <aside className="db-wizard-summary">
+      <aside className="db-wizard-summary" aria-label={chosen.name}>
         {cover && <Image src={cover} alt={chosen.name} width={720} height={480} sizes="(max-width: 900px) 100vw, 360px" className="db-wizard-photo" />}
         <div className="db-wizard-summary-body">
-          <p className="db-wizard-kicker">{t("roomLabel")}</p>
-          <h3 className="db-wizard-room">{chosen.name}</h3>
+          <h2 className="db-wizard-room">{chosen.name}</h2>
           <ul className="db-wizard-facts">
-            <li>{fmtDate(checkIn)} → {fmtDate(checkOut)}</li>
+            <li>{stayDate(checkIn, locale)} → {stayDate(checkOut, locale)}</li>
             <li>{t("nights", { count: nights })}</li>
             <li>{t("adults", { count: guests })}</li>
             <li>{t("breakfastIncluded")}</li>
           </ul>
           <div className="db-wizard-price">
             <p><span>{t("perNightLabel")}</span><span>{formatPrice(chosen.nightlyPrice, chosen.currency, locale)}</span></p>
-            <p className="db-wizard-total"><span>{t("total")}</span><strong>{formatPrice(chosen.totalPrice, chosen.currency, locale)}</strong></p>
+            <p className="db-wizard-total"><span>{t("total")}</span><strong>{total}</strong></p>
             <p><span>{t("deposit")}</span><strong>{formatPrice(chosen.depositDue, chosen.currency, locale)}</strong></p>
             <p className="db-wizard-muted"><span>{t("balance")}</span><span>{formatPrice(chosen.totalPrice - chosen.depositDue, chosen.currency, locale)}</span></p>
           </div>
           <div className="db-wizard-rules">
-            <p className="db-wizard-kicker">{t("goodToKnow")}</p>
+            <h3>{t("goodToKnow")}</h3>
             <p>{tRoom("checkInOut", { in: "13:00", out: "12:00" })}</p>
             <p>{tRoom("deposit")}</p>
           </div>
