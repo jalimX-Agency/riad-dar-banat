@@ -23,3 +23,44 @@ export async function guestBookingLink(id: string): Promise<string> {
   const b = await db.booking.findUnique({ where: { id }, select: { id: true, locale: true } });
   return b ? bookingUrl(b.id, b.locale) : "";
 }
+
+export type BulkResult = { done: string[]; failed: { id: string; error: string }[] };
+
+/** Cancel several bookings at once (each guest with an e-mail is told, the nights become free). */
+export async function cancelBookings(ids: string[]): Promise<BulkResult> {
+  await requireUser();
+  const { revalidatePath } = await import("next/cache");
+  const out: BulkResult = { done: [], failed: [] };
+  // one by one: each cancellation sends its own e-mail and frees its own nights
+  for (const id of ids.slice(0, 200)) {
+    try {
+      await updateBookingStatus(id, "CANCELLED");
+      out.done.push(id);
+    } catch (e) {
+      out.failed.push({ id, error: e instanceof Error ? e.message : "Annulation impossible." });
+    }
+  }
+  revalidatePath("/admin", "layout");
+  return out;
+}
+
+/** Delete cancelled bookings for good; any other status is refused and left as it is. */
+export async function deleteBookings(ids: string[]): Promise<BulkResult> {
+  await requireUser();
+  const { db } = await import("@/lib/db");
+  const { deleteProof } = await import("@/lib/proofs");
+  const { revalidatePath } = await import("next/cache");
+  const list = ids.slice(0, 200);
+  const cancelled = await db.booking.findMany({ where: { id: { in: list }, status: "CANCELLED" }, select: { id: true } });
+  const ok = cancelled.map((b) => b.id);
+  if (ok.length) {
+    await db.booking.deleteMany({ where: { id: { in: ok }, status: "CANCELLED" } });
+    await Promise.all(ok.map((id) => deleteProof(id).catch(() => undefined)));
+  }
+  revalidatePath("/admin", "layout");
+  const okSet = new Set(ok);
+  return {
+    done: ok,
+    failed: list.filter((id) => !okSet.has(id)).map((id) => ({ id, error: "Seule une réservation annulée peut être supprimée." })),
+  };
+}

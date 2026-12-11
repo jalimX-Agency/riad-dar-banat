@@ -9,6 +9,8 @@ import { toast } from "@/components/admin/Toaster";
 import { cn } from "@/lib/cn";
 import { ChannelLogo } from "@/components/admin/ChannelLogo";
 import { guestBookingLink } from "@/app/admin/(protected)/bookings/actions";
+import { confirmDialog } from "@/components/admin/ConfirmDialog";
+import { useBookingRows } from "./rows";
 
 export type AdminBooking = Omit<CalBooking, "status"> & { status: CalBooking["status"] | "CANCELLED" };
 export type DialogRoom = Pick<CalRoom, "id" | "name" | "maxAdults" | "currency">;
@@ -137,8 +139,18 @@ function Details({ booking: b, rooms, onEdit, onChanged, onGone, today }: { book
   const wa = b.phone.replace(/\D/g, "");
   const stepIndex = STEPS.findIndex((s) => s.key === b.status);
 
-  const act = (status: "PAYMENT_PENDING" | "PAYMENT_REVIEW" | "CONFIRMED" | "CANCELLED") => {
-    if (status === "CANCELLED" && !window.confirm(`Annuler la réservation de ${b.guest} ?${b.email ? " Le client reçoit un e-mail." : ""} Les nuits redeviennent libres.`)) return;
+  const rows = useBookingRows();
+  const act = async (status: "PAYMENT_PENDING" | "PAYMENT_REVIEW" | "CONFIRMED" | "CANCELLED") => {
+    if (
+      status === "CANCELLED" &&
+      !(await confirmDialog({
+        title: `Annuler la réservation de ${b.guest} ?`,
+        body: `${b.email ? "Le client reçoit un e-mail. " : ""}Les nuits redeviennent libres.`,
+        confirm: "Annuler la réservation",
+        danger: true,
+      }))
+    )
+      return;
     setBusy(status);
     start(async () => {
       const r = await setStatusFromCalendar(b.id, status);
@@ -147,8 +159,14 @@ function Details({ booking: b, rooms, onEdit, onChanged, onGone, today }: { book
       if (r.ok) onChanged();
     });
   };
-  const remove = () => {
-    if (!window.confirm(`Supprimer définitivement la réservation de ${b.guest} ? Cette action est irréversible.`)) return;
+  const remove = async () => {
+    if (!(await confirmDialog({ title: `Supprimer définitivement la réservation de ${b.guest} ?`, body: "Cette action est irréversible.", confirm: "Supprimer", danger: true }))) return;
+    // in the bookings list: the window closes and the row goes at once; it comes back with an error if the server refuses
+    if (rows) {
+      onGone();
+      rows.remove([b.id]);
+      return;
+    }
     setBusy("DELETE");
     start(async () => {
       const r = await deleteCancelledBooking(b.id);

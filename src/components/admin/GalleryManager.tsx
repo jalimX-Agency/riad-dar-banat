@@ -1,5 +1,6 @@
 "use client";
 
+import { confirmDialog } from "@/components/admin/ConfirmDialog";
 import { useEffect, useRef, useState, useTransition } from "react";
 import Image from "next/image";
 import { ArrowLeft, ArrowRight, ImagePlus, Loader2, Pencil, Trash2, X } from "lucide-react";
@@ -230,8 +231,8 @@ function PhotoDialog({ photo, onClose }: { photo: GalleryPhoto | null; onClose: 
               type="button"
               className="adm-btn adm-btn--danger"
               disabled={pending}
-              onClick={() => {
-                if (!window.confirm("Supprimer cette photo du site ? Cette action est irréversible.")) return;
+              onClick={async () => {
+                if (!(await confirmDialog({ title: "Supprimer cette photo du site ?", body: "Elle disparaît de la galerie. Cette action est irréversible.", confirm: "Supprimer la photo", danger: true }))) return;
                 const fd = new FormData();
                 fd.set("id", photo.id);
                 start(async () => {

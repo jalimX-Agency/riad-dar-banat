@@ -118,7 +118,7 @@ export default async function AdminRooms() {
                   {room._count.bookings === 0 && (
                     <form action={deleteRoom}>
                       <input type="hidden" name="id" value={room.id} />
-                      <ConfirmSubmit message={`Supprimer définitivement « ${name} » ? Ses photos et textes seront perdus.`} className="rm-link rm-link--danger">
+                      <ConfirmSubmit message={`Supprimer définitivement « ${name} » ? Ses photos et textes seront perdus.`} confirm="Supprimer la chambre" className="rm-link rm-link--danger">
                         Supprimer
                       </ConfirmSubmit>
                     </form>

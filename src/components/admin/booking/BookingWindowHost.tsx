@@ -4,6 +4,7 @@ import { createContext, useCallback, useContext, useMemo, useState } from "react
 import { useRouter } from "next/navigation";
 import { Plus } from "lucide-react";
 import { BookingDialog, type AdminBooking, type DialogRoom } from "./BookingDialog";
+import { BookingRowsProvider } from "./rows";
 
 type Ctx = { open: (id: string) => void; create: () => void };
 const BookingWindowCtx = createContext<Ctx | null>(null);
@@ -30,6 +31,7 @@ export function BookingWindowHost({
   const open = useCallback((id: string) => setWin(id), []);
   const create = useCallback(() => setWin("new"), []);
   const ctx = useMemo(() => ({ open, create }), [open, create]);
+  const rows = useMemo(() => bookings.map((b) => ({ id: b.id, guest: b.guest, status: b.status })), [bookings]);
   const booking = win && win !== "new" ? bookings.find((b) => b.id === win) : undefined;
   const close = () => {
     setWin(null);
@@ -45,9 +47,11 @@ export function BookingWindowHost({
 
   return (
     <BookingWindowCtx.Provider value={ctx}>
-      {children}
-      {win === "new" && <BookingDialog mode="create" {...common} />}
-      {booking && <BookingDialog key={booking.id} mode="view" booking={booking} {...common} />}
+      <BookingRowsProvider rows={rows}>
+        {children}
+        {win === "new" && <BookingDialog mode="create" {...common} />}
+        {booking && <BookingDialog key={booking.id} mode="view" booking={booking} {...common} />}
+      </BookingRowsProvider>
     </BookingWindowCtx.Provider>
   );
 }

@@ -9,18 +9,12 @@ import { ChannelLogo } from "@/components/admin/ChannelLogo";
 import { getSettings } from "@/lib/settings";
 import { BookingWindowHost, NewBookingButton, OpenBooking } from "@/components/admin/booking/BookingWindowHost";
 import type { AdminBooking } from "@/components/admin/booking/BookingDialog";
+import { BookingPill, BookingRow, SelectAllHead } from "@/components/admin/booking/rows";
 
 export const dynamic = "force-dynamic";
 
 const day = (d: Date) => new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(d).replace(/\./g, "");
 const money = (n: number, c: string) => `${new Intl.NumberFormat("fr-FR").format(n)} ${c === "EUR" ? "€" : c}`;
-const STATUS: Record<string, { label: string; cls: string }> = {
-  REQUESTED: { label: "En attente", cls: "db-adm-pill--req" },
-  PAYMENT_PENDING: { label: "Paiement en attente", cls: "db-adm-pill--pay" },
-  PAYMENT_REVIEW: { label: "Paiement en vérification", cls: "db-adm-pill--rev" },
-  CONFIRMED: { label: "Confirmée", cls: "db-adm-pill--conf" },
-  CANCELLED: { label: "Annulée", cls: "db-adm-pill--can" },
-};
 const TABS = [
   { key: "", label: "Toutes" },
   { key: "REQUESTED", label: "En attente" },
@@ -131,6 +125,7 @@ export default async function AdminBookings({ searchParams }: { searchParams: Pr
             <table className="db-adm-table">
               <thead>
                 <tr>
+                  <SelectAllHead />
                   <th scope="col">Client</th>
                   <th scope="col">Chambre</th>
                   <th scope="col">Séjour</th>
@@ -153,7 +148,7 @@ export default async function AdminBookings({ searchParams }: { searchParams: Pr
                   const ageH = Math.floor((nowMs - b.updatedAt.getTime()) / 3600000);
                   const overdue = b.status === "PAYMENT_PENDING" && settings.depositDeadlineHours > 0 && ageH > settings.depositDeadlineHours;
                   return (
-                    <tr key={b.id}>
+                    <BookingRow key={b.id} id={b.id} guest={b.guestName}>
                       <td>
                         <OpenBooking id={b.id} className="db-adm-rowlink" label={`Ouvrir la réservation de ${b.guestName}`}>
                           {b.guestName}
@@ -182,7 +177,7 @@ export default async function AdminBookings({ searchParams }: { searchParams: Pr
                         <span className="adm-muted">acompte {money(Number(b.depositDue), b.currency)}</span>
                       </td>
                       <td>
-                        <span className={`db-adm-pill ${STATUS[b.status]?.cls ?? ""}`}>{STATUS[b.status]?.label ?? b.status}</span>
+                        <BookingPill id={b.id} status={b.status} />
                         <br />
                         <ChannelLogo source={b.source} size={14} withLabel className="db-adm-src" />
                         {b.status === "PAYMENT_PENDING" && (
@@ -217,7 +212,7 @@ export default async function AdminBookings({ searchParams }: { searchParams: Pr
                           </OpenBooking>
                         </div>
                       </td>
-                    </tr>
+                    </BookingRow>
                   );
                 })}
               </tbody>
@@ -225,7 +220,7 @@ export default async function AdminBookings({ searchParams }: { searchParams: Pr
           </div>
         )}
       </section>
-      <p className="adm-muted mt-4">Cliquez sur un client pour voir, modifier ou annuler sa réservation. Pour fermer des dates, utilisez le calendrier.</p>
+      <p className="adm-muted mt-4">Cliquez sur un client pour voir, modifier ou annuler sa réservation. Cochez plusieurs lignes (Maj + clic pour une suite) pour les annuler ou les supprimer ensemble. Pour fermer des dates, utilisez le calendrier.</p>
     </BookingWindowHost>
   );
 }

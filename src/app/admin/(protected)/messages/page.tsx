@@ -235,7 +235,7 @@ export default async function AdminMessagesPage({ searchParams }: { searchParams
                 </form>
                 <form action={deleteMessage}>
                   <input type="hidden" name="id" value={open.id} />
-                  <ConfirmSubmit message="Supprimer définitivement ce message et ses réponses ? Cette action est irréversible." className="adm-btn adm-btn--danger">
+                  <ConfirmSubmit message="Supprimer définitivement ce message et ses réponses ? Cette action est irréversible." confirm="Supprimer le message" className="adm-btn adm-btn--danger">
                     <Trash2 aria-hidden="true" /> Supprimer
                   </ConfirmSubmit>
                 </form>

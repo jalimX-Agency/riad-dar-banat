@@ -971,3 +971,40 @@ button.db-adm-tab { cursor: pointer; font: inherit; font-size: 13px; }
 .st-reviews li { display: grid; gap: 10px; justify-items: start; padding-bottom: 16px; border-bottom: 1px solid var(--adm-line-soft); }
 .st-reviews li > * { width: 100%; }
 .st-reviews li > .adm-btn { width: auto; }
+
+/* Confirmation window (replaces the browser's confirm) */
+.adm-confirm { margin: auto; padding: 0; border: 0; border-radius: 14px; background: var(--adm-panel); color: var(--ink); font-family: var(--font-body); width: min(440px, calc(100vw - 32px)); box-shadow: 0 24px 60px rgba(1, 28, 14, .22); }
+.adm-confirm::backdrop { background: rgba(1, 28, 14, .38); }
+.adm-confirm-in { display: grid; gap: 10px; padding: 24px 24px 20px; }
+.adm-confirm-icon { width: 22px; height: 22px; color: var(--adm-danger); }
+.adm-confirm h2 { font-size: 17px; font-weight: 700; line-height: 1.35; }
+.adm-confirm p { color: var(--adm-muted); font-size: 14px; line-height: 1.5; }
+.adm-confirm-acts { display: flex; justify-content: flex-end; gap: 8px; margin-top: 10px; }
+.adm-btn--solid-danger { background: var(--adm-danger); border-color: var(--adm-danger); color: #fff; }
+.adm-btn--solid-danger:hover { background: #861a15; border-color: #861a15; }
+@media (max-width: 480px) { .adm-confirm-acts { flex-direction: column-reverse; } .adm-confirm-acts .adm-btn { justify-content: center; } }
+
+/* Bookings list: selection and the floating bulk bar */
+.db-adm-table .db-adm-check { width: 44px; padding-right: 0; }
+.db-adm-check input { width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--green-900); cursor: pointer; }
+.db-adm-table tr.is-selected td { background: #eef3ec; }
+.db-adm-table tr.is-selected:hover td { background: #e6eee3; }
+.adm-bulk { position: fixed; z-index: 90; left: 50%; bottom: 20px; transform: translateX(-50%); display: flex; align-items: center; gap: 6px; padding: 8px 8px 8px 18px; border-radius: 12px; background: var(--green-950); color: var(--plaster); box-shadow: 0 14px 34px rgba(1, 28, 14, .3); font-size: 14px; max-width: calc(100vw - 24px); }
+.adm-bulk-n { margin-right: 10px; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.adm-bulk-btn { display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 0 14px; border: 1px solid rgb(244 239 226 / .28); border-radius: 8px; background: transparent; color: inherit; font: inherit; font-weight: 600; white-space: nowrap; cursor: pointer; }
+.adm-bulk-btn svg { width: 16px; height: 16px; }
+.adm-bulk-btn:hover:not(:disabled) { background: rgb(244 239 226 / .1); border-color: rgb(244 239 226 / .5); }
+.adm-bulk-btn--danger:not(:disabled) { background: #b8322b; border-color: #b8322b; }
+.adm-bulk-btn--danger:hover:not(:disabled) { background: #a3211b; border-color: #a3211b; }
+.adm-bulk-btn:disabled { opacity: .45; cursor: default; }
+.adm-bulk-x { display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 8px; background: none; color: inherit; cursor: pointer; }
+.adm-bulk-x:hover { background: rgb(244 239 226 / .1); }
+.adm-bulk-x svg { width: 18px; height: 18px; }
+.adm-bulk :focus-visible { outline: 2px solid var(--gold-400); outline-offset: 2px; }
+.db-admin:has(.adm-bulk) .db-adm-main { padding-bottom: 96px; }
+@media (max-width: 640px) {
+  .adm-bulk { left: 12px; right: 12px; bottom: 12px; transform: none; padding-left: 14px; }
+  .adm-bulk-n { margin-right: auto; }
+  .adm-bulk-btn { padding: 0 10px; }
+  .db-admin:has(.adm-bulk) .adm-toasts { bottom: 76px; }
+}

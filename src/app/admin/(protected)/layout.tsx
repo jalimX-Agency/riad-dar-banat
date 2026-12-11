@@ -1,6 +1,7 @@
 import { AdminNav } from "@/components/admin/AdminNav";
 import { KeepSession } from "@/components/admin/KeepSession";
 import { Toaster } from "@/components/admin/Toaster";
+import { ConfirmHost } from "@/components/admin/ConfirmDialog";
 import { requireUser } from "@/lib/admin/guard";
 import { db } from "@/lib/db";
 
@@ -17,6 +18,7 @@ export default async function ProtectedLayout({ children }: { children: React.Re
       </a>
       <KeepSession />
       <Toaster />
+      <ConfirmHost />
       <AdminNav pendingBookings={pendingBookings} unreadMessages={unreadMessages} />
       <div className="db-adm-wrap">
         <main id="adm-main" className="db-adm-main">
