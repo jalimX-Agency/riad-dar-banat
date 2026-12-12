@@ -6,6 +6,8 @@ import { getGallery } from "@/lib/gallery";
 import { photoPicker } from "@/lib/gallery-pick";
 import { pageMetadata } from "@/lib/seo";
 import { getSettings } from "@/lib/settings";
+import { faqJsonLd, getFaq } from "@/lib/faq";
+import { JsonLd } from "@/components/site/JsonLd";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -20,7 +22,7 @@ const digits = (n: string) => n.replace(/[^0-9]/g, "");
 export default async function ContactPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const [t, settings, gallery] = await Promise.all([getTranslations("contact"), getSettings(), getGallery(locale)]);
+  const [t, settings, gallery, faq, tFaq] = await Promise.all([getTranslations("contact"), getSettings(), getGallery(locale), getFaq(locale), getTranslations("faq")]);
   const address = locale === "en" ? settings.addressEn : locale === "es" ? settings.addressEs || settings.addressFr : settings.addressFr;
   const nearby = (locale === "en" ? settings.locationEn : locale === "es" ? settings.locationEs || settings.locationFr : settings.locationFr)
     .split("\n").map((l) => l.trim()).filter(Boolean);
@@ -85,6 +87,21 @@ export default async function ContactPage({ params }: Props) {
           <ContactForm />
         </div>
       </section>
+
+      {faq.length > 0 && (
+        <section className="wrap ct-faq" aria-labelledby="ct-faq-title">
+          <JsonLd data={faqJsonLd(faq, locale)} />
+          <h2 id="ct-faq-title" className="text-display-m">{tFaq("title")}</h2>
+          <dl className="ct-faq-list">
+            {faq.map((f) => (
+              <div key={f.q} className="ct-faq-item">
+                <dt>{f.q}</dt>
+                <dd>{f.a}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )}
     </>
   );
 }

@@ -51,6 +51,7 @@ export default async function RoomPage({ params }: Props) {
   const hotelRoom = {
     "@context": "https://schema.org",
     "@type": "HotelRoom",
+    containedInPlace: { "@id": `${base}/#riad` },
     name: room.name,
     description: room.description || room.tagline,
     url: `${base}${localePath(locale, `/rooms/${room.slug}`)}`,
@@ -79,6 +80,17 @@ export default async function RoomPage({ params }: Props) {
   return (
     <article className="wrap pb-24 pt-32">
       <JsonLd data={hotelRoom} />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Riad Dar Banat", item: `${base}${localePath(locale, "")}` },
+            { "@type": "ListItem", position: 2, name: tRoom("breadcrumbRooms"), item: `${base}${localePath(locale, "/rooms")}` },
+            { "@type": "ListItem", position: 3, name: room.name, item: `${base}${localePath(locale, `/rooms/${room.slug}`)}` },
+          ],
+        }}
+      />
       <div className="drm-layout">
         <div className="drm-main">
           <Link href="/rooms" className="db-btn db-btn--text">

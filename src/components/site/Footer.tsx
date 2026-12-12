@@ -21,6 +21,7 @@ export async function Footer() {
     { href: "/riad", label: nav("riad") },
     { href: "/restaurant", label: nav("restaurant") },
     { href: "/gallery", label: nav("gallery") },
+    { href: "/blog", label: nav("blog") },
     { href: "/book", label: nav("book") },
     { href: "/contact", label: nav("contact") },
   ] as const;

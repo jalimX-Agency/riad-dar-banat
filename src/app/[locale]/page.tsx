@@ -27,6 +27,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return { ...meta, title: { absolute: t("seoTitle") } };
 }
 
+const serviceLabelOf = (s: { fr: string; en: string; es?: string }, locale: string) => (locale === "en" ? s.en || s.fr : locale === "es" ? s.es || s.fr : s.fr || s.en);
+
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
@@ -62,6 +64,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const lodging = {
     "@context": "https://schema.org",
     "@type": "LodgingBusiness",
+    "@id": `${base}/#riad`,
     name: "Riad Dar Banat",
     alternateName: "Dar Banat",
     description: t("description"),
@@ -74,6 +77,16 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       return telephones.length ? { telephone: telephones } : {};
     })(),
     address: { "@type": "PostalAddress", streetAddress: locale === "en" ? settings.addressEn : locale === "es" ? settings.addressEs || settings.addressFr : settings.addressFr, addressLocality: "Marrakech", addressCountry: "MA" },
+    hasMap: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("Riad Dar Banat, Marrakech")}`,
+    ...(settings.checkInTime ? { checkinTime: settings.checkInTime } : {}),
+    ...(settings.checkOutTime ? { checkoutTime: settings.checkOutTime } : {}),
+    ...(settings.services.length
+      ? { amenityFeature: settings.services.map((s) => ({ "@type": "LocationFeatureSpecification", name: serviceLabelOf(s, locale), value: true })) }
+      : {}),
+    // the guest score the owner copied from Booking.com (out of 10), only when both numbers are set
+    ...(Number(settings.reviewScore.replace(",", ".")) > 0 && settings.reviewCount > 0
+      ? { aggregateRating: { "@type": "AggregateRating", ratingValue: Number(settings.reviewScore.replace(",", ".")), bestRating: 10, worstRating: 1, reviewCount: settings.reviewCount } }
+      : {}),
     numberOfRooms: rooms.length,
     ...(prices.length ? { priceRange: `${Math.min(...prices)}–${Math.max(...prices)} ${rooms[0].currency}` } : {}),
     makesOffer: rooms.map((r) => ({

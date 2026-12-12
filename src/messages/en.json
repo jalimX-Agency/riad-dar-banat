@@ -249,7 +249,8 @@
     "gallery": "Gallery",
     "mainLabel": "Main",
     "restaurant": "Restaurant",
-    "story": "Our story"
+    "story": "Our story",
+    "blog": "Journal"
   },
   "notFound": {
     "back": "Back to home",
@@ -331,7 +332,8 @@
     "availableFor": "Available · {nights, plural, one {# night} other {# nights}} · Total {total} · Deposit {deposit}",
     "unavailable": "These dates are not available for this room. Try other dates.",
     "stickyBook": "Book",
-    "seeAllPhotos": "See all {count} photos"
+    "seeAllPhotos": "See all {count} photos",
+    "breadcrumbRooms": "Rooms"
   },
   "rooms": {
     "breakfast": "Breakfast included",
@@ -685,5 +687,57 @@
     "score": "{score}/10",
     "countOn": "{count, plural, one {# review} other {# reviews}} on Booking.com",
     "on": "on Booking.com"
+  },
+  "faq": {
+    "title": "Frequently asked questions",
+    "q": {
+      "times": [
+        "What time are check-in and check-out?",
+        "Check-in is from {in}, check-out until {out}. Arriving later? Write to us and we will wait for you."
+      ],
+      "breakfast": [
+        "Is breakfast included?",
+        "Yes. A Moroccan breakfast is included in the price of every room and is served each morning on the roof terrace."
+      ],
+      "rooms": [
+        "How many rooms does the riad have, and at what price?",
+        "Riad Dar Banat has {count} rooms around the courtyard, from {min} to {max} a night, breakfast included."
+      ],
+      "deposit": [
+        "How do I confirm a booking?",
+        "Choose your dates on the site: a {pct}% deposit confirms the booking, and the rest is paid on arrival."
+      ],
+      "family": [
+        "Can we come with a baby, or as three?",
+        "The large 30 m² rooms sleep two or three guests, and a baby can join free of charge."
+      ],
+      "where": [
+        "Where is the riad?",
+        "In the medina of Marrakech: {address}."
+      ],
+      "booking": [
+        "Can I book somewhere other than this site?",
+        "Yes, the riad is also on Booking.com. Booking direct on this site puts you in touch with the house from your first request."
+      ],
+      "contact": [
+        "How can I reach the house?",
+        "By phone or WhatsApp on {phone}, or with the form on this page. We reply within the day."
+      ]
+    }
+  },
+  "blog": {
+    "title": "The journal",
+    "description": "The Riad Dar Banat journal: life at the riad, the medina of Marrakech and tips to plan your stay.",
+    "lead": "Life in the house, the medina, and what is good to know before you come.",
+    "readMore": "Read the article",
+    "published": "Published {date}",
+    "minutes": "{n} min read",
+    "back": "All articles",
+    "empty": "The first articles are coming soon.",
+    "bookTitle": "Spend a few nights at the riad",
+    "bookLead": "Six rooms around the courtyard, breakfast included.",
+    "bookCta": "See the rooms",
+    "nav": "Journal",
+    "sources": "Sources"
   }
 }
