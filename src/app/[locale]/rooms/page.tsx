@@ -46,7 +46,7 @@ export default async function RoomsPage({ params }: Props) {
       <article className="db-buyout">
         <div className="db-buyout-photo">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={mediaUrl("gallery/patio-01.webp")} alt={t("buyout.title")} loading="lazy" />
+          <img src={mediaUrl("gallery/patio-04.webp")} alt={t("buyout.title")} loading="lazy" />
           <span className="db-buyout-tag">{t("buyout.tag")}</span>
         </div>
         <div className="db-buyout-in">
