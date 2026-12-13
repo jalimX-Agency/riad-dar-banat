@@ -820,6 +820,42 @@
       }
     ],
     "mealsNote": "Meal only: lunch by the pool or dinner with show — 800 DH / adult, 500 DH / child.",
-    "disclaimer": "Activities run by our local partners. Prices per person unless stated; confirmation and timings depend on weather and availability, via WhatsApp."
+    "disclaimer": "Activities run by our local partners. Prices per person unless stated; confirmation and timings depend on weather and availability, via WhatsApp.",
+    "heroKicker": "Activities · Riad Dar Banat",
+    "heroTitle": "Soar above the Atlas Mountains",
+    "heroText": "A tandem paragliding flight over Aguergour and Lake Lalla Takerkoust, curated exclusively for riad guests by Moussa Paragliding Marrakech.",
+    "expKicker": "The experience",
+    "expTitle": "The silence of the sky, the beauty of the Atlas",
+    "expText1": "From the hills of Aguergour, take off gently with a certified pilot and let the wind carry you over green valleys and Lake Lalla Takerkoust. Twenty to thirty minutes of flight, no experience needed — just a few steps, then the sky.",
+    "expText2": "Our concierge takes care of everything: private return transfer from the riad, tea facing the Atlas, and your GoPro photos and video to keep.",
+    "highlights": [
+      {
+        "icon": "🛡️",
+        "title": "Certified pilots",
+        "text": "Experienced pilots, safety first, for every level."
+      },
+      {
+        "icon": "🚐",
+        "title": "Transfer included",
+        "text": "Pickup and drop-off at the riad, effortlessly."
+      },
+      {
+        "icon": "🏔️",
+        "title": "Atlas views",
+        "text": "Mountains, valleys and Lake Lalla Takerkoust beneath you."
+      },
+      {
+        "icon": "📸",
+        "title": "Photos & video",
+        "text": "Your GoPro flight memories, to relive and share."
+      }
+    ],
+    "galleryKicker": "Gallery",
+    "galleryTitle": "In pictures",
+    "ctaKicker": "Concierge",
+    "ctaTitle": "Available upon request",
+    "ctaText": "This experience is arranged by our concierge, subject to weather and availability. Message us and we will take care of the rest.",
+    "contactUs": "Contact us",
+    "waText": "Hello, I would like to book the paragliding activity."
   }
 }

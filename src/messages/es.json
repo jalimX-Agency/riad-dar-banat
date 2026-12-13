@@ -820,6 +820,42 @@
       }
     ],
     "mealsNote": "Solo comida: almuerzo junto a la piscina o cena con espectáculo — 800 DH / adulto, 500 DH / niño.",
-    "disclaimer": "Actividades operadas por nuestros socios locales. Precios por persona salvo indicación; confirmación y horarios según el clima y la disponibilidad, por WhatsApp."
+    "disclaimer": "Actividades operadas por nuestros socios locales. Precios por persona salvo indicación; confirmación y horarios según el clima y la disponibilidad, por WhatsApp.",
+    "heroKicker": "Actividades · Riad Dar Banat",
+    "heroTitle": "Sobrevuele las montañas del Atlas",
+    "heroText": "Un vuelo en parapente biplaza sobre Aguergour y el lago Lalla Takerkoust, organizado en exclusiva para los huéspedes del riad por Moussa Paragliding Marrakech.",
+    "expKicker": "La experiencia",
+    "expTitle": "El silencio del cielo, la belleza del Atlas",
+    "expText1": "Desde las colinas de Aguergour, despegue suavemente con un piloto certificado y deje que el viento lo lleve sobre valles verdes y el lago Lalla Takerkoust. Veinte a treinta minutos de vuelo, sin experiencia necesaria: solo unos pasos, y luego el cielo.",
+    "expText2": "Nuestra conserjería se encarga de todo: traslado privado de ida y vuelta desde el riad, té frente al Atlas y sus fotos y vídeo GoPro de recuerdo.",
+    "highlights": [
+      {
+        "icon": "🛡️",
+        "title": "Pilotos certificados",
+        "text": "Pilotos experimentados, seguridad ante todo, para todos los niveles."
+      },
+      {
+        "icon": "🚐",
+        "title": "Traslado incluido",
+        "text": "Recogida y regreso al riad, sin complicaciones."
+      },
+      {
+        "icon": "🏔️",
+        "title": "Vistas del Atlas",
+        "text": "Montañas, valles y el lago Lalla Takerkoust bajo sus pies."
+      },
+      {
+        "icon": "📸",
+        "title": "Fotos y vídeo",
+        "text": "Sus recuerdos GoPro del vuelo, para revivir y compartir."
+      }
+    ],
+    "galleryKicker": "Galería",
+    "galleryTitle": "En imágenes",
+    "ctaKicker": "Conserjería",
+    "ctaTitle": "Disponible a petición",
+    "ctaText": "Esta experiencia la organiza nuestra conserjería, según el clima y la disponibilidad. Escríbanos y nos encargamos del resto.",
+    "contactUs": "Contáctenos",
+    "waText": "Hola, quiero reservar la actividad de parapente."
   }
 }

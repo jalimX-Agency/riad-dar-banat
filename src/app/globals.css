@@ -1715,3 +1715,38 @@ body:has(.db-wizard.is-typing) .db-wa-float { visibility: hidden; }
 .db-act-price { font-family: var(--font-display); font-size: 1.5rem; color: #173d2c; }
 .db-act-disclaimer { color: #7a8a7e; font-size: .88rem; text-align: center; margin-top: 8px; }
 @media (max-width: 860px) { .db-act-card { grid-template-columns: 1fr; } .db-act-card--flip .db-act-photo { order: 0; } .db-act-photo { min-height: 230px; } .db-act-body { padding: 26px 22px; } }
+.db-lux { background: #fbf7ef; color: #2b2b28; font-family: Georgia, 'Times New Roman', serif; }
+.db-lux-hero { position: relative; min-height: 92vh; display: flex; align-items: flex-end; overflow: hidden; }
+.db-lux-hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
+.db-lux-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(43,43,40,.08) 40%, rgba(43,43,40,.72)); }
+.db-lux-hero-in { position: relative; z-index: 2; padding-bottom: 64px; color: #fff; width: 100%; }
+.db-lux-kicker { font-family: system-ui, sans-serif; text-transform: uppercase; letter-spacing: .22em; font-size: .72rem; font-weight: 800; color: #e8c39a; margin: 0; }
+.db-lux-kicker--terra { color: #a85638; }
+.db-lux-hero h1 { font-size: clamp(2.6rem, 6vw, 4.6rem); line-height: 1.04; margin: 14px 0; font-weight: 500; max-width: 760px; }
+.db-lux-hero-in p { font-family: system-ui, sans-serif; max-width: 560px; line-height: 1.7; color: #f3ead9; }
+.db-lux-badge { display: inline-block; background: rgba(251,247,239,.94); color: #5a4632; padding: 8px 16px; border-radius: 999px; font-family: system-ui, sans-serif; font-weight: 700; font-size: .85rem; margin-top: 18px; }
+.db-lux-split { display: grid; grid-template-columns: 1.05fr .95fr; gap: 56px; align-items: center; padding: 88px 0; }
+.db-lux-arch { width: 100%; height: 560px; object-fit: cover; border-radius: 220px 220px 24px 24px; }
+.db-lux h2, .db-lux-h2 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 500; color: #3d3a2e; margin: 12px 0 18px; line-height: 1.12; }
+.db-lux-lead { font-family: system-ui, sans-serif; line-height: 1.85; color: #5c584c; font-size: 1.05rem; }
+.db-lux-rule { width: 64px; height: 3px; background: #c46a45; border-radius: 2px; margin: 22px 0; }
+.db-lux-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; padding: 10px 0 80px; }
+.db-lux-card { background: #fff; border: 1px solid #eadfca; border-radius: 20px; padding: 28px 24px; height: 100%; transition: .3s; }
+.db-lux-card:hover { transform: translateY(-6px); box-shadow: 0 22px 44px rgba(90,70,50,.14); border-color: #c46a45; }
+.db-lux-icon { width: 52px; height: 52px; border-radius: 50%; background: #f3e7d3; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; margin-bottom: 16px; }
+.db-lux-card h3 { font-size: 1.12rem; margin: 0 0 8px; color: #3d3a2e; }
+.db-lux-card p { font-family: system-ui, sans-serif; color: #6b6658; line-height: 1.65; font-size: .94rem; margin: 0; }
+.db-lux-bento { display: grid; grid-template-columns: 1.4fr 1fr 1fr; grid-auto-rows: 240px; gap: 16px; padding-bottom: 84px; }
+.db-lux-bento figure { margin: 0; overflow: hidden; border-radius: 20px; }
+.db-lux-bento img { width: 100%; height: 100%; object-fit: cover; transition: .5s; }
+.db-lux-bento figure:hover img { transform: scale(1.05); }
+.db-lux-b1 { grid-row: span 2; }
+.db-lux-cta { background: #46523a; color: #f7f1e3; border-radius: 32px; padding: 64px 40px; text-align: center; margin-bottom: 72px; }
+.db-lux-cta h2 { color: #fff; }
+.db-lux-cta p { font-family: system-ui, sans-serif; color: #dfe3d2; line-height: 1.75; max-width: 560px; margin: 0 auto 30px; }
+.db-lux-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+.db-lux-btn { font-family: system-ui, sans-serif; font-weight: 800; text-decoration: none; padding: 16px 30px; border-radius: 999px; transition: .25s; }
+.db-lux-btn:hover { transform: translateY(-3px); }
+.db-lux-btn--wa { background: #25d366; color: #10331c; }
+.db-lux-btn--ghost { background: transparent; color: #fff; border: 2px solid rgba(255,255,255,.7); }
+@media (max-width: 860px) { .db-lux-split { grid-template-columns: 1fr; padding: 56px 0; } .db-lux-cards { grid-template-columns: 1fr 1fr; } .db-lux-bento { grid-template-columns: 1fr 1fr; grid-auto-rows: 180px; } .db-lux-arch { height: 420px; } }

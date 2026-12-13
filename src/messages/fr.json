@@ -820,6 +820,42 @@
       }
     ],
     "mealsNote": "Repas seul : déjeuner au bord de la piscine ou dîner avec spectacle — 800 DH / adulte, 500 DH / enfant.",
-    "disclaimer": "Activités opérées par nos partenaires locaux. Prix par personne sauf mention contraire ; confirmation et horaires selon la météo et les disponibilités, via WhatsApp."
+    "disclaimer": "Activités opérées par nos partenaires locaux. Prix par personne sauf mention contraire ; confirmation et horaires selon la météo et les disponibilités, via WhatsApp.",
+    "heroKicker": "Activités · Riad Dar Banat",
+    "heroTitle": "Survolez les montagnes de l'Atlas",
+    "heroText": "Un vol en parapente biplace au-dessus d'Aguergour et du lac Lalla Takerkoust, organisé en exclusivité pour les hôtes du riad par Moussa Paragliding Marrakech.",
+    "expKicker": "L'expérience",
+    "expTitle": "Le silence du ciel, la beauté de l'Atlas",
+    "expText1": "Depuis les collines d'Aguergour, décollez en douceur avec un pilote certifié et laissez le vent vous porter au-dessus des vallées verdoyantes et du lac Lalla Takerkoust. Vingt à trente minutes de vol, sans aucune expérience nécessaire — juste quelques pas, puis le ciel.",
+    "expText2": "Notre conciergerie s'occupe de tout : transfert privé aller-retour depuis le riad, thé offert face à l'Atlas, et vos photos et vidéo GoPro en souvenir.",
+    "highlights": [
+      {
+        "icon": "🛡️",
+        "title": "Pilotes certifiés",
+        "text": "Des pilotes expérimentés, la sécurité avant tout, pour tous les niveaux."
+      },
+      {
+        "icon": "🚐",
+        "title": "Transfert inclus",
+        "text": "Prise en charge et retour au riad, en toute simplicité."
+      },
+      {
+        "icon": "🏔️",
+        "title": "Vues de l'Atlas",
+        "text": "Montagnes, vallées et lac Lalla Takerkoust sous vos pieds."
+      },
+      {
+        "icon": "📸",
+        "title": "Photos & vidéo",
+        "text": "Vos souvenirs GoPro du vol, à revivre et partager."
+      }
+    ],
+    "galleryKicker": "Galerie",
+    "galleryTitle": "En images",
+    "ctaKicker": "Conciergerie",
+    "ctaTitle": "Disponible sur demande",
+    "ctaText": "Cette expérience est organisée par notre conciergerie, selon la météo et les disponibilités. Écrivez-nous, nous nous occupons du reste.",
+    "contactUs": "Nous contacter",
+    "waText": "Bonjour, je souhaite réserver l'activité parapente."
   }
 }
