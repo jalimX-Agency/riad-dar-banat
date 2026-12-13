@@ -1913,3 +1913,4 @@ body:has(.db-wizard.is-typing) .db-wa-float { visibility: hidden; }
 /* Button hover: text only, no fill */
 .db-lux-btn--wa:hover, .db-lux-btn--gold:hover, .db-buyout-row-btn:hover { background: transparent; color: #2e7d4f; border-color: #2e7d4f; }
 .db-lux-cta2 .db-lux-btn--wa:hover { background: transparent; color: #d9a03a; border-color: #d9a03a; }
+.db-lux-btn--wa:hover, .db-lux-btn--gold:hover, .db-buyout-row-btn:hover { background: transparent; color: #b07d1e; border-color: #b07d1e; }
