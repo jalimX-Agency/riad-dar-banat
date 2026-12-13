@@ -70,7 +70,7 @@ export default async function RoomsPage({ params }: Props) {
         </div>
       </article>
       } suites={<>
-      <div className="mt-10" id="db-rooms-bar">
+      <div id="db-rooms-bar">
         <Suspense>
           <BookingBar />
         </Suspense>

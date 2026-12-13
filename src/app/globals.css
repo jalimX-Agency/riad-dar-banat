@@ -1853,3 +1853,8 @@ body:has(.db-wizard.is-typing) .db-wa-float { visibility: hidden; }
 .db-buyout2-gold { background: #d9a03a; color: #173d2c; box-shadow: 0 16px 34px rgba(217,160,58,.4); }
 .db-buyout2-ghost { border-color: rgba(247,241,227,.65); color: #f7f1e3; }
 .db-lux-btn--wa { background: #d9a03a; color: #173d2c; box-shadow: 0 14px 30px rgba(217,160,58,.35); }
+.db-switch { display: flex; width: 100%; background: #0d2b1e; border: 0; border-radius: 0; padding: 10px; gap: 10px; box-shadow: none; margin: 36px 0 0; }
+.db-switch button { flex: 1; border-radius: 6px; padding: 17px 20px; font-size: .85rem; }
+.db-switch button.on { box-shadow: 0 12px 28px rgba(217,160,58,.45); }
+#db-rooms-bar { border-top: 1px solid rgba(217,160,58,.3); }
+@media (max-width: 860px) { .db-switch button { font-size: .68rem; padding: 15px 6px; } }
