@@ -1910,3 +1910,6 @@ body:has(.db-wizard.is-typing) .db-wa-float { visibility: hidden; }
 .db-lux-kicker--terra { color: #b07d1e; }
 .db-lux-cta2-frame { border-radius: 0; }
 .db-lux-bento img, .db-lux-oc img, .db-lux-acard img, .db-lux-pack img { border-radius: 0; }
+/* Button hover: text only, no fill */
+.db-lux-btn--wa:hover, .db-lux-btn--gold:hover, .db-buyout-row-btn:hover { background: transparent; color: #2e7d4f; border-color: #2e7d4f; }
+.db-lux-cta2 .db-lux-btn--wa:hover { background: transparent; color: #d9a03a; border-color: #d9a03a; }
