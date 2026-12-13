@@ -1873,3 +1873,4 @@ body:has(.db-wizard.is-typing) .db-wa-float { visibility: hidden; }
 .db-buyout-row-btn:hover { background: #d9a03a; border-color: #d9a03a; }
 .db-buyout-row-link { display: inline-block; margin-top: 18px; color: #22302a; text-underline-offset: 4px; }
 @media (max-width: 1100px) { .db-buyout-row { grid-template-columns: 1fr; } .db-buyout-row > img { height: 340px; } .db-buyout-row-guests { text-align: left; } }
+.db-switch button.on { background: #f7f1e3; color: #173d2c; box-shadow: none; }
