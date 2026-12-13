@@ -459,7 +459,35 @@
     "maxGuests": "Hasta {count, plural, one {# huésped} other {# huéspedes}}",
     "chooseDates": "Elegir fechas",
     "soldOut": "Completa en estas fechas",
-    "moreAmenities": "+ {count} servicios"
+    "moreAmenities": "+ {count} servicios",
+    "buyout": {
+      "tag": "Privatización exclusiva",
+      "kicker": "Todo el riad",
+      "title": "Privatización exclusiva: la intimidad marroquí definitiva",
+      "price": "1.200 $",
+      "perNight": "/ noche",
+      "reserve": "Reservar",
+      "concierge": "Contactar conserjería",
+      "note": "Disponibilidad confirmada por nuestro equipo según sus fechas.",
+      "items": [
+        {
+          "icon": "🍳",
+          "text": "Pensión completa — desayuno, almuerzo y cena gourmet preparados por nuestro chef privado"
+        },
+        {
+          "icon": "🏊",
+          "text": "Acceso privado completo a todas las suites, el patio, la terraza y la piscina"
+        },
+        {
+          "icon": "🛎️",
+          "text": "Personal dedicado y conserjería a su servicio"
+        },
+        {
+          "icon": "👥",
+          "text": "Ideal para reuniones familiares, retiros y celebraciones privadas — hasta 16 personas (+ bebés)"
+        }
+      ]
+    }
   },
   "restaurant": {
     "title": "El restaurante",

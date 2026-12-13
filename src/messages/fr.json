@@ -402,7 +402,35 @@
     "maxGuests": "Jusqu'à {count, plural, one {# voyageur} other {# voyageurs}}",
     "chooseDates": "Choisir des dates",
     "soldOut": "Complet à ces dates",
-    "moreAmenities": "+ {count} équipements"
+    "moreAmenities": "+ {count} équipements",
+    "buyout": {
+      "tag": "Privatisation exclusive",
+      "kicker": "Le riad entier",
+      "title": "Privatisation exclusive : l'intimité marocaine ultime",
+      "price": "1 200 $",
+      "perNight": "/ nuit",
+      "reserve": "Réserver",
+      "concierge": "Contacter la conciergerie",
+      "note": "Disponibilité confirmée par notre équipe selon vos dates.",
+      "items": [
+        {
+          "icon": "🍳",
+          "text": "Pension complète — petit-déjeuner, déjeuner et dîner gastronomiques préparés par notre chef privé"
+        },
+        {
+          "icon": "🏊",
+          "text": "Accès privé complet à toutes les suites, au patio, à la terrasse et à la piscine"
+        },
+        {
+          "icon": "🛎️",
+          "text": "Personnel dédié et conciergerie à votre service"
+        },
+        {
+          "icon": "👥",
+          "text": "Idéal réunions de famille, retraites et célébrations privées — jusqu'à 16 personnes (+ bébés)"
+        }
+      ]
+    }
   },
   "footer": {
     "tagline": "Une porte dorée, une cour verte, six chambres dans la médina.",

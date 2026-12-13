@@ -7,6 +7,8 @@ import { formatPrice } from "@/lib/format";
 import { getRooms } from "@/lib/rooms";
 import { getSettings } from "@/lib/settings";
 import { pageMetadata } from "@/lib/seo";
+import { Link } from "@/i18n/navigation";
+import { mediaUrl } from "@/lib/media";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -44,6 +46,30 @@ export default async function RoomsPage({ params }: Props) {
           <BookingBar />
         </Suspense>
       </div>
+
+      <article className="db-buyout">
+        <div className="db-buyout-photo">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={mediaUrl("gallery/patio-01.webp")} alt={t("buyout.title")} loading="lazy" />
+          <span className="db-buyout-tag">{t("buyout.tag")}</span>
+        </div>
+        <div className="db-buyout-in">
+          <p className="db-lux-kicker db-lux-kicker--terra">{t("buyout.kicker")}</p>
+          <h2>{t("buyout.title")}</h2>
+          <div className="db-buyout-price">{t("buyout.price")} <small>{t("buyout.perNight")}</small></div>
+          <div className="db-lux-rule" />
+          <ul className="db-buyout-list">
+            {(t.raw("buyout.items") as { icon: string; text: string }[]).map((item) => (
+              <li key={item.text}><span className="db-buyout-ic" aria-hidden>{item.icon}</span><span>{item.text}</span></li>
+            ))}
+          </ul>
+          <div className="db-lux-btns" style={{ justifyContent: "flex-start" }}>
+            <Link className="db-lux-btn db-buyout-reserve" href="/contact">{t("buyout.reserve")}</Link>
+            <Link className="db-lux-btn db-buyout-ghost" href="/contact">{t("buyout.concierge")}</Link>
+          </div>
+          <p className="db-buyout-note">{t("buyout.note")}</p>
+        </div>
+      </article>
       {rooms.length === 0 && <p className="mt-6 text-ink-muted">{t("empty")}</p>}
       <Suspense fallback={<RoomsFilter rooms={rooms} locale={locale} terms={terms} />}>
         <RoomsFilter rooms={rooms} locale={locale} terms={terms} readDates />

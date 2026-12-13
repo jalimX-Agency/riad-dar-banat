@@ -1786,3 +1786,18 @@ body:has(.db-wizard.is-typing) .db-wa-float { visibility: hidden; }
 .db-lux-note { font-size: .9rem; color: #8a8474; text-align: center; font-family: system-ui, sans-serif; }
 @media (max-width: 900px) { .db-lux-agrid { grid-template-columns: 1fr 1fr; } .db-lux-packs { grid-template-columns: 1fr; } .db-lux-grid { grid-template-columns: 1fr; } }
 @media (max-width: 560px) { .db-lux-agrid { grid-template-columns: 1fr; } }
+.db-buyout { background: #fffdf8; border: 1px solid #e7dcc4; border-radius: 24px; overflow: hidden; box-shadow: 0 24px 54px rgba(90,70,50,.12); display: grid; grid-template-columns: .92fr 1.08fr; margin: 36px 0 8px; font-family: Georgia, 'Times New Roman', serif; }
+.db-buyout-photo { position: relative; min-height: 480px; }
+.db-buyout-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.db-buyout-tag { position: absolute; left: 20px; top: 20px; background: rgba(255,253,248,.94); color: #8a6420; font-weight: 800; font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; padding: 8px 16px; border-radius: 999px; border: 1px solid #e7dcc4; font-family: system-ui, sans-serif; }
+.db-buyout-in { padding: 48px; }
+.db-buyout-in h2 { font-weight: 500; font-size: clamp(2.1rem, 4vw, 3.1rem); line-height: 1.08; color: #33302a; margin: 14px 0 10px; }
+.db-buyout-price { font-size: 3rem; color: #33302a; }
+.db-buyout-price small { font-size: 1rem; color: #8a8474; font-family: system-ui, sans-serif; }
+.db-buyout-list { list-style: none; padding: 0; display: grid; gap: 16px; margin: 0 0 30px; }
+.db-buyout-list li { display: flex; gap: 14px; line-height: 1.6; color: #4c483e; font-family: system-ui, sans-serif; }
+.db-buyout-ic { flex: 0 0 44px; height: 44px; border-radius: 50%; background: #f6ecd7; display: flex; align-items: center; justify-content: center; font-size: 1.15rem; }
+.db-buyout-reserve { background: #c9a227; color: #2b2410; box-shadow: 0 14px 30px rgba(201,162,39,.35); }
+.db-buyout-ghost { border: 2px solid #d8c9a3; color: #6b5a2e; background: transparent; }
+.db-buyout-note { color: #8a8474; font-size: .88rem; margin-top: 18px; line-height: 1.6; font-family: system-ui, sans-serif; }
+@media (max-width: 860px) { .db-buyout { grid-template-columns: 1fr; } .db-buyout-photo { min-height: 280px; } .db-buyout-in { padding: 34px 26px; } }

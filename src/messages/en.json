@@ -402,7 +402,35 @@
     "maxGuests": "Up to {count, plural, one {# guest} other {# guests}}",
     "chooseDates": "Choose dates",
     "soldOut": "Sold out on these dates",
-    "moreAmenities": "+ {count} amenities"
+    "moreAmenities": "+ {count} amenities",
+    "buyout": {
+      "tag": "Exclusive buyout",
+      "kicker": "The entire riad",
+      "title": "Exclusive Riad Buyout: Ultimate Moroccan Privacy",
+      "price": "$1,200",
+      "perNight": "/ night",
+      "reserve": "Reserve",
+      "concierge": "Contact Concierge",
+      "note": "Availability confirmed by our team for your dates.",
+      "items": [
+        {
+          "icon": "🍳",
+          "text": "Full board included — daily gourmet breakfast, lunch & dinner prepared by our private in-house chef"
+        },
+        {
+          "icon": "🏊",
+          "text": "Complete private access to all suites, courtyard, rooftop and swimming pool"
+        },
+        {
+          "icon": "🛎️",
+          "text": "Dedicated staff and concierge at your service"
+        },
+        {
+          "icon": "👥",
+          "text": "Ideal for family gatherings, retreats and private celebrations — up to 16 guests (+ babies)"
+        }
+      ]
+    }
   },
   "footer": {
     "tagline": "A gold door, a green courtyard, six rooms in the medina.",
