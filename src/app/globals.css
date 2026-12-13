@@ -1852,3 +1852,4 @@ body:has(.db-wizard.is-typing) .db-wa-float { visibility: hidden; }
 .db-buyout2-price small { color: #b9c4b2; }
 .db-buyout2-gold { background: #d9a03a; color: #173d2c; box-shadow: 0 16px 34px rgba(217,160,58,.4); }
 .db-buyout2-ghost { border-color: rgba(247,241,227,.65); color: #f7f1e3; }
+.db-lux-btn--wa { background: #d9a03a; color: #173d2c; box-shadow: 0 14px 30px rgba(217,160,58,.35); }
