@@ -1858,3 +1858,18 @@ body:has(.db-wizard.is-typing) .db-wa-float { visibility: hidden; }
 .db-switch button.on { box-shadow: 0 12px 28px rgba(217,160,58,.45); }
 #db-rooms-bar { border-top: 1px solid rgba(217,160,58,.3); }
 @media (max-width: 860px) { .db-switch button { font-size: .68rem; padding: 15px 6px; } }
+.db-buyout-row { display: grid; grid-template-columns: 420px 1fr 110px 190px 270px 220px; gap: 32px; align-items: start; border-top: 1px solid #e2d8c2; border-bottom: 1px solid #e2d8c2; padding: 36px 0; margin: 36px 0 8px; }
+.db-buyout-row > img { width: 100%; height: 520px; object-fit: cover; }
+.db-buyout-row h2 { font-family: Georgia, 'Times New Roman', serif; font-weight: 500; font-size: 2.6rem; color: #173d2c; margin: 0 0 14px; }
+.db-buyout-row-sub { color: #40544a; line-height: 1.7; }
+.db-buyout-row-checks { list-style: none; padding: 0; margin: 22px 0 0; display: grid; gap: 12px; color: #40544a; }
+.db-buyout-row-checks li::before { content: "✓ "; color: #b07d1e; font-weight: 800; }
+.db-buyout-row-guests { font-size: 1.2rem; color: #40544a; text-align: center; }
+.db-buyout-row-price { font-family: Georgia, 'Times New Roman', serif; font-size: 2.3rem; color: #173d2c; }
+.db-buyout-row-price small { display: block; font-size: .85rem; color: #8a8474; font-family: system-ui, sans-serif; margin-top: 6px; line-height: 1.5; }
+.db-buyout-row-terms { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; color: #22302a; }
+.db-buyout-row-terms li::before { content: "✓ "; color: #b07d1e; font-weight: 800; }
+.db-buyout-row-btn { display: block; text-align: center; border: 1px solid #173d2c; color: #173d2c; font-weight: 700; text-decoration: none; padding: 16px 20px; border-radius: 6px; transition: .25s; }
+.db-buyout-row-btn:hover { background: #d9a03a; border-color: #d9a03a; }
+.db-buyout-row-link { display: inline-block; margin-top: 18px; color: #22302a; text-underline-offset: 4px; }
+@media (max-width: 1100px) { .db-buyout-row { grid-template-columns: 1fr; } .db-buyout-row > img { height: 340px; } .db-buyout-row-guests { text-align: left; } }

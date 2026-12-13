@@ -43,30 +43,28 @@ export default async function RoomsPage({ params }: Props) {
       <h1 className="text-display-l">{t("title")}</h1>
       <p className="mt-6 max-w-[60ch] text-lead text-ink-muted">{t("lead")}</p>
       <RoomsSwitch suitesLabel={t("switchSuites")} buyoutLabel={t("switchBuyout")} buyout={
-      <article className="db-buyout2">
+      <article className="db-buyout-row">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={mediaUrl("gallery/patio-04.webp")} alt={t("buyout.title")} loading="lazy" />
-        <div className="db-buyout2-in">
-          <div>
-            <span className="db-buyout2-badge">{t("buyout.tag")}</span>
-            <h2>{t("buyout.title")}</h2>
-            <p className="db-buyout2-lead">{t("buyout.lead")}</p>
-            <div className="db-buyout2-items">
-              {(t.raw("buyout.items") as { icon: string; text: string }[]).map((item) => (
-                <div key={item.text}><span aria-hidden>✦</span>{item.text}</div>
-              ))}
-            </div>
-          </div>
-          <div className="db-buyout2-bottom">
-            <div>
-              <div className="db-buyout2-kicker">{t("buyout.allInclusive")}</div>
-              <div className="db-buyout2-price">{t("buyout.price")} <small>{t("buyout.perNight")}</small></div>
-            </div>
-            <div className="db-lux-btns" style={{ justifyContent: "flex-start" }}>
-              <Link className="db-lux-btn db-buyout2-gold" href="/contact">{t("buyout.reserve")}</Link>
-              <Link className="db-lux-btn db-buyout2-ghost" href="/contact">{t("buyout.concierge")}</Link>
-            </div>
-          </div>
+        <img src={mediaUrl("gallery/patio-04.webp")} alt={t("buyout.rowTitle")} loading="lazy" />
+        <div>
+          <h2>{t("buyout.rowTitle")}</h2>
+          <div className="db-buyout-row-sub">{t("buyout.rowSub")}<br />{t("buyout.rowSize")}</div>
+          <ul className="db-buyout-row-checks">
+            {(t.raw("buyout.items") as { icon: string; text: string }[]).map((item) => (
+              <li key={item.text}>{item.text}</li>
+            ))}
+          </ul>
+        </div>
+        <div className="db-buyout-row-guests">👥 16</div>
+        <div className="db-buyout-row-price">{t("buyout.price")}<small>{t("buyout.perNight")}</small></div>
+        <ul className="db-buyout-row-terms">
+          {(t.raw("buyout.terms") as string[]).map((term) => (
+            <li key={term}>{term}</li>
+          ))}
+        </ul>
+        <div>
+          <Link className="db-buyout-row-btn" href="/contact">{t("buyout.reserve")}</Link>
+          <Link className="db-buyout-row-link" href="/contact">{t("buyout.concierge")}</Link>
         </div>
       </article>
       } suites={<>

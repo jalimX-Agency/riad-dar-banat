@@ -431,7 +431,15 @@
         }
       ],
       "lead": "Complete privacy for up to 16 guests (+ babies). Dedicated staff and a private chef — bespoke daily breakfast, lunch, and candlelit dinner tailored to your taste.",
-      "allInclusive": "All-inclusive experience"
+      "allInclusive": "All-inclusive experience",
+      "rowTitle": "Exclusive buyout",
+      "rowSub": "🛏 The entire riad — 6 suites",
+      "rowSize": "160 m² · up to 16 guests (+ babies)",
+      "terms": [
+        "Breakfast, lunch and dinner included",
+        "Availability confirmed by our team",
+        "Check-in from 13:00"
+      ]
     },
     "switchSuites": "Individual Suites",
     "switchBuyout": "Exclusive Riad Buyout"

@@ -488,7 +488,15 @@
         }
       ],
       "lead": "Intimidad completa para hasta 16 personas (+ bebés). Personal dedicado y chef privado — desayuno, almuerzo y cena a la luz de las velas, a su medida.",
-      "allInclusive": "Experiencia todo incluido"
+      "allInclusive": "Experiencia todo incluido",
+      "rowTitle": "Privatización exclusiva",
+      "rowSub": "🛏 Todo el riad — 6 suites",
+      "rowSize": "160 m² · hasta 16 personas (+ bebés)",
+      "terms": [
+        "Desayuno, almuerzo y cena incluidos",
+        "Disponibilidad confirmada por nuestro equipo",
+        "Llegada a partir de las 13:00"
+      ]
     },
     "switchSuites": "Suites individuales",
     "switchBuyout": "Privatización exclusiva"
