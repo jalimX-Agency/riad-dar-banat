@@ -130,11 +130,13 @@ export function HomeHero({
       <div className="db-hero-glow" aria-hidden="true" />
 
       <div className="db-hero-text wrap">
-        <p className="db-hero-kicker">
+        {/* one heading for search engines: the riad's name (kicker line) and the title, same look as before */}
+        <h1 className="db-hero-h1">
+        <span className="db-hero-kicker">
           <Rosette />
           <span>{kicker}</span>
-        </p>
-        <h1 className="db-hero-title">
+        </span>{" "}
+        <span className="db-hero-title">
           {words.map((word, i) => (
             <span key={i} className="db-hero-word">
               <span
@@ -144,7 +146,8 @@ export function HomeHero({
                 {word}
               </span>
             </span>
-          ))}
+          )).flatMap((w, i) => (i ? [" ", w] : [w]))}
+        </span>
         </h1>
         <p className="db-hero-lead">{lead}</p>
       </div>

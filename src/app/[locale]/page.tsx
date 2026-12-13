@@ -18,6 +18,13 @@ import { GuestReviews, ReviewScore } from "@/components/site/GuestReviews";
 import { ServiceIcon } from "@/components/site/ServiceIcon";
 
 const base = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+/** The riad's own accounts and public listings on other sites (checked: same name and address). Add Google Maps once known. */
+const RIAD_PROFILES = [
+  "https://www.instagram.com/riad.dar.banat/",
+  "https://www.facebook.com/riad.dar.banat/",
+  "https://www.airbnb.com/rooms/1839206028077885484",
+  "https://www.expedia.co.uk/Riad-Dar-Banat.h140130412.Hotel-Information",
+];
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -61,6 +68,17 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const heroVideo = mediaUrl(settings.heroVideoKey) || null;
   const depositPct = Math.round(settings.depositRate * 100);
   const prices = rooms.map((r) => r.basePrice);
+  // gives the site its name in search results ("Riad Dar Banat") and ties it to the riad below
+  const website = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${base}/#website`,
+    name: "Riad Dar Banat",
+    alternateName: ["Dar Banat", "Riad Dar Banat Marrakech"],
+    url: `${base}/`,
+    inLanguage: ["fr", "en", "es"],
+    publisher: { "@id": `${base}/#riad` },
+  };
   const lodging = {
     "@context": "https://schema.org",
     "@type": "LodgingBusiness",
@@ -71,7 +89,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     url: `${base}${localePath(locale, "")}`,
     ...(heroPoster ? { image: heroPoster.startsWith("http") ? heroPoster : `${base}${heroPoster}` } : {}),
     email: settings.email,
-    ...(settings.bookingUrl ? { sameAs: [settings.bookingUrl] } : {}),
+    // the riad's own listings elsewhere: tells search engines they are the same place as this site
+    sameAs: [settings.bookingUrl, ...RIAD_PROFILES].filter(Boolean),
     ...(() => {
       const telephones = [settings.phone, settings.phone2].filter(Boolean);
       return telephones.length ? { telephone: telephones } : {};
@@ -115,6 +134,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
   return (
     <>
+      <JsonLd data={website} />
       <JsonLd data={lodging} />
       <HomeHero src={heroPoster ?? ""} videoSrc={heroVideo} alt={t("heroAlt")} title={t("title")} lead={t("lead")} kicker={t("kicker")} scrollCue={t("scrollCue")} />
 

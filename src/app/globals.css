@@ -1175,7 +1175,12 @@ body:has(.db-pickbar) .db-wa-float { bottom: 104px; }
     @keyframes db-hero-spin {
       to { transform: rotate(360deg); }
     }
+    .db-hero-h1 {
+      margin: 0;
+      font: inherit;
+    }
     .db-hero-title {
+      display: block;
       margin: 0;
       font-family: var(--font-display);
       font-size: clamp(3rem, 9.5vw, 7.5rem);
@@ -1188,7 +1193,7 @@ body:has(.db-pickbar) .db-wa-float { bottom: 104px; }
       overflow: hidden;
       vertical-align: bottom;
       padding: 0.16em 0.1em;
-      margin: -0.16em 0.14em -0.16em -0.1em;
+      margin: -0.16em -0.11em -0.16em -0.1em;
     }
     .db-hero-word-inner {
       display: inline-block;
