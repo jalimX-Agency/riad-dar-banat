@@ -1914,3 +1914,24 @@ body:has(.db-wizard.is-typing) .db-wa-float { visibility: hidden; }
 .db-lux-btn--wa:hover, .db-lux-btn--gold:hover, .db-buyout-row-btn:hover { background: transparent; color: #2e7d4f; border-color: #2e7d4f; }
 .db-lux-cta2 .db-lux-btn--wa:hover { background: transparent; color: #d9a03a; border-color: #d9a03a; }
 .db-lux-btn--wa:hover, .db-lux-btn--gold:hover, .db-buyout-row-btn:hover { background: transparent; color: #b07d1e; border-color: #b07d1e; }
+/* Activities phone responsive */
+@media (max-width: 640px) {
+  .db-lux-hero { min-height: 78vh; }
+  .db-lux-hero-in { padding-bottom: 44px; }
+  .db-lux-hero h1 { font-size: 2.3rem; }
+  .db-lux-intro { padding: 48px 20px 4px; font-size: 1rem; }
+  .db-lux-grid { padding: 32px 0 56px; gap: 20px; }
+  .db-lux-oc img { height: 240px; }
+  .db-lux-oc-in, .db-lux-acard-in, .db-lux-pack-in { padding: 26px 22px; }
+  .db-lux-split { padding: 48px 0; gap: 32px; }
+  .db-lux-arch { height: 380px; }
+  .db-lux-cards { grid-template-columns: 1fr; padding-bottom: 56px; }
+  .db-lux-bento { grid-template-columns: 1fr; grid-auto-rows: 220px; padding-bottom: 56px; }
+  .db-lux-b1 { grid-row: span 1; }
+  .db-lux-foot { flex-wrap: wrap; gap: 14px; }
+  .db-lux-btns { flex-direction: column; align-items: stretch; }
+  .db-lux-btns .db-lux-btn { text-align: center; }
+  .db-lux-cta { padding: 44px 24px; margin-bottom: 48px; }
+  .db-lux-cta2-in { padding: 48px 24px; }
+  .db-lux-note { padding: 0 20px; }
+}
