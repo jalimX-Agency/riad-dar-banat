@@ -1805,3 +1805,4 @@ body:has(.db-wizard.is-typing) .db-wa-float { visibility: hidden; }
 .db-switch button { border: 0; background: transparent; padding: 14px 30px; border-radius: 999px; font-weight: 800; font-size: 1rem; cursor: pointer; color: #6b6658; transition: .25s; }
 .db-switch button.on { background: #173d2c; color: #f6e8c8; }
 @media (max-width: 860px) { .db-switch { display: flex; } .db-switch button { flex: 1; padding: 13px 10px; font-size: .92rem; } }
+.db-lux-btn--gold { background: #c9a227; color: #2b2410; }

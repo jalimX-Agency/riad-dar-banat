@@ -127,7 +127,7 @@ export default async function ActivitiesPage({ params }: Props) {
                     <div className="db-lux-meta">{c.meta}</div>
                     <div className="db-lux-foot">
                       <div><span className="db-lux-from">{t("startingAt")}</span><span className="db-lux-amt">{c.price}</span></div>
-                      <a className="db-lux-btn db-lux-btn--wa" style={{ padding: "12px 20px" }} href={waAgafay} target="_blank" rel="noreferrer">WhatsApp</a>
+                      <Link className="db-lux-btn db-lux-btn--gold" style={{ padding: "12px 20px" }} href="/contact">{t("contactUs")}</Link>
                     </div>
                   </div>
                 </article>
@@ -148,7 +148,7 @@ export default async function ActivitiesPage({ params }: Props) {
                     <p>{p.text}</p>
                     <div className="db-lux-foot">
                       <div><span className="db-lux-from">{t("startingAt")}</span><span className="db-lux-amt">{p.price}</span></div>
-                      <a className="db-lux-btn db-lux-btn--wa" style={{ padding: "12px 20px" }} href={waAgafay} target="_blank" rel="noreferrer">WhatsApp</a>
+                      <Link className="db-lux-btn db-lux-btn--gold" style={{ padding: "12px 20px" }} href="/contact">{t("contactUs")}</Link>
                     </div>
                   </div>
                 </article>

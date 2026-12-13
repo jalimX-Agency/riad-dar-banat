@@ -922,36 +922,57 @@
         "img": "activities-agafay-quad",
         "title": "Quad",
         "text": "The freedom of desert tracks, solo or two-up, guided through the golden hills.",
-        "meta": "⏱ 1 h or 2 h · 🏍 Quad",
-        "price": "300 DH"
+        "meta": "⏱ 1h · 🏍 Quad",
+        "price": "300 DH / quad"
       },
       {
-        "img": "activities-agafay-quad",
+        "img": "activities-agafay-quad2",
+        "title": "Quad",
+        "text": "Two hours of escape in Agafay's wide open spaces, facing the Atlas.",
+        "meta": "⏱ 2h · 🏍 Quad",
+        "price": "500 DH / quad"
+      },
+      {
+        "img": "activities-agafay-buggy",
         "title": "Buggy",
         "text": "The off-road thrill, comfortably seated, facing Agafay's wide open spaces.",
-        "meta": "⏱ 1 h or 2 h · 🚙 Buggy",
+        "meta": "⏱ 1h · 🚙 Buggy",
         "price": "1,200 DH"
       },
       {
-        "img": "activities-agafay",
-        "title": "Camel ride",
+        "img": "activities-agafay-buggy",
+        "title": "Buggy",
+        "text": "Two hours of tracks and panoramas, in complete freedom in the stone desert.",
+        "meta": "⏱ 2h · 🚙 Buggy",
+        "price": "2,000 DH"
+      },
+      {
+        "img": "activities-agafay-camel",
+        "title": "Camel",
         "text": "The slow, majestic pace of the caravan at sunset.",
         "meta": "⏱ Ride · 🐪 Camel",
         "price": "160 DH"
       },
       {
-        "img": "activities-agafay",
-        "title": "Horse ride",
+        "img": "activities-agafay-horse",
+        "title": "Horse",
         "text": "An hour of riding in the silence of the hills, at golden hour.",
-        "meta": "⏱ 1 h · 🐎 Horse",
+        "meta": "⏱ 1h · 🐎 Horse",
         "price": "600 DH"
       },
       {
+        "img": "activities-agafay-pool",
+        "title": "Lunch by the pool",
+        "text": "A table facing the desert, feet in turquoise water.",
+        "meta": "🍽 Meal",
+        "price": "800 DH / Adult · 500 DH / Child"
+      },
+      {
         "img": "activities-agafay-dinner",
-        "title": "Pool lunch or dinner show",
-        "text": "A table facing the desert: lunch by the pool or dinner with a show.",
-        "meta": "🍽 Meal · 👨‍👩‍👧 Adult / child",
-        "price": "800 DH"
+        "title": "Dinner with show",
+        "text": "Dinner under the stars, to the rhythm of the show and the campfire.",
+        "meta": "🍽 Meal",
+        "price": "800 DH / Adult · 500 DH / Child"
       }
     ],
     "packCards": [

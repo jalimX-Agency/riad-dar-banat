@@ -922,36 +922,57 @@
         "img": "activities-agafay-quad",
         "title": "Quad",
         "text": "La libertad de las pistas desérticas, solo o en pareja, guiado por las colinas doradas.",
-        "meta": "⏱ 1 h o 2 h · 🏍 Quad",
-        "price": "300 DH"
+        "meta": "⏱ 1h · 🏍 Quad",
+        "price": "300 DH / quad"
       },
       {
-        "img": "activities-agafay-quad",
+        "img": "activities-agafay-quad2",
+        "title": "Quad",
+        "text": "Dos horas de evasión en los grandes espacios de Agafay, frente al Atlas.",
+        "meta": "⏱ 2h · 🏍 Quad",
+        "price": "500 DH / quad"
+      },
+      {
+        "img": "activities-agafay-buggy",
         "title": "Buggy",
         "text": "La emoción todoterreno, cómodamente sentado, frente a los grandes espacios de Agafay.",
-        "meta": "⏱ 1 h o 2 h · 🚙 Buggy",
+        "meta": "⏱ 1h · 🚙 Buggy",
         "price": "1.200 DH"
       },
       {
-        "img": "activities-agafay",
-        "title": "Paseo en camello",
+        "img": "activities-agafay-buggy",
+        "title": "Buggy",
+        "text": "Dos horas de pistas y panoramas, en total libertad en el desierto de piedra.",
+        "meta": "⏱ 2h · 🚙 Buggy",
+        "price": "2.000 DH"
+      },
+      {
+        "img": "activities-agafay-camel",
+        "title": "Camello",
         "text": "El paso lento y majestuoso de la caravana al atardecer.",
         "meta": "⏱ Paseo · 🐪 Camello",
         "price": "160 DH"
       },
       {
-        "img": "activities-agafay",
-        "title": "Paseo a caballo",
+        "img": "activities-agafay-horse",
+        "title": "Caballo",
         "text": "Una hora de equitación en el silencio de las colinas, a la hora dorada.",
-        "meta": "⏱ 1 h · 🐎 Caballo",
+        "meta": "⏱ 1h · 🐎 Caballo",
         "price": "600 DH"
       },
       {
+        "img": "activities-agafay-pool",
+        "title": "Almuerzo junto a la piscina",
+        "text": "La mesa frente al desierto, con los pies en el agua turquesa.",
+        "meta": "🍽 Comida",
+        "price": "800 DH / Adulto · 500 DH / Niño"
+      },
+      {
         "img": "activities-agafay-dinner",
-        "title": "Almuerzo piscina o cena espectáculo",
-        "text": "La mesa frente al desierto: almuerzo junto a la piscina o cena con espectáculo.",
-        "meta": "🍽 Comida · 👨‍👩‍👧 Adulto / niño",
-        "price": "800 DH"
+        "title": "Cena con espectáculo",
+        "text": "Una cena bajo las estrellas, al ritmo del espectáculo y la hoguera.",
+        "meta": "🍽 Comida",
+        "price": "800 DH / Adulto · 500 DH / Niño"
       }
     ],
     "packCards": [
