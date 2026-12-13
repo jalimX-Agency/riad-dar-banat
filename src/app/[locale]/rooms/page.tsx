@@ -57,14 +57,16 @@ export default async function RoomsPage({ params }: Props) {
         </div>
         <div className="db-buyout-row-guests">👥 16</div>
         <div className="db-buyout-row-price">{t("buyout.price")}<small>{t("buyout.perNight")}</small></div>
-        <ul className="db-buyout-row-terms">
-          {(t.raw("buyout.terms") as string[]).map((term) => (
-            <li key={term}>{term}</li>
-          ))}
-        </ul>
-        <div>
-          <Link className="db-buyout-row-btn" href="/contact">{t("buyout.reserve")}</Link>
-          <Link className="db-buyout-row-link" href="/contact">{t("buyout.concierge")}</Link>
+        <div className="db-buyout-row-bottom">
+          <ul className="db-buyout-row-terms">
+            {(t.raw("buyout.terms") as string[]).map((term) => (
+              <li key={term}>{term}</li>
+            ))}
+          </ul>
+          <div className="db-buyout-row-btns">
+            <Link className="db-buyout-row-btn" href="/contact">{t("buyout.reserve")}</Link>
+            <Link className="db-buyout-row-link" href="/contact">{t("buyout.concierge")}</Link>
+          </div>
         </div>
       </article>
       } suites={<>
