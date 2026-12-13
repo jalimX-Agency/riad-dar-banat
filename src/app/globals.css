@@ -1881,3 +1881,9 @@ body:has(.db-wizard.is-typing) .db-wa-float { visibility: hidden; }
 .db-buyout-row-btn { padding: 16px 44px; }
 .db-buyout-row-link { margin-top: 0; }
 @media (max-width: 1100px) { .db-buyout-row { grid-template-columns: 1fr; } .db-buyout-row-terms { display: grid; gap: 12px; } }
+.db-lux-btn { border-radius: 6px; }
+.db-lux-btn--wa, .db-lux-btn--gold { background: transparent; border: 1px solid #173d2c; color: #173d2c; box-shadow: none; }
+.db-lux-btn--wa:hover, .db-lux-btn--gold:hover { background: #173d2c; color: #f7f1e3; }
+.db-lux-cta2 .db-lux-btn--wa { border-color: rgba(217,160,58,.65); color: #f7f1e3; }
+.db-lux-cta2 .db-lux-btn--wa:hover { background: #d9a03a; color: #173d2c; border-color: #d9a03a; }
+.db-lux-cta2 .db-lux-btn--ghost { border-radius: 6px; }
