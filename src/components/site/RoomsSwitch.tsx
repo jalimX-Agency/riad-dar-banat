@@ -21,7 +21,7 @@ export function RoomsSwitch({
           {suitesLabel}
         </button>
         <button type="button" role="tab" aria-selected={tab === "buyout"} className={tab === "buyout" ? "on" : ""} onClick={() => setTab("buyout")}>
-          🌟 {buyoutLabel}
+          ✦ {buyoutLabel}
         </button>
       </div>
       {tab === "suites" ? suites : buyout}

@@ -1831,3 +1831,9 @@ body:has(.db-wizard.is-typing) .db-wa-float { visibility: hidden; }
 .db-buyout2-gold { background: #c5a880; color: #1a1817; box-shadow: 0 16px 34px rgba(197,168,128,.35); }
 .db-buyout2-ghost { border: 1px solid rgba(250,248,245,.6); color: #faf8f5; background: transparent; }
 @media (max-width: 860px) { .db-buyout2-in { padding: 36px 26px; min-height: 520px; } .db-buyout2-items { grid-template-columns: 1fr; } }
+
+.db-switch { background: #1a1817; border: 1px solid rgba(197,168,128,.4); box-shadow: 0 24px 48px rgba(26,24,23,.28); }
+.db-switch button { padding: 15px 34px; font-size: .82rem; letter-spacing: .14em; text-transform: uppercase; color: #a89f8f; transition: .35s; }
+.db-switch button.on { background: #c5a880; color: #1a1817; box-shadow: 0 12px 28px rgba(197,168,128,.4); }
+.db-switch button:not(.on):hover { color: #faf8f5; }
+@media (max-width: 860px) { .db-switch button { padding: 14px 8px; font-size: .72rem; } }
