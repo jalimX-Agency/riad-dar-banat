@@ -161,13 +161,19 @@ export default async function ActivitiesPage({ params }: Props) {
           </div>
         </section>
 
-        <section className="db-lux-cta">
-          <p className="db-lux-kicker">{t("ctaKicker")}</p>
-          <h2>{t("closingTitle")}</h2>
-          <p>{t("closingText")}</p>
-          <div className="db-lux-btns">
-            <a className="db-lux-btn db-lux-btn--wa" href={wa} target="_blank" rel="noreferrer">💬 {t("bookWhatsApp")}</a>
-            <Link className="db-lux-btn db-lux-btn--ghost" href="/contact">{t("contactUs")}</Link>
+        <section className="db-lux-cta2">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={mediaUrl("gallery/activities-agafay-camel.webp")} alt={t("agafayAlt")} loading="lazy" />
+          <div className="db-lux-cta2-frame" />
+          <div className="db-lux-cta2-in">
+            <p className="db-lux-kicker">{t("ctaKicker")}</p>
+            <h2>{t("closingTitle")}</h2>
+            <div className="db-lux-rule" style={{ margin: "0 auto 20px" }} />
+            <p>{t("closingText")}</p>
+            <div className="db-lux-btns">
+              <a className="db-lux-btn db-lux-btn--wa" href={wa} target="_blank" rel="noreferrer">💬 {t("bookWhatsApp")}</a>
+              <Link className="db-lux-btn db-lux-btn--ghost" href="/contact">{t("contactUs")}</Link>
+            </div>
           </div>
         </section>
       </main>
