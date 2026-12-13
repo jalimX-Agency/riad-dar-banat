@@ -1837,3 +1837,18 @@ body:has(.db-wizard.is-typing) .db-wa-float { visibility: hidden; }
 .db-switch button.on { background: #c5a880; color: #1a1817; box-shadow: 0 12px 28px rgba(197,168,128,.4); }
 .db-switch button:not(.on):hover { color: #faf8f5; }
 @media (max-width: 860px) { .db-switch button { padding: 14px 8px; font-size: .72rem; } }
+.db-switch { background: #173d2c; border-color: rgba(217,160,58,.45); box-shadow: 0 24px 48px rgba(23,61,44,.3); }
+.db-switch button { color: #cfe0d2; }
+.db-switch button.on { background: #d9a03a; color: #173d2c; box-shadow: 0 12px 28px rgba(217,160,58,.45); }
+.db-buyout2 { background: #173d2c; color: #f7f1e3; border-color: rgba(217,160,58,.4); box-shadow: 0 40px 80px rgba(23,61,44,.35); }
+.db-buyout2::after { background: linear-gradient(to top, rgba(10,35,24,.92), rgba(10,35,24,.5), rgba(10,35,24,.22)); }
+.db-buyout2-badge { color: #e8c39a; border-color: rgba(217,160,58,.55); }
+.db-buyout2-in h2 { color: #fff; }
+.db-buyout2-lead { color: #e6e2d2; }
+.db-buyout2-items div { color: #f3eddc; }
+.db-buyout2-items span { color: #d9a03a; }
+.db-buyout2-kicker { color: #b9c4b2; }
+.db-buyout2-price { color: #fff; }
+.db-buyout2-price small { color: #b9c4b2; }
+.db-buyout2-gold { background: #d9a03a; color: #173d2c; box-shadow: 0 16px 34px rgba(217,160,58,.4); }
+.db-buyout2-ghost { border-color: rgba(247,241,227,.65); color: #f7f1e3; }
