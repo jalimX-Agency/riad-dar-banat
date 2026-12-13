@@ -406,9 +406,9 @@
     "buyout": {
       "tag": "Exclusive buyout",
       "kicker": "The entire riad",
-      "title": "Exclusive Riad Buyout: Ultimate Moroccan Privacy",
+      "title": "The Entire Riad, Exclusively Yours",
       "price": "$1,200",
-      "perNight": "/ night",
+      "perNight": "/ night · all-inclusive retreat",
       "reserve": "Reserve",
       "concierge": "Contact Concierge",
       "note": "Availability confirmed by our team for your dates.",
@@ -429,7 +429,9 @@
           "icon": "👥",
           "text": "Ideal for family gatherings, retreats and private celebrations — up to 16 guests (+ babies)"
         }
-      ]
+      ],
+      "lead": "Complete privacy for up to 16 guests (+ babies). Dedicated staff and a private chef — bespoke daily breakfast, lunch, and candlelit dinner tailored to your taste.",
+      "allInclusive": "All-inclusive experience"
     },
     "switchSuites": "Individual Suites",
     "switchBuyout": "Exclusive Riad Buyout"

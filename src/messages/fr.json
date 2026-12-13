@@ -406,9 +406,9 @@
     "buyout": {
       "tag": "Privatisation exclusive",
       "kicker": "Le riad entier",
-      "title": "Privatisation exclusive : l'intimité marocaine ultime",
+      "title": "Le riad entier, rien que pour vous",
       "price": "1 200 $",
-      "perNight": "/ nuit",
+      "perNight": "/ nuit · retraite tout inclus",
       "reserve": "Réserver",
       "concierge": "Contacter la conciergerie",
       "note": "Disponibilité confirmée par notre équipe selon vos dates.",
@@ -429,7 +429,9 @@
           "icon": "👥",
           "text": "Idéal réunions de famille, retraites et célébrations privées — jusqu'à 16 personnes (+ bébés)"
         }
-      ]
+      ],
+      "lead": "Intimité complète pour jusqu'à 16 personnes (+ bébés). Personnel dédié et chef privé — petit-déjeuner, déjeuner et dîner aux chandelles, sur mesure selon vos goûts.",
+      "allInclusive": "Expérience tout inclus"
     },
     "switchSuites": "Suites individuelles",
     "switchBuyout": "Privatisation exclusive"

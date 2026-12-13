@@ -43,27 +43,30 @@ export default async function RoomsPage({ params }: Props) {
       <h1 className="text-display-l">{t("title")}</h1>
       <p className="mt-6 max-w-[60ch] text-lead text-ink-muted">{t("lead")}</p>
       <RoomsSwitch suitesLabel={t("switchSuites")} buyoutLabel={t("switchBuyout")} buyout={
-      <article className="db-buyout">
-        <div className="db-buyout-photo">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={mediaUrl("gallery/patio-04.webp")} alt={t("buyout.title")} loading="lazy" />
-          <span className="db-buyout-tag">{t("buyout.tag")}</span>
-        </div>
-        <div className="db-buyout-in">
-          <p className="db-lux-kicker db-lux-kicker--terra">{t("buyout.kicker")}</p>
-          <h2>{t("buyout.title")}</h2>
-          <div className="db-buyout-price">{t("buyout.price")} <small>{t("buyout.perNight")}</small></div>
-          <div className="db-lux-rule" />
-          <ul className="db-buyout-list">
-            {(t.raw("buyout.items") as { icon: string; text: string }[]).map((item) => (
-              <li key={item.text}><span className="db-buyout-ic" aria-hidden>{item.icon}</span><span>{item.text}</span></li>
-            ))}
-          </ul>
-          <div className="db-lux-btns" style={{ justifyContent: "flex-start" }}>
-            <Link className="db-lux-btn db-buyout-reserve" href="/contact">{t("buyout.reserve")}</Link>
-            <Link className="db-lux-btn db-buyout-ghost" href="/contact">{t("buyout.concierge")}</Link>
+      <article className="db-buyout2">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={mediaUrl("gallery/patio-04.webp")} alt={t("buyout.title")} loading="lazy" />
+        <div className="db-buyout2-in">
+          <div>
+            <span className="db-buyout2-badge">{t("buyout.tag")}</span>
+            <h2>{t("buyout.title")}</h2>
+            <p className="db-buyout2-lead">{t("buyout.lead")}</p>
+            <div className="db-buyout2-items">
+              {(t.raw("buyout.items") as { icon: string; text: string }[]).map((item) => (
+                <div key={item.text}><span aria-hidden>✦</span>{item.text}</div>
+              ))}
+            </div>
           </div>
-          <p className="db-buyout-note">{t("buyout.note")}</p>
+          <div className="db-buyout2-bottom">
+            <div>
+              <div className="db-buyout2-kicker">{t("buyout.allInclusive")}</div>
+              <div className="db-buyout2-price">{t("buyout.price")} <small>{t("buyout.perNight")}</small></div>
+            </div>
+            <div className="db-lux-btns" style={{ justifyContent: "flex-start" }}>
+              <Link className="db-lux-btn db-buyout2-gold" href="/contact">{t("buyout.reserve")}</Link>
+              <Link className="db-lux-btn db-buyout2-ghost" href="/contact">{t("buyout.concierge")}</Link>
+            </div>
+          </div>
         </div>
       </article>
       } suites={<>

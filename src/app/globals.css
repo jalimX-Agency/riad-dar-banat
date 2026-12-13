@@ -1813,3 +1813,21 @@ body:has(.db-wizard.is-typing) .db-wa-float { visibility: hidden; }
 .db-lux-cta2-in { position: relative; z-index: 2; padding: 64px 28px; max-width: 760px; }
 .db-lux-cta2-in h2 { font-family: Georgia, 'Times New Roman', serif; font-weight: 500; font-size: clamp(2.4rem, 5vw, 3.8rem); margin: 16px 0 12px; line-height: 1.08; color: #fff; }
 .db-lux-cta2-in p { color: #f0e8d8; line-height: 1.7; font-size: 1.05rem; }
+.db-buyout2 { position: relative; overflow: hidden; border-radius: 28px; background: #1a1817; color: #faf8f5; border: 1px solid rgba(197,168,128,.35); box-shadow: 0 40px 80px rgba(26,24,23,.35); margin: 36px 0 8px; }
+.db-buyout2 > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .45; transition: transform 1s ease-out; }
+.db-buyout2:hover > img { transform: scale(1.05); }
+.db-buyout2::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.88), rgba(0,0,0,.42), rgba(0,0,0,.2)); }
+.db-buyout2-in { position: relative; z-index: 1; padding: 56px; display: flex; flex-direction: column; justify-content: space-between; min-height: 560px; }
+.db-buyout2-badge { display: inline-block; color: #c5a880; font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .25em; border: 1px solid rgba(197,168,128,.45); padding: 8px 16px; border-radius: 999px; }
+.db-buyout2-in h2 { font-family: Georgia, 'Times New Roman', serif; font-weight: 500; font-size: clamp(2.4rem, 5vw, 4rem); line-height: 1.08; margin: 24px 0 16px; max-width: 640px; color: #faf8f5; }
+.db-buyout2-lead { color: #d8d2c6; font-weight: 300; line-height: 1.75; max-width: 620px; font-size: 1.05rem; }
+.db-buyout2-items { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 36px; margin: 34px 0; max-width: 760px; }
+.db-buyout2-items div { display: flex; gap: 12px; line-height: 1.6; color: #efe9dc; font-weight: 300; }
+.db-buyout2-items span { color: #c5a880; }
+.db-buyout2-bottom { border-top: 1px solid rgba(255,255,255,.14); padding-top: 30px; display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
+.db-buyout2-kicker { font-size: .72rem; text-transform: uppercase; letter-spacing: .22em; color: #a89f8f; }
+.db-buyout2-price { font-family: Georgia, 'Times New Roman', serif; font-size: 3.2rem; color: #faf8f5; }
+.db-buyout2-price small { font-size: 1rem; color: #a89f8f; font-family: system-ui, sans-serif; font-weight: 300; }
+.db-buyout2-gold { background: #c5a880; color: #1a1817; box-shadow: 0 16px 34px rgba(197,168,128,.35); }
+.db-buyout2-ghost { border: 1px solid rgba(250,248,245,.6); color: #faf8f5; background: transparent; }
+@media (max-width: 860px) { .db-buyout2-in { padding: 36px 26px; min-height: 520px; } .db-buyout2-items { grid-template-columns: 1fr; } }
