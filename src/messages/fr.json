@@ -856,6 +856,91 @@
     "ctaTitle": "Disponible sur demande",
     "ctaText": "Cette expérience est organisée par notre conciergerie, selon la météo et les disponibilités. Écrivez-nous, nous nous occupons du reste.",
     "contactUs": "Nous contacter",
-    "waText": "Bonjour, je souhaite réserver l'activité parapente."
+    "waText": "Bonjour, je souhaite réserver l'activité parapente.",
+    "heroTitle2": "Expériences sur mesure",
+    "heroText2": "Choisies pour nos hôtes et organisées par notre conciergerie.",
+    "intro": "Chaque expérience est organisée avec des partenaires locaux de confiance, avec transfert depuis le riad lorsque c'est indiqué. Vous n'avez qu'à profiter — nous nous occupons du reste.",
+    "overview": [
+      {
+        "img": "activities-para-hero",
+        "title": "Parapente au-dessus de l'Atlas",
+        "text": "Un vol biplace au-dessus d'Aguergour et du lac Lalla Takerkoust, avec Moussa Paragliding Marrakech.",
+        "dur": "Vol 20–30 min · transfert inclus",
+        "wa": "Bonjour, je souhaite réserver l'activité parapente."
+      },
+      {
+        "img": "activities-agafay",
+        "title": "Désert d'Agafay au coucher du soleil",
+        "text": "Quad, buggy, chameau ou cheval dans les collines dorées, puis déjeuner piscine ou dîner spectacle.",
+        "dur": "À 40 min de Marrakech",
+        "wa": "Bonjour, je souhaite réserver une excursion à Agafay au coucher du soleil."
+      }
+    ],
+    "paraPoints": [
+      "Pilotes certifiés et expérimentés",
+      "Transfert privé aller-retour depuis le riad",
+      "Vues panoramiques Atlas et vallées",
+      "Photos et vidéo souvenirs disponibles"
+    ],
+    "agafayTitle2": "Évadez-vous dans les dunes dorées d'Agafay",
+    "agafayLead": "À l'heure dorée, les collines d'Agafay se teintent d'ambre et de rose. Parcourez-les en quad ou en buggy, avancez au pas d'un chameau ou d'un cheval, puis savourez un déjeuner au bord de la piscine ou un dîner sous les étoiles, au rythme du spectacle.",
+    "startingAt": "À partir de",
+    "packsKicker": "Packs & expériences",
+    "packsTitle2": "Quad, chameau & repas",
+    "agafayCards": [
+      {
+        "img": "activities-agafay-quad",
+        "title": "Quad",
+        "text": "La liberté des pistes désertiques, en solo ou à deux, guidé par les collines dorées.",
+        "meta": "⏱ 1 h ou 2 h · 🏍 Quad",
+        "price": "300 DH"
+      },
+      {
+        "img": "activities-agafay-quad",
+        "title": "Buggy",
+        "text": "Le frisson tout-terrain, confortablement installé, face aux grands espaces d'Agafay.",
+        "meta": "⏱ 1 h ou 2 h · 🚙 Buggy",
+        "price": "1 200 DH"
+      },
+      {
+        "img": "activities-agafay",
+        "title": "Balade à chameau",
+        "text": "Le pas lent et majestueux de la caravane, au coucher du soleil.",
+        "meta": "⏱ Balade · 🐪 Chameau",
+        "price": "160 DH"
+      },
+      {
+        "img": "activities-agafay",
+        "title": "Balade à cheval",
+        "text": "Une heure d'équitation dans le silence des collines, à l'heure dorée.",
+        "meta": "⏱ 1 h · 🐎 Cheval",
+        "price": "600 DH"
+      },
+      {
+        "img": "activities-agafay-dinner",
+        "title": "Déjeuner piscine ou dîner spectacle",
+        "text": "La table dressée face au désert : déjeuner au bord de la piscine ou dîner avec spectacle.",
+        "meta": "🍽 Repas · 👨‍👩‍👧 Adulte / enfant",
+        "price": "800 DH"
+      }
+    ],
+    "packCards": [
+      {
+        "img": "activities-agafay",
+        "title": "Pack 1",
+        "text": "1 h de quad + 35 min de chameau + déjeuner ou dîner",
+        "price": "798 DH"
+      },
+      {
+        "img": "activities-agafay-dinner",
+        "title": "Pack 2",
+        "text": "2 h de quad + 40 min de chameau + déjeuner ou dîner",
+        "price": "1 098 DH"
+      }
+    ],
+    "agafayWa": "Bonjour, je souhaite réserver une excursion à Agafay au coucher du soleil.",
+    "desertCta": "Réservez votre échappée désertique",
+    "closingTitle": "Réservez votre expérience",
+    "closingText": "Les activités sont opérées par nos partenaires locaux."
   }
 }

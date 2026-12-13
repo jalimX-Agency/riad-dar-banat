@@ -856,6 +856,91 @@
     "ctaTitle": "Available upon request",
     "ctaText": "This experience is arranged by our concierge, subject to weather and availability. Message us and we will take care of the rest.",
     "contactUs": "Contact us",
-    "waText": "Hello, I would like to book the paragliding activity."
+    "waText": "Hello, I would like to book the paragliding activity.",
+    "heroTitle2": "Curated Experiences",
+    "heroText2": "Handpicked for our guests and arranged by our concierge.",
+    "intro": "Every experience is organised with trusted local partners, with transfer from the riad where stated. All you have to do is enjoy — we take care of the rest.",
+    "overview": [
+      {
+        "img": "activities-para-hero",
+        "title": "Paragliding over the Atlas",
+        "text": "A tandem flight over Aguergour and Lake Lalla Takerkoust, with Moussa Paragliding Marrakech.",
+        "dur": "20–30 min flight · transfer included",
+        "wa": "Hello, I would like to book the paragliding activity."
+      },
+      {
+        "img": "activities-agafay",
+        "title": "Agafay Desert at sunset",
+        "text": "Quad, buggy, camel or horse through the golden hills, then lunch by the pool or dinner with a show.",
+        "dur": "40 minutes from Marrakech",
+        "wa": "Hi, I'm interested in an Agafay excursion at sunset."
+      }
+    ],
+    "paraPoints": [
+      "Certified and experienced pilots",
+      "Private round-trip transfer from the riad",
+      "Panoramic Atlas and valley views",
+      "Photos and video memories available"
+    ],
+    "agafayTitle2": "Escape to the Golden Dunes of Agafay",
+    "agafayLead": "At golden hour, the Agafay hills turn amber and rose. Cross them by quad or buggy, drift at a camel's or horse's pace, then savour lunch by the pool or dinner under the stars, to the rhythm of the show.",
+    "startingAt": "Starting at",
+    "packsKicker": "Packs & Experiences",
+    "packsTitle2": "Quad, camel & meal",
+    "agafayCards": [
+      {
+        "img": "activities-agafay-quad",
+        "title": "Quad",
+        "text": "The freedom of desert tracks, solo or two-up, guided through the golden hills.",
+        "meta": "⏱ 1 h or 2 h · 🏍 Quad",
+        "price": "300 DH"
+      },
+      {
+        "img": "activities-agafay-quad",
+        "title": "Buggy",
+        "text": "The off-road thrill, comfortably seated, facing Agafay's wide open spaces.",
+        "meta": "⏱ 1 h or 2 h · 🚙 Buggy",
+        "price": "1,200 DH"
+      },
+      {
+        "img": "activities-agafay",
+        "title": "Camel ride",
+        "text": "The slow, majestic pace of the caravan at sunset.",
+        "meta": "⏱ Ride · 🐪 Camel",
+        "price": "160 DH"
+      },
+      {
+        "img": "activities-agafay",
+        "title": "Horse ride",
+        "text": "An hour of riding in the silence of the hills, at golden hour.",
+        "meta": "⏱ 1 h · 🐎 Horse",
+        "price": "600 DH"
+      },
+      {
+        "img": "activities-agafay-dinner",
+        "title": "Pool lunch or dinner show",
+        "text": "A table facing the desert: lunch by the pool or dinner with a show.",
+        "meta": "🍽 Meal · 👨‍👩‍👧 Adult / child",
+        "price": "800 DH"
+      }
+    ],
+    "packCards": [
+      {
+        "img": "activities-agafay",
+        "title": "Pack 1",
+        "text": "1 h quad + 35 min camel + lunch or dinner",
+        "price": "798 DH"
+      },
+      {
+        "img": "activities-agafay-dinner",
+        "title": "Pack 2",
+        "text": "2 h quad + 40 min camel + lunch or dinner",
+        "price": "1,098 DH"
+      }
+    ],
+    "agafayWa": "Hi, I'm interested in an Agafay excursion at sunset.",
+    "desertCta": "Book your Desert Escape",
+    "closingTitle": "Book your experience",
+    "closingText": "Activities are run by our local partners."
   }
 }

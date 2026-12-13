@@ -1750,3 +1750,39 @@ body:has(.db-wizard.is-typing) .db-wa-float { visibility: hidden; }
 .db-lux-btn--wa { background: #25d366; color: #10331c; }
 .db-lux-btn--ghost { background: transparent; color: #fff; border: 2px solid rgba(255,255,255,.7); }
 @media (max-width: 860px) { .db-lux-split { grid-template-columns: 1fr; padding: 56px 0; } .db-lux-cards { grid-template-columns: 1fr 1fr; } .db-lux-bento { grid-template-columns: 1fr 1fr; grid-auto-rows: 180px; } .db-lux-arch { height: 420px; } }
+.db-lux-intro { text-align: center; max-width: 680px; margin: 0 auto; padding: 72px 28px 8px; line-height: 1.85; color: #5c584c; font-size: 1.08rem; font-family: system-ui, sans-serif; }
+.db-lux-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; padding: 48px 0 84px; }
+.db-lux-oc { background: #fff; border: 1px solid #eadfca; border-radius: 24px; overflow: hidden; transition: .3s; }
+.db-lux-oc:hover { transform: translateY(-6px); box-shadow: 0 24px 48px rgba(90,70,50,.15); }
+.db-lux-oc img { width: 100%; height: 300px; object-fit: cover; }
+.db-lux-oc-in { padding: 28px; }
+.db-lux-oc h3 { font-size: 1.7rem; margin: 0 0 8px; color: #3d3a2e; }
+.db-lux-oc p { color: #6b6658; line-height: 1.65; margin: 0 0 14px; font-family: system-ui, sans-serif; }
+.db-lux-dur { font-size: .82rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #a85638; font-family: system-ui, sans-serif; }
+.db-lux-points { list-style: none; padding: 0; display: grid; gap: 10px; color: #3d3a2e; font-family: system-ui, sans-serif; }
+.db-lux-points li::before { content: "✦ "; color: #c46a45; font-weight: 800; }
+.db-lux-agrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin: 36px 0; }
+.db-lux-acard { background: #fff; border: 1px solid #eadfca; border-radius: 22px; overflow: hidden; transition: .35s; display: flex; flex-direction: column; height: 100%; }
+.db-lux-acard:hover { transform: translateY(-7px) scale(1.01); box-shadow: 0 26px 52px rgba(90,70,50,.16); border-color: #c46a45; }
+.db-lux-acard img { width: 100%; height: 190px; object-fit: cover; }
+.db-lux-acard-in { padding: 24px; display: flex; flex-direction: column; flex: 1; }
+.db-lux-acard h3 { font-size: 1.55rem; margin: 0 0 6px; color: #3d3a2e; }
+.db-lux-acard p { color: #6b6658; line-height: 1.65; font-size: .94rem; margin: 0 0 16px; flex: 1; font-family: system-ui, sans-serif; }
+.db-lux-meta { font-size: .82rem; color: #8a8474; margin-bottom: 18px; font-family: system-ui, sans-serif; }
+.db-lux-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; border-top: 1px solid #f0e6d2; padding-top: 16px; }
+.db-lux-from { font-size: .72rem; text-transform: uppercase; letter-spacing: .12em; color: #a85638; font-weight: 800; display: block; font-family: system-ui, sans-serif; }
+.db-lux-amt { font-size: 1.5rem; color: #3d3a2e; }
+.db-lux-packs { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 8px 0 40px; }
+.db-lux-pack { position: relative; border-radius: 22px; overflow: hidden; min-height: 280px; display: flex; align-items: flex-end; color: #fff; transition: .35s; }
+.db-lux-pack:hover { transform: translateY(-6px); box-shadow: 0 26px 52px rgba(90,70,50,.25); }
+.db-lux-pack img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.db-lux-pack::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 30%, rgba(43,43,40,.82)); }
+.db-lux-pack-in { position: relative; z-index: 2; padding: 28px; width: 100%; }
+.db-lux-pack h3 { font-size: 1.8rem; margin: 0 0 6px; color: #fff; }
+.db-lux-pack p { color: #f3ead9; margin: 0 0 14px; line-height: 1.6; font-family: system-ui, sans-serif; }
+.db-lux-pack .db-lux-amt { color: #fff; }
+.db-lux-pack .db-lux-from { color: #e8c39a; }
+.db-lux-pack .db-lux-foot { border: 0; padding: 0; }
+.db-lux-note { font-size: .9rem; color: #8a8474; text-align: center; font-family: system-ui, sans-serif; }
+@media (max-width: 900px) { .db-lux-agrid { grid-template-columns: 1fr 1fr; } .db-lux-packs { grid-template-columns: 1fr; } .db-lux-grid { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .db-lux-agrid { grid-template-columns: 1fr; } }

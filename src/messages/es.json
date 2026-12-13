@@ -856,6 +856,91 @@
     "ctaTitle": "Disponible a petición",
     "ctaText": "Esta experiencia la organiza nuestra conserjería, según el clima y la disponibilidad. Escríbanos y nos encargamos del resto.",
     "contactUs": "Contáctenos",
-    "waText": "Hola, quiero reservar la actividad de parapente."
+    "waText": "Hola, quiero reservar la actividad de parapente.",
+    "heroTitle2": "Experiencias a medida",
+    "heroText2": "Seleccionadas para nuestros huéspedes y organizadas por nuestra conserjería.",
+    "intro": "Cada experiencia se organiza con socios locales de confianza, con traslado desde el riad cuando se indica. Usted solo disfrute: nosotros nos encargamos del resto.",
+    "overview": [
+      {
+        "img": "activities-para-hero",
+        "title": "Parapente sobre el Atlas",
+        "text": "Un vuelo biplaza sobre Aguergour y el lago Lalla Takerkoust, con Moussa Paragliding Marrakech.",
+        "dur": "Vuelo 20–30 min · traslado incluido",
+        "wa": "Hola, quiero reservar la actividad de parapente."
+      },
+      {
+        "img": "activities-agafay",
+        "title": "Desierto de Agafay al atardecer",
+        "text": "Quad, buggy, camello o caballo entre colinas doradas, y luego almuerzo en la piscina o cena con espectáculo.",
+        "dur": "A 40 min de Marrakech",
+        "wa": "Hola, me interesa una excursión a Agafay al atardecer."
+      }
+    ],
+    "paraPoints": [
+      "Pilotos certificados y experimentados",
+      "Traslado privado de ida y vuelta desde el riad",
+      "Vistas panorámicas del Atlas y los valles",
+      "Fotos y vídeo de recuerdo disponibles"
+    ],
+    "agafayTitle2": "Escápese a las dunas doradas de Agafay",
+    "agafayLead": "A la hora dorada, las colinas de Agafay se tiñen de ámbar y rosa. Recórralas en quad o buggy, avance al paso de un camello o un caballo, y saboree un almuerzo junto a la piscina o una cena bajo las estrellas, al ritmo del espectáculo.",
+    "startingAt": "Desde",
+    "packsKicker": "Packs y experiencias",
+    "packsTitle2": "Quad, camello y comida",
+    "agafayCards": [
+      {
+        "img": "activities-agafay-quad",
+        "title": "Quad",
+        "text": "La libertad de las pistas desérticas, solo o en pareja, guiado por las colinas doradas.",
+        "meta": "⏱ 1 h o 2 h · 🏍 Quad",
+        "price": "300 DH"
+      },
+      {
+        "img": "activities-agafay-quad",
+        "title": "Buggy",
+        "text": "La emoción todoterreno, cómodamente sentado, frente a los grandes espacios de Agafay.",
+        "meta": "⏱ 1 h o 2 h · 🚙 Buggy",
+        "price": "1.200 DH"
+      },
+      {
+        "img": "activities-agafay",
+        "title": "Paseo en camello",
+        "text": "El paso lento y majestuoso de la caravana al atardecer.",
+        "meta": "⏱ Paseo · 🐪 Camello",
+        "price": "160 DH"
+      },
+      {
+        "img": "activities-agafay",
+        "title": "Paseo a caballo",
+        "text": "Una hora de equitación en el silencio de las colinas, a la hora dorada.",
+        "meta": "⏱ 1 h · 🐎 Caballo",
+        "price": "600 DH"
+      },
+      {
+        "img": "activities-agafay-dinner",
+        "title": "Almuerzo piscina o cena espectáculo",
+        "text": "La mesa frente al desierto: almuerzo junto a la piscina o cena con espectáculo.",
+        "meta": "🍽 Comida · 👨‍👩‍👧 Adulto / niño",
+        "price": "800 DH"
+      }
+    ],
+    "packCards": [
+      {
+        "img": "activities-agafay",
+        "title": "Pack 1",
+        "text": "1 h quad + 35 min camello + almuerzo o cena",
+        "price": "798 DH"
+      },
+      {
+        "img": "activities-agafay-dinner",
+        "title": "Pack 2",
+        "text": "2 h quad + 40 min camello + almuerzo o cena",
+        "price": "1.098 DH"
+      }
+    ],
+    "agafayWa": "Hola, me interesa una excursión a Agafay al atardecer.",
+    "desertCta": "Reserve su escapada al desierto",
+    "closingTitle": "Reserve su experiencia",
+    "closingText": "Las actividades las operan nuestros socios locales."
   }
 }
