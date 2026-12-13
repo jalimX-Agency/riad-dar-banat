@@ -1935,3 +1935,14 @@ body:has(.db-wizard.is-typing) .db-wa-float { visibility: hidden; }
   .db-lux-cta2-in { padding: 48px 24px; }
   .db-lux-note { padding: 0 20px; }
 }
+/* Activities highlights: dark green band */
+.db-lux-cards { background: #0d2b1e; gap: 0; padding: 0; margin-bottom: 80px; }
+.db-lux-card { background: transparent; border: 0; border-left: 1px solid rgba(247,241,227,.14); padding: 40px 32px; }
+.db-lux-card:first-child { border-left: 0; }
+.db-lux-card:hover { border-color: rgba(247,241,227,.14); }
+.db-lux-icon { width: auto; height: auto; background: transparent; border: 0; margin-bottom: 20px; }
+.db-lux-icon svg { stroke: #d9a03a; width: 32px; height: 32px; }
+.db-lux-card h3 { color: #f7f1e3; font-size: 1.35rem; }
+.db-lux-card p { color: #cfe0d2; }
+@media (max-width: 860px) { .db-lux-cards { grid-template-columns: 1fr 1fr; } .db-lux-card:nth-child(3) { border-left: 0; } .db-lux-card:nth-child(n+3) { border-top: 1px solid rgba(247,241,227,.14); } }
+@media (max-width: 640px) { .db-lux-cards { grid-template-columns: 1fr; margin-bottom: 56px; } .db-lux-card { border-left: 0; border-top: 1px solid rgba(247,241,227,.14); } .db-lux-card:first-child { border-top: 0; } }
