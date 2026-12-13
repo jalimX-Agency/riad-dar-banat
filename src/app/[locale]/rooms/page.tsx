@@ -3,6 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Suspense } from "react";
 import { BookingBar } from "@/components/site/BookingBar";
 import { RoomsFilter } from "@/components/site/RoomsFilter";
+import { LineIcon } from "@/components/site/LineIcon";
 import { RoomsSwitch } from "@/components/site/RoomsSwitch";
 import { formatPrice } from "@/lib/format";
 import { getRooms } from "@/lib/rooms";
@@ -55,7 +56,7 @@ export default async function RoomsPage({ params }: Props) {
             ))}
           </ul>
         </div>
-        <div className="db-buyout-row-guests">👥 16</div>
+        <div className="db-buyout-row-guests"><LineIcon name="guests" size={24} /> 16</div>
         <div className="db-buyout-row-price">{t("buyout.price")}<small>{t("buyout.perNight")}</small></div>
         <div className="db-buyout-row-bottom">
           <ul className="db-buyout-row-terms">

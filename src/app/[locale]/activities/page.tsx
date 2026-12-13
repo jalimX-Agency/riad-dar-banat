@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
+import { LineIcon } from "@/components/site/LineIcon";
 import { Reveal } from "@/components/site/Reveal";
 import { pageMetadata } from "@/lib/seo";
 import { getSettings } from "@/lib/settings";
@@ -57,7 +58,7 @@ export default async function ActivitiesPage({ params }: Props) {
                   <p>{o.text}</p>
                   <span className="db-lux-dur">{o.dur}</span>
                   <br />
-                  <a className="db-lux-btn db-lux-btn--wa" style={{ display: "inline-block", marginTop: 16 }} href={waLink(o.wa)} target="_blank" rel="noreferrer">💬 {t("bookWhatsApp")}</a>
+                  <a className="db-lux-btn db-lux-btn--wa" style={{ display: "inline-block", marginTop: 16 }} href={waLink(o.wa)} target="_blank" rel="noreferrer">{t("bookWhatsApp")}</a>
                 </div>
               </article>
             </Reveal>
@@ -76,7 +77,7 @@ export default async function ActivitiesPage({ params }: Props) {
               </ul>
               <p className="db-lux-lead"><strong>{t("ctaTitle")}</strong> · ★ 5,0 · 129 {t("reviews")}</p>
               <div className="db-lux-btns" style={{ justifyContent: "flex-start" }}>
-                <a className="db-lux-btn db-lux-btn--wa" href={wa} target="_blank" rel="noreferrer">💬 {t("bookWhatsApp")}</a>
+                <a className="db-lux-btn db-lux-btn--wa" href={wa} target="_blank" rel="noreferrer">{t("bookWhatsApp")}</a>
                 <Link className="db-lux-btn" style={{ border: "2px solid #46523a", color: "#46523a" }} href="/contact">{t("contactUs")}</Link>
               </div>
             </div>
@@ -91,7 +92,7 @@ export default async function ActivitiesPage({ params }: Props) {
           {highlights.map((h) => (
             <Reveal key={h.title}>
               <article className="db-lux-card">
-                <div className="db-lux-icon" aria-hidden>{h.icon}</div>
+                <div className="db-lux-icon" aria-hidden><LineIcon name={h.icon} /></div>
                 <h3>{h.title}</h3>
                 <p>{h.text}</p>
               </article>
@@ -124,7 +125,7 @@ export default async function ActivitiesPage({ params }: Props) {
                   <div className="db-lux-acard-in">
                     <h3>{c.title}</h3>
                     <p>{c.text}</p>
-                    <div className="db-lux-meta">{c.meta}</div>
+                    <div className="db-lux-meta"><LineIcon name="clock" size={16} /> {c.meta}</div>
                     <div className="db-lux-foot">
                       <div><span className="db-lux-from">{t("startingAt")}</span><span className="db-lux-amt">{c.price}</span></div>
                       <Link className="db-lux-btn db-lux-btn--gold" style={{ padding: "12px 20px" }} href="/contact">{t("contactUs")}</Link>
@@ -157,7 +158,7 @@ export default async function ActivitiesPage({ params }: Props) {
           </div>
           <p className="db-lux-note">{t("disclaimer")}</p>
           <div style={{ textAlign: "center", padding: "28px 0 8px" }}>
-            <a className="db-lux-btn db-lux-btn--wa" style={{ padding: "16px 34px" }} href={waAgafay} target="_blank" rel="noreferrer">💬 {t("desertCta")}</a>
+            <a className="db-lux-btn db-lux-btn--wa" style={{ padding: "16px 34px" }} href={waAgafay} target="_blank" rel="noreferrer">{t("desertCta")}</a>
           </div>
         </section>
 
@@ -171,7 +172,7 @@ export default async function ActivitiesPage({ params }: Props) {
             <div className="db-lux-rule" style={{ margin: "0 auto 20px" }} />
             <p>{t("closingText")}</p>
             <div className="db-lux-btns">
-              <a className="db-lux-btn db-lux-btn--wa" href={wa} target="_blank" rel="noreferrer">💬 {t("bookWhatsApp")}</a>
+              <a className="db-lux-btn db-lux-btn--wa" href={wa} target="_blank" rel="noreferrer">{t("bookWhatsApp")}</a>
               <Link className="db-lux-btn db-lux-btn--ghost" href="/contact">{t("contactUs")}</Link>
             </div>
           </div>

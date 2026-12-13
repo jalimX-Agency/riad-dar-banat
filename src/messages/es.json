@@ -504,7 +504,7 @@
       "lead": "Intimidad completa para hasta 16 personas (+ bebés). Personal dedicado y chef privado — desayuno, almuerzo y cena a la luz de las velas, a su medida.",
       "allInclusive": "Experiencia todo incluido",
       "rowTitle": "Privatización exclusiva",
-      "rowSub": "🛏 Todo el riad — 6 suites",
+      "rowSub": "Todo el riad — 6 suites",
       "rowSize": "160 m² · hasta 16 personas (+ bebés)",
       "terms": [
         "Desayuno, almuerzo y cena incluidos",
@@ -884,22 +884,22 @@
     "expText2": "Nuestra conserjería se encarga de todo: traslado privado de ida y vuelta desde el riad, té frente al Atlas y sus fotos y vídeo GoPro de recuerdo.",
     "highlights": [
       {
-        "icon": "🛡️",
+        "icon": "shield",
         "title": "Pilotos certificados",
         "text": "Pilotos experimentados, seguridad ante todo, para todos los niveles."
       },
       {
-        "icon": "🚐",
+        "icon": "transfer",
         "title": "Traslado incluido",
         "text": "Recogida y regreso al riad, sin complicaciones."
       },
       {
-        "icon": "🏔️",
+        "icon": "mountain",
         "title": "Vistas del Atlas",
         "text": "Montañas, valles y el lago Lalla Takerkoust bajo sus pies."
       },
       {
-        "icon": "📸",
+        "icon": "camera",
         "title": "Fotos y vídeo",
         "text": "Sus recuerdos GoPro del vuelo, para revivir y compartir."
       }
@@ -946,56 +946,56 @@
         "img": "activities-agafay-quad",
         "title": "Quad",
         "text": "La libertad de las pistas desérticas, solo o en pareja, guiado por las colinas doradas.",
-        "meta": "⏱ 1h · 🏍 Quad",
+        "meta": "1h · Quad",
         "price": "300 DH / quad"
       },
       {
         "img": "activities-agafay-quad2",
         "title": "Quad",
         "text": "Dos horas de evasión en los grandes espacios de Agafay, frente al Atlas.",
-        "meta": "⏱ 2h · 🏍 Quad",
+        "meta": "2h · Quad",
         "price": "500 DH / quad"
       },
       {
         "img": "activities-agafay-buggy",
         "title": "Buggy",
         "text": "La emoción todoterreno, cómodamente sentado, frente a los grandes espacios de Agafay.",
-        "meta": "⏱ 1h · 🚙 Buggy",
+        "meta": "1h · Buggy",
         "price": "1.200 DH"
       },
       {
         "img": "activities-agafay-buggy",
         "title": "Buggy",
         "text": "Dos horas de pistas y panoramas, en total libertad en el desierto de piedra.",
-        "meta": "⏱ 2h · 🚙 Buggy",
+        "meta": "2h · Buggy",
         "price": "2.000 DH"
       },
       {
         "img": "activities-agafay-camel",
         "title": "Camello",
         "text": "El paso lento y majestuoso de la caravana al atardecer.",
-        "meta": "⏱ Paseo · 🐪 Camello",
+        "meta": "Paseo · Camello",
         "price": "160 DH"
       },
       {
         "img": "activities-agafay-horse",
         "title": "Caballo",
         "text": "Una hora de equitación en el silencio de las colinas, a la hora dorada.",
-        "meta": "⏱ 1h · 🐎 Caballo",
+        "meta": "1h · Caballo",
         "price": "600 DH"
       },
       {
         "img": "activities-agafay-pool",
         "title": "Almuerzo junto a la piscina",
         "text": "La mesa frente al desierto, con los pies en el agua turquesa.",
-        "meta": "🍽 Comida",
+        "meta": "Comida",
         "price": "800 DH / Adulto · 500 DH / Niño"
       },
       {
         "img": "activities-agafay-dinner",
         "title": "Cena con espectáculo",
         "text": "Una cena bajo las estrellas, al ritmo del espectáculo y la hoguera.",
-        "meta": "🍽 Comida",
+        "meta": "Comida",
         "price": "800 DH / Adulto · 500 DH / Niño"
       }
     ],
