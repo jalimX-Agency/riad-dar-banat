@@ -1902,3 +1902,11 @@ body:has(.db-wizard.is-typing) .db-wa-float { visibility: hidden; }
 .db-lux-meta { display: flex; align-items: center; gap: 8px; }
 .db-buyout-row-guests { display: flex; align-items: center; justify-content: center; gap: 10px; }
 @media (max-width: 1100px) { .db-buyout-row-guests { justify-content: flex-start; } }
+/* Activities: site system design */
+.db-lux-card, .db-lux-oc, .db-lux-acard, .db-lux-pack, .db-lux-bento figure, .db-lux-arch, .db-lux-hero, .db-lux-cta2 { border-radius: 0; box-shadow: none; }
+.db-lux-card, .db-lux-oc, .db-lux-acard, .db-lux-pack { background: #fffdf8; border: 1px solid #e2d8c2; }
+.db-lux-card:hover, .db-lux-oc:hover, .db-lux-acard:hover, .db-lux-pack:hover { transform: none; box-shadow: none; }
+.db-lux-icon { border-radius: 0; background: #f7f2e7; border: 1px solid #e2d8c2; }
+.db-lux-kicker--terra { color: #b07d1e; }
+.db-lux-cta2-frame { border-radius: 0; }
+.db-lux-bento img, .db-lux-oc img, .db-lux-acard img, .db-lux-pack img { border-radius: 0; }
