@@ -243,7 +243,21 @@
     "practicalWhatsapp": "Write on WhatsApp",
     "directHeading": "Book direct",
     "directLine": "{pct}% deposit, the rest on arrival. Breakfast included.",
-    "houseText": "You enter through a gold door, and stay for the quiet of the courtyard."
+    "houseText": "You enter through a gold door, and stay for the quiet of the courtyard.",
+    "buyout": {
+      "kicker": "Exclusive buyout",
+      "title": "The Entire Riad, Exclusively Yours",
+      "sub": "6 suites · 16 guests",
+      "text": "Complete privacy for family gatherings, retreats and private celebrations, with dedicated staff and a private chef.",
+      "items": [
+        "Full board — breakfast, lunch, dinner",
+        "Private access: courtyard, rooftop, pool",
+        "Dedicated staff and concierge"
+      ],
+      "price": "$1,200",
+      "perNight": "/ night · all-inclusive retreat",
+      "discover": "Discover"
+    }
   },
   "nav": {
     "book": "Book",

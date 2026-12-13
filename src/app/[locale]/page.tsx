@@ -159,6 +159,29 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         </section>
       )}
 
+
+      <section className="wrap dh-section">
+        <p className="db-home-buyout-kicker">{t("buyout.kicker")}</p>
+        <h2 className="text-display-l">{t("buyout.title")}</h2>
+        <article className="db-home-buyout">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={mediaUrl("gallery/patio-02.webp")} alt={t("buyout.title")} loading="lazy" />
+          <div className="db-home-buyout-in">
+            <h3>{t("buyout.sub")}</h3>
+            <p>{t("buyout.text")}</p>
+            <ul>
+              {(t.raw("buyout.items") as string[]).map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+            <div className="db-home-buyout-bottom">
+              <div className="db-home-buyout-price">{t("buyout.price")}<small>{t("buyout.perNight")}</small></div>
+              <Link href="/rooms" className="db-buyout-row-btn">{t("buyout.discover")}</Link>
+            </div>
+          </div>
+        </article>
+      </section>
+
       <section className="dh-section dh-day">
         <h2 className="wrap text-display-l">{t("dayTitle")}</h2>
         {momentPhotos[0] && (

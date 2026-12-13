@@ -256,7 +256,21 @@
     "practicalWhatsapp": "Escribir por WhatsApp",
     "directHeading": "Reserve directamente",
     "directLine": "{pct} % de anticipo, el resto a la llegada. Desayuno incluido.",
-    "houseText": "Se entra por una puerta dorada y uno se queda por el silencio del patio."
+    "houseText": "Se entra por una puerta dorada y uno se queda por el silencio del patio.",
+    "buyout": {
+      "kicker": "Privatización exclusiva",
+      "title": "Todo el riad, solo para usted",
+      "sub": "6 suites · 16 personas",
+      "text": "Intimidad completa para familias, retiros y celebraciones privadas, con personal dedicado y chef privado.",
+      "items": [
+        "Pensión completa — desayuno, almuerzo, cena",
+        "Acceso privado: patio, terraza, piscina",
+        "Personal dedicado y conserjería"
+      ],
+      "price": "1.200 $",
+      "perNight": "/ noche · retiro todo incluido",
+      "discover": "Descubrir"
+    }
   },
   "nav": {
     "book": "Reservar",
