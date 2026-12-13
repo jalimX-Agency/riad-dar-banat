@@ -1694,3 +1694,24 @@ body:has(.db-wizard.is-typing) .db-wa-float { visibility: hidden; }
 .bl-book { display: grid; gap: 14px; justify-items: start; margin-top: 72px; padding: 40px; background: var(--green-950); color: var(--plaster); }
 .bl-book p { color: rgb(244 239 226 / .8); }
 @media (max-width: 639px) { .bl-post { padding-top: 104px; } .bl-book { padding: 28px 22px; } }
+.db-act-card { display: grid; grid-template-columns: 1fr 1.1fr; gap: 0; background: #fffdf8; border: 1px solid rgba(23,61,44,.14); border-radius: 24px; overflow: hidden; margin-bottom: 28px; box-shadow: 0 18px 44px rgba(23,61,44,.08); }
+.db-act-card--flip .db-act-photo { order: 2; }
+.db-act-photo { position: relative; min-height: 340px; }
+.db-act-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.db-act-badge { position: absolute; left: 16px; bottom: 16px; background: rgba(23,61,44,.92); color: #f6e8c8; padding: 7px 13px; border-radius: 999px; font-weight: 700; font-size: .85rem; }
+.db-act-body { padding: 34px 36px; }
+.db-act-kicker { text-transform: uppercase; letter-spacing: .14em; font-size: .72rem; font-weight: 800; color: #b07d1e; margin: 0 0 8px; }
+.db-act-body h2 { font-family: var(--font-display); color: #173d2c; font-size: clamp(1.6rem, 3vw, 2.2rem); margin: 0 0 12px; line-height: 1.12; }
+.db-act-body p { color: #43544a; line-height: 1.7; }
+.db-act-points { list-style: none; padding: 0; margin: 16px 0; display: grid; gap: 8px; color: #2c4236; }
+.db-act-points li::before { content: "✦ "; color: #c99a3c; font-weight: 800; }
+.db-act-table { width: 100%; border-collapse: collapse; margin: 14px 0 6px; }
+.db-act-table td { padding: 9px 6px; border-top: 1px solid rgba(23,61,44,.12); color: #2c4236; }
+.db-act-table tr:nth-child(even) td { background: rgba(201,154,60,.07); }
+.db-act-amount { text-align: right; font-weight: 800; color: #173d2c; white-space: nowrap; }
+.db-act-sub { color: #173d2c; font-family: var(--font-display); margin: 20px 0 4px; font-size: 1.15rem; }
+.db-act-note { font-size: .92rem; }
+.db-act-foot { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 22px; flex-wrap: wrap; }
+.db-act-price { font-family: var(--font-display); font-size: 1.5rem; color: #173d2c; }
+.db-act-disclaimer { color: #7a8a7e; font-size: .88rem; text-align: center; margin-top: 8px; }
+@media (max-width: 860px) { .db-act-card { grid-template-columns: 1fr; } .db-act-card--flip .db-act-photo { order: 0; } .db-act-photo { min-height: 230px; } .db-act-body { padding: 26px 22px; } }

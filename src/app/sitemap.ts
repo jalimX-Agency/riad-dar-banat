@@ -9,7 +9,7 @@ const base = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const rooms = await getRooms(routing.defaultLocale);
-  const paths = ["", "/rooms", "/riad", "/restaurant", "/gallery", "/story", "/contact", "/book", "/privacy", "/blog", ...rooms.map((r) => `/rooms/${r.slug}`), ...getPosts("fr").map((p) => `/blog/${p.slug}`)];
+  const paths = ["", "/rooms", "/riad", "/restaurant", "/gallery", "/story", "/activities", "/contact", "/book", "/privacy", "/blog", ...rooms.map((r) => `/rooms/${r.slug}`), ...getPosts("fr").map((p) => `/blog/${p.slug}`)];
   return paths.flatMap((p) =>
     routing.locales.map((locale) => ({
       url: `${base}${localePath(locale, p)}`,

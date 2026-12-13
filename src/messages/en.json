@@ -258,7 +258,8 @@
     "mainLabel": "Main",
     "restaurant": "Restaurant",
     "story": "Our story",
-    "blog": "Journal"
+    "blog": "Journal",
+    "activities": "Activities"
   },
   "notFound": {
     "back": "Back to home",
@@ -749,5 +750,76 @@
     "bookCta": "See the rooms",
     "nav": "Journal",
     "sources": "Sources"
+  },
+  "activities": {
+    "title": "Activities",
+    "description": "Tandem paragliding over the Atlas and an Agafay desert excursion — book your activities from Riad Dar Banat, Marrakech.",
+    "kicker": "From the riad",
+    "lead": "Two escapes we book for you: the Atlas sky in a tandem paraglider, and the Agafay desert by quad, buggy or camel, through to dinner under the stars.",
+    "reviews": "Google reviews",
+    "bookWhatsApp": "Book on WhatsApp",
+    "paraglidingKicker": "Aguergour · Atlas · Lake Lalla Takerkoust",
+    "paraglidingTitle": "Tandem paragliding — Moussa Paragliding",
+    "paraglidingAlt": "Tandem paragliding flight over the Atlas Mountains",
+    "paraglidingText": "A 20–30 minute tandem flight over the Atlas Mountains and Lake Lalla Takerkoust, with certified, experienced pilots. No experience needed: you run a few steps, and the sky does the rest.",
+    "paraglidingPoints": [
+      "20–30 minute tandem flight, all levels",
+      "Certified pilots, safety first",
+      "GoPro photos and video included",
+      "Return transport from Marrakech",
+      "Tea with an Atlas view included"
+    ],
+    "paraglidingPrice": "Price on request",
+    "agafayKicker": "Agafay desert · 40 minutes from Marrakech",
+    "agafayTitle": "Agafay excursion",
+    "agafayAlt": "Quad and camel at sunset in the Agafay desert",
+    "agafayText": "The golden hills of Agafay at sunset: quad, buggy, camel or horse ride, then lunch by the pool or dinner with a show.",
+    "agafayRows": [
+      {
+        "name": "Quad",
+        "detail": "1 h",
+        "price": "300 DH / quad"
+      },
+      {
+        "name": "Quad",
+        "detail": "2 h",
+        "price": "500 DH / quad"
+      },
+      {
+        "name": "Buggy",
+        "detail": "1 h",
+        "price": "1,200 DH"
+      },
+      {
+        "name": "Buggy",
+        "detail": "2 h",
+        "price": "2,000 DH"
+      },
+      {
+        "name": "Camel",
+        "detail": "Ride",
+        "price": "160 DH"
+      },
+      {
+        "name": "Horse",
+        "detail": "1 h",
+        "price": "600 DH"
+      }
+    ],
+    "packsTitle": "Quad + camel + meal packs",
+    "packs": [
+      {
+        "name": "Pack 1",
+        "detail": "1 h quad + 35 min camel + lunch or dinner",
+        "price": "798 DH"
+      },
+      {
+        "name": "Pack 2",
+        "detail": "2 h quad + 40 min camel + lunch or dinner",
+        "price": "1,098 DH"
+      }
+    ],
+    "mealsNote": "Meal only: lunch by the pool or dinner with show — 800 DH / adult, 500 DH / child.",
+    "disclaimer": "Activities run by our local partners. Prices per person unless stated; confirmation and timings depend on weather and availability, via WhatsApp."
   }
 }

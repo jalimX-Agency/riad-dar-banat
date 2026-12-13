@@ -271,7 +271,8 @@
     "rooms": "Habitaciones",
     "restaurant": "Restaurante",
     "story": "Nuestra historia",
-    "blog": "Diario"
+    "blog": "Diario",
+    "activities": "Actividades"
   },
   "notFound": {
     "back": "Volver al inicio",
@@ -749,5 +750,76 @@
     "bookCta": "Ver las habitaciones",
     "nav": "Diario",
     "sources": "Fuentes"
+  },
+  "activities": {
+    "title": "Actividades",
+    "description": "Parapente biplaza sobre el Atlas y excursión al desierto de Agafay — reserve sus actividades desde el Riad Dar Banat, Marrakech.",
+    "kicker": "Desde el riad",
+    "lead": "Dos escapadas que reservamos para usted: el cielo del Atlas en parapente biplaza y el desierto de Agafay en quad, buggy o camello, hasta la cena bajo las estrellas.",
+    "reviews": "reseñas de Google",
+    "bookWhatsApp": "Reservar por WhatsApp",
+    "paraglidingKicker": "Aguergour · Atlas · lago Lalla Takerkoust",
+    "paraglidingTitle": "Parapente biplaza — Moussa Paragliding",
+    "paraglidingAlt": "Vuelo en parapente biplaza sobre las montañas del Atlas",
+    "paraglidingText": "Un vuelo biplaza de 20 a 30 minutos sobre las montañas del Atlas y el lago Lalla Takerkoust, con pilotos certificados y experimentados. Sin experiencia necesaria: corre unos pasos y el cielo hace el resto.",
+    "paraglidingPoints": [
+      "Vuelo biplaza de 20–30 minutos, todos los niveles",
+      "Pilotos certificados, seguridad ante todo",
+      "Fotos y vídeo GoPro incluidos",
+      "Transporte de ida y vuelta desde Marrakech",
+      "Té con vistas al Atlas incluido"
+    ],
+    "paraglidingPrice": "Precio a consultar",
+    "agafayKicker": "Desierto de Agafay · a 40 minutos de Marrakech",
+    "agafayTitle": "Excursión a Agafay",
+    "agafayAlt": "Quad y camello al atardecer en el desierto de Agafay",
+    "agafayText": "Las colinas doradas de Agafay al atardecer: quad, buggy, paseo en camello o a caballo, y luego almuerzo junto a la piscina o cena con espectáculo.",
+    "agafayRows": [
+      {
+        "name": "Quad",
+        "detail": "1 h",
+        "price": "300 DH / quad"
+      },
+      {
+        "name": "Quad",
+        "detail": "2 h",
+        "price": "500 DH / quad"
+      },
+      {
+        "name": "Buggy",
+        "detail": "1 h",
+        "price": "1.200 DH"
+      },
+      {
+        "name": "Buggy",
+        "detail": "2 h",
+        "price": "2.000 DH"
+      },
+      {
+        "name": "Camello",
+        "detail": "Paseo",
+        "price": "160 DH"
+      },
+      {
+        "name": "Caballo",
+        "detail": "1 h",
+        "price": "600 DH"
+      }
+    ],
+    "packsTitle": "Packs quad + camello + comida",
+    "packs": [
+      {
+        "name": "Pack 1",
+        "detail": "1 h quad + 35 min camello + almuerzo o cena",
+        "price": "798 DH"
+      },
+      {
+        "name": "Pack 2",
+        "detail": "2 h quad + 40 min camello + almuerzo o cena",
+        "price": "1.098 DH"
+      }
+    ],
+    "mealsNote": "Solo comida: almuerzo junto a la piscina o cena con espectáculo — 800 DH / adulto, 500 DH / niño.",
+    "disclaimer": "Actividades operadas por nuestros socios locales. Precios por persona salvo indicación; confirmación y horarios según el clima y la disponibilidad, por WhatsApp."
   }
 }

@@ -258,7 +258,8 @@
     "mainLabel": "Principal",
     "restaurant": "Restaurant",
     "story": "Notre histoire",
-    "blog": "Journal"
+    "blog": "Journal",
+    "activities": "Activités"
   },
   "notFound": {
     "back": "Retour à l'accueil",
@@ -749,5 +750,76 @@
     "bookCta": "Voir les chambres",
     "nav": "Journal",
     "sources": "Sources"
+  },
+  "activities": {
+    "title": "Activités",
+    "description": "Parapente biplace au-dessus de l'Atlas et excursion dans le désert d'Agafay — réservez vos activités depuis le Riad Dar Banat, Marrakech.",
+    "kicker": "Depuis le riad",
+    "lead": "Deux échappées que nous réservons pour vous : le ciel de l'Atlas en parapente biplace, et le désert d'Agafay en quad, buggy ou chameau, jusqu'au dîner sous les étoiles.",
+    "reviews": "avis Google",
+    "bookWhatsApp": "Réserver sur WhatsApp",
+    "paraglidingKicker": "Aguergour · Atlas · lac Lalla Takerkoust",
+    "paraglidingTitle": "Parapente biplace — Moussa Paragliding",
+    "paraglidingAlt": "Vol en parapente biplace au-dessus des montagnes de l'Atlas",
+    "paraglidingText": "Un vol biplace de 20 à 30 minutes au-dessus des montagnes de l'Atlas et du lac Lalla Takerkoust, avec des pilotes certifiés et expérimentés. Aucune expérience nécessaire : vous courez quelques pas, et le ciel fait le reste.",
+    "paraglidingPoints": [
+      "Vol biplace 20–30 minutes, tous niveaux",
+      "Pilotes certifiés, accent sur la sécurité",
+      "Photos et vidéo GoPro incluses",
+      "Transport aller-retour depuis Marrakech",
+      "Thé offert avec vue sur l'Atlas"
+    ],
+    "paraglidingPrice": "Prix sur demande",
+    "agafayKicker": "Désert d'Agafay · à 40 minutes de Marrakech",
+    "agafayTitle": "Excursion à Agafay",
+    "agafayAlt": "Quad et chameau au coucher du soleil dans le désert d'Agafay",
+    "agafayText": "Les collines dorées d'Agafay au coucher du soleil : quad, buggy, balade à dos de chameau ou à cheval, puis déjeuner au bord de la piscine ou dîner avec spectacle.",
+    "agafayRows": [
+      {
+        "name": "Quad",
+        "detail": "1 h",
+        "price": "300 DH / quad"
+      },
+      {
+        "name": "Quad",
+        "detail": "2 h",
+        "price": "500 DH / quad"
+      },
+      {
+        "name": "Buggy",
+        "detail": "1 h",
+        "price": "1 200 DH"
+      },
+      {
+        "name": "Buggy",
+        "detail": "2 h",
+        "price": "2 000 DH"
+      },
+      {
+        "name": "Chameau",
+        "detail": "Balade",
+        "price": "160 DH"
+      },
+      {
+        "name": "Cheval",
+        "detail": "1 h",
+        "price": "600 DH"
+      }
+    ],
+    "packsTitle": "Packs quad + chameau + repas",
+    "packs": [
+      {
+        "name": "Pack 1",
+        "detail": "1 h quad + 35 min chameau + déjeuner ou dîner",
+        "price": "798 DH"
+      },
+      {
+        "name": "Pack 2",
+        "detail": "2 h quad + 40 min chameau + déjeuner ou dîner",
+        "price": "1 098 DH"
+      }
+    ],
+    "mealsNote": "Repas seul : déjeuner au bord de la piscine ou dîner avec spectacle — 800 DH / adulte, 500 DH / enfant.",
+    "disclaimer": "Activités opérées par nos partenaires locaux. Prix par personne sauf mention contraire ; confirmation et horaires selon la météo et les disponibilités, via WhatsApp."
   }
 }
