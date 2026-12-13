@@ -33,7 +33,8 @@ export default async function RoomsPage({ params }: Props) {
   setRequestLocale(locale);
   const [t, rooms, settings] = await Promise.all([getTranslations("rooms"), getRooms(locale), getSettings()]);
   const terms = { depositPct: Math.round(settings.depositRate * 100), checkInTime: settings.checkInTime };
-  const rules = t.raw("rules") as string[];
+  // raw list: the deposit share is filled in by hand from the settings
+  const rules = (t.raw("rules") as string[]).map((r) => r.replace("{pct}", String(terms.depositPct)));
   return (
     <section className="wrap pb-24 pt-36">
       <h1 className="text-display-l">{t("title")}</h1>

@@ -37,7 +37,7 @@ async function main() {
   await check("past dates (expect error past)", { checkIn: "2026-11-01", checkOut: "2026-11-03", guests: 2 });
 
   const created = await createBooking({
-    roomId: patio.id, checkIn: "2026-12-13", checkOut: "2026-12-15", guests: 2,
+    rooms: [{ roomId: patio.id, guests: 2 }], checkIn: "2026-12-13", checkOut: "2026-12-15",
     guestName: "Test Guest", guestEmail: "guest@example.com", guestPhone: "", notes: "", locale: "fr",
   });
   console.log("createBooking patio 13→15:", created);
@@ -46,7 +46,7 @@ async function main() {
   const mine = await db.booking.findFirstOrThrow({ where: { guestEmail: "guest@example.com" } });
   await db.booking.update({ where: { id: mine.id }, data: { status: "CONFIRMED" } });
   const again = await createBooking({
-    roomId: patio.id, checkIn: "2026-12-14", checkOut: "2026-12-16", guests: 2,
+    rooms: [{ roomId: patio.id, guests: 2 }], checkIn: "2026-12-14", checkOut: "2026-12-16",
     guestName: "Test Other", guestEmail: "other@example.com", guestPhone: "", notes: "", locale: "fr",
   });
   console.log("double-book patio 14→16 (expect taken):", again);

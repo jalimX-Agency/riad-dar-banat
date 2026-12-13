@@ -5,7 +5,7 @@ import { NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { Check, MessageCircle } from "lucide-react";
 import { db } from "@/lib/db";
-import { verifyBookingToken } from "@/lib/booking-access";
+import { bookingToken, verifyBookingToken } from "@/lib/booking-access";
 import { proofInfo } from "@/lib/proofs";
 import { getSettings } from "@/lib/settings";
 import { mediaUrl } from "@/lib/media";
@@ -13,6 +13,7 @@ import { formatPrice } from "@/lib/format";
 import { formatIban } from "@/lib/iban";
 import { OTA_SOURCES } from "@/lib/admin/booking-sources";
 import { ProofUpload } from "@/components/site/ProofUpload";
+import { groupIds } from "@/lib/booking-group";
 
 /**
  * The guest's private booking page, reached only through the signed link in their e-mails.
@@ -36,34 +37,41 @@ export default async function ReservationPage({ params }: Props) {
   setRequestLocale(locale);
   if (!verifyBookingToken(id, token)) notFound();
 
-  const [booking, settings, t] = await Promise.all([
-    db.booking.findUnique({
-      where: { id },
-      select: {
-        id: true, status: true, source: true, guestName: true, guests: true, checkIn: true, checkOut: true,
-        totalPrice: true, depositDue: true, currency: true,
-        room: { select: { slug: true, coverImage: true, images: true, translations: { select: { locale: true, name: true } } } },
-      },
-    }),
-    getSettings(),
-    getTranslations({ locale, namespace: "reservation" }),
-  ]);
-  if (!booking) notFound();
+  const [ids, settings, t] = await Promise.all([groupIds(id), getSettings(), getTranslations({ locale, namespace: "reservation" })]);
+  if (!ids.length) notFound();
+  // every room booked together; a room cancelled on its own drops out while the rest stays
+  const all = await db.booking.findMany({
+    where: { id: { in: ids } },
+    select: {
+      id: true, status: true, source: true, guestName: true, guests: true, checkIn: true, checkOut: true,
+      totalPrice: true, depositDue: true, currency: true,
+      room: { select: { slug: true, coverImage: true, images: true, translations: { select: { locale: true, name: true } } } },
+    },
+  });
+  all.sort((a, b) => ids.indexOf(a.id) - ids.indexOf(b.id));
+  const self = all.find((b) => b.id === id);
+  if (!self) notFound();
+  const live = all.filter((b) => b.status !== "CANCELLED");
+  const members = self.status === "CANCELLED" ? [self] : live;
+  const booking = members[0];
 
-  const ref = booking.id.slice(-8).toUpperCase();
-  const roomName = booking.room.translations.find((x) => x.locale === locale)?.name ?? booking.room.translations[0]?.name ?? booking.room.slug;
+  const ref = ids[0].slice(-8).toUpperCase();
+  const nameOf = (b: (typeof all)[number]) => b.room.translations.find((x) => x.locale === locale)?.name ?? b.room.translations[0]?.name ?? b.room.slug;
+  const roomName = members.map(nameOf).join(" + ");
   const cover = mediaUrl(booking.room.coverImage ?? booking.room.images[0]);
   const intl = locale === "fr" ? "fr-FR" : locale === "es" ? "es-ES" : "en-GB";
   const day = new Intl.DateTimeFormat(intl, { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
   const nights = Math.round((booking.checkOut.getTime() - booking.checkIn.getTime()) / 86_400_000);
-  const total = Number(booking.totalPrice);
-  const deposit = Number(booking.depositDue);
+  const total = Math.round(members.reduce((n, b) => n + Number(b.totalPrice), 0) * 100) / 100;
+  const deposit = Math.round(members.reduce((n, b) => n + Number(b.depositDue), 0) * 100) / 100;
+  const guests = members.reduce((n, b) => n + b.guests, 0);
   const ota = OTA_SOURCES[booking.source];
   const status = booking.status;
   const cancelled = status === "CANCELLED";
   const stepIndex = STEPS.indexOf(status as (typeof STEPS)[number]);
   const canSendProof = !ota && deposit > 0 && (status === "PAYMENT_PENDING" || status === "PAYMENT_REVIEW");
-  const proof = canSendProof || status === "CONFIRMED" ? await proofInfo(booking.id) : null;
+  // the proof is kept on the reservation's lead booking, whichever room link the guest opened
+  const proof = canSendProof || status === "CONFIRMED" ? await proofInfo(ids[0]) : null;
   const bankNote = locale === "en" ? settings.depositNoteEn : locale === "es" ? settings.depositNoteEs : settings.depositNoteFr;
   const wa = (settings.whatsapp || settings.phone).replace(/\D/g, "");
 
@@ -96,11 +104,23 @@ export default async function ReservationPage({ params }: Props) {
       <div className="rv-grid">
         <article className="rv-stay" aria-labelledby="rv-stay-title">
           {cover && <Image src={cover} alt={roomName} width={720} height={540} sizes="(min-width: 900px) 420px, 100vw" className="rv-photo" />}
-          <h2 id="rv-stay-title" className="text-display-s">{roomName}</h2>
+          <h2 id="rv-stay-title" className="text-display-s">{members.length > 1 ? t("roomsCount", { count: members.length }) : roomName}</h2>
           <dl className="rv-dl">
+            {members.length > 1 && (
+              <div>
+                <dt>{t("rooms")}</dt>
+                <dd>
+                  {members.map((b) => (
+                    <span key={b.id} className="block">
+                      {nameOf(b)} · {t("adults", { count: b.guests })}
+                    </span>
+                  ))}
+                </dd>
+              </div>
+            )}
             <div><dt>{t("arrival")}</dt><dd>{day.format(booking.checkIn)}</dd></div>
             <div><dt>{t("departure")}</dt><dd>{day.format(booking.checkOut)}</dd></div>
-            <div><dt>{t("stay")}</dt><dd>{t("nights", { count: nights })} · {t("adults", { count: booking.guests })}</dd></div>
+            <div><dt>{t("stay")}</dt><dd>{t("nights", { count: nights })} · {t("adults", { count: guests })}</dd></div>
             <div><dt>{t("total")}</dt><dd>{formatPrice(total, booking.currency, locale)}</dd></div>
             {!ota && deposit > 0 && (
               <>
@@ -132,8 +152,8 @@ export default async function ReservationPage({ params }: Props) {
               {/* Only this page's strings go to the browser, not the whole site's. */}
               <NextIntlClientProvider messages={{ reservation: ((await getMessages()) as Record<string, unknown>).reservation } as never}>
                 <ProofUpload
-                  bookingId={booking.id}
-                  token={token}
+                  bookingId={ids[0]}
+                  token={ids[0] === id ? token : bookingToken(ids[0])}
                   sent={proof ? { name: proof.name, at: proof.uploadedAt } : null}
                 />
               </NextIntlClientProvider>

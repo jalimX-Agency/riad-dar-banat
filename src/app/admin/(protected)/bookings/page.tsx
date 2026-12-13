@@ -10,6 +10,7 @@ import { getSettings } from "@/lib/settings";
 import { BookingWindowHost, NewBookingButton, OpenBooking } from "@/components/admin/booking/BookingWindowHost";
 import type { AdminBooking } from "@/components/admin/booking/BookingDialog";
 import { BookingPill, BookingRow, SelectAllHead } from "@/components/admin/booking/rows";
+import { mergeGroups } from "@/components/admin/booking/group";
 
 export const dynamic = "force-dynamic";
 
@@ -32,7 +33,7 @@ export default async function AdminBookings({ searchParams }: { searchParams: Pr
   const [all, rooms, settings] = await Promise.all([
     db.booking.findMany({
       orderBy: [{ checkIn: "asc" }, { createdAt: "desc" }],
-      select: { id: true, roomId: true, checkIn: true, checkOut: true, status: true, guestName: true, guests: true, guestPhone: true, guestEmail: true, totalPrice: true, depositDue: true, currency: true, notes: true, source: true, updatedAt: true },
+      select: { id: true, roomId: true, checkIn: true, checkOut: true, status: true, guestName: true, guests: true, guestPhone: true, guestEmail: true, totalPrice: true, depositDue: true, currency: true, notes: true, source: true, updatedAt: true, createdAt: true },
     }),
     db.room.findMany({ orderBy: { order: "asc" }, select: { id: true, slug: true, active: true, maxAdults: true, currency: true, translations: { where: { locale: "fr" }, select: { locale: true, name: true } } } }),
     getSettings(),
@@ -40,39 +41,46 @@ export default async function AdminBookings({ searchParams }: { searchParams: Pr
   const nowMs = Date.now();
   const roomName = (r: { slug: string; translations: { locale: string; name: string }[] }) => r.translations.find((t) => t.locale === "fr")?.name ?? r.slug;
   const roomById = new Map(rooms.map((r) => [r.id, roomName(r)]));
+  const updatedAt = new Map(all.map((b) => [b.id, b.updatedAt]));
+  // rooms booked together (same guest, dates, channel) are one reservation: one line, one window
+  const reservations = mergeGroups(
+    all.map((b) => ({
+      id: b.id,
+      ref: b.id.slice(-8).toUpperCase(),
+      roomId: b.roomId,
+      checkIn: toISO(b.checkIn),
+      checkOut: toISO(b.checkOut),
+      nights: Math.round((b.checkOut.getTime() - b.checkIn.getTime()) / 86_400_000),
+      status: b.status,
+      guest: b.guestName,
+      guests: b.guests,
+      phone: b.guestPhone,
+      email: b.guestEmail,
+      total: Number(b.totalPrice),
+      deposit: Number(b.depositDue),
+      currency: b.currency,
+      notes: b.notes,
+      source: b.source,
+      created: b.createdAt.toISOString(),
+    })),
+  );
+  const roomsOf = (b: AdminBooking) => (b.members ?? [b]).map((m) => roomById.get(m.roomId) ?? "—");
   const needle = q.trim().toLowerCase();
-  const bookings = all.filter((b) => {
+  const bookings = reservations.filter((b) => {
     if (status && b.status !== status) return false;
     if (source && b.source !== source) return false;
     if (!needle) return true;
-    const ref = b.id.slice(-8).toUpperCase();
-    if ([b.guestName, b.guestEmail, b.guestPhone ?? "", ref, roomById.get(b.roomId) ?? ""].join(" ").toLowerCase().includes(needle)) return true;
+    const refs = (b.members ?? [b]).map((m) => m.ref).join(" ");
+    if ([b.guest, b.email, b.phone ?? "", refs, ...roomsOf(b)].join(" ").toLowerCase().includes(needle)) return true;
     // phone typed any way: 06 12…, +212 6 12…, 00212…
     const digits = needle.replace(/\D/g, "").replace(/^(00)?212/, "").replace(/^0/, "");
-    return digits.length >= 6 && (b.guestPhone ?? "").replace(/\D/g, "").includes(digits);
+    return digits.length >= 6 && (b.phone ?? "").replace(/\D/g, "").includes(digits);
   });
-  const counts: Record<string, number> = { "": all.length, REQUESTED: 0, PAYMENT_PENDING: 0, PAYMENT_REVIEW: 0, CONFIRMED: 0, CANCELLED: 0 };
-  for (const b of all) counts[b.status] = (counts[b.status] ?? 0) + 1;
+  const counts: Record<string, number> = { "": reservations.length, REQUESTED: 0, PAYMENT_PENDING: 0, PAYMENT_REVIEW: 0, CONFIRMED: 0, CANCELLED: 0 };
+  for (const b of reservations) counts[b.status] = (counts[b.status] ?? 0) + 1;
   const back = `/admin/bookings${status || q ? `?${new URLSearchParams({ ...(status && { status }), ...(q && { q }) })}` : ""}`;
 
-  const windowData: AdminBooking[] = bookings.map((b) => ({
-    id: b.id,
-    ref: b.id.slice(-8).toUpperCase(),
-    roomId: b.roomId,
-    checkIn: toISO(b.checkIn),
-    checkOut: toISO(b.checkOut),
-    nights: Math.round((b.checkOut.getTime() - b.checkIn.getTime()) / 86_400_000),
-    status: b.status,
-    guest: b.guestName,
-    guests: b.guests,
-    phone: b.guestPhone,
-    email: b.guestEmail,
-    total: Number(b.totalPrice),
-    deposit: Number(b.depositDue),
-    currency: b.currency,
-    notes: b.notes,
-    source: b.source,
-  }));
+  const windowData: AdminBooking[] = bookings;
   const dialogRooms = rooms.filter((r) => r.active).map((r) => ({ id: r.id, name: roomName(r), maxAdults: r.maxAdults, currency: r.currency }));
 
   return (
@@ -138,43 +146,47 @@ export default async function AdminBookings({ searchParams }: { searchParams: Pr
               </thead>
               <tbody>
                 {bookings.map((b) => {
-                  const ref = b.id.slice(-8).toUpperCase();
-                  const nights = Math.round((b.checkOut.getTime() - b.checkIn.getTime()) / 86_400_000);
+                  const ref = b.ref;
+                  const nights = b.nights;
+                  const roomNames = roomsOf(b);
                   const next =
                     b.status === "REQUESTED" ? { status: "PAYMENT_PENDING", label: "Demander l’acompte" }
                     : b.status === "PAYMENT_PENDING" ? { status: "PAYMENT_REVIEW", label: "Paiement reçu" }
                     : b.status === "PAYMENT_REVIEW" ? { status: "CONFIRMED", label: "✓ Confirmer" }
                     : null;
-                  const ageH = Math.floor((nowMs - b.updatedAt.getTime()) / 3600000);
+                  const ageH = Math.floor((nowMs - (updatedAt.get(b.id)?.getTime() ?? nowMs)) / 3600000);
                   const overdue = b.status === "PAYMENT_PENDING" && settings.depositDeadlineHours > 0 && ageH > settings.depositDeadlineHours;
                   return (
-                    <BookingRow key={b.id} id={b.id} guest={b.guestName}>
+                    <BookingRow key={b.id} id={b.id} guest={b.guest}>
                       <td>
-                        <OpenBooking id={b.id} className="db-adm-rowlink" label={`Ouvrir la réservation de ${b.guestName}`}>
-                          {b.guestName}
+                        <OpenBooking id={b.id} className="db-adm-rowlink" label={`Ouvrir la réservation de ${b.guest}`}>
+                          {b.guest}
                         </OpenBooking>
                         <br />
                         <span className="adm-muted">
                           réf {ref}
-                          {b.guestPhone || b.guestEmail ? ` · ${b.guestPhone || b.guestEmail}` : ""}
+                          {b.phone || b.email ? ` · ${b.phone || b.email}` : ""}
                         </span>
                       </td>
                       <td>
-                        {roomById.get(b.roomId) ?? "—"}
+                        {roomNames.join(" + ")}
                         <br />
-                        <span className="adm-muted">{b.guests} pers.</span>
+                        <span className="adm-muted">
+                          {roomNames.length > 1 ? `${roomNames.length} chambres · ` : ""}
+                          {b.guests} pers.
+                        </span>
                       </td>
                       <td className="db-adm-nowrap">
-                        {day(b.checkIn)} → {day(b.checkOut)}
+                        {day(new Date(b.checkIn))} → {day(new Date(b.checkOut))}
                         <br />
                         <span className="adm-muted">
                           {nights} nuit{nights > 1 ? "s" : ""}
                         </span>
                       </td>
                       <td className="db-adm-nowrap adm-num">
-                        {money(Number(b.totalPrice), b.currency)}
+                        {money(b.total, b.currency)}
                         <br />
-                        <span className="adm-muted">acompte {money(Number(b.depositDue), b.currency)}</span>
+                        <span className="adm-muted">acompte {money(b.deposit, b.currency)}</span>
                       </td>
                       <td>
                         <BookingPill id={b.id} status={b.status} />

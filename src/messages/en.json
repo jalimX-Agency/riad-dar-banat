@@ -25,7 +25,7 @@
     "check": "Check dates",
     "nights": "{count, plural, one {# night} other {# nights}}",
     "stayPrice": "Stay price",
-    "deposit": "20% deposit",
+    "deposit": "{pct}% deposit",
     "perNight": "per night",
     "available": "Available",
     "unavailable": "Not available for these dates",
@@ -43,7 +43,7 @@
     "total": "Total",
     "balance": "Balance due on arrival",
     "doneTitle": "Thank you, your request is sent.",
-    "doneLead": "We confirm your booking within 24 hours and email you the 20% deposit details. The balance is paid on arrival.",
+    "doneLead": "We confirm your booking within 24 hours and email you the {pct}% deposit details. The balance is paid on arrival.",
     "reference": "Reference",
     "whatsappLead": "Want a faster answer? Message us on WhatsApp with your reference: the house replies directly.",
     "whatsappCta": "Message the house on WhatsApp",
@@ -58,7 +58,7 @@
       "taken": "This room was just booked for these dates. Choose other dates or another room.",
       "generic": "Something did not work. Try again, or write to us."
     },
-    "description": "Choose your dates: the free rooms and the price of the stay. A 20% deposit confirms, the rest on arrival.",
+    "description": "Choose your dates: the free rooms and the price of the stay. A {pct}% deposit confirms, the rest on arrival.",
     "dateFrom": "from",
     "dateTo": "to",
     "forGuests": "for",
@@ -70,7 +70,7 @@
     "roomUnavailable": "{name} is not available for these dates.",
     "seeOtherRooms": "See the other rooms",
     "completeTitle": "Complete your booking",
-    "completeLead": "Tell us who is coming. Nothing is paid on this website: once we receive your request, we send you the details to pay the 20% advance that confirms your stay.",
+    "completeLead": "Tell us who is coming. Nothing is paid on this website: once we receive your request, we send you the details to pay the {pct}% advance that confirms your stay.",
     "stepsLabel": "Booking steps",
     "stepDetails": "Your details",
     "stepArrival": "Arrival and wishes",
@@ -115,7 +115,15 @@
     "errEmail": "Check the email: it needs an @ and a domain, for example name@gmail.com.",
     "errPhone": "Add a number with the country code, for example +44 7700 900123.",
     "editDetails": "Edit my details",
-    "jumpMonth": "Go to month"
+    "jumpMonth": "Go to month",
+    "groupHint": "You are {count}: no single room sleeps the whole group. Choose several rooms, then say how many people sleep in each.",
+    "roomPicked": "Room chosen",
+    "guestsInRoom": "People in this room",
+    "removeRoom": "Remove",
+    "addRoom": "Add this room",
+    "selectionLabel": "Your selection",
+    "roomsCount": "{count, plural, one {# room} other {# rooms}}",
+    "guestsLeft": "{count, plural, one {# person without a room} other {# people without a room}}"
   },
   "contact": {
     "title": "Contact",
@@ -324,7 +332,7 @@
     "checkInOut": "Check-in from {in} · check-out by {out}",
     "atGlance": "At a glance",
     "photos": "photos",
-    "deposit": "20% deposit on booking, balance in cash on arrival",
+    "deposit": "{pct}% deposit on booking, balance in cash on arrival",
     "otherRooms": "Other rooms",
     "close": "Close",
     "pickDates": "Pick your dates to check availability.",
@@ -348,7 +356,7 @@
     "perNight": "per night",
     "rules": [
       "Check-in from 13:00, check-out until 12:00.",
-      "A 20% deposit confirms your booking; the balance is paid on arrival.",
+      "A {pct}% deposit confirms your booking; the balance is paid on arrival.",
       "Breakfast is included in every night."
     ],
     "rulesTitle": "Good to know",
@@ -680,7 +688,9 @@
     "confirmedTitle": "Your arrival",
     "confirmedText": "Check-in from {checkIn}, check-out by {checkOut}. Breakfast is included.",
     "whatsapp": "A question? WhatsApp",
-    "waText": "Hello, about my booking {ref}"
+    "waText": "Hello, about my booking {ref}",
+    "rooms": "Your rooms",
+    "roomsCount": "{count, plural, one {# room} other {# rooms}}"
   },
   "reviews": {
     "title": "What our guests say",

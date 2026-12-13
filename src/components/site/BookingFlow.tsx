@@ -5,8 +5,11 @@ import { StayBar } from "@/components/site/StayBar";
 import {
   BookingWizard,
   stayDate,
+  type PickedRoom,
+  type StayTerms,
   type WizardValues,
 } from "@/components/site/BookingWizard";
+import { roomDeposit, roomStayTotal } from "@/lib/booking-price";
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
@@ -47,10 +50,16 @@ import { formatPrice } from "@/lib/format";
 
 type Step = "dates" | "results" | "details" | "done";
 
+/** the search bar's limit when no single room is asked for: a group books several rooms */
+const MAX_PARTY = 16;
+
 export function BookingFlow({
   houseWhatsapp = "",
+  terms = { depositPct: 20, checkInTime: "13:00", checkOutTime: "12:00" },
 }: {
   houseWhatsapp?: string;
+  /** from the site settings: the deposit share shown in every text, and the arrival/departure times */
+  terms?: StayTerms;
 }) {
   const t = useTranslations("book");
   const locale = useLocale();
@@ -61,7 +70,8 @@ export function BookingFlow({
   const [guests, setGuests] = useState(Number(params.get("guests") ?? 2) || 2);
   const [nights, setNights] = useState(0);
   const [rooms, setRooms] = useState<RoomAvailability[]>([]);
-  const [chosen, setChosen] = useState<RoomAvailability | null>(null);
+  /** roomId → guests in that room; a large party picks several rooms */
+  const [picked, setPicked] = useState<Record<string, number>>({});
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [reference, setReference] = useState("");
@@ -117,9 +127,10 @@ export function BookingFlow({
     const preselected = wanted
       ? res.rooms.find((r) => r.slug === wanted && r.available)
       : undefined;
+    setPicked({});
     if (preselected) {
       setRoomUnavailable(false);
-      setChosen(preselected);
+      setPicked({ [preselected.roomId]: Math.min(guests, preselected.maxAdults) });
       setStep("details");
     } else if (wanted) {
       const line = res.rooms.find((r) => r.slug === wanted);
@@ -146,20 +157,45 @@ export function BookingFlow({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const maxGuests = roomInfo?.maxAdults ?? 3;
+  const maxGuests = roomInfo?.maxAdults ?? MAX_PARTY;
+  const chosen: PickedRoom[] = rooms
+    .filter((r) => picked[r.roomId])
+    .map((r) => {
+      const g = picked[r.roomId];
+      const total = roomStayTotal(r, g);
+      return { room: r, guests: g, total, deposit: roomDeposit(r, total) };
+    });
+  const pickedGuests = chosen.reduce((n, c) => n + c.guests, 0);
+  const pickedTotal = chosen.reduce((n, c) => n + c.total, 0);
+  const currency = chosen[0]?.room.currency ?? rooms[0]?.currency ?? "EUR";
+  const biggestRoom = rooms.reduce((m, r) => Math.max(m, r.maxAdults), 0);
+
+  function pick(room: RoomAvailability) {
+    setPicked((p) => {
+      const placed = Object.values(p).reduce((n, g) => n + g, 0);
+      const left = guests - placed;
+      return { ...p, [room.roomId]: Math.min(room.maxAdults, Math.max(1, left > 0 ? left : Math.min(2, room.maxAdults))) };
+    });
+  }
+  function unpick(roomId: string) {
+    setPicked((p) => {
+      const next = { ...p };
+      delete next[roomId];
+      return next;
+    });
+  }
   const directEntry = Boolean(roomSlug && checkIn && checkOut);
   const directLoading =
     directEntry && step !== "details" && step !== "done" && !roomUnavailable;
 
   async function onSubmitBooking(values: WizardValues) {
-    if (!chosen) return;
+    if (!chosen.length) return;
     setBusy(true);
     setError(null);
     const res = await submitBooking({
-      roomId: chosen.roomId,
+      rooms: chosen.map((c) => ({ roomId: c.room.roomId, guests: c.guests })),
       checkIn,
       checkOut,
-      guests,
       guestName: values.guestName,
       guestEmail: values.guestEmail,
       guestPhone: values.guestPhone,
@@ -169,7 +205,10 @@ export function BookingFlow({
     setBusy(false);
     if (!res.ok) {
       setError(t(`errors.${res.error}`));
-      if (res.error === "taken") setStep("results");
+      if (res.error === "taken") {
+        setStep("results");
+        void search();
+      }
       return;
     }
     setReference(res.reference);
@@ -177,36 +216,34 @@ export function BookingFlow({
     setStep("done");
   }
 
-  if (step === "done" && chosen) {
+  if (step === "done" && chosen.length) {
+    const deposit = chosen.reduce((n, c) => n + c.deposit, 0);
+    const names = chosen.map((c) => c.room.name).join(" + ");
     const colon = locale === "fr" ? " : " : ": ";
     return (
       <div className="max-w-[68ch]">
         <h1 className="text-display-m" ref={doneRef} tabIndex={-1}>
           {t("doneTitle")}
         </h1>
-        <p className="mt-6 text-lead">{t("doneLead")}</p>
+        <p className="mt-6 text-lead">{t("doneLead", { pct: terms.depositPct })}</p>
         <div className="mt-10 grid gap-2 border-t border-line pt-6">
-          <p>
-            <strong>{chosen.name}</strong> · {t("nights", { count: nights })} ·{" "}
-            {t("adults", { count: guests })}
-          </p>
+          {chosen.map((c) => (
+            <p key={c.room.roomId}>
+              <strong>{c.room.name}</strong> · {t("nights", { count: nights })} ·{" "}
+              {t("adults", { count: c.guests })}
+            </p>
+          ))}
           <p>
             {t("arrival")}{colon}{stayDate(checkIn, locale, "long")} · {t("departure")}{colon}
             {stayDate(checkOut, locale, "long")}
           </p>
           <p>
             {t("total")}{colon}
-            <strong>
-              {formatPrice(chosen.totalPrice, chosen.currency, locale)}
-            </strong>{" "}
-            · {t("deposit")}{colon}
-            {formatPrice(chosen.depositDue, chosen.currency, locale)} ·{" "}
+            <strong>{formatPrice(pickedTotal, currency, locale)}</strong>{" "}
+            · {t("deposit", { pct: terms.depositPct })}{colon}
+            {formatPrice(deposit, currency, locale)} ·{" "}
             {t("balance")}{colon}
-            {formatPrice(
-              chosen.totalPrice - chosen.depositDue,
-              chosen.currency,
-              locale,
-            )}
+            {formatPrice(pickedTotal - deposit, currency, locale)}
           </p>
           <p>
             {t("reference")}{colon}<strong>{reference}</strong>
@@ -223,7 +260,7 @@ export function BookingFlow({
             <a
               className="db-btn db-btn--line mt-4 inline-flex"
               href={`https://wa.me/${houseWhatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(
-                t("whatsappMsg", { reference, room: chosen.name, checkIn }),
+                t("whatsappMsg", { reference, room: names, checkIn }),
               )}`}
               target="_blank"
               rel="noreferrer"
@@ -318,8 +355,12 @@ export function BookingFlow({
         <BookingSkeleton label={t("checkingRoom")} variant="results" />
       )}
 
+      {step === "results" && !busy && guests > biggestRoom && biggestRoom > 0 && (
+        <p className="mt-10 max-w-[60ch] text-lead">{t("groupHint", { count: guests })}</p>
+      )}
+
       {step === "results" && !busy && (
-        <div className="mt-12 grid gap-8">
+        <div className={chosen.length ? "mt-12 grid gap-8 pb-32" : "mt-12 grid gap-8"}>
           {rooms.map((room) => (
             <article
               key={room.roomId}
@@ -337,41 +378,71 @@ export function BookingFlow({
               )}
               <div>
                 <h3 className="text-display-m">{room.name}</h3>
-                <p className="mt-2 text-ink-muted">
-                  {t("adults", { count: guests })} ·{" "}
-                  {formatPrice(room.nightlyPrice, room.currency, locale)}{" "}
-                  {t("perNight")}
-                  {room.maxAdults > guests && (
-                    <> ({t("capacity", { count: room.maxAdults })})</>
-                  )}
-                </p>
-                <p className="mt-4">
-                  {t("stayPrice")} ({t("nights", { count: nights })})
-                  {locale === "fr" ? " : " : ": "}
-                  <strong className="text-accent-text tabular-nums">
-                    {formatPrice(room.totalPrice, room.currency, locale)}
-                  </strong>
-                </p>
-                <p className="text-ink-muted">
-                  {t("deposit")} :{" "}
-                  {formatPrice(room.depositDue, room.currency, locale)}
-                </p>
+                {(() => {
+                  const g = picked[room.roomId] ?? Math.min(guests, room.maxAdults);
+                  const total = roomStayTotal(room, g);
+                  return (
+                    <>
+                      <p className="mt-2 text-ink-muted">
+                        {t("adults", { count: g })} ·{" "}
+                        {formatPrice(total / Math.max(1, nights), room.currency, locale)}{" "}
+                        {t("perNight")} ({t("capacity", { count: room.maxAdults })})
+                      </p>
+                      <p className="mt-4">
+                        {t("stayPrice")} ({t("nights", { count: nights })})
+                        {locale === "fr" ? " : " : ": "}
+                        <strong className="text-accent-text tabular-nums">
+                          {formatPrice(total, room.currency, locale)}
+                        </strong>
+                      </p>
+                      <p className="text-ink-muted">
+                        {t("deposit", { pct: terms.depositPct })} :{" "}
+                        {formatPrice(roomDeposit(room, total), room.currency, locale)}
+                      </p>
+                    </>
+                  );
+                })()}
               </div>
               <div className="flex flex-col items-start gap-3">
-                {room.available ? (
+                {room.available && picked[room.roomId] ? (
+                  <>
+                    <span className="font-semibold text-accent-text">
+                      {t("roomPicked")}
+                    </span>
+                    <label className="db-pick-guests">
+                      <span>{t("guestsInRoom")}</span>
+                      <select
+                        value={picked[room.roomId]}
+                        onChange={(e) =>
+                          setPicked((p) => ({ ...p, [room.roomId]: Number(e.target.value) }))
+                        }
+                      >
+                        {Array.from({ length: room.maxAdults }, (_, i) => i + 1).map((n) => (
+                          <option key={n} value={n}>
+                            {t("adults", { count: n })}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                    <button
+                      type="button"
+                      className="db-btn db-btn--line"
+                      onClick={() => unpick(room.roomId)}
+                    >
+                      {t("removeRoom")}
+                    </button>
+                  </>
+                ) : room.available ? (
                   <>
                     <span className="font-semibold text-accent-text">
                       {t("available")}
                     </span>
                     <button
                       type="button"
-                      className="db-btn db-btn--main"
-                      onClick={() => {
-                        setChosen(room);
-                        setStep("details");
-                      }}
+                      className={chosen.length ? "db-btn db-btn--line" : "db-btn db-btn--main"}
+                      onClick={() => pick(room)}
                     >
-                      {t("choose")}
+                      {chosen.length ? t("addRoom") : t("choose")}
                     </button>
                   </>
                 ) : (
@@ -387,20 +458,36 @@ export function BookingFlow({
         </div>
       )}
 
-      {step === "details" && chosen && (
+      {step === "results" && !busy && chosen.length > 0 && (
+        <div className="db-pickbar" role="region" aria-label={t("selectionLabel")}>
+          <p>
+            <strong>{t("roomsCount", { count: chosen.length })}</strong>
+            <span>
+              {t("adults", { count: pickedGuests })}
+              {pickedGuests < guests && ` · ${t("guestsLeft", { count: guests - pickedGuests })}`}
+            </span>
+          </p>
+          <p className="db-pickbar-total tabular-nums">{formatPrice(pickedTotal, currency, locale)}</p>
+          <button type="button" className="db-btn db-btn--main" onClick={() => setStep("details")}>
+            {t("continue")}
+          </button>
+        </div>
+      )}
+
+      {step === "details" && chosen.length > 0 && (
         <div className="mt-4">
           <h1 className="db-wizard-heading">{t("completeTitle")}</h1>
-          <p className="db-wizard-lead">{t("completeLead")}</p>
+          <p className="db-wizard-lead">{t("completeLead", { pct: terms.depositPct })}</p>
           <BookingWizard
-            chosen={chosen}
-            cover={chosen.cover ?? roomInfo?.cover ?? null}
+            picked={chosen}
+            cover={chosen[0].room.cover ?? roomInfo?.cover ?? null}
             checkIn={checkIn}
             checkOut={checkOut}
-            guests={guests}
             nights={nights}
             busy={busy}
             error={error}
             onBack={() => setStep("results")}
+            terms={terms}
             onSubmit={(values) => void onSubmitBooking(values)}
           />
         </div>

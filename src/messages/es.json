@@ -24,9 +24,9 @@
     "choose": "Elegir esta habitación",
     "confirm": "Enviar la solicitud",
     "departure": "Salida",
-    "deposit": "Anticipo del 20%",
-    "description": "Elige tus fechas: las habitaciones libres y el precio de la estancia. Anticipo del 20% para confirmar, el resto a la llegada.",
-    "doneLead": "Confirmamos tu reserva en 24 horas y te enviamos por correo los detalles del anticipo del 20%. El resto se paga a la llegada.",
+    "deposit": "Anticipo del {pct}%",
+    "description": "Elige tus fechas: las habitaciones libres y el precio de la estancia. Anticipo del {pct}% para confirmar, el resto a la llegada.",
+    "doneLead": "Confirmamos tu reserva en 24 horas y te enviamos por correo los detalles del anticipo del {pct}%. El resto se paga a la llegada.",
     "doneTitle": "Gracias, su solicitud ha sido enviada.",
     "email": "Correo electrónico",
     "errors": {
@@ -70,7 +70,7 @@
     "seeOtherRooms": "Ver las demás habitaciones",
     "capacity": "hasta {count, plural, one {# adulto} other {# adultos}}",
     "completeTitle": "Complete su reserva",
-    "completeLead": "Cuéntenos quién viene. No se paga nada en este sitio: al recibir su solicitud, le enviamos los datos para pagar el anticipo del 20 % que confirma su estancia.",
+    "completeLead": "Cuéntenos quién viene. No se paga nada en este sitio: al recibir su solicitud, le enviamos los datos para pagar el anticipo del {pct} % que confirma su estancia.",
     "stepsLabel": "Pasos de la reserva",
     "stepDetails": "Sus datos",
     "stepArrival": "Llegada y deseos",
@@ -115,7 +115,15 @@
     "errEmail": "Revise el correo: necesita una @ y un dominio, por ejemplo nombre@gmail.com.",
     "errPhone": "Añada un número con el prefijo del país, por ejemplo +34 612 34 56 78.",
     "editDetails": "Modificar mis datos",
-    "jumpMonth": "Ir al mes"
+    "jumpMonth": "Ir al mes",
+    "groupHint": "Son {count}: ninguna habitación aloja a todo el grupo. Elija varias habitaciones y luego indique cuántas personas duermen en cada una.",
+    "roomPicked": "Habitación elegida",
+    "guestsInRoom": "Personas en esta habitación",
+    "removeRoom": "Quitar",
+    "addRoom": "Añadir esta habitación",
+    "selectionLabel": "Su selección",
+    "roomsCount": "{count, plural, one {# habitación} other {# habitaciones}}",
+    "guestsLeft": "{count, plural, one {# persona sin habitación} other {# personas sin habitación}}"
   },
   "contact": {
     "address": "Medina, Marrakech, Marruecos",
@@ -380,7 +388,7 @@
     "book": "Reservar esta habitación",
     "checkInOut": "Llegada a partir de las {in} · salida antes de las {out}",
     "close": "Cerrar",
-    "deposit": "Anticipo del 20% al reservar, resto en efectivo a la llegada",
+    "deposit": "Anticipo del {pct}% al reservar, resto en efectivo a la llegada",
     "houseRules": "Normas de la casa",
     "otherRooms": "Otras habitaciones",
     "photos": "fotos",
@@ -408,7 +416,7 @@
     "priceForGuests": "{price} para {count} personas",
     "rules": [
       "Llegada a partir de las 13:00, salida hasta las 12:00.",
-      "Un anticipo del 20% confirma la reserva; el resto se paga a la llegada.",
+      "Un anticipo del {pct}% confirma la reserva; el resto se paga a la llegada.",
       "El desayuno está incluido en cada noche."
     ],
     "rulesTitle": "Bueno saber",
@@ -680,7 +688,9 @@
     "confirmedTitle": "Su llegada",
     "confirmedText": "Entrada desde las {checkIn}, salida hasta las {checkOut}. Desayuno incluido.",
     "whatsapp": "¿Una pregunta? WhatsApp",
-    "waText": "Hola, sobre mi reserva {ref}"
+    "waText": "Hola, sobre mi reserva {ref}",
+    "rooms": "Sus habitaciones",
+    "roomsCount": "{count, plural, one {# habitación} other {# habitaciones}}"
   },
   "reviews": {
     "title": "Lo que dicen nuestros huéspedes",

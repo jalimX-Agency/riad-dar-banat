@@ -247,37 +247,63 @@ export async function updateBookingDetails(input: BookingEdit): Promise<ActionRe
   return { ok: true, message: `Réservation de ${checked.data.guestName} mise à jour.${checked.warn}` };
 }
 
-export type BookingCreate = Omit<BookingEdit, "id" | "total"> & { total: number | null; source: string; status: string };
+export type BookingCreate = Omit<BookingEdit, "id" | "total"> & {
+  total: number | null;
+  source: string;
+  status: string;
+  /** more rooms in the same reservation (same guest and dates); total null = site price */
+  extraRooms?: { roomId: string; guests: number; total: number | null }[];
+};
 
 /** A booking received elsewhere (Booking.com, Airbnb, WhatsApp, phone, walk-in): blocks the nights like a site booking. No email. */
 export async function createBooking(input: BookingCreate): Promise<ActionResult & { id?: string }> {
   await requireUser();
   const checkIn = parseDay(input.checkIn);
   if (checkIn && checkIn < todayMarrakech()) return { ok: false, error: "La date d’arrivée est passée." };
-  const checked = await checkStay(input);
-  if (!checked.ok) return checked;
+  const extras = (input.extraRooms ?? []).slice(0, 6);
+  const roomIds = [input.roomId, ...extras.map((x) => x.roomId)];
+  if (new Set(roomIds).size !== roomIds.length) return { ok: false, error: "La même chambre est choisie deux fois." };
+  // every room is checked before any is saved: all or nothing
+  const all: Extract<Awaited<ReturnType<typeof checkStay>>, { ok: true }>[] = [];
+  for (const line of [{ roomId: input.roomId, guests: input.guests, total: input.total }, ...extras]) {
+    const checked = await checkStay({ ...input, ...line });
+    if (!checked.ok) return checked;
+    all.push(checked);
+  }
   const status = (ACTIVE as readonly string[]).includes(input.status) ? (input.status as (typeof ACTIVE)[number]) : "CONFIRMED";
   const source = isSource(input.source) ? input.source : "other";
-  const created = await db.booking.create({ data: { ...checked.data, currency: checked.room.currency, status, source, locale: "fr" }, select: { id: true } });
+  const ids = await db.$transaction(async (tx) => {
+    const out: string[] = [];
+    // created one after the other: the first room stays the reservation's lead (its reference)
+    for (const c of all) out.push((await tx.booking.create({ data: { ...c.data, currency: c.room.currency, status, source, locale: "fr" }, select: { id: true } })).id);
+    return out;
+  });
   revalidatePath("/admin", "layout");
-  return { ok: true, id: created.id, message: `Réservation de ${checked.data.guestName} ajoutée : les nuits sont bloquées.${checked.warn}` };
+  const name = all[0].data.guestName;
+  const warn = all.map((c) => c.warn).join("");
+  return { ok: true, id: ids[0], message: all.length > 1 ? `Réservation de ${name} ajoutée (${all.length} chambres) : les nuits sont bloquées.${warn}` : `Réservation de ${name} ajoutée : les nuits sont bloquées.${warn}` };
 }
 
 /** Remove a cancelled booking for good. */
 export async function deleteCancelledBooking(id: string): Promise<ActionResult> {
   await requireUser();
-  const r = await db.booking.deleteMany({ where: { id, status: "CANCELLED" } });
-  if (r.count) await (await import("@/lib/proofs")).deleteProof(id);
+  const { groupIds } = await import("@/lib/booking-group");
+  const self = await db.booking.findFirst({ where: { id, status: "CANCELLED" }, select: { id: true } });
+  // a reservation of several rooms goes as a whole: its other cancelled rooms too
+  const ids = self ? (await db.booking.findMany({ where: { id: { in: await groupIds(id) }, status: "CANCELLED" }, select: { id: true } })).map((b) => b.id) : [];
+  const r = await db.booking.deleteMany({ where: { id: { in: ids }, status: "CANCELLED" } });
+  if (r.count) await Promise.all(ids.map(async (x) => (await import("@/lib/proofs")).deleteProof(x).catch(() => undefined)));
   if (!r.count) return { ok: false, error: "Seule une réservation annulée peut être supprimée." };
   revalidatePath("/admin", "layout");
   return { ok: true, message: "Réservation supprimée." };
 }
 
 /** Advance, confirm or cancel a booking from the calendar panel (confirm / cancel email the guest). */
-export async function setStatusFromCalendar(id: string, status: "PAYMENT_PENDING" | "PAYMENT_REVIEW" | "CONFIRMED" | "CANCELLED"): Promise<ActionResult> {
+export async function setStatusFromCalendar(id: string, status: "PAYMENT_PENDING" | "PAYMENT_REVIEW" | "CONFIRMED" | "CANCELLED", single = false): Promise<ActionResult> {
   await requireUser();
   try {
-    await updateBookingStatus(id, status);
+    // single: one room of a reservation of several rooms (the others stay as they are)
+    await updateBookingStatus(id, status, { single });
   } catch (e) {
     return { ok: false, error: e instanceof Error ? e.message : "Le statut n’a pas pu être changé." };
   }

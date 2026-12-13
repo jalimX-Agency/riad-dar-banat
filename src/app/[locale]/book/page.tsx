@@ -10,8 +10,8 @@ type Props = { params: Promise<{ locale: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "book" });
-  return pageMetadata({ locale, path: "/book", title: t("title"), description: t("description") });
+  const [t, settings] = await Promise.all([getTranslations({ locale, namespace: "book" }), getSettings()]);
+  return pageMetadata({ locale, path: "/book", title: t("title"), description: t("description", { pct: Math.round(settings.depositRate * 100) }) });
 }
 
 // The page stays a static shell; availability is queried only once dates are submitted.
@@ -23,7 +23,10 @@ export default async function BookPage({ params }: Props) {
     <section className="wrap pb-24 pt-36">
       <div>
         <Suspense>
-          <BookingFlow houseWhatsapp={settings.whatsapp || settings.phone} />
+          <BookingFlow
+            houseWhatsapp={settings.whatsapp || settings.phone}
+            terms={{ depositPct: Math.round(settings.depositRate * 100), checkInTime: settings.checkInTime, checkOutTime: settings.checkOutTime }}
+          />
         </Suspense>
       </div>
       <GuestReviews settings={settings} locale={locale} className="mt-24" />

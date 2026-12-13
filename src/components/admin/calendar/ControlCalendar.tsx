@@ -11,6 +11,7 @@ import { ChannelLogo } from "@/components/admin/ChannelLogo";
 import { toast } from "@/components/admin/Toaster";
 import { ActionDrawer } from "./ActionDrawer";
 import { BookingDialog } from "@/components/admin/booking/BookingDialog";
+import { findReservation, mergeGroups } from "@/components/admin/booking/group";
 import { MobileAgenda } from "./MobileAgenda";
 import { MIN_LIMITS, PRICE_LIMITS, STATUS, idx, isWeekend, money, nf, shortDay, weekday, type Selection } from "./shared";
 
@@ -236,7 +237,9 @@ export function ControlCalendar({ data, today, view, openBooking }: { data: Cale
   const fmtLong = (iso: string, year = false) =>
     new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "long", ...(year ? { year: "numeric" } : {}), timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`));
   const grid = { gridTemplateColumns: `minmax(132px, 168px) repeat(${n}, minmax(${view > 20 ? 78 : 100}px, 1fr))` };
-  const panelBooking = panel ? data.bookings.find((b) => b.id === panel) : undefined;
+  // a room of a reservation opens the whole reservation (every room booked together)
+  const reservations = useMemo(() => mergeGroups(data.bookings), [data.bookings]);
+  const panelBooking = panel ? findReservation(reservations, panel) : undefined;
 
   return (
     <div className="cc">

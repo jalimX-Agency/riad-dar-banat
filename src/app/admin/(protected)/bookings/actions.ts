@@ -50,12 +50,16 @@ export async function deleteBookings(ids: string[]): Promise<BulkResult> {
   const { db } = await import("@/lib/db");
   const { deleteProof } = await import("@/lib/proofs");
   const { revalidatePath } = await import("next/cache");
+  const { groupIds } = await import("@/lib/booking-group");
   const list = ids.slice(0, 200);
   const cancelled = await db.booking.findMany({ where: { id: { in: list }, status: "CANCELLED" }, select: { id: true } });
   const ok = cancelled.map((b) => b.id);
-  if (ok.length) {
-    await db.booking.deleteMany({ where: { id: { in: ok }, status: "CANCELLED" } });
-    await Promise.all(ok.map((id) => deleteProof(id).catch(() => undefined)));
+  // a reservation of several rooms goes as a whole: its other cancelled rooms too
+  const siblings = (await Promise.all(ok.map(groupIds))).flat();
+  const gone = (await db.booking.findMany({ where: { id: { in: [...new Set([...ok, ...siblings])] }, status: "CANCELLED" }, select: { id: true } })).map((b) => b.id);
+  if (gone.length) {
+    await db.booking.deleteMany({ where: { id: { in: gone }, status: "CANCELLED" } });
+    await Promise.all(gone.map((id) => deleteProof(id).catch(() => undefined)));
   }
   revalidatePath("/admin", "layout");
   const okSet = new Set(ok);

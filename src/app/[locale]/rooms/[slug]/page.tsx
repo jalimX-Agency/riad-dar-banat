@@ -143,7 +143,7 @@ export default async function RoomPage({ params }: Props) {
             <Suspense fallback={<RoomBookingWidget slug={room.slug} maxAdults={room.maxAdults} currency={room.currency} />}>
               <RoomBookingWidget slug={room.slug} maxAdults={room.maxAdults} currency={room.currency} readDates />
             </Suspense>
-            <p className="drm-card-note">{tRoom("deposit")}</p>
+            <p className="drm-card-note">{tRoom("deposit", { pct: Math.round(settings.depositRate * 100) })}</p>
             <p className="drm-card-note">{checkInOut}</p>
           </div>
         </aside>

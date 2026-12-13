@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { Plus } from "lucide-react";
 import { BookingDialog, type AdminBooking, type DialogRoom } from "./BookingDialog";
 import { BookingRowsProvider } from "./rows";
+import { findReservation } from "./group";
 
 type Ctx = { open: (id: string) => void; create: () => void };
 const BookingWindowCtx = createContext<Ctx | null>(null);
@@ -32,7 +33,7 @@ export function BookingWindowHost({
   const create = useCallback(() => setWin("new"), []);
   const ctx = useMemo(() => ({ open, create }), [open, create]);
   const rows = useMemo(() => bookings.map((b) => ({ id: b.id, guest: b.guest, status: b.status })), [bookings]);
-  const booking = win && win !== "new" ? bookings.find((b) => b.id === win) : undefined;
+  const booking = win && win !== "new" ? findReservation(bookings, win) : undefined;
   const close = () => {
     setWin(null);
     // drop ?booking= / ?new= so a reload doesn't reopen the window

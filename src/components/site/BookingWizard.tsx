@@ -13,18 +13,23 @@ export type WizardValues = {
   notes: string;
 };
 
+/** One room of the reservation, with the guests in it and its price for them. */
+export type StayTerms = { depositPct: number; checkInTime: string; checkOutTime: string };
+
+export type PickedRoom = { room: RoomAvailability; guests: number; total: number; deposit: number };
+
 type Props = {
-  chosen: RoomAvailability;
+  picked: PickedRoom[];
   cover: string | null;
   checkIn: string;
   checkOut: string;
-  guests: number;
   nights: number;
   busy: boolean;
   /** A submit error, shown beside the confirm button. */
   error?: string | null;
   onBack: () => void;
   onSubmit: (values: WizardValues) => void;
+  terms: StayTerms;
 };
 
 const EXTRAS = ["shuttle", "massage", "excursion", "dinner"] as const;
@@ -41,7 +46,7 @@ export function stayDate(iso: string, locale: string, weekday: "short" | "long" 
   }).format(new Date(`${iso}T12:00:00`));
 }
 
-export function BookingWizard({ chosen, cover, checkIn, checkOut, guests, nights, busy, error, onBack, onSubmit }: Props) {
+export function BookingWizard({ picked, cover, checkIn, checkOut, nights, busy, error, onBack, onSubmit, terms }: Props) {
   const t = useTranslations("book");
   const tRoom = useTranslations("room");
   const locale = useLocale();
@@ -103,7 +108,12 @@ export function BookingWizard({ chosen, cover, checkIn, checkOut, guests, nights
   }
 
   const steps = [t("stepDetails"), t("stepArrival"), t("stepReview")];
-  const total = formatPrice(chosen.totalPrice, chosen.currency, locale);
+  const currency = picked[0].room.currency;
+  const sum = picked.reduce((n, p) => n + p.total, 0);
+  const depositSum = picked.reduce((n, p) => n + p.deposit, 0);
+  const guests = picked.reduce((n, p) => n + p.guests, 0);
+  const names = picked.map((p) => p.room.name).join(" + ");
+  const total = formatPrice(sum, currency, locale);
 
   const input = (
     field: Field,
@@ -148,7 +158,7 @@ export function BookingWizard({ chosen, cover, checkIn, checkOut, guests, nights
       <div className="db-wizard-main" ref={mainRef}>
         {/* Phone: the stay in one line, so the first field sits on the first screen. */}
         <p className="db-wizard-mini">
-          <strong>{chosen.name}</strong>
+          <strong>{names}</strong>
           <span>
             {stayDate(checkIn, locale)} → {stayDate(checkOut, locale)}
           </span>
@@ -260,10 +270,10 @@ export function BookingWizard({ chosen, cover, checkIn, checkOut, guests, nights
         <p className="db-wizard-note db-wizard-nopay">{t("noPaymentNow")}</p>
       </div>
 
-      <aside className="db-wizard-summary" aria-label={chosen.name}>
-        {cover && <Image src={cover} alt={chosen.name} width={720} height={480} sizes="(max-width: 900px) 100vw, 360px" className="db-wizard-photo" />}
+      <aside className="db-wizard-summary" aria-label={names}>
+        {cover && <Image src={cover} alt={picked[0].room.name} width={720} height={480} sizes="(max-width: 900px) 100vw, 360px" className="db-wizard-photo" />}
         <div className="db-wizard-summary-body">
-          <h2 className="db-wizard-room">{chosen.name}</h2>
+          <h2 className="db-wizard-room">{picked.length > 1 ? t("roomsCount", { count: picked.length }) : names}</h2>
           <ul className="db-wizard-facts">
             <li>{stayDate(checkIn, locale)} → {stayDate(checkOut, locale)}</li>
             <li>{t("nights", { count: nights })}</li>
@@ -271,15 +281,24 @@ export function BookingWizard({ chosen, cover, checkIn, checkOut, guests, nights
             <li>{t("breakfastIncluded")}</li>
           </ul>
           <div className="db-wizard-price">
-            <p><span>{t("perNightLabel")}</span><span>{formatPrice(chosen.nightlyPrice, chosen.currency, locale)}</span></p>
+            {picked.length > 1 ? (
+              picked.map((p) => (
+                <p key={p.room.roomId}>
+                  <span>{p.room.name} · {t("adults", { count: p.guests })}</span>
+                  <span>{formatPrice(p.total, currency, locale)}</span>
+                </p>
+              ))
+            ) : (
+              <p><span>{t("perNightLabel")}</span><span>{formatPrice(sum / Math.max(1, nights), currency, locale)}</span></p>
+            )}
             <p className="db-wizard-total"><span>{t("total")}</span><strong>{total}</strong></p>
-            <p><span>{t("deposit")}</span><strong>{formatPrice(chosen.depositDue, chosen.currency, locale)}</strong></p>
-            <p className="db-wizard-muted"><span>{t("balance")}</span><span>{formatPrice(chosen.totalPrice - chosen.depositDue, chosen.currency, locale)}</span></p>
+            <p><span>{t("deposit", { pct: terms.depositPct })}</span><strong>{formatPrice(depositSum, currency, locale)}</strong></p>
+            <p className="db-wizard-muted"><span>{t("balance")}</span><span>{formatPrice(sum - depositSum, currency, locale)}</span></p>
           </div>
           <div className="db-wizard-rules">
             <h3>{t("goodToKnow")}</h3>
-            <p>{tRoom("checkInOut", { in: "13:00", out: "12:00" })}</p>
-            <p>{tRoom("deposit")}</p>
+            <p>{tRoom("checkInOut", { in: terms.checkInTime, out: terms.checkOutTime })}</p>
+            <p>{tRoom("deposit", { pct: terms.depositPct })}</p>
           </div>
         </div>
       </aside>

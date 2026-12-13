@@ -50,7 +50,7 @@ export function BookingBar({ roomSlug }: { roomSlug?: string }) {
       }}
       guests={guests}
       onGuests={setGuests}
-      maxGuests={3}
+      maxGuests={16}
       submitLabel={t("seeFreeRooms")}
       submitNote={nights > 0 ? t("nights", { count: nights }) : undefined}
       disabled={!checkIn || !checkOut}

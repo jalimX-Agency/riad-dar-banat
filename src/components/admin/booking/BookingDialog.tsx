@@ -12,7 +12,13 @@ import { guestBookingLink } from "@/app/admin/(protected)/bookings/actions";
 import { confirmDialog } from "@/components/admin/ConfirmDialog";
 import { useBookingRows } from "./rows";
 
-export type AdminBooking = Omit<CalBooking, "status"> & { status: CalBooking["status"] | "CANCELLED" };
+export type AdminBooking = Omit<CalBooking, "status"> & {
+  status: CalBooking["status"] | "CANCELLED";
+  /** ISO time the booking was made: the first room of a reservation leads it */
+  created?: string;
+  /** every room of a reservation booked together (lead first); absent for a single room */
+  members?: AdminBooking[];
+};
 export type DialogRoom = Pick<CalRoom, "id" | "name" | "maxAdults" | "currency">;
 
 type Props = {
@@ -52,7 +58,10 @@ const STATUS_LABEL: Record<AdminBooking["status"], string> = {
  */
 export function BookingDialog(props: Props) {
   const ref = useRef<HTMLDialogElement>(null);
-  const [editing, setEditing] = useState(props.mode === "create");
+  // id of the room being edited (a reservation of several rooms is edited room by room); "new" when creating
+  const [editId, setEditId] = useState<string | null>(props.mode === "create" ? "new" : null);
+  const editing = editId !== null;
+  const setEditing = (on: boolean) => setEditId(on ? (props.booking?.id ?? "new") : null);
   const { onClose } = props;
 
   useEffect(() => {
@@ -107,8 +116,9 @@ export function BookingDialog(props: Props) {
 
         {editing ? (
           <StayForm
-            key={b?.id ?? "new"}
-            booking={b}
+            key={editId ?? "new"}
+            booking={b ? (b.members?.find((m) => m.id === editId) ?? b) : undefined}
+            inGroup={!!b?.members}
             preset={props.mode === "create" ? props.preset : undefined}
             rooms={props.rooms}
             depositRate={props.depositRate}
@@ -121,7 +131,7 @@ export function BookingDialog(props: Props) {
             }}
           />
         ) : (
-          <Details booking={b!} rooms={props.rooms} onEdit={() => setEditing(true)} onChanged={props.onChanged} onGone={() => ref.current?.close()} today={props.today} />
+          <Details booking={b!} rooms={props.rooms} onEdit={(id) => setEditId(id ?? b!.id)} onChanged={props.onChanged} onGone={() => ref.current?.close()} today={props.today} />
         )}
       </div>
     </dialog>
@@ -130,30 +140,41 @@ export function BookingDialog(props: Props) {
 
 /* ───────────────────────── details ───────────────────────── */
 
-function Details({ booking: b, rooms, onEdit, onChanged, onGone, today }: { booking: AdminBooking; rooms: DialogRoom[]; onEdit: () => void; onChanged: () => void; onGone: () => void; today: string }) {
+function Details({ booking: b, rooms, onEdit, onChanged, onGone, today }: { booking: AdminBooking; rooms: DialogRoom[]; onEdit: (id?: string) => void; onChanged: () => void; onGone: () => void; today: string }) {
   const [pending, start] = useTransition();
   const [busy, setBusy] = useState<string | null>(null);
   const room = rooms.find((r) => r.id === b.roomId);
+  const members = b.members ?? null;
+  const roomName = (id: string) => rooms.find((r) => r.id === id)?.name ?? "Chambre retirée";
   const cancelled = b.status === "CANCELLED";
   const editable = !cancelled && b.checkOut > today;
   const wa = b.phone.replace(/\D/g, "");
   const stepIndex = STEPS.findIndex((s) => s.key === b.status);
 
   const rows = useBookingRows();
-  const act = async (status: "PAYMENT_PENDING" | "PAYMENT_REVIEW" | "CONFIRMED" | "CANCELLED") => {
+  const act = async (status: "PAYMENT_PENDING" | "PAYMENT_REVIEW" | "CONFIRMED" | "CANCELLED", only?: AdminBooking) => {
     if (
       status === "CANCELLED" &&
-      !(await confirmDialog({
-        title: `Annuler la réservation de ${b.guest} ?`,
-        body: `${b.email ? "Le client reçoit un e-mail. " : ""}Les nuits redeviennent libres.`,
-        confirm: "Annuler la réservation",
-        danger: true,
-      }))
+      !(await confirmDialog(
+        only
+          ? {
+              title: `Retirer ${roomName(only.roomId)} de la réservation ?`,
+              body: `${b.email ? "Le client reçoit un e-mail pour cette chambre. " : ""}Ses nuits redeviennent libres, les autres chambres restent réservées.`,
+              confirm: "Retirer la chambre",
+              danger: true,
+            }
+          : {
+              title: `Annuler la réservation de ${b.guest} ?`,
+              body: `${b.email ? "Le client reçoit un e-mail. " : ""}${members ? `Les ${members.length} chambres sont annulées, leurs nuits` : "Les nuits"} redeviennent libres.`,
+              confirm: "Annuler la réservation",
+              danger: true,
+            },
+      ))
     )
       return;
-    setBusy(status);
+    setBusy(only ? `${status}:${only.id}` : status);
     start(async () => {
-      const r = await setStatusFromCalendar(b.id, status);
+      const r = await setStatusFromCalendar(only?.id ?? b.id, status, !!only);
       toast(r.ok ? "success" : "error", r.ok ? r.message : r.error);
       setBusy(null);
       if (r.ok) onChanged();
@@ -191,13 +212,43 @@ function Details({ booking: b, rooms, onEdit, onChanged, onGone, today }: { book
     <>
       <div className="bk-body">
         <dl className="bk-stay">
-          <div>
-            <dt>Chambre</dt>
-            <dd>{room?.name ?? "Chambre retirée"}</dd>
-            <dd className="bk-sub">
-              {b.guests} personne{b.guests > 1 ? "s" : ""}
-            </dd>
-          </div>
+          {members ? (
+            <div className="bk-rooms">
+              <dt>{members.length} chambres</dt>
+              {members.map((m) => (
+                <dd key={m.id}>
+                  <span>
+                    {roomName(m.roomId)}
+                    <span className="bk-sub">
+                      {" "}
+                      · {m.guests} pers. · <span className="adm-num">{money(m.total, m.currency)}</span>
+                    </span>
+                  </span>
+                  {editable && (
+                    <span className="bk-room-acts">
+                      <button type="button" className="bk-link" disabled={pending} onClick={() => onEdit(m.id)}>
+                        <Pencil aria-hidden="true" size={14} /> Modifier
+                      </button>
+                      <button type="button" className="bk-link" disabled={pending} onClick={() => act("CANCELLED", m)}>
+                        {spin(`CANCELLED:${m.id}`)} Retirer
+                      </button>
+                    </span>
+                  )}
+                </dd>
+              ))}
+              <dd className="bk-sub">
+                {b.guests} personne{b.guests > 1 ? "s" : ""} en tout
+              </dd>
+            </div>
+          ) : (
+            <div>
+              <dt>Chambre</dt>
+              <dd>{room?.name ?? "Chambre retirée"}</dd>
+              <dd className="bk-sub">
+                {b.guests} personne{b.guests > 1 ? "s" : ""}
+              </dd>
+            </div>
+          )}
           <div>
             <dt>Arrivée</dt>
             <dd className="adm-num">{longDay(b.checkIn)}</dd>
@@ -317,8 +368,8 @@ function Details({ booking: b, rooms, onEdit, onChanged, onGone, today }: { book
           </button>
         )}
         <span className="bk-foot-gap" />
-        {editable && (
-          <button type="button" disabled={pending} onClick={onEdit} className="adm-btn adm-btn--primary">
+        {editable && !members && (
+          <button type="button" disabled={pending} onClick={() => onEdit()} className="adm-btn adm-btn--primary">
             <Pencil aria-hidden="true" /> Modifier
           </button>
         )}
@@ -345,6 +396,7 @@ type FormState = {
 
 function StayForm({
   booking,
+  inGroup,
   preset,
   rooms,
   depositRate,
@@ -353,6 +405,8 @@ function StayForm({
   onSaved,
 }: {
   booking?: AdminBooking;
+  /** this room is one of several booked together */
+  inGroup?: boolean;
   preset?: Partial<Pick<AdminBooking, "roomId" | "checkIn" | "checkOut">>;
   rooms: DialogRoom[];
   depositRate: number;
@@ -379,6 +433,14 @@ function StayForm({
   });
   // a new booking follows the site price until the amount is typed by hand
   const [autoTotal, setAutoTotal] = useState(isNew);
+  // a new reservation can hold several rooms for the same guest and dates
+  const [extra, setExtra] = useState<{ roomId: string; guests: number; total: string }[]>([]);
+  const usedRooms = new Set([f.roomId, ...extra.map((x) => x.roomId)]);
+  const addRoom = () => {
+    const free = rooms.find((r) => !usedRooms.has(r.id));
+    if (free) setExtra((x) => [...x, { roomId: free.id, guests: Math.min(2, free.maxAdults), total: "" }]);
+  };
+  const setLine = (i: number, patch: Partial<{ roomId: string; guests: number; total: string }>) => setExtra((x) => x.map((l, j) => (j === i ? { ...l, ...patch } : l)));
   const [quote, setQuote] = useState<{ total: number; key: string } | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [saving, startSave] = useTransition();
@@ -416,11 +478,13 @@ function StayForm({
     if (nights < 1) return setError("Le départ doit être après l’arrivée.");
     if (f.guestName.trim().length < 2) return setError("Indiquez le nom du client.");
     if (totalNum != null && !Number.isFinite(totalNum)) return setError("Montant invalide.");
+    const extraRooms = extra.map((l) => ({ roomId: l.roomId, guests: l.guests, total: l.total.trim() === "" ? null : Number(l.total.replace(",", ".")) }));
+    if (extraRooms.some((l) => l.total != null && !Number.isFinite(l.total))) return setError("Montant invalide.");
     startSave(async () => {
       const base = { roomId: f.roomId, checkIn: f.checkIn, checkOut: f.checkOut, guests: f.guests, guestName: f.guestName, guestEmail: f.guestEmail, guestPhone: f.guestPhone, notes: f.notes };
       const r = booking
         ? await updateBookingDetails({ id: booking.id, ...base, total: totalNum ?? booking.total })
-        : await createBooking({ ...base, total: totalNum, source: f.source, status: f.status });
+        : await createBooking({ ...base, total: totalNum, source: f.source, status: f.status, extraRooms });
       if (!r.ok) return setError(r.error);
       toast("success", r.message);
       onSaved();
@@ -478,6 +542,48 @@ function StayForm({
                 {room && f.guests > room.maxAdults && <span className="bk-warn">Au-delà de la capacité ({room.maxAdults})</span>}
               </div>
             </div>
+            {isNew &&
+              extra.map((l, i) => {
+                const r = rooms.find((x) => x.id === l.roomId);
+                return (
+                  <div key={i} className="bk-extra">
+                    <label className="bk-field">
+                      <span>Chambre {i + 2}</span>
+                      <select aria-label={`Chambre ${i + 2}`} value={l.roomId} onChange={(e) => setLine(i, { roomId: e.target.value })}>
+                        {rooms
+                          .filter((x) => x.id === l.roomId || !usedRooms.has(x.id))
+                          .map((x) => (
+                            <option key={x.id} value={x.id}>
+                              {x.name} · {x.maxAdults} pers. max
+                            </option>
+                          ))}
+                      </select>
+                    </label>
+                    <label className="bk-field">
+                      <span>Personnes</span>
+                      <select aria-label={`Personnes, chambre ${i + 2}`} value={l.guests} onChange={(e) => setLine(i, { guests: Number(e.target.value) })}>
+                        {Array.from({ length: Math.max(r?.maxAdults ?? 2, l.guests) }, (_, n) => n + 1).map((n) => (
+                          <option key={n} value={n}>
+                            {n}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                    <label className="bk-field">
+                      <span>Montant · {r?.currency === "EUR" || !r ? "€" : r.currency}</span>
+                      <input inputMode="decimal" value={l.total} placeholder="prix du site" onChange={(e) => setLine(i, { total: e.target.value })} />
+                    </label>
+                    <button type="button" className="adm-iconbtn" aria-label={`Retirer la chambre ${i + 2}`} onClick={() => setExtra((x) => x.filter((_, j) => j !== i))}>
+                      <X aria-hidden="true" />
+                    </button>
+                  </div>
+                );
+              })}
+            {isNew && extra.length < rooms.length - 1 && (
+              <button type="button" className="bk-link" onClick={addRoom}>
+                <Plus aria-hidden="true" size={15} /> Ajouter une chambre au même client
+              </button>
+            )}
           </fieldset>
 
           {isNew && (
@@ -532,10 +638,10 @@ function StayForm({
 
         <aside className="bk-sum" aria-label="Récapitulatif">
           <p className="bk-sum-h">Récapitulatif</p>
-          <p className="bk-sum-room">{room?.name ?? "—"}</p>
+          <p className="bk-sum-room">{[room?.name ?? "—", ...extra.map((l) => rooms.find((x) => x.id === l.roomId)?.name ?? "—")].join(" + ")}</p>
           <p className="bk-sub adm-num">{nights > 0 ? `${longDay(f.checkIn)} → ${longDay(f.checkOut)}` : "Choisissez les dates"}</p>
           <label className="bk-field bk-sum-total">
-            <span>Montant total · {currency === "EUR" ? "€" : currency}</span>
+            <span>{extra.length ? `Montant · ${room?.name ?? "chambre 1"}` : "Montant total"} · {currency === "EUR" ? "€" : currency}</span>
             <input
               inputMode="decimal"
               value={f.total}
@@ -564,6 +670,7 @@ function StayForm({
             </div>
           </dl>
           <p className="bk-hint">{isNew ? "Les nuits sont bloquées dès l’enregistrement. Aucun e-mail n’est envoyé." : "Le client n’est pas prévenu de ces changements."}</p>
+          {inGroup && <p className="bk-hint">Seule cette chambre change. Si vous changez ses dates, elle devient une réservation à part.</p>}
         </aside>
       </div>
 

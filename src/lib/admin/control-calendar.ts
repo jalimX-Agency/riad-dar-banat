@@ -25,6 +25,8 @@ export type CalBooking = {
   notes: string;
   /** direct | booking | airbnb | whatsapp | phone | walkin | other */
   source: string;
+  /** ISO time the booking was made (the first room of a reservation leads it) */
+  created?: string;
 };
 /** roomId null = the whole house is closed */
 export type CalBlock = { id: string; roomId: string | null; start: string; end: string; reason: string };
@@ -50,7 +52,7 @@ export async function loadCalendar(from: Date, to: Date): Promise<CalendarData> 
   const [roomRows, bookingRows, blockRows, overrides, ratesReady, settings] = await Promise.all([
     db.room.findMany({ where: { active: true }, orderBy: { order: "asc" }, include: { translations: { select: { locale: true, name: true } } } }),
     db.booking.findMany({ where: { status: { in: ["REQUESTED", "PAYMENT_PENDING", "PAYMENT_REVIEW", "CONFIRMED"] }, checkIn: { lt: to }, checkOut: { gt: from } }, orderBy: { checkIn: "asc" },
-      select: { id: true, roomId: true, checkIn: true, checkOut: true, status: true, guestName: true, guests: true, guestPhone: true, guestEmail: true, totalPrice: true, depositDue: true, currency: true, notes: true, source: true },
+      select: { id: true, roomId: true, checkIn: true, checkOut: true, status: true, guestName: true, guests: true, guestPhone: true, guestEmail: true, totalPrice: true, depositDue: true, currency: true, notes: true, source: true, createdAt: true },
     }),
     db.blockedDate.findMany({ where: { startDate: { lt: to }, endDate: { gt: from } } }),
     loadOverrides(from, to),
@@ -99,6 +101,7 @@ export async function loadCalendar(from: Date, to: Date): Promise<CalendarData> 
       currency: b.currency,
       notes: b.notes,
       source: b.source,
+      created: b.createdAt.toISOString(),
     })),
     blocks: blockRows.map((k) => ({ id: k.id, roomId: k.roomId, start: toISO(k.startDate), end: toISO(k.endDate), reason: k.reason })),
     nights,

@@ -25,7 +25,7 @@
     "check": "Voir les disponibilités",
     "nights": "{count, plural, one {# nuit} other {# nuits}}",
     "stayPrice": "Prix du séjour",
-    "deposit": "Acompte de 20 %",
+    "deposit": "Acompte de {pct} %",
     "perNight": "par nuit",
     "available": "Disponible",
     "unavailable": "Indisponible pour ces dates",
@@ -43,7 +43,7 @@
     "total": "Total",
     "balance": "Reste à payer à l'arrivée",
     "doneTitle": "Merci, votre demande est envoyée.",
-    "doneLead": "Nous confirmons votre réservation sous 24 heures et vous envoyons les détails de l'acompte de 20 % par e-mail. Le reste se paie à l'arrivée.",
+    "doneLead": "Nous confirmons votre réservation sous 24 heures et vous envoyons les détails de l'acompte de {pct} % par e-mail. Le reste se paie à l'arrivée.",
     "reference": "Référence",
     "whatsappLead": "Vous voulez une réponse plus vite ? Écrivez-nous sur WhatsApp avec votre référence : la maison vous répond en direct.",
     "whatsappCta": "Écrire à la maison sur WhatsApp",
@@ -58,7 +58,7 @@
       "taken": "Cette chambre vient d'être réservée pour ces dates. Choisissez d'autres dates ou une autre chambre.",
       "generic": "Quelque chose n'a pas fonctionné. Réessayez, ou écrivez-nous."
     },
-    "description": "Choisissez vos dates : les chambres libres et le prix du séjour. Acompte de 20 % pour confirmer, le reste à l'arrivée.",
+    "description": "Choisissez vos dates : les chambres libres et le prix du séjour. Acompte de {pct} % pour confirmer, le reste à l'arrivée.",
     "dateFrom": "du",
     "dateTo": "au",
     "forGuests": "pour",
@@ -70,7 +70,7 @@
     "roomUnavailable": "{name} n'est pas disponible pour ces dates.",
     "seeOtherRooms": "Voir les autres chambres",
     "completeTitle": "Finalisez votre réservation",
-    "completeLead": "Dites-nous qui vient. Rien n'est payé sur ce site : dès réception de votre demande, nous vous envoyons les détails pour régler l'acompte de 20 % qui confirme votre séjour.",
+    "completeLead": "Dites-nous qui vient. Rien n'est payé sur ce site : dès réception de votre demande, nous vous envoyons les détails pour régler l'acompte de {pct} % qui confirme votre séjour.",
     "stepsLabel": "Étapes de réservation",
     "stepDetails": "Vos coordonnées",
     "stepArrival": "Arrivée et envies",
@@ -115,7 +115,15 @@
     "errEmail": "Vérifiez l'e-mail : il faut un @ et un domaine, par exemple nom@gmail.com.",
     "errPhone": "Ajoutez un numéro avec l'indicatif du pays, par exemple +33 6 12 34 56 78.",
     "editDetails": "Modifier mes informations",
-    "jumpMonth": "Aller au mois"
+    "jumpMonth": "Aller au mois",
+    "groupHint": "Vous êtes {count} : aucune chambre ne loge tout le groupe. Choisissez plusieurs chambres, puis indiquez combien de personnes dorment dans chacune.",
+    "roomPicked": "Chambre choisie",
+    "guestsInRoom": "Personnes dans cette chambre",
+    "removeRoom": "Retirer",
+    "addRoom": "Ajouter cette chambre",
+    "selectionLabel": "Votre sélection",
+    "roomsCount": "{count, plural, one {# chambre} other {# chambres}}",
+    "guestsLeft": "{count, plural, one {# personne sans chambre} other {# personnes sans chambre}}"
   },
   "contact": {
     "title": "Contact",
@@ -324,7 +332,7 @@
     "checkInOut": "Arrivée à partir de {in} · départ avant {out}",
     "atGlance": "En un coup d’œil",
     "photos": "photos",
-    "deposit": "Acompte de 20 % à la réservation, solde en espèces à l’arrivée",
+    "deposit": "Acompte de {pct} % à la réservation, solde en espèces à l’arrivée",
     "otherRooms": "Autres chambres",
     "close": "Fermer",
     "pickDates": "Choisissez vos dates pour vérifier la disponibilité.",
@@ -348,7 +356,7 @@
     "perNight": "par nuit",
     "rules": [
       "Arrivée à partir de 13h00, départ jusqu'à 12h00.",
-      "Un acompte de 20 % confirme la réservation ; le reste se paie à l'arrivée.",
+      "Un acompte de {pct} % confirme la réservation ; le reste se paie à l'arrivée.",
       "Le petit-déjeuner est inclus dans chaque nuit."
     ],
     "rulesTitle": "Bon à savoir",
@@ -680,7 +688,9 @@
     "confirmedTitle": "Votre arrivée",
     "confirmedText": "Arrivée à partir de {checkIn}, départ avant {checkOut}. Le petit-déjeuner est inclus.",
     "whatsapp": "Une question ? WhatsApp",
-    "waText": "Bonjour, à propos de ma réservation {ref}"
+    "waText": "Bonjour, à propos de ma réservation {ref}",
+    "rooms": "Vos chambres",
+    "roomsCount": "{count, plural, one {# chambre} other {# chambres}}"
   },
   "reviews": {
     "title": "Ce que disent nos hôtes",

@@ -786,6 +786,19 @@ h1, h2, h3 {
   .db-wizard-review div { grid-template-columns: 1fr; gap: 2px; }
 }
 
+/* Several rooms in one booking: guests per room, and the selection bar */
+.db-pick-guests { display: grid; gap: 4px; font-size: .88rem; color: rgba(23,61,44,.8); }
+.db-pick-guests select { border: 1px solid rgba(23,61,44,.3); border-radius: 12px; padding: 10px 12px; background: #fff; color: var(--green-950); font: inherit; }
+.db-pick-guests select:focus { outline: 2px solid var(--gold-500); outline-offset: 1px; }
+.db-pickbar { position: sticky; bottom: 12px; z-index: 20; margin-top: 24px; display: flex; align-items: center; gap: 16px 24px; flex-wrap: wrap; padding: 14px 18px; border: 1px solid rgba(23,61,44,.18); border-radius: 16px; background: var(--ground-raised); }
+.db-pickbar p:first-child { display: grid; gap: 2px; margin: 0; flex: 1 1 200px; color: rgba(23,61,44,.8); }
+.db-pickbar p:first-child strong { color: var(--green-950); font-family: var(--font-display); font-weight: 400; font-size: 1.2rem; }
+.db-pickbar-total { margin: 0; font-weight: 700; color: var(--green-950); font-size: 1.15rem; }
+@media (max-width: 640px) { .db-pickbar { bottom: 8px; padding: 12px 14px; } .db-pickbar .db-btn { width: 100%; justify-content: center; } }
+/* the WhatsApp button rises above the selection bar instead of covering "Continue" */
+body:has(.db-pickbar) .db-wa-float { bottom: 104px; }
+@media (max-width: 640px) { body:has(.db-pickbar) .db-wa-float { bottom: 200px; } }
+
 /* Manual bookings + channel */
 .db-adm-headbtns { display: flex; gap: 10px; flex-wrap: wrap; }
 .adm-btn--gold { background: var(--gold-600, #b07d1e) !important; color: #fff !important; border-color: transparent !important; }
