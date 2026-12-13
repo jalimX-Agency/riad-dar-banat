@@ -1801,3 +1801,7 @@ body:has(.db-wizard.is-typing) .db-wa-float { visibility: hidden; }
 .db-buyout-ghost { border: 2px solid #d8c9a3; color: #6b5a2e; background: transparent; }
 .db-buyout-note { color: #8a8474; font-size: .88rem; margin-top: 18px; line-height: 1.6; font-family: system-ui, sans-serif; }
 @media (max-width: 860px) { .db-buyout { grid-template-columns: 1fr; } .db-buyout-photo { min-height: 280px; } .db-buyout-in { padding: 34px 26px; } }
+.db-switch { display: inline-flex; background: #fff; border: 1px solid #e7dcc4; border-radius: 999px; padding: 6px; gap: 6px; box-shadow: 0 12px 30px rgba(90,70,50,.1); margin: 28px 0 6px; }
+.db-switch button { border: 0; background: transparent; padding: 14px 30px; border-radius: 999px; font-weight: 800; font-size: 1rem; cursor: pointer; color: #6b6658; transition: .25s; }
+.db-switch button.on { background: #173d2c; color: #f6e8c8; }
+@media (max-width: 860px) { .db-switch { display: flex; } .db-switch button { flex: 1; padding: 13px 10px; font-size: .92rem; } }

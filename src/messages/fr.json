@@ -430,7 +430,9 @@
           "text": "Idéal réunions de famille, retraites et célébrations privées — jusqu'à 16 personnes (+ bébés)"
         }
       ]
-    }
+    },
+    "switchSuites": "Suites individuelles",
+    "switchBuyout": "Privatisation exclusive"
   },
   "footer": {
     "tagline": "Une porte dorée, une cour verte, six chambres dans la médina.",

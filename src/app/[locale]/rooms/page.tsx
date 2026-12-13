@@ -3,6 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Suspense } from "react";
 import { BookingBar } from "@/components/site/BookingBar";
 import { RoomsFilter } from "@/components/site/RoomsFilter";
+import { RoomsSwitch } from "@/components/site/RoomsSwitch";
 import { formatPrice } from "@/lib/format";
 import { getRooms } from "@/lib/rooms";
 import { getSettings } from "@/lib/settings";
@@ -41,12 +42,7 @@ export default async function RoomsPage({ params }: Props) {
     <section className="wrap pb-24 pt-36">
       <h1 className="text-display-l">{t("title")}</h1>
       <p className="mt-6 max-w-[60ch] text-lead text-ink-muted">{t("lead")}</p>
-      <div className="mt-10" id="db-rooms-bar">
-        <Suspense>
-          <BookingBar />
-        </Suspense>
-      </div>
-
+      <RoomsSwitch suitesLabel={t("switchSuites")} buyoutLabel={t("switchBuyout")} buyout={
       <article className="db-buyout">
         <div className="db-buyout-photo">
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -70,6 +66,13 @@ export default async function RoomsPage({ params }: Props) {
           <p className="db-buyout-note">{t("buyout.note")}</p>
         </div>
       </article>
+      } suites={<>
+      <div className="mt-10" id="db-rooms-bar">
+        <Suspense>
+          <BookingBar />
+        </Suspense>
+      </div>
+
       {rooms.length === 0 && <p className="mt-6 text-ink-muted">{t("empty")}</p>}
       <Suspense fallback={<RoomsFilter rooms={rooms} locale={locale} terms={terms} />}>
         <RoomsFilter rooms={rooms} locale={locale} terms={terms} readDates />
@@ -84,6 +87,7 @@ export default async function RoomsPage({ params }: Props) {
           </ul>
         </div>
       )}
+      </>} />
     </section>
   );
 }

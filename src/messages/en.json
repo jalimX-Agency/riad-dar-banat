@@ -430,7 +430,9 @@
           "text": "Ideal for family gatherings, retreats and private celebrations — up to 16 guests (+ babies)"
         }
       ]
-    }
+    },
+    "switchSuites": "Individual Suites",
+    "switchBuyout": "Exclusive Riad Buyout"
   },
   "footer": {
     "tagline": "A gold door, a green courtyard, six rooms in the medina.",

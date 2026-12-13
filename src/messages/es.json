@@ -487,7 +487,9 @@
           "text": "Ideal para reuniones familiares, retiros y celebraciones privadas — hasta 16 personas (+ bebés)"
         }
       ]
-    }
+    },
+    "switchSuites": "Suites individuales",
+    "switchBuyout": "Privatización exclusiva"
   },
   "restaurant": {
     "title": "El restaurante",
