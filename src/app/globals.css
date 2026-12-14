@@ -1956,3 +1956,7 @@ body:has(.db-wizard.is-typing) .db-wa-float { visibility: hidden; }
   .db-lux-pack .db-lux-btn { display: block; width: 100%; border-color: rgba(247,241,227,.85); color: #f7f1e3; }
   .db-lux-pack .db-lux-btn:hover { color: #d9a03a; border-color: #d9a03a; }
 }
+@media (max-width: 640px) {
+  .db-lux-btn { box-sizing: border-box; }
+  .db-lux-note + div .db-lux-btn { display: block; width: 100%; }
+}
