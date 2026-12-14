@@ -1946,3 +1946,13 @@ body:has(.db-wizard.is-typing) .db-wa-float { visibility: hidden; }
 .db-lux-card p { color: #cfe0d2; }
 @media (max-width: 860px) { .db-lux-cards { grid-template-columns: 1fr 1fr; } .db-lux-card:nth-child(3) { border-left: 0; } .db-lux-card:nth-child(n+3) { border-top: 1px solid rgba(247,241,227,.14); } }
 @media (max-width: 640px) { .db-lux-cards { grid-template-columns: 1fr; margin-bottom: 56px; } .db-lux-card { border-left: 0; border-top: 1px solid rgba(247,241,227,.14); } .db-lux-card:first-child { border-top: 0; } }
+/* Activities phone button fixes */
+.db-lux-btn { display: inline-block; text-align: center; line-height: 1.35; }
+@media (max-width: 640px) {
+  .db-lux-btn { max-width: 100%; }
+  .db-lux-note + .db-lux-btn, .db-lux-cta .db-lux-btn { display: block; width: 100%; }
+  .db-lux-pack { min-height: 340px; }
+  .db-lux-pack .db-lux-foot { flex-direction: column; align-items: stretch; gap: 16px; }
+  .db-lux-pack .db-lux-btn { display: block; width: 100%; border-color: rgba(247,241,227,.85); color: #f7f1e3; }
+  .db-lux-pack .db-lux-btn:hover { color: #d9a03a; border-color: #d9a03a; }
+}
