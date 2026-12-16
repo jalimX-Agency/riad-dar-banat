@@ -112,6 +112,31 @@ export async function Footer() {
           <p>
             © {year} Dar Banat. {t("rights")}
           </p>
+          <p className="flex items-center gap-2">
+            {t("credit")}
+            <a
+              href="https://jalimx.com"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="JalimX"
+              className="inline-flex items-center gap-2 hover:opacity-80"
+            >
+              {/* Exact JalimX logo paths (jalimx.com/icon.svg); ink turns white on dark, as in the file itself */}
+              <svg viewBox="0 0 100 100" aria-hidden="true" className="h-6 w-6">
+                <path
+                  fill="#FFFFFF"
+                  d="M30.98 25.96L49.85 25.96L50.91 26.41L67.65 49.09L62.17 54.57L30.98 25.96ZM36.30 41.93L46.35 42.09L40.57 60.04L38.59 63.85L36.00 67.35L30.98 71.61L26.26 73.74L20.78 74.65L9.67 74.65L8.76 74.35L8.00 73.28L8.00 72.52L9.07 67.35L10.13 66.13L11.20 65.83L19.26 65.98L23.37 65.37L27.02 63.54L29.46 61.26L31.74 57.30L36.30 41.93Z"
+                />
+                <path
+                  fill="#2E7FB8"
+                  d="M76.48 25.35L92.00 25.50L69.48 46.80L63.24 38.28L74.80 25.96L76.48 25.35ZM53.65 50.76L58.98 51.52L62.33 54.72L59.59 57.61L42.85 74.35L38.89 74.65L30.83 74.50L33.87 72.67L37.67 69.02L40.26 65.37L41.48 62.63L53.65 50.76ZM69.48 51.52L86.98 74.65L73.13 74.65L71.30 73.74L61.41 60.35L69.48 51.52Z"
+                />
+              </svg>
+              <span aria-hidden="true" className="text-sm font-bold tracking-[0.22em]">
+                JALIMX
+              </span>
+            </a>
+          </p>
           <p>Médina · Marrakech</p>
         </div>
       </div>
